@@ -38,24 +38,22 @@ No real session content is copied into the repository tests.
 - Live Client slot inventory for `sidebar.panellist` shows occupant `pstack-observer`, id `pstack-observer`, order 30, active.
 - All theme tokens used by the Client exist in the live theme or have a live fallback. The only optional tokens are the business accent and two tertiary surface aliases.
 
-## Rendered Client
+## Workbench redesign
 
-Computer Use consent for the running Desktop application timed out under the no-approval policy, so the native window was not driven or captured. Instead, the actual unchanged `client.js` was bundled with real React 19 and rendered in local Chrome against a real, read-only projection of this machine's sessions. The temporary harness lives under `/tmp`, not in the package.
+The first screen was rebuilt around the requested blueprint workbench modules while retaining the session explorer below. Only `client.js` changed for the feature; the Host schema, routes, tool, and index stayed the same.
 
-Ten browser checks passed:
+- `node --check client.js` passed. The `/deslop` scan found no debug markers, placeholder tags, broad bypass casts, or unsafe HTML injection.
+- The adapted static check verified 239 matching keys per locale, consistent placeholders, all `t()` keys present, 15 button declarations with `type="button"`, no `innerHTML` / `dangerouslySetInnerHTML` / `eval`, and no literal colors outside the scoped workbench palette.
+- Adapted render tests passed 36 groups. They cover the old explorer panels plus the new request/verified cards, 22-playbook grouping, category switching, tree nodes, review signals, supporting skills, loading/error/empty states, and English copy.
+- Real React 19 in local Chrome, using a real read-only projection of this machine's observer index, passed geometry and interaction checks at 1440, 1366, 1280, 1180, 1024, 900, 768, and 480 px. No element escaped the workbench or overlapped another module; page scroll width equalled viewport width at every tested width.
+- At 1440×900 the workbench measured about 1392×721 and the explorer began below the first screen. At 900 px the console moves to a full row, with request and verified cards arranged below it.
+- Clicking Bugs changed the pressed category and displayed real observed counts for `bug-fix`, `runtime-forensics`, `trace-forensics`, `perf-issue`, and `hillclimb`. Switching runs updated the request card. Category selection survived automatic refresh.
+- Automatic refresh advanced from 4 to 8 fetches without unmounting the timeline. Manual refresh issued `overview?refresh=1` and the selected root detail request. Keyboard Tab focus showed a visible cyan outline. Browser runtime errors were none.
+- The screenshot used in the README is `docs/assets/workbench-preview.png`, captured from the actual updated Client with real session data. Temporary harness files live under `/tmp`, not in the package.
 
-- module registers and mounts through the main and sidebar slots;
-- four cross-project runs and the active root are selected by default;
-- aggregate metrics and skill evidence render;
-- a tool event expands plain-text input and output previews;
-- the timeline filter switches to tools without horizontal overflow;
-- clicking `backend-owner` loads that child agent's own detail;
-- unmatched search shows the filtered empty state;
-- English and dark tokens render;
-- at 900 px the rail and detail stack with no page overflow;
-- no browser runtime errors.
+Computer Use consent for the running Desktop application timed out under the no-approval policy, so the native window was still not driven or captured directly. The updated local plugin file was recomposed with `plugin_manager set_plugin` returning `application: applied`; exact native-window colors and fonts remain a user spot-check.
 
-The local theme values in that harness are approximations of DSH's tokens; exact colors and type rendering inside the native Desktop window remain a visual spot-check for the user.
+The earlier explorer verification still applies to the retained sections: module registration, four cross-project runs, active-root selection, tool expansion, timeline filtering, subagent detail switching, search empty state, and no browser errors.
 
 ## Guide migration
 

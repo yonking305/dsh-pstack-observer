@@ -163,6 +163,100 @@ window.__ModuleLoader__.load({
         detailLoading: 'Loading session details…',
         detailErrorTitle: 'Could not load session details',
         detailStaleTitle: 'Detail refresh failed — showing the previous data',
+        wbHeaderLabel: 'pstack workbench header',
+        wbSubtitle: 'pstack workbench',
+        wbClientSource: 'Current data source',
+        wbClientPortable: 'Portable targets',
+        wbClientHarness: 'DeepSeek Harness',
+        wbClientClaude: 'Claude Code',
+        wbClientCodex: 'Codex',
+        wbClientPi: 'Pi',
+        wbClientsLabel: 'pstack clients and portable targets',
+        wbStatusLive: 'Live index',
+        wbStatusScanning: 'Scanning sessions',
+        wbStatusError: 'Data source issue',
+        wbStatusEmpty: 'No runs yet',
+        wbStatusStale: 'Showing last data',
+        wbRunsLine: '{runs} runs · {running} running',
+        wbUpdatedNever: 'Not updated yet',
+        wbRegionLabel: 'pstack workbench',
+        wbRequestTitle: 'Your request',
+        wbRequestSub: 'The first user message of the selected run',
+        wbRequestNoRun: 'No run selected yet',
+        wbRequestNoRunHint: 'Pick a run from the list below to preview its request here.',
+        wbRequestWaiting: 'Reading the request…',
+        wbRequestNoUser: 'No visible user message was recorded for this run.',
+        wbVerifiedTitle: 'Verified work',
+        wbVerifiedSub: 'Real status and the last visible assistant output',
+        wbVerifiedRunning: 'In progress',
+        wbVerifiedEnded: 'Wrapped up',
+        wbVerifiedReview: 'Ended · errors need review',
+        wbVerifiedRunningReview: 'In progress · errors need review',
+        wbVerifiedNoOutput: 'No visible assistant output yet.',
+        wbVerifiedEmpty: 'Waiting for run data…',
+        wbDetailWaiting: 'Loading run detail…',
+        wbDetailError: 'Run detail could not be loaded.',
+        wbVerifiedLast: 'Last assistant output',
+        wbVerifiedErrors: '{n} tool errors',
+        wbChooseTitle: 'Choose a playbook',
+        wbChooseSub: 'Pick a category to read its real pstack playbooks',
+        wbChooseFooter: 'PRs, performance, investigations...',
+        wbChooseDetail: 'Playbooks in this category · observed count',
+        wbChooseObserved: '{n} observed',
+        wbChooseAria: '{name}: {n} observations',
+        wbCatPlan: 'Plan',
+        wbCatBugs: 'Bugs',
+        wbCatFeatures: 'Features',
+        wbCatRefactor: 'Refactor',
+        wbPlaybookNever: 'not seen',
+        wbDelegateTitle: 'Plan and delegate',
+        wbDelegateSub: 'Skill tree, latest plan and real subagent count',
+        wbPlanLabel: 'Latest plan',
+        wbPlanMore: '+{n} more',
+        wbTodoEmpty: 'No todo plan was recorded for this run.',
+        wbSubagentCount: '{n} subagents',
+        wbSubagentEnded: '{done}/{total} wrapped up',
+        wbReviewTitle: 'Review and verify',
+        wbReviewSub: 'Observed stats only, never a guaranteed pass',
+        wbInterrogate: 'interrogate',
+        wbObserved: '{n} observed',
+        wbBarOk: 'OK calls',
+        wbBarErrors: 'Error calls',
+        wbBarTurns: 'Turns',
+        wbTest: 'Test',
+        wbMeasure: 'Measure',
+        wbTestOk: 'OK tool calls',
+        wbTestErrors: 'Error tool calls',
+        wbTestSubagents: 'Subagents ended',
+        wbMeasureNote: 'Real count: tool calls per turn from rootDetail.timeline',
+        wbMeasureEmpty: 'No timeline to measure yet.',
+        wbMeasureAria: 'Turn {turn}: {n} tool calls',
+        wbMeasureChartAria: 'Tool calls per turn, last {shown} of {total} turns: {values}',
+        wbMeasureAxis: 'Turn {first} – {last}',
+        wbMeasureTail: 'last {shown} of {total} turns',
+        wbStatsWaiting: 'Waiting for stats…',
+        wbProjectTitle: 'Project playbooks',
+        wbProjectSub: 'Playbook reads observed in this run',
+        wbProjectEmpty: 'No playbook reads observed in this run.',
+        wbProjectPath: '.agents/playbooks/',
+        wbSetupTitle: 'setup-pstack',
+        wbSetupSub: 'Model and reasoning effort per role',
+        wbSetupNote: 'Description only, no live config values are shown.',
+        wbSetupObserved: 'Observed {n} times',
+        wbSetupNever: 'Not observed in this run',
+        wbSupportTitle: 'Supporting skills',
+        wbSupportSub: 'Loaded alongside poteto-mode',
+        wbSupportTop: 'Most observed in this run',
+        wbSupportAria: '{name}: {n} observations',
+        wbTimes: '×{n}',
+        wbSessionHeading: 'Sessions & timeline',
+        wbSessionHeadingEn: 'Runs · rail · detail · timeline',
+        wbReviewLabel: 'Review and verification stats',
+        wbDelegateLabel: 'Skill tree, plan and subagents',
+        wbChooseLabel: 'Playbook categories',
+        wbSupportLabel: 'Supporting skills',
+        wbProjectLabel: 'Project playbooks',
+        wbSetupLabel: 'setup-pstack description',
       },
       zh: {
         title: 'pstack 观察器',
@@ -310,6 +404,100 @@ window.__ModuleLoader__.load({
         detailLoading: '正在加载会话详情…',
         detailErrorTitle: '无法加载会话详情',
         detailStaleTitle: '详情刷新失败，显示的是上一次的数据',
+        wbHeaderLabel: 'pstack 工作台顶部',
+        wbSubtitle: 'pstack 工作台',
+        wbClientSource: '当前数据源',
+        wbClientPortable: '可移植目标',
+        wbClientHarness: 'DeepSeek Harness',
+        wbClientClaude: 'Claude Code',
+        wbClientCodex: 'Codex',
+        wbClientPi: 'Pi',
+        wbClientsLabel: 'pstack 客户端与可移植目标',
+        wbStatusLive: '实时索引',
+        wbStatusScanning: '正在扫描会话',
+        wbStatusError: '数据源异常',
+        wbStatusEmpty: '暂无运行',
+        wbStatusStale: '显示上次数据',
+        wbRunsLine: '{runs} 次运行 · {running} 运行中',
+        wbUpdatedNever: '尚未更新',
+        wbRegionLabel: 'pstack 工作台',
+        wbRequestTitle: 'Your request',
+        wbRequestSub: '你的请求 · 当前选中 run 的首条用户消息',
+        wbRequestNoRun: '尚未选择运行',
+        wbRequestNoRunHint: '从下方运行列表选择一次运行，这里会显示它的请求预览。',
+        wbRequestWaiting: '正在读取请求…',
+        wbRequestNoUser: '这次运行没有记录到可见的用户消息。',
+        wbVerifiedTitle: 'Verified work',
+        wbVerifiedSub: '已验证工作 · 真实状态与最后一条助手输出',
+        wbVerifiedRunning: '进行中',
+        wbVerifiedEnded: '已收尾',
+        wbVerifiedReview: '已收尾 · 有错误待复核',
+        wbVerifiedRunningReview: '进行中 · 有错误待复核',
+        wbVerifiedNoOutput: '还没有可见的助手输出。',
+        wbVerifiedEmpty: '等待运行数据…',
+        wbDetailWaiting: '正在读取运行详情…',
+        wbDetailError: '运行详情加载失败，可重试或查看下方提示。',
+        wbVerifiedLast: '最后一条助手输出',
+        wbVerifiedErrors: '工具错误 {n}',
+        wbChooseTitle: 'Choose a playbook',
+        wbChooseSub: '选择 playbook · 下方列出该类的真实 playbook 与观察次数',
+        wbChooseFooter: 'PR、性能、调查……更多流程 playbook',
+        wbChooseDetail: '本类 playbook · 观察次数',
+        wbChooseObserved: '观察 {n} 次',
+        wbChooseAria: '{name}：观察 {n} 次',
+        wbCatPlan: 'Plan',
+        wbCatBugs: 'Bugs',
+        wbCatFeatures: 'Features',
+        wbCatRefactor: 'Refactor',
+        wbPlaybookNever: '未见',
+        wbDelegateTitle: 'Plan and delegate',
+        wbDelegateSub: '计划与委派 · 技能树、最新计划与真实子代理数',
+        wbPlanLabel: '最新计划',
+        wbPlanMore: '还有 {n} 项',
+        wbTodoEmpty: '这次运行还没有 todo 计划。',
+        wbSubagentCount: '{n} 个子代理',
+        wbSubagentEnded: '{done}/{total} 已收尾',
+        wbReviewTitle: 'Review and verify',
+        wbReviewSub: '审查与验证 · 只展示观察到的统计，不宣称全部通过',
+        wbInterrogate: 'interrogate',
+        wbObserved: '观察 {n} 次',
+        wbBarOk: '成功调用',
+        wbBarErrors: '错误调用',
+        wbBarTurns: '回合',
+        wbTest: 'Test',
+        wbMeasure: 'Measure',
+        wbTestOk: '成功工具调用',
+        wbTestErrors: '错误工具调用',
+        wbTestSubagents: '已收尾子代理',
+        wbMeasureNote: '真实统计：按 turn 汇总 rootDetail.timeline 中的工具调用',
+        wbMeasureEmpty: '还没有可统计的时间线。',
+        wbMeasureAria: 'Turn {turn}：{n} 次工具调用',
+        wbMeasureChartAria: '按 turn 统计工具调用，最近 {shown} / {total} 个 turn：{values}',
+        wbMeasureAxis: 'Turn {first} – {last}',
+        wbMeasureTail: '最近 {shown} / {total} 个 turn',
+        wbStatsWaiting: '等待统计…',
+        wbProjectTitle: 'Project playbooks',
+        wbProjectSub: '当前 run 观察到的 playbook 读取',
+        wbProjectEmpty: '这次运行没有观察到 playbook 读取。',
+        wbProjectPath: '.agents/playbooks/',
+        wbSetupTitle: 'setup-pstack',
+        wbSetupSub: '模型与推理强度按角色配置',
+        wbSetupNote: '纯说明 · 不展示或伪造当前配置值',
+        wbSetupObserved: '已观察 {n} 次',
+        wbSetupNever: '本次运行未观察到',
+        wbSupportTitle: 'Supporting skills',
+        wbSupportSub: '支撑技能 · 与 poteto-mode 一起加载',
+        wbSupportTop: '本次运行使用最多',
+        wbSupportAria: '{name}：观察 {n} 次',
+        wbTimes: '×{n}',
+        wbSessionHeading: '会话与运行轨迹',
+        wbSessionHeadingEn: 'Sessions & timeline',
+        wbReviewLabel: '审查与验证统计',
+        wbDelegateLabel: '技能树、计划与子代理',
+        wbChooseLabel: 'playbook 类别',
+        wbSupportLabel: '支撑技能',
+        wbProjectLabel: '项目 playbook',
+        wbSetupLabel: 'setup-pstack 说明',
       },
     };
 
@@ -651,6 +839,308 @@ window.__ModuleLoader__.load({
   .pso-spinner, .pso-spin, .pso-pulse, .pso-skel-line, .pso-skel-block { animation: none !important; }
   .pso-chev, .pso-btn, .pso-agent-tab { transition: none; }
 }
+
+/* ===== pstack workbench: dark blueprint console on the first screen =====
+   The workbench keeps its own fixed navy/neon palette so a light host theme
+   never washes it out. Everything below the divider keeps the alias tokens. */
+.pso-wb-cut {
+  --wb-cut: 12px;
+  position: relative;
+  isolation: isolate;
+  background: var(--wb-edge, #2c5c99);
+  clip-path: polygon(var(--wb-cut) 0, calc(100% - var(--wb-cut)) 0, 100% var(--wb-cut), 100% calc(100% - var(--wb-cut)), calc(100% - var(--wb-cut)) 100%, var(--wb-cut) 100%, 0 calc(100% - var(--wb-cut)), 0 var(--wb-cut));
+}
+.pso-wb-cut::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  background: var(--wb-fill, #091c37);
+  clip-path: polygon(var(--wb-cut) 0, calc(100% - var(--wb-cut)) 0, 100% var(--wb-cut), 100% calc(100% - var(--wb-cut)), calc(100% - var(--wb-cut)) 100%, var(--wb-cut) 100%, 0 calc(100% - var(--wb-cut)), 0 var(--wb-cut));
+  pointer-events: none;
+}
+.pso-wb {
+  --wb-panel: #091c37;
+  --wb-panel-2: #0c2648;
+  --wb-ink: #e9f3ff;
+  --wb-ink-2: #a9c6e8;
+  --wb-ink-3: #7f9fc6;
+  --wb-cyan: #55d8ff;
+  --wb-blue: #3d8bff;
+  --wb-amber: #ffb74d;
+  --wb-green: #4fe3a4;
+  --wb-red: #ff7c7c;
+  --wb-line: #1f4c85;
+  --wb-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --wb-display: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', 'Nunito', 'Varela Round', 'Segoe UI', system-ui, sans-serif;
+  --wb-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --wb-cut: 26px;
+  --wb-edge: #234d84;
+  --wb-fill: radial-gradient(900px 420px at 16% -12%, rgba(46, 124, 255, .30), transparent 68%), radial-gradient(760px 380px at 92% 0%, rgba(34, 178, 255, .15), transparent 70%), repeating-linear-gradient(0deg, transparent 0 29px, rgba(70, 130, 210, .085) 29px 30px), repeating-linear-gradient(90deg, transparent 0 29px, rgba(70, 130, 210, .085) 29px 30px), linear-gradient(180deg, #081c36 0%, #041120 100%);
+  color: var(--wb-ink);
+  font-family: var(--wb-sans);
+  padding: 15px 22px 20px;
+  filter: drop-shadow(0 16px 36px rgba(2, 9, 22, .42));
+}
+.pso-wb :focus-visible { outline: 2px solid var(--wb-cyan); outline-offset: 2px; border-radius: 2px; }
+
+/* Workbench top bar: brand, real status/time, clients, refresh */
+.pso-wb-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 11px; border-bottom: 1px solid rgba(77, 146, 230, .26); }
+.pso-wb-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; min-width: 0; }
+.pso-wb-title { margin: 0; font-family: var(--wb-display); font-weight: 800; font-size: 56px; line-height: .95; letter-spacing: -.03em; color: #f3f9ff; white-space: nowrap; text-shadow: 0 0 28px rgba(73, 160, 255, .35); }
+.pso-wb-brandtext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pso-wb-subtitle { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1.3; color: var(--wb-cyan); white-space: nowrap; }
+.pso-wb-statusline { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 9px; font-size: 11px; line-height: 1.45; color: var(--wb-ink-2); min-width: 0; }
+.pso-wb-status { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; white-space: nowrap; color: var(--wb-green); }
+.pso-wb-status-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(79, 227, 164, .13), 0 0 9px rgba(79, 227, 164, .7); }
+.pso-wb-status-scanning, .pso-wb-status-stale { color: var(--wb-amber); }
+.pso-wb-status-scanning .pso-wb-status-dot { animation: pso-pulse 1.6s ease-in-out infinite; box-shadow: 0 0 8px rgba(255, 183, 77, .7); }
+.pso-wb-status-error { color: var(--wb-red); }
+.pso-wb-status-error .pso-wb-status-dot { box-shadow: 0 0 0 3px rgba(255, 124, 124, .13), 0 0 9px rgba(255, 124, 124, .65); }
+.pso-wb-status-empty { color: var(--wb-ink-2); }
+.pso-wb-status-empty .pso-wb-status-dot { background: var(--wb-ink-3); box-shadow: none; }
+.pso-wb-runs { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--wb-ink-2); }
+.pso-wb-updated { white-space: nowrap; font-family: var(--wb-mono); font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--wb-ink-3); }
+.pso-wb-topright { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
+.pso-wb-clients { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 5px 6px; min-width: 0; }
+.pso-wb-clientcaption { font-size: 10px; letter-spacing: .07em; line-height: 1.4; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wb-client { --wb-cut: 5px; --wb-edge: #2d5f9f; --wb-fill: rgba(15, 48, 88, .82); display: inline-flex; align-items: center; gap: 6px; height: 25px; padding: 0 10px; font-size: 11.5px; font-weight: 600; line-height: 1; color: var(--wb-ink-2); white-space: nowrap; }
+.pso-wb-client-active { --wb-edge: var(--wb-amber); --wb-fill: linear-gradient(180deg, #6a4a16 0%, #3d2a0b 100%); color: #ffe7bb; font-weight: 700; filter: drop-shadow(0 0 9px rgba(255, 183, 77, .25)); }
+.pso-wb-clientdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--wb-amber); box-shadow: 0 0 7px rgba(255, 183, 77, .85); }
+.pso-wb-controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 5px 10px; min-width: 0; }
+.pso-wb-autohint { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-autodot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--wb-green); box-shadow: 0 0 6px rgba(79, 227, 164, .8); }
+.pso-wb-refresh { --wb-cut: 6px; --wb-edge: #3a74b8; --wb-fill: linear-gradient(180deg, rgba(24, 65, 116, .95) 0%, rgba(9, 32, 62, .96) 100%); display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 27px; padding: 0 11px; border: 0; margin: 0; font-family: var(--wb-sans); font-size: 11.5px; font-weight: 650; line-height: 1; color: var(--wb-ink); white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none; transition: color .15s ease; }
+.pso-wb-refresh:hover:not(:disabled) { --wb-edge: var(--wb-cyan); color: #ffffff; }
+.pso-wb-refresh:disabled { color: var(--wb-ink-3); cursor: default; }
+.pso-wb-refresh:focus-visible, .pso-wb-cat:focus-visible { outline-offset: -3px; --wb-edge: var(--wb-cyan); }
+
+/* Flow row: request -> console -> verified */
+.pso-wb-flow { display: grid; grid-template-columns: minmax(164px, 200px) 24px minmax(0, 1fr) 24px minmax(164px, 200px); align-items: center; margin-top: 12px; }
+.pso-wb-arrow { align-self: center; justify-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.pso-wb-arrow svg { display: block; width: 23px; height: 23px; }
+.pso-wb-arrow-in { color: var(--wb-cyan); filter: drop-shadow(0 0 6px rgba(85, 216, 255, .45)); }
+.pso-wb-arrow-out { color: var(--wb-amber); filter: drop-shadow(0 0 6px rgba(255, 183, 77, .45)); }
+
+/* Side flow cards */
+.pso-wb-side { --wb-cut: 14px; --wb-edge: #2b5f9f; --wb-fill: linear-gradient(180deg, rgba(13, 40, 76, .97) 0%, rgba(7, 23, 45, .98) 100%); display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 13px 13px; filter: drop-shadow(0 0 16px rgba(31, 101, 190, .16)); }
+.pso-wb-sidehead { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+.pso-wb-doc { flex: none; display: inline-flex; width: 34px; height: 34px; }
+.pso-wb-doc svg { display: block; width: 100%; height: 100%; }
+.pso-wb-doc-cyan, .pso-wb-doc-running { color: var(--wb-cyan); filter: drop-shadow(0 0 6px rgba(85, 216, 255, .32)); }
+.pso-wb-doc-ended { color: var(--wb-green); filter: drop-shadow(0 0 6px rgba(79, 227, 164, .4)); }
+.pso-wb-doc-review { color: var(--wb-amber); filter: drop-shadow(0 0 6px rgba(255, 183, 77, .38)); }
+.pso-wb-doc-idle { color: var(--wb-ink-3); }
+.pso-wb-sideh { min-width: 0; }
+.pso-wb-sidetitle { margin: 0; font-family: var(--wb-display); font-size: 22px; font-weight: 800; line-height: 1.08; letter-spacing: -.01em; color: #f3f9ff; overflow-wrap: anywhere; }
+.pso-wb-sidesub { margin: 3px 0 0; font-size: 10px; line-height: 1.42; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-wb-reqmeta { min-width: 0; }
+.pso-wb-reqtitle { font-size: 12.5px; font-weight: 650; line-height: 1.42; color: var(--wb-ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.pso-wb-reqproject { display: flex; align-items: center; gap: 5px; margin-top: 4px; min-width: 0; font-size: 10.5px; line-height: 1.4; color: var(--wb-ink-2); }
+.pso-wb-reqproject-dot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--wb-cyan); box-shadow: 0 0 5px rgba(85, 216, 255, .8); }
+.pso-wb-reqproject-name { min-width: 0; overflow-wrap: anywhere; }
+.pso-wb-preview { margin: 0; padding: 8px 9px; font-size: 11px; line-height: 1.55; color: var(--wb-ink); background: rgba(5, 19, 38, .62); border: 1px solid rgba(61, 112, 178, .34); border-radius: 3px; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
+.pso-wb-previewtext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
+.pso-wb-reqpreview .pso-wb-previewtext, .pso-wb-verpreview .pso-wb-previewtext { -webkit-line-clamp: 6; }
+.pso-wb-preview.is-placeholder { color: var(--wb-ink-3); }
+.pso-wb-vstatus { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; max-width: 100%; padding: 3px 9px 3px 8px; font-size: 11px; line-height: 1.45; font-weight: 650; border: 1px solid transparent; border-radius: 3px; }
+.pso-wb-vstatus-running { color: var(--wb-cyan); background: rgba(85, 216, 255, .08); border-color: rgba(85, 216, 255, .32); }
+.pso-wb-vstatus-ended { color: var(--wb-green); background: rgba(79, 227, 164, .08); border-color: rgba(79, 227, 164, .32); }
+.pso-wb-vstatus-review { color: var(--wb-amber); background: rgba(255, 183, 77, .08); border-color: rgba(255, 183, 77, .36); }
+.pso-wb-vstatus-idle { color: var(--wb-ink-3); background: rgba(124, 156, 194, .06); border-color: rgba(124, 156, 194, .22); }
+.pso-wb-vdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pso-wb-vstatus-running .pso-wb-vdot { animation: pso-pulse 1.6s ease-in-out infinite; box-shadow: 0 0 6px currentColor; }
+.pso-wb-vlabel { min-width: 0; overflow-wrap: anywhere; }
+.pso-wb-verrors { align-self: flex-start; font-size: 10px; font-weight: 650; line-height: 1.4; letter-spacing: .02em; color: var(--wb-amber); }
+.pso-wb-vout { min-width: 0; }
+.pso-wb-voutcap { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-vtime { font-family: var(--wb-mono); font-size: 10px; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--wb-ink-3); }
+
+/* Central console */
+.pso-wb-console { --wb-cut: 16px; --wb-edge: #2f66a8; --wb-fill: linear-gradient(180deg, rgba(10, 31, 59, .97) 0%, rgba(5, 21, 42, .98) 100%); align-self: stretch; min-width: 0; padding: 15px 18px 14px; box-shadow: inset 0 1px 0 rgba(105, 180, 255, .12); }
+.pso-wb-cols { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.02fr) minmax(0, 1.03fr); align-items: stretch; gap: 0 16px; }
+.pso-wb-choose, .pso-wb-delegate, .pso-wb-review { min-width: 0; }
+.pso-wb-delegate, .pso-wb-review { border-left: 1px solid rgba(82, 136, 204, .28); padding-left: 16px; }
+.pso-wb-colhead { margin-bottom: 9px; }
+.pso-wb-h3 { margin: 0; font-size: 15px; line-height: 1.25; font-weight: 750; letter-spacing: .01em; color: #f2f8ff; white-space: nowrap; }
+.pso-wb-hsub { margin: 3px 0 0; font-size: 10.5px; line-height: 1.42; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+
+/* Choose a playbook */
+.pso-wb-catlist { display: flex; flex-direction: column; gap: 6px; }
+.pso-wb-cat { --wb-cut: 8px; --wb-edge: #2a5b96; --wb-fill: linear-gradient(180deg, rgba(19, 51, 92, .88) 0%, rgba(8, 28, 54, .92) 100%); display: flex; align-items: center; gap: 9px; width: 100%; height: 36px; padding: 0 12px; border: 0; margin: 0; color: var(--wb-ink-2); font-family: var(--wb-sans); font-size: 13px; font-weight: 650; line-height: 1; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; transition: color .15s ease; }
+.pso-wb-cat:hover { --wb-edge: #3f7cc4; --wb-fill: linear-gradient(180deg, rgba(25, 65, 116, .95) 0%, rgba(10, 35, 66, .95) 100%); color: var(--wb-ink); }
+.pso-wb-cat.is-selected, .pso-wb-cat.is-selected:hover { --wb-edge: var(--wb-amber); --wb-fill: linear-gradient(180deg, #64461a 0%, #3d2a0c 100%); color: #fff1d6; filter: drop-shadow(0 0 9px rgba(255, 183, 77, .32)); }
+.pso-wb-ring { flex: none; position: relative; width: 15px; height: 15px; border-radius: 50%; border: 2px solid #6f96c4; }
+.pso-wb-cat.is-selected .pso-wb-ring { border-color: var(--wb-amber); box-shadow: 0 0 8px rgba(255, 183, 77, .45); }
+.pso-wb-cat.is-selected .pso-wb-ring::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--wb-amber); box-shadow: 0 0 6px rgba(255, 183, 77, .8); }
+.pso-wb-catname { flex: 1 1 auto; min-width: 0; font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
+.pso-wb-catcount { flex: none; font-family: var(--wb-mono); font-size: 10px; font-weight: 500; color: var(--wb-ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pso-wb-cat.is-selected .pso-wb-catcount { color: #ffd48f; }
+.pso-wb-choosefoot { margin: 8px 0 0; font-size: 10px; line-height: 1.4; color: var(--wb-ink-3); letter-spacing: .02em; }
+.pso-wb-pbdetail { margin-top: 9px; padding-top: 7px; border-top: 1px dashed rgba(88, 138, 200, .32); min-width: 0; }
+.pso-wb-pbhead { margin-bottom: 3px; font-size: 10px; letter-spacing: .03em; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-pblist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 1px; }
+.pso-wb-pbrow { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; padding: 1px 0; font-family: var(--wb-mono); font-size: 11px; line-height: 1.55; color: var(--wb-ink-2); }
+.pso-wb-pbrow.is-off { color: var(--wb-ink-3); opacity: .85; }
+.pso-wb-pbname { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-wb-pbnum { flex: none; color: var(--wb-amber); font-weight: 650; font-variant-numeric: tabular-nums; }
+.pso-wb-pbrow.is-off .pso-wb-pbnum { color: var(--wb-ink-3); font-weight: 500; }
+
+/* Plan and delegate: skill tree, latest plan, subagents */
+.pso-wb-tree { display: flex; flex-direction: column; align-items: center; padding-top: 1px; }
+.pso-wb-rootrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pso-wb-rootmark { flex: none; width: 9px; height: 9px; transform: rotate(45deg); background: var(--wb-blue); box-shadow: 0 0 8px rgba(61, 139, 255, .7); }
+.pso-wb-rootrow.is-off .pso-wb-rootmark { background: rgba(61, 139, 255, .15); box-shadow: inset 0 0 0 1px rgba(61, 139, 255, .6); }
+.pso-wb-nodename { font-family: var(--wb-mono); font-size: 11px; line-height: 1.4; font-weight: 650; color: var(--wb-ink); white-space: nowrap; }
+.pso-wb-rootrow .pso-wb-nodename, .pso-wb-leaflabel .pso-wb-nodename { color: var(--wb-cyan); }
+.pso-wb-archrow .pso-wb-nodename { color: var(--wb-amber); }
+.pso-wb-nodecount { font-family: var(--wb-mono); font-size: 10px; font-weight: 500; color: var(--wb-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pso-wb-rootrow.is-off .pso-wb-nodename, .pso-wb-arch.is-off .pso-wb-nodename, .pso-wb-leaf.is-off .pso-wb-nodename { color: var(--wb-ink-3); opacity: .85; }
+.pso-wb-rootrow.is-off .pso-wb-nodecount, .pso-wb-arch.is-off .pso-wb-nodecount, .pso-wb-leaf.is-off .pso-wb-nodecount { color: var(--wb-ink-3); opacity: .85; }
+.pso-wb-connector { display: block; width: 1px; height: 7px; background: #3a6ba6; }
+.pso-wb-arch { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.pso-wb-archbox { display: block; width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(180deg, #ffd58f 0%, #f59e0b 100%); box-shadow: 0 0 0 1px rgba(255, 214, 143, .75), 0 0 16px rgba(255, 183, 77, .65); }
+.pso-wb-arch.is-off .pso-wb-archbox { background: rgba(255, 183, 77, .08); box-shadow: inset 0 0 0 1px rgba(255, 183, 77, .45); }
+.pso-wb-archrow { display: flex; align-items: center; gap: 5px; }
+.pso-wb-branch { display: block; width: 64%; height: 14px; margin-top: 1px; background: linear-gradient(#3a6ba6, #3a6ba6) 50% 0 / 1px 7px no-repeat, linear-gradient(#3a6ba6, #3a6ba6) 25% 7px / 1px 7px no-repeat, linear-gradient(#3a6ba6, #3a6ba6) 75% 7px / 1px 7px no-repeat, linear-gradient(#3a6ba6, #3a6ba6) 25% 7px / 50% 1px no-repeat; }
+.pso-wb-leaves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 8px; width: 100%; }
+.pso-wb-leaf { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.pso-wb-arena { display: grid; grid-template-columns: repeat(3, 16px); grid-auto-rows: 16px; gap: 5px; }
+.pso-wb-arena-cell { display: block; border-radius: 3px; background: rgba(26, 60, 104, .8); box-shadow: inset 0 0 0 1px rgba(70, 130, 214, .38); }
+.pso-wb-leaf.is-on .pso-wb-arena-cell { background: linear-gradient(180deg, #4f93ff 0%, #1f5fc9 100%); box-shadow: inset 0 0 0 1px rgba(142, 194, 255, .75), 0 0 10px rgba(61, 139, 255, .28); }
+.pso-wb-swarm { display: block; width: 78px; height: 54px; overflow: visible; }
+.pso-wb-swarm line { stroke: #3e70ab; stroke-width: 1.5; }
+.pso-wb-swarm circle { fill: #0a2445; stroke: #3d8bff; stroke-width: 1.6; }
+.pso-wb-leaf.is-on .pso-wb-swarm line { stroke: rgba(85, 216, 255, .6); }
+.pso-wb-leaf.is-on .pso-wb-swarm circle { fill: rgba(85, 216, 255, .2); stroke: var(--wb-cyan); filter: drop-shadow(0 0 4px rgba(85, 216, 255, .75)); }
+.pso-wb-leaflabel { display: flex; align-items: center; gap: 5px; }
+.pso-wb-plan { width: 100%; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(88, 138, 200, .34); min-width: 0; }
+.pso-wb-plan-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 7px; }
+.pso-wb-plan-title { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-plan-prog { margin-left: auto; font-family: var(--wb-mono); font-size: 10px; color: var(--wb-amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pso-wb-plan-more { font-size: 10px; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wb-todos { list-style: none; margin: 5px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.pso-wb-todo { display: flex; align-items: flex-start; gap: 6px; min-width: 0; font-size: 11px; line-height: 1.45; color: var(--wb-ink); }
+.pso-wb-todoglyph { flex: none; margin-top: 2px; }
+.pso-wb-todotext { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-wb-todo-completed { color: var(--wb-ink-3); }
+.pso-wb-todo-completed .pso-wb-todoglyph { color: var(--wb-green); }
+.pso-wb-todo-in_progress { color: var(--wb-ink); }
+.pso-wb-todo-in_progress .pso-wb-todoglyph { color: var(--wb-cyan); }
+.pso-wb-todo-pending .pso-wb-todoglyph { color: var(--wb-ink-3); }
+.pso-wb-plan-empty { margin-top: 5px; font-size: 10.5px; line-height: 1.45; color: var(--wb-ink-3); }
+.pso-wb-plan-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; margin-top: 6px; font-size: 10px; line-height: 1.4; color: var(--wb-ink-2); font-variant-numeric: tabular-nums; }
+.pso-wb-footsep { color: var(--wb-ink-3); }
+
+/* Review and verify: observed bars, Test, Measure */
+.pso-wb-interrogate { --wb-cut: 6px; --wb-edge: rgba(255, 183, 77, .62); --wb-fill: linear-gradient(180deg, #2a2110 0%, #1a150a 100%); display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 7px; padding: 3px 10px; min-width: 0; }
+.pso-wb-intname { font-family: var(--wb-mono); font-size: 12px; font-weight: 650; letter-spacing: .01em; color: var(--wb-amber); white-space: nowrap; }
+.pso-wb-intcount { font-family: var(--wb-mono); font-size: 10px; color: var(--wb-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pso-wb-bars { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; min-width: 0; }
+.pso-wb-bar { display: grid; grid-template-columns: minmax(0, 86px) minmax(24px, 1fr) auto; align-items: center; gap: 6px; font-size: 10px; line-height: 1.4; color: var(--wb-ink-2); }
+.pso-wb-bar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-wb-bar-track { display: block; height: 7px; border-radius: 3px; background: rgba(40, 76, 122, .45); overflow: hidden; }
+.pso-wb-bar-fill { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.pso-wb-bar-ok { background: linear-gradient(90deg, #1f8bff, #55d8ff); box-shadow: 0 0 8px rgba(85, 216, 255, .38); }
+.pso-wb-bar-err { background: linear-gradient(90deg, #ff5f6d, #ffb74d); }
+.pso-wb-bar-turns { background: linear-gradient(90deg, #2f6fe0, #7ea6ff); }
+.pso-wb-bar-num { justify-self: end; font-family: var(--wb-mono); font-size: 11px; color: var(--wb-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pso-wb-note { margin: -2px 0 7px; font-size: 10px; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-verifygrid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: start; gap: 10px; min-width: 0; }
+.pso-wb-block { min-width: 0; }
+.pso-wb-blocktitle { margin: 0 0 5px; padding-bottom: 3px; border-bottom: 1px solid rgba(82, 136, 204, .3); font-size: 11px; font-weight: 700; line-height: 1.3; letter-spacing: .02em; color: var(--wb-ink); }
+.pso-wb-testlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.pso-wb-testrow { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 10px; line-height: 1.4; color: var(--wb-ink-2); }
+.pso-wb-testglyph { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; font-family: var(--wb-sans); font-size: 9px; font-weight: 800; line-height: 1; color: #04101f; background: var(--wb-green); }
+.pso-wb-testglyph.is-muted { background: rgba(124, 156, 194, .22); color: var(--wb-ink-3); }
+.pso-wb-glyph-ok { background: var(--wb-green); }
+.pso-wb-glyph-bad { background: var(--wb-red); }
+.pso-wb-glyph-warn { background: var(--wb-amber); }
+.pso-wb-testlabel { min-width: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-wb-testnum { flex: none; font-family: var(--wb-mono); font-size: 10px; color: var(--wb-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pso-wb-chart { display: flex; align-items: flex-end; gap: 3px; height: 46px; padding: 3px 3px 0; border-bottom: 1px solid rgba(85, 216, 255, .45); background: repeating-linear-gradient(180deg, transparent 0 14px, rgba(88, 130, 180, .13) 14px 15px); }
+.pso-wb-chart-col { flex: 1 1 0; min-width: 2px; max-width: 12px; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.pso-wb-chart-bar { display: block; width: 100%; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #79e3ff 0%, #2a78e6 100%); box-shadow: 0 0 7px rgba(85, 216, 255, .35); }
+.pso-wb-chart-bar.is-zero { background: rgba(124, 156, 194, .3); box-shadow: none; }
+.pso-wb-chart-axis { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; margin-top: 3px; font-family: var(--wb-mono); font-size: 9.5px; line-height: 1.4; color: var(--wb-ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pso-wb-chart-tail { color: var(--wb-ink-3); }
+.pso-wb-measure-note { margin-top: 4px; font-size: 9.5px; line-height: 1.45; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-wb-measure-empty { padding: 8px 0; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); }
+
+/* Bottom strip: project playbooks + setup-pstack, then supporting skills */
+.pso-wb-strip { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: start; gap: 0 16px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(82, 136, 204, .3); }
+.pso-wb-cell { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+.pso-wb-cell + .pso-wb-cell { border-left: 1px solid rgba(82, 136, 204, .26); padding-left: 15px; }
+.pso-wb-cellicon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 31px; height: 31px; border-radius: 6px; color: var(--wb-cyan); background: rgba(26, 74, 134, .35); box-shadow: inset 0 0 0 1px rgba(85, 216, 255, .28); }
+.pso-wb-cellicon svg { display: block; width: 20px; height: 20px; }
+.pso-wb-cellbody { flex: 1 1 auto; min-width: 0; }
+.pso-wb-cell-title { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 7px; font-size: 13px; font-weight: 700; line-height: 1.3; color: #f2f8ff; }
+.pso-wb-cell-sub { margin-top: 2px; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-wb-path { font-family: var(--wb-mono); font-size: 10px; color: var(--wb-cyan); }
+.pso-wb-chipcount { flex: none; font-family: var(--wb-mono); font-size: 9.5px; font-weight: 500; line-height: 1.6; padding: 0 6px; color: var(--wb-amber); border: 1px solid rgba(255, 183, 77, .36); border-radius: 999px; white-space: nowrap; }
+.pso-wb-setupnote { margin-top: 2px; font-size: 9.5px; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-projectchips { list-style: none; display: flex; flex-wrap: wrap; gap: 3px 4px; margin: 5px 0 0; padding: 0; }
+.pso-wb-projectchip { display: inline-flex; align-items: center; gap: 4px; min-width: 0; padding: 0 5px; font-family: var(--wb-mono); font-size: 10px; line-height: 1.65; color: var(--wb-ink); background: rgba(20, 64, 116, .55); box-shadow: inset 0 0 0 1px rgba(86, 142, 214, .32); border-radius: 3px; white-space: nowrap; }
+.pso-wb-chipname { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.pso-wb-chipnum { color: var(--wb-amber); font-weight: 600; }
+.pso-wb-projectempty { margin-top: 4px; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); }
+.pso-wb-support { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(82, 136, 204, .3); }
+.pso-wb-supporthead { flex: 0 0 auto; min-width: 0; }
+.pso-wb-supporttitle { margin: 0; font-family: var(--wb-display); font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -.005em; color: #f2f8ff; white-space: nowrap; }
+.pso-wb-supportsub { margin: 2px 0 0; font-size: 10px; line-height: 1.4; color: var(--wb-ink-3); }
+.pso-wb-supportlist { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1 1 360px; min-width: 0; margin: 0 0 0 4px; padding: 0 0 0 14px; border-left: 1px solid rgba(82, 136, 204, .26); }
+.pso-wb-supportlist > li { flex: 1 1 100px; display: flex; min-width: 0; max-width: 190px; }
+.pso-wb-supportitem { --wb-cut: 8px; --wb-edge: #2d64a6; --wb-fill: linear-gradient(180deg, rgba(18, 52, 94, .9) 0%, rgba(8, 28, 54, .92) 100%); flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; height: 36px; padding: 0 11px; font-size: 12.5px; font-weight: 650; color: var(--wb-cyan); }
+.pso-wb-supportitem svg { flex: none; width: 17px; height: 17px; color: inherit; }
+.pso-wb-supportname { font-family: var(--wb-mono); font-size: 12px; white-space: nowrap; }
+.pso-wb-supportcount { font-family: var(--wb-mono); font-size: 10px; font-weight: 500; color: var(--wb-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pso-wb-supportitem.is-top { --wb-edge: var(--wb-amber); --wb-fill: linear-gradient(180deg, #64461a 0%, #3b2a0c 100%); color: #ffe9bd; filter: drop-shadow(0 0 10px rgba(255, 183, 77, .28)); }
+.pso-wb-supportitem.is-top .pso-wb-supportcount { color: #ffd48f; }
+.pso-wb-supportitem.is-off { color: #9db9db; }
+
+/* Divider heading back into the original, host-themed session browser */
+.pso-sessions-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin: 18px 0 10px; }
+.pso-sessions-title { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.35; letter-spacing: .01em; color: var(--dsw-alias-label-primary); }
+.pso-sessions-eyebrow { font-size: 11px; line-height: 1.4; letter-spacing: .04em; color: var(--dsw-alias-label-secondary); }
+.pso-sessions-head::after { content: ""; flex: 1 1 60px; align-self: center; height: 1px; background: var(--dsw-alias-border-l1); }
+
+@container pso (max-width: 1280px) {
+  .pso-wb-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .pso-wb-arrow { display: none; }
+  .pso-wb-console { grid-column: 1 / -1; grid-row: 1; }
+  .pso-wb-request { grid-column: 1; grid-row: 2; }
+  .pso-wb-verified { grid-column: 2; grid-row: 2; }
+  .pso-wb-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+  .pso-wb-review { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 12px; }
+  .pso-wb-verifygrid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+}
+@container pso (max-width: 760px) {
+  .pso-wb { --wb-cut: 18px; padding: 13px 14px 16px; }
+  .pso-wb-title { font-size: 46px; }
+  .pso-wb-topright { align-items: flex-start; }
+  .pso-wb-clients { justify-content: flex-start; }
+  .pso-wb-controls { justify-content: flex-start; }
+  .pso-wb-cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pso-wb-delegate { border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 12px; }
+  .pso-wb-flow { grid-template-columns: minmax(0, 1fr); }
+  .pso-wb-request { grid-column: 1; grid-row: 2; }
+  .pso-wb-verified { grid-column: 1; grid-row: 3; }
+  .pso-wb-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pso-wb-cell + .pso-wb-cell { border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 9px; }
+  .pso-wb-supportlist { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
+}
+@container pso (max-width: 520px) {
+  .pso-wb-title { font-size: 38px; }
+  .pso-wb-top { gap: 8px 14px; }
+  .pso-wb-verifygrid { grid-template-columns: minmax(0, 1fr); }
+  .pso-wb-pblist { grid-template-columns: minmax(0, 1fr); }
+  .pso-wb-supportlist > li { flex-basis: 100%; max-width: none; }
+  .pso-wb-supporttitle { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pso-wb-status-dot, .pso-wb-vdot, .pso-wb-cat, .pso-wb-cat .pso-wb-ring::after { animation: none !important; transition: none; }
+  .pso-wb-cat, .pso-wb-refresh { transition: none; }
+}
 `;
 
     // ---------------------------------------------------------------------
@@ -772,6 +1262,119 @@ window.__ModuleLoader__.load({
         if (diff !== 0) return diff;
         return text(a.name).localeCompare(text(b.name));
       });
+    }
+
+    // ---------------------------------------------------------------------
+    // Workbench helpers. Pure projections of the frozen overview summary and
+    // rootDetail shapes. Nothing here invents a count or a pass.
+    // ---------------------------------------------------------------------
+
+    // The 22 real playbooks under poteto-mode/playbooks, in four groups.
+    // figure-it-out is a skill, not a playbook, so it is not in this list.
+    const PLAYBOOK_CATEGORIES = [
+      { key: 'plan', labelKey: 'wbCatPlan', items: ['investigation', 'multi-phase-plan', 'session-pickup', 'autonomous-run', 'autopilot-full', 'autopilot-stack', 'pause-safely'] },
+      { key: 'bugs', labelKey: 'wbCatBugs', items: ['bug-fix', 'runtime-forensics', 'trace-forensics', 'perf-issue', 'hillclimb'] },
+      { key: 'features', labelKey: 'wbCatFeatures', items: ['feature', 'prototype', 'visual-parity', 'eval', 'authoring-a-skill'] },
+      { key: 'refactor', labelKey: 'wbCatRefactor', items: ['refactoring', 'worktree-cleanup', 'shipping', 'opening-a-pr', 'babysit'] },
+    ];
+
+    const SUPPORT_SKILLS = ['how', 'why', 'unslop'];
+
+    function playbookId(name) {
+      let id = text(name).trim().toLowerCase();
+      if (!id) return '';
+      const slash = id.lastIndexOf('/');
+      if (slash !== -1) id = id.slice(slash + 1);
+      if (id.length > 3 && id.slice(-3) === '.md') id = id.slice(0, -3);
+      return id;
+    }
+
+    function playbookCountMap(playbooks) {
+      const map = new Map();
+      const list = asArray(playbooks);
+      for (let i = 0; i < list.length; i += 1) {
+        const item = list[i];
+        if (!item) continue;
+        const id = playbookId(item.name);
+        if (!id) continue;
+        map.set(id, (map.get(id) || 0) + num(item.count));
+      }
+      return map;
+    }
+
+    function playbookGroups(playbooks) {
+      const counts = playbookCountMap(playbooks);
+      return PLAYBOOK_CATEGORIES.map(function (category) {
+        let total = 0;
+        const items = category.items.map(function (id) {
+          const count = counts.get(id) || 0;
+          total += count;
+          return { id: id, count: count, observed: count > 0 };
+        });
+        return { key: category.key, labelKey: category.labelKey, count: total, items: items };
+      });
+    }
+
+    function skillCount(skills, name) {
+      const target = text(name).toLowerCase();
+      let total = 0;
+      const list = asArray(skills);
+      for (let i = 0; i < list.length; i += 1) {
+        const skill = list[i];
+        if (skill && text(skill.name).toLowerCase() === target) total += num(skill.count);
+      }
+      return total;
+    }
+
+    function firstUserEvent(timeline) {
+      const list = asArray(timeline);
+      for (let i = 0; i < list.length; i += 1) {
+        if (list[i] && list[i].kind === 'user') return list[i];
+      }
+      return null;
+    }
+
+    function lastAssistantEvent(timeline) {
+      const list = asArray(timeline);
+      for (let i = list.length - 1; i >= 0; i -= 1) {
+        const ev = list[i];
+        if (ev && ev.kind === 'assistant' && text(ev.text).trim() !== '') return ev;
+      }
+      return null;
+    }
+
+    function toolCallsByTurn(timeline) {
+      const list = asArray(timeline);
+      const map = new Map();
+      for (let i = 0; i < list.length; i += 1) {
+        const ev = list[i];
+        if (!ev || (ev.kind !== 'turn' && ev.kind !== 'tool')) continue;
+        if (typeof ev.turn !== 'number' || !Number.isFinite(ev.turn)) continue;
+        let entry = map.get(ev.turn);
+        if (!entry) {
+          entry = { turn: ev.turn, count: 0 };
+          map.set(ev.turn, entry);
+        }
+        if (ev.kind === 'tool') entry.count += 1;
+      }
+      return Array.from(map.values()).sort(function (a, b) { return a.turn - b.turn; });
+    }
+
+    function subagentRefs(summary, rootDetail) {
+      if (rootDetail && Array.isArray(rootDetail.subagents)) return rootDetail.subagents;
+      return summary ? asArray(summary.agents) : EMPTY;
+    }
+
+    function subagentSummary(summary, rootDetail) {
+      const refs = subagentRefs(summary, rootDetail);
+      let ended = 0;
+      for (let i = 0; i < refs.length; i += 1) {
+        if (refs[i] && refs[i].status !== 'running') ended += 1;
+      }
+      let total = refs.length;
+      const reported = summary && summary.stats ? num(summary.stats.subagents) : 0;
+      if (total === 0 && reported > 0) total = reported;
+      return { total: total, ended: ended };
     }
 
     function readStoredRoot() {
@@ -917,24 +1520,62 @@ window.__ModuleLoader__.load({
     // Presentational components.
     // ---------------------------------------------------------------------
 
-    function Header(props) {
+    function WorkbenchHeader(props) {
       const t = props.t;
+      const data = props.overviewData || null;
       const loading = !!props.loading;
-      return h('header', { className: 'pso-head' },
-        h('div', { className: 'pso-brand' },
-          h('span', { className: 'pso-logo' }, h(IconMark, { size: 18 })),
-          h('div', null,
-            h('h1', { className: 'pso-app-title' }, t('title')),
-            h('p', { className: 'pso-app-subtitle' }, t('subtitle')))),
-        h('div', { className: 'pso-head-actions' },
-          h('div', { className: 'pso-head-meta' },
-            h('span', { className: 'pso-auto-hint' }, h('span', { className: 'pso-auto-dot', 'aria-hidden': 'true' }), t('autoHint')),
-            props.generatedAt
-              ? h('span', { className: 'pso-updated', title: formatDateTime(props.generatedAt) }, fmt(t('updatedAt'), { time: formatClock(props.generatedAt) }))
-              : null),
-          h('button', { type: 'button', className: 'pso-btn', onClick: props.onRefresh, disabled: loading, 'aria-busy': loading ? 'true' : undefined, title: t('refreshTitle') },
+      const totals = data && data.totals ? data.totals : null;
+      let statusKey = 'wbStatusLive';
+      let tone = 'live';
+      if (props.hasError) {
+        statusKey = data ? 'wbStatusStale' : 'wbStatusError';
+        tone = data ? 'stale' : 'error';
+      } else if (!data) {
+        statusKey = loading ? 'wbStatusScanning' : 'wbStatusEmpty';
+        tone = loading ? 'scanning' : 'empty';
+      } else if (num(totals && totals.runs) === 0) {
+        statusKey = 'wbStatusEmpty';
+        tone = 'empty';
+      }
+      const generatedAt = props.generatedAt;
+      return h('header', { className: 'pso-wb-top', 'aria-label': t('wbHeaderLabel') },
+        h('div', { className: 'pso-wb-brand' },
+          h('h1', { className: 'pso-wb-title' }, 'poteto-mode'),
+          h('div', { className: 'pso-wb-brandtext' },
+            h('p', { className: 'pso-wb-subtitle' }, t('wbSubtitle')),
+            h('div', { className: 'pso-wb-statusline' },
+              h('span', { className: 'pso-wb-status pso-wb-status-' + tone },
+                h('span', { className: 'pso-wb-status-dot', 'aria-hidden': 'true' }),
+                t(statusKey)),
+              totals
+                ? h('span', { className: 'pso-wb-runs' }, fmt(t('wbRunsLine'), { runs: formatNumber(totals.runs), running: formatNumber(totals.running) }))
+                : null,
+              h('span', { className: 'pso-wb-updated', title: generatedAt ? formatDateTime(generatedAt) : undefined },
+                generatedAt ? fmt(t('updatedAt'), { time: formatClock(generatedAt) }) : t('wbUpdatedNever'))))),
+        h('div', { className: 'pso-wb-topright' },
+          h('div', { className: 'pso-wb-clients', role: 'group', 'aria-label': t('wbClientsLabel') },
+            h('span', { className: 'pso-wb-clientcaption' }, t('wbClientSource')),
+            h('span', { className: 'pso-wb-client pso-wb-client-active pso-wb-cut', title: t('wbClientSource') },
+              h('span', { className: 'pso-wb-clientdot', 'aria-hidden': 'true' }),
+              t('wbClientHarness')),
+            h('span', { className: 'pso-wb-clientcaption' }, t('wbClientPortable')),
+            h('span', { className: 'pso-wb-client pso-wb-cut', title: t('wbClientPortable') }, t('wbClientClaude')),
+            h('span', { className: 'pso-wb-client pso-wb-cut', title: t('wbClientPortable') }, t('wbClientCodex')),
+            h('span', { className: 'pso-wb-client pso-wb-cut', title: t('wbClientPortable') }, t('wbClientPi'))),
+          h('div', { className: 'pso-wb-controls' },
+            h('span', { className: 'pso-wb-autohint' },
+              h('span', { className: 'pso-wb-autodot', 'aria-hidden': 'true' }),
+              t('autoHint')),
+            h('button', {
+              type: 'button',
+              className: 'pso-wb-refresh pso-wb-cut',
+              onClick: props.onRefresh,
+              disabled: loading,
+              'aria-busy': loading ? 'true' : undefined,
+              title: t('refreshTitle'),
+            },
             h(IconRefresh, { spin: loading }),
-            h('span', null, loading ? t('refreshing') : t('refresh')))));
+            h('span', null, loading ? t('refreshing') : t('refresh'))))));
     }
 
     function Metrics(props) {
@@ -1579,6 +2220,528 @@ window.__ModuleLoader__.load({
     }
 
     // ---------------------------------------------------------------------
+    // Workbench icons. Inline SVG only, always aria-hidden.
+    // ---------------------------------------------------------------------
+
+    function IconDoc(props) {
+      const size = props && props.size ? props.size : 24;
+      return h('svg', { width: size, height: size, viewBox: '0 0 48 48', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('path', { key: 'sheet', d: 'M12 4h17l8 8v32H12z' }),
+        h('path', { key: 'fold', d: 'M29 4v9h8' }),
+        h('path', { key: 'prompt', d: 'M18 22l5 4-5 4' }),
+        h('path', { key: 'under', d: 'M26 30h5' }),
+        h('path', { key: 'line1', d: 'M18 37h13' }),
+        h('path', { key: 'line2', d: 'M18 41h8' }));
+    }
+
+    function IconVerifiedDoc(props) {
+      const size = props && props.size ? props.size : 34;
+      const tone = props && props.tone ? props.tone : '';
+      let badge = null;
+      if (tone === 'ended') {
+        badge = h('g', { key: 'badge' },
+          h('circle', { key: 'fill', cx: 32, cy: 33, r: 10, fill: 'var(--wb-panel)' }),
+          h('circle', { key: 'ring', cx: 32, cy: 33, r: 8 }),
+          h('path', { key: 'tick', d: 'M28.2 33.2l2.7 2.7 5-5.7' }));
+      } else if (tone === 'review') {
+        badge = h('g', { key: 'badge' },
+          h('circle', { key: 'fill', cx: 32, cy: 33, r: 10, fill: 'var(--wb-panel)' }),
+          h('circle', { key: 'ring', cx: 32, cy: 33, r: 8 }),
+          h('path', { key: 'stem', d: 'M32 28.6v5.2' }),
+          h('circle', { key: 'dot', cx: 32, cy: 37.6, r: 1.1, fill: 'currentColor', stroke: 'none' }));
+      } else if (tone === 'running') {
+        badge = h('g', { key: 'badge' },
+          h('circle', { key: 'fill', cx: 32, cy: 33, r: 10, fill: 'var(--wb-panel)' }),
+          h('circle', { key: 'ring', cx: 32, cy: 33, r: 8 }),
+          h('path', { key: 'hand', d: 'M32 28.4v5l3.2 2' }));
+      }
+      return h('svg', { width: size, height: size, viewBox: '0 0 48 48', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('path', { key: 'sheet', d: 'M12 4h17l8 8v32H12z' }),
+        h('path', { key: 'fold', d: 'M29 4v9h8' }),
+        h('path', { key: 'l1', d: 'M18 17h9' }),
+        h('path', { key: 'l2', d: 'M18 23h7' }),
+        badge);
+    }
+
+    function IconSupportHow() {
+      return h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('rect', { key: 'r', x: 3.5, y: 3.5, width: 17, height: 17, rx: 2.5 }),
+        h('path', { key: 'a', d: 'M7.5 8.5h9M7.5 12h9M7.5 15.5h5.5' }));
+    }
+
+    function IconSupportWhy() {
+      return h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('rect', { key: 'top', x: 9, y: 2.5, width: 6, height: 5, rx: 1 }),
+        h('rect', { key: 'l', x: 2.5, y: 16.5, width: 6, height: 5, rx: 1 }),
+        h('rect', { key: 'r', x: 15.5, y: 16.5, width: 6, height: 5, rx: 1 }),
+        h('path', { key: 'link', d: 'M12 7.5v3.5M5.5 16.5V13h13v3.5' }));
+    }
+
+    function IconSupportUnslop() {
+      return h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('rect', { key: 'a', x: 3.5, y: 3.5, width: 7, height: 7, rx: 1.4 }),
+        h('rect', { key: 'b', x: 13.5, y: 3.5, width: 7, height: 7, rx: 1.4 }),
+        h('rect', { key: 'c', x: 3.5, y: 13.5, width: 7, height: 7, rx: 1.4 }),
+        h('rect', { key: 'd', x: 13.5, y: 13.5, width: 7, height: 7, rx: 1.4 }));
+    }
+
+    function IconSliders() {
+      return h('svg', { width: 24, height: 24, viewBox: '0 0 28 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('path', { key: 'l1', d: 'M3 6h22' }),
+        h('circle', { key: 'k1', cx: 10, cy: 6, r: 2.6, fill: 'var(--wb-panel)' }),
+        h('path', { key: 'l2', d: 'M3 12h22' }),
+        h('circle', { key: 'k2', cx: 18, cy: 12, r: 2.6, fill: 'var(--wb-panel)' }),
+        h('path', { key: 'l3', d: 'M3 18h22' }),
+        h('circle', { key: 'k3', cx: 8, cy: 18, r: 2.6, fill: 'var(--wb-panel)' }));
+    }
+
+    function IconWbArrow() {
+      return h('svg', { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' },
+        h('path', { key: 'shaft', d: 'M2.5 12h17' }),
+        h('path', { key: 'head', d: 'M14 6.5L19.5 12 14 17.5' }));
+    }
+
+    function WbTodoGlyph(props) {
+      const status = props.status;
+      const common = { className: 'pso-wb-todoglyph', width: 12, height: 12, viewBox: '0 0 16 16', 'aria-hidden': true, focusable: 'false' };
+      if (status === 'completed') {
+        return h('svg', common,
+          h('circle', { key: 'c', cx: 8, cy: 8, r: 6.5, fill: 'currentColor' }),
+          h('path', { key: 't', d: 'M4.8 8.2l2.2 2.2 4.2-4.8', fill: 'none', stroke: 'var(--wb-panel)', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+      }
+      if (status === 'in_progress') {
+        return h('svg', common,
+          h('circle', { key: 'c', cx: 8, cy: 8, r: 5.8, fill: 'none', stroke: 'currentColor', strokeWidth: 1.6 }),
+          h('path', { key: 'h', d: 'M8 2.2a5.8 5.8 0 0 1 0 11.6z', fill: 'currentColor' }));
+      }
+      return h('svg', common, h('circle', { key: 'c', cx: 8, cy: 8, r: 5.8, fill: 'none', stroke: 'currentColor', strokeWidth: 1.6 }));
+    }
+
+    // ---------------------------------------------------------------------
+    // Workbench components. Each one reads only the props its parent derived
+    // from the real overview summary and rootDetail.
+    // ---------------------------------------------------------------------
+
+    function RequestCard(props) {
+      const t = props.t;
+      const summary = props.summary || null;
+      const detail = props.rootDetail || null;
+      const title = summary ? (text(summary.title) || t('untitledRun')) : t('wbRequestNoRun');
+      const project = summary && summary.project
+        ? (text(summary.project.name) || text(summary.project.path) || t('projectFallback'))
+        : '—';
+      let preview = '';
+      let placeholder = false;
+      if (!summary) {
+        preview = t('wbRequestNoRunHint');
+        placeholder = true;
+      } else if (!detail) {
+        preview = props.detailError ? t('wbDetailError') : t('wbRequestWaiting');
+        placeholder = true;
+      } else {
+        const userEvent = firstUserEvent(detail.timeline);
+        if (!userEvent) {
+          preview = t('wbRequestNoUser');
+          placeholder = true;
+        } else {
+          preview = text(userEvent.text) || t('emptyMessage');
+        }
+      }
+      return h('aside', { className: 'pso-wb-side pso-wb-request pso-wb-cut', 'aria-label': t('wbRequestTitle') },
+        h('div', { className: 'pso-wb-sidehead' },
+          h('span', { className: 'pso-wb-doc pso-wb-doc-cyan', 'aria-hidden': 'true' }, h(IconDoc, { size: 34 })),
+          h('div', { className: 'pso-wb-sideh' },
+            h('h2', { className: 'pso-wb-sidetitle' }, t('wbRequestTitle')),
+            h('p', { className: 'pso-wb-sidesub' }, t('wbRequestSub')))),
+        h('div', { className: 'pso-wb-reqmeta' },
+          h('div', { className: 'pso-wb-reqtitle', title: title }, title),
+          h('div', { className: 'pso-wb-reqproject' },
+            h('span', { className: 'pso-wb-reqproject-dot', 'aria-hidden': 'true' }),
+            h('span', { className: 'pso-wb-reqproject-name', title: summary && summary.project ? text(summary.project.path) : undefined }, project))),
+        h('blockquote', { className: 'pso-wb-preview pso-wb-reqpreview' + (placeholder ? ' is-placeholder' : '') }, h('span', { className: 'pso-wb-previewtext' }, preview)));
+    }
+
+    function VerifiedCard(props) {
+      const t = props.t;
+      const summary = props.summary || null;
+      const detail = props.rootDetail || null;
+      let status = '';
+      if (detail && (detail.status === 'running' || detail.status === 'ended')) status = detail.status;
+      else if (summary) status = summary.status === 'running' ? 'running' : 'ended';
+      const errors = summary && summary.stats
+        ? num(summary.stats.toolErrors)
+        : (summary && detail && detail.counts ? num(detail.counts.toolErrors) : 0);
+      let tone = 'idle';
+      let labelKey = 'wbVerifiedEmpty';
+      if (status === 'running') {
+        tone = errors > 0 ? 'review' : 'running';
+        labelKey = errors > 0 ? 'wbVerifiedRunningReview' : 'wbVerifiedRunning';
+      } else if (status === 'ended') {
+        tone = errors > 0 ? 'review' : 'ended';
+        labelKey = errors > 0 ? 'wbVerifiedReview' : 'wbVerifiedEnded';
+      }
+      const last = detail ? lastAssistantEvent(detail.timeline) : null;
+      let output = '';
+      let placeholder = false;
+      if (!summary) {
+        output = '—';
+        placeholder = true;
+      } else if (!detail) {
+        output = props.detailError ? t('wbDetailError') : t('wbDetailWaiting');
+        placeholder = true;
+      } else if (!last) {
+        output = t('wbVerifiedNoOutput');
+        placeholder = true;
+      } else {
+        output = text(last.text);
+      }
+      return h('aside', { className: 'pso-wb-side pso-wb-verified pso-wb-cut', 'aria-label': t('wbVerifiedTitle') },
+        h('div', { className: 'pso-wb-sidehead' },
+          h('span', { className: 'pso-wb-doc pso-wb-doc-' + tone, 'aria-hidden': 'true' }, h(IconVerifiedDoc, { size: 34, tone: tone })),
+          h('div', { className: 'pso-wb-sideh' },
+            h('h2', { className: 'pso-wb-sidetitle' }, t('wbVerifiedTitle')),
+            h('p', { className: 'pso-wb-sidesub' }, t('wbVerifiedSub')))),
+        h('div', { className: 'pso-wb-vstatus pso-wb-vstatus-' + tone },
+          h('span', { className: 'pso-wb-vdot', 'aria-hidden': 'true' }),
+          h('span', { className: 'pso-wb-vlabel' }, t(labelKey))),
+        errors > 0 ? h('div', { className: 'pso-wb-verrors' }, fmt(t('wbVerifiedErrors'), { n: formatNumber(errors) })) : null,
+        h('div', { className: 'pso-wb-vout' },
+          h('div', { className: 'pso-wb-voutcap' },
+            h('span', null, t('wbVerifiedLast')),
+            last && typeof last.at === 'number'
+              ? h('time', { className: 'pso-wb-vtime', dateTime: toIso(last.at) }, formatClock(last.at))
+              : null),
+          h('blockquote', { className: 'pso-wb-preview pso-wb-verpreview' + (placeholder ? ' is-placeholder' : '') }, h('span', { className: 'pso-wb-previewtext' }, output))));
+    }
+
+    function PlaybookChooser(props) {
+      const t = props.t;
+      const groups = useMemo(function () { return playbookGroups(props.playbooks); }, [props.playbooks]);
+      const selectedKey = props.selected || 'plan';
+      let active = groups[0];
+      for (let i = 0; i < groups.length; i += 1) {
+        if (groups[i].key === selectedKey) active = groups[i];
+      }
+      return h('section', { className: 'pso-wb-choose', 'aria-label': t('wbChooseLabel') },
+        h('div', { className: 'pso-wb-colhead' },
+          h('h3', { className: 'pso-wb-h3' }, t('wbChooseTitle')),
+          h('p', { className: 'pso-wb-hsub' }, t('wbChooseSub'))),
+        h('div', { className: 'pso-wb-catlist', role: 'group', 'aria-label': t('wbChooseLabel') },
+          groups.map(function (group) {
+            const selected = group.key === selectedKey;
+            return h('button', {
+              key: group.key,
+              type: 'button',
+              className: 'pso-wb-cut pso-wb-cat' + (selected ? ' is-selected' : ''),
+              'aria-pressed': selected,
+              'aria-label': fmt(t('wbChooseAria'), { name: t(group.labelKey), n: formatNumber(group.count) }),
+              onClick: function () { if (props.onSelect) props.onSelect(group.key); },
+            },
+            h('span', { className: 'pso-wb-ring', 'aria-hidden': 'true' }),
+            h('span', { className: 'pso-wb-catname' }, t(group.labelKey)),
+            h('span', { className: 'pso-wb-catcount' }, fmt(t('wbChooseObserved'), { n: formatNumber(group.count) })));
+          })),
+        h('div', { className: 'pso-wb-pbdetail' },
+          h('div', { className: 'pso-wb-pbhead' }, t('wbChooseDetail')),
+          h('ul', { className: 'pso-wb-pblist', 'aria-label': t(active.labelKey) },
+            active.items.map(function (item) {
+              return h('li', {
+                key: item.id,
+                className: 'pso-wb-pbrow' + (item.count > 0 ? '' : ' is-off'),
+                title: item.count > 0 ? undefined : t('wbPlaybookNever'),
+              },
+              h('span', { className: 'pso-wb-pbname' }, item.id),
+              h('span', { className: 'pso-wb-pbnum' }, formatNumber(item.count)));
+            }))),
+        h('p', { className: 'pso-wb-choosefoot' }, t('wbChooseFooter')));
+    }
+
+    function DelegateTree(props) {
+      const t = props.t;
+      const skills = props.skills || EMPTY;
+      const detail = props.rootDetail || null;
+      const rootCount = skillCount(skills, 'poteto-mode');
+      const architect = skillCount(skills, 'architect');
+      const arena = skillCount(skills, 'arena');
+      const swarm = skillCount(skills, 'swarm');
+      const countText = function (n) { return fmt(t('wbTimes'), { n: formatNumber(n) }); };
+      const todos = detail ? asArray(detail.todos).filter(Boolean) : EMPTY;
+      let done = 0;
+      for (let i = 0; i < todos.length; i += 1) if (todos[i].status === 'completed') done += 1;
+      const shownTodos = todos.slice(0, 3);
+      const agents = subagentSummary(props.summary, detail);
+      let planBody = null;
+      if (shownTodos.length) {
+        planBody = h('ol', { className: 'pso-wb-todos' }, shownTodos.map(function (todo, index) {
+          const status = todo.status === 'completed' ? 'completed' : (todo.status === 'in_progress' ? 'in_progress' : 'pending');
+          const statusText = t(status === 'completed' ? 'todoCompleted' : (status === 'in_progress' ? 'todoInProgress' : 'todoPending'));
+          return h('li', { key: index, className: 'pso-wb-todo pso-wb-todo-' + status },
+            h(WbTodoGlyph, { status: status }),
+            h('span', { className: 'pso-sr' }, statusText + ': '),
+            h('span', { className: 'pso-wb-todotext' }, text(todo.content)));
+        }));
+      } else {
+        const emptyKey = (!props.summary && !detail) ? 'wbRequestNoRun' : (!detail ? (props.detailError ? 'wbDetailError' : 'wbDetailWaiting') : 'wbTodoEmpty');
+        planBody = h('div', { className: 'pso-wb-plan-empty' }, t(emptyKey));
+      }
+      return h('section', { className: 'pso-wb-delegate', 'aria-label': t('wbDelegateLabel') },
+        h('div', { className: 'pso-wb-colhead' },
+          h('h3', { className: 'pso-wb-h3' }, t('wbDelegateTitle')),
+          h('p', { className: 'pso-wb-hsub' }, t('wbDelegateSub'))),
+        h('div', { className: 'pso-wb-tree' },
+          h('div', { className: 'pso-wb-rootrow' + (rootCount > 0 ? ' is-on' : ' is-off') },
+            h('span', { className: 'pso-wb-rootmark', 'aria-hidden': 'true' }),
+            h('span', { className: 'pso-wb-nodename' }, 'poteto-mode'),
+            h('span', { className: 'pso-wb-nodecount' }, countText(rootCount))),
+          h('span', { className: 'pso-wb-connector', 'aria-hidden': 'true' }),
+          h('div', { className: 'pso-wb-arch' + (architect > 0 ? ' is-on' : ' is-off') },
+            h('span', { className: 'pso-wb-archbox', 'aria-hidden': 'true' }),
+            h('div', { className: 'pso-wb-archrow' },
+              h('span', { className: 'pso-wb-nodename' }, 'architect'),
+              h('span', { className: 'pso-wb-nodecount' }, countText(architect)))),
+          h('span', { className: 'pso-wb-branch', 'aria-hidden': 'true' }),
+          h('div', { className: 'pso-wb-leaves' },
+            h('div', { className: 'pso-wb-leaf' + (arena > 0 ? ' is-on' : ' is-off') },
+              h('div', { className: 'pso-wb-arena', 'aria-hidden': 'true' },
+                [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (cell) {
+                  return h('span', { key: 'cell-' + cell, className: 'pso-wb-arena-cell' });
+                })),
+              h('div', { className: 'pso-wb-leaflabel' },
+                h('span', { className: 'pso-wb-nodename' }, 'arena'),
+                h('span', { className: 'pso-wb-nodecount' }, countText(arena)))),
+            h('div', { className: 'pso-wb-leaf' + (swarm > 0 ? ' is-on' : ' is-off') },
+              h('svg', { className: 'pso-wb-swarm', width: 78, height: 54, viewBox: '0 0 88 60', 'aria-hidden': true, focusable: 'false' },
+                h('line', { key: 'l1', x1: 44, y1: 14, x2: 14, y2: 44 }),
+                h('line', { key: 'l2', x1: 44, y1: 14, x2: 44, y2: 44 }),
+                h('line', { key: 'l3', x1: 44, y1: 14, x2: 74, y2: 44 }),
+                h('circle', { key: 'n0', cx: 44, cy: 12, r: 7 }),
+                h('circle', { key: 'n1', cx: 14, cy: 46, r: 7 }),
+                h('circle', { key: 'n2', cx: 44, cy: 46, r: 7 }),
+                h('circle', { key: 'n3', cx: 74, cy: 46, r: 7 })),
+              h('div', { className: 'pso-wb-leaflabel' },
+                h('span', { className: 'pso-wb-nodename' }, 'swarm'),
+                h('span', { className: 'pso-wb-nodecount' }, countText(swarm)))))),
+        h('div', { className: 'pso-wb-plan' },
+          h('div', { className: 'pso-wb-plan-head' },
+            h('span', { className: 'pso-wb-plan-title' }, t('wbPlanLabel')),
+            todos.length
+              ? h('span', { className: 'pso-wb-plan-prog' }, fmt(t('planProgress'), { done: formatNumber(done), total: formatNumber(todos.length) }))
+              : null,
+            todos.length > shownTodos.length
+              ? h('span', { className: 'pso-wb-plan-more' }, fmt(t('wbPlanMore'), { n: formatNumber(todos.length - shownTodos.length) }))
+              : null),
+          planBody,
+          h('div', { className: 'pso-wb-plan-foot' },
+            h('span', null, fmt(t('wbSubagentCount'), { n: formatNumber(agents.total) })),
+            agents.total > 0 ? h('span', { className: 'pso-wb-footsep', 'aria-hidden': 'true' }, '·') : null,
+            agents.total > 0
+              ? h('span', null, fmt(t('wbSubagentEnded'), { done: formatNumber(agents.ended), total: formatNumber(agents.total) }))
+              : null)));
+    }
+
+    function ReviewVerify(props) {
+      const t = props.t;
+      const stats = props.summary && props.summary.stats ? props.summary.stats : null;
+      const okCalls = stats ? Math.max(0, num(stats.toolCalls) - num(stats.toolErrors)) : 0;
+      const errorCalls = stats ? num(stats.toolErrors) : 0;
+      const turnCount = stats ? num(stats.turns) : 0;
+      const interrogate = skillCount(props.skills || EMPTY, 'interrogate');
+      const agents = subagentSummary(props.summary, props.rootDetail);
+      const maxValue = Math.max(okCalls, errorCalls, turnCount, 1);
+      const barWidth = function (value) { return value > 0 ? Math.max(5, Math.round((value / maxValue) * 100)) : 0; };
+      const bars = [
+        { key: 'ok', label: t('wbBarOk'), value: okCalls, cls: 'pso-wb-bar-ok' },
+        { key: 'errors', label: t('wbBarErrors'), value: errorCalls, cls: 'pso-wb-bar-err' },
+        { key: 'turns', label: t('wbBarTurns'), value: turnCount, cls: 'pso-wb-bar-turns' },
+      ];
+      const turnList = asArray(props.turns);
+      const lastTurns = turnList.slice(-10);
+      let chart = null;
+      if (!lastTurns.length) {
+        chart = h('div', { className: 'pso-wb-measure-empty' }, t('wbMeasureEmpty'));
+      } else {
+        let chartMax = 1;
+        for (let i = 0; i < lastTurns.length; i += 1) chartMax = Math.max(chartMax, num(lastTurns[i].count));
+        const values = lastTurns.map(function (item) { return 'T' + item.turn + '=' + item.count; }).join(', ');
+        chart = [
+          h('div', {
+            key: 'chart',
+            className: 'pso-wb-chart',
+            role: 'img',
+            'aria-label': fmt(t('wbMeasureChartAria'), { shown: formatNumber(lastTurns.length), total: formatNumber(turnList.length), values: values }),
+          }, lastTurns.map(function (item) {
+            const count = num(item.count);
+            const height = count > 0 ? Math.max(10, Math.round((count / chartMax) * 100)) : 0;
+            return h('span', {
+              key: item.turn,
+              className: 'pso-wb-chart-col',
+              title: fmt(t('wbMeasureAria'), { turn: formatNumber(item.turn), n: formatNumber(count) }),
+            }, h('span', { className: 'pso-wb-chart-bar' + (count > 0 ? '' : ' is-zero'), style: { height: count > 0 ? height + '%' : '2px' } }));
+          })),
+          h('div', { key: 'axis', className: 'pso-wb-chart-axis' },
+            h('span', null, fmt(t('wbMeasureAxis'), { first: formatNumber(lastTurns[0].turn), last: formatNumber(lastTurns[lastTurns.length - 1].turn) })),
+            turnList.length > lastTurns.length
+              ? h('span', { className: 'pso-wb-chart-tail' }, fmt(t('wbMeasureTail'), { shown: formatNumber(lastTurns.length), total: formatNumber(turnList.length) }))
+              : null),
+        ];
+      }
+      const okTone = stats && okCalls > 0 ? ' pso-wb-glyph-ok' : ' is-muted';
+      const errTone = errorCalls > 0 ? ' pso-wb-glyph-bad' : ' is-muted';
+      const subTone = agents.ended > 0
+        ? (agents.ended >= agents.total ? ' pso-wb-glyph-ok' : ' pso-wb-glyph-warn')
+        : ' is-muted';
+      return h('section', { className: 'pso-wb-review', 'aria-label': t('wbReviewLabel') },
+        h('div', { className: 'pso-wb-colhead' },
+          h('h3', { className: 'pso-wb-h3' }, t('wbReviewTitle')),
+          h('p', { className: 'pso-wb-hsub' }, t('wbReviewSub'))),
+        h('div', { className: 'pso-wb-interrogate pso-wb-cut' },
+          h('span', { className: 'pso-wb-intname' }, t('wbInterrogate')),
+          h('span', { className: 'pso-wb-intcount' }, fmt(t('wbObserved'), { n: formatNumber(interrogate) }))),
+        h('div', { className: 'pso-wb-bars' },
+          bars.map(function (bar) {
+            return h('div', { key: bar.key, className: 'pso-wb-bar' },
+              h('span', { className: 'pso-wb-bar-label', title: bar.label }, bar.label),
+              h('span', { className: 'pso-wb-bar-track', 'aria-hidden': 'true' },
+                h('span', { className: 'pso-wb-bar-fill ' + bar.cls, style: { width: barWidth(bar.value) + '%' } })),
+              h('span', { className: 'pso-wb-bar-num' }, formatNumber(bar.value)));
+          })),
+        stats ? null : h('div', { className: 'pso-wb-note' }, t('wbStatsWaiting')),
+        h('div', { className: 'pso-wb-verifygrid' },
+          h('div', { className: 'pso-wb-block' },
+            h('div', { className: 'pso-wb-blocktitle' }, t('wbTest')),
+            h('ul', { className: 'pso-wb-testlist' },
+              h('li', { className: 'pso-wb-testrow' },
+                h('span', { className: 'pso-wb-testglyph' + okTone, 'aria-hidden': 'true' }, '✓'),
+                h('span', { className: 'pso-wb-testlabel', title: t('wbTestOk') }, t('wbTestOk')),
+                h('span', { className: 'pso-wb-testnum' }, formatNumber(okCalls))),
+              h('li', { className: 'pso-wb-testrow' },
+                h('span', { className: 'pso-wb-testglyph' + errTone, 'aria-hidden': 'true' }, '✗'),
+                h('span', { className: 'pso-wb-testlabel', title: t('wbTestErrors') }, t('wbTestErrors')),
+                h('span', { className: 'pso-wb-testnum' }, formatNumber(errorCalls))),
+              h('li', { className: 'pso-wb-testrow' },
+                h('span', { className: 'pso-wb-testglyph' + subTone, 'aria-hidden': 'true' }, '✓'),
+                h('span', { className: 'pso-wb-testlabel', title: t('wbTestSubagents') }, t('wbTestSubagents')),
+                h('span', { className: 'pso-wb-testnum' }, formatNumber(agents.ended) + '/' + formatNumber(agents.total))))),
+          h('div', { className: 'pso-wb-block' },
+            h('div', { className: 'pso-wb-blocktitle' }, t('wbMeasure')),
+            chart,
+            h('div', { className: 'pso-wb-measure-note' }, t('wbMeasureNote')))));
+    }
+
+    function ProjectStrip(props) {
+      const t = props.t;
+      const list = asArray(props.playbooks).filter(Boolean).slice().sort(function (a, b) {
+        const diff = num(b.count) - num(a.count);
+        if (diff !== 0) return diff;
+        return text(a.name).localeCompare(text(b.name));
+      });
+      const shown = list.slice(0, 24);
+      let content = null;
+      if (shown.length) {
+        content = h('ul', { className: 'pso-wb-projectchips' }, shown.map(function (pb, i) {
+          const name = text(pb.name) || '—';
+          return h('li', { key: name + ':' + i, className: 'pso-wb-projectchip' },
+            h('span', { className: 'pso-wb-chipname' }, name),
+            h('span', { className: 'pso-wb-chipnum' }, fmt(t('wbTimes'), { n: formatNumber(pb.count) })));
+        }));
+      } else {
+        content = h('div', { className: 'pso-wb-projectempty' }, props.summary ? t('wbProjectEmpty') : t('wbRequestNoRun'));
+      }
+      return h('div', { className: 'pso-wb-cell', role: 'group', 'aria-label': t('wbProjectLabel') },
+        h('span', { className: 'pso-wb-cellicon', 'aria-hidden': 'true' }, h(IconDoc, { size: 20 })),
+        h('div', { className: 'pso-wb-cellbody' },
+          h('div', { className: 'pso-wb-cell-title' }, t('wbProjectTitle')),
+          h('div', { className: 'pso-wb-cell-sub' },
+            h('code', { className: 'pso-wb-path' }, t('wbProjectPath')),
+            ' · ',
+            t('wbProjectSub')),
+          content,
+          list.length > shown.length
+            ? h('div', { className: 'pso-wb-projectempty' }, '+' + formatNumber(list.length - shown.length))
+            : null));
+    }
+
+    function SetupCard(props) {
+      const t = props.t;
+      const count = num(props.count);
+      return h('div', { className: 'pso-wb-cell', role: 'group', 'aria-label': t('wbSetupLabel') },
+        h('span', { className: 'pso-wb-cellicon', 'aria-hidden': 'true' }, h(IconSliders, {})),
+        h('div', { className: 'pso-wb-cellbody' },
+          h('div', { className: 'pso-wb-cell-title' },
+            h('span', null, t('wbSetupTitle')),
+            h('span', { className: 'pso-wb-chipcount' }, count > 0 ? fmt(t('wbSetupObserved'), { n: formatNumber(count) }) : t('wbSetupNever'))),
+          h('div', { className: 'pso-wb-cell-sub' }, t('wbSetupSub')),
+          h('div', { className: 'pso-wb-setupnote' }, t('wbSetupNote'))));
+    }
+
+    function SupportingSkills(props) {
+      const t = props.t;
+      const skills = props.skills || EMPTY;
+      let topName = '';
+      let topCount = 0;
+      for (let i = 0; i < SUPPORT_SKILLS.length; i += 1) {
+        const count = skillCount(skills, SUPPORT_SKILLS[i]);
+        if (count > topCount) {
+          topCount = count;
+          topName = SUPPORT_SKILLS[i];
+        }
+      }
+      return h('ul', { className: 'pso-wb-supportlist', 'aria-label': t('wbSupportLabel') },
+        SUPPORT_SKILLS.map(function (name) {
+          const count = skillCount(skills, name);
+          const top = count > 0 && name === topName;
+          const icon = name === 'how' ? IconSupportHow : (name === 'why' ? IconSupportWhy : IconSupportUnslop);
+          return h('li', { key: name },
+            h('span', {
+              className: 'pso-wb-supportitem pso-wb-cut' + (top ? ' is-top' : '') + (count === 0 ? ' is-off' : ''),
+              title: top ? t('wbSupportTop') : undefined,
+              'aria-label': fmt(t('wbSupportAria'), { name: name, n: formatNumber(count) }),
+            },
+            h(icon, {}),
+            h('span', { className: 'pso-wb-supportname' }, name),
+            h('span', { className: 'pso-wb-supportcount' }, fmt(t('wbTimes'), { n: formatNumber(count) }))));
+        }));
+    }
+
+    function Workbench(props) {
+      const t = props.t;
+      const summary = props.summary || null;
+      const detail = props.rootDetail || null;
+      const [category, setCategory] = useState('plan');
+      const skills = useMemo(function () { return summary ? asArray(summary.skills) : EMPTY; }, [summary]);
+      const playbooks = useMemo(function () { return summary ? asArray(summary.playbooks) : EMPTY; }, [summary]);
+      const turns = useMemo(function () { return detail ? toolCallsByTurn(detail.timeline) : EMPTY; }, [detail]);
+      const setupCount = skillCount(skills, 'setup-pstack');
+      return h('section', { className: 'pso-wb pso-wb-cut', 'aria-label': t('wbRegionLabel') },
+        h(WorkbenchHeader, {
+          t: t,
+          overviewData: props.overviewData,
+          generatedAt: props.generatedAt,
+          loading: props.loading,
+          hasError: props.hasError,
+          onRefresh: props.onRefresh,
+        }),
+        h('div', { className: 'pso-wb-flow' },
+          h(RequestCard, { t: t, summary: summary, rootDetail: detail, detailError: !!props.detailError }),
+          h('span', { className: 'pso-wb-arrow pso-wb-arrow-in', 'aria-hidden': 'true' }, h(IconWbArrow)),
+          h('div', { className: 'pso-wb-console pso-wb-cut' },
+            h('div', { className: 'pso-wb-cols' },
+              h(PlaybookChooser, { t: t, playbooks: playbooks, selected: category, onSelect: setCategory }),
+              h(DelegateTree, { t: t, skills: skills, summary: summary, rootDetail: detail, detailError: !!props.detailError }),
+              h(ReviewVerify, { t: t, skills: skills, summary: summary, rootDetail: detail, turns: turns })),
+            h('div', { className: 'pso-wb-strip' },
+              h(ProjectStrip, { t: t, summary: summary, playbooks: playbooks }),
+              h(SetupCard, { t: t, count: setupCount })),
+            h('div', { className: 'pso-wb-support' },
+              h('div', { className: 'pso-wb-supporthead' },
+                h('h3', { className: 'pso-wb-supporttitle' }, t('wbSupportTitle')),
+                h('p', { className: 'pso-wb-supportsub' }, t('wbSupportSub'))),
+              h(SupportingSkills, { t: t, skills: skills }))),
+          h('span', { className: 'pso-wb-arrow pso-wb-arrow-out', 'aria-hidden': 'true' }, h(IconWbArrow)),
+          h(VerifiedCard, { t: t, summary: summary, rootDetail: detail, detailError: !!props.detailError })));
+    }
+
+    // ---------------------------------------------------------------------
     // Observer: owns data fetching, selection and refresh. One AbortController
     // per channel guards unmount; a per-agent sequence number makes late
     // responses harmless after a selection change.
@@ -1876,6 +3039,7 @@ window.__ModuleLoader__.load({
       const selectedSummary = selectedRootId ? (sessionById.get(selectedRootId) || null) : null;
       const rootEntry = selectedRootId ? (details[selectedRootId] || null) : null;
       const rootDetail = rootEntry && rootEntry.data ? rootEntry.data : null;
+      const rootDetailError = !!(rootEntry && rootEntry.error);
       const activeEntry = activeAgentId ? (details[activeAgentId] || null) : null;
       const activeDetail = activeEntry && activeEntry.data ? activeEntry.data : null;
       const activeLoading = !!(activeEntry && activeEntry.loading);
@@ -1897,6 +3061,9 @@ window.__ModuleLoader__.load({
 
       const body = [];
       if (overviewData) {
+        body.push(h('div', { key: 'sessions-head', className: 'pso-sessions-head' },
+          h('h2', { className: 'pso-sessions-title' }, t('wbSessionHeading')),
+          h('span', { className: 'pso-sessions-eyebrow' }, t('wbSessionHeadingEn'))));
         body.push(h(Metrics, { key: 'metrics', t: t, totals: overviewData.totals || {} }));
         if (sessions.length === 0) {
           const index = overviewData.index || {};
@@ -1963,7 +3130,18 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'pso-page', ref: pageRef },
         h('style', null, css),
         h('div', { className: 'pso-shell' },
-          h(Header, { t: t, generatedAt: overviewData ? overviewData.generatedAt : 0, loading: !!overview.loading, onRefresh: retryOverview }),
+          h(Workbench, {
+            key: 'workbench',
+            t: t,
+            overviewData: overviewData,
+            generatedAt: overviewData ? overviewData.generatedAt : 0,
+            loading: !!overview.loading,
+            hasError: !!overview.error,
+            onRefresh: retryOverview,
+            summary: selectedSummary,
+            rootDetail: rootDetail,
+            detailError: rootDetailError,
+          }),
           overview.error
             ? h(ErrorAlert, { t: t, compact: !!overviewData, title: t(overviewData ? 'errRefreshTitle' : 'errTitle'), error: overview.error, onRetry: retryOverview })
             : null,
