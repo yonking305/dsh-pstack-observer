@@ -1,0 +1,21 @@
+[PASS] playbook files on disk: 22
+[PASS] principle skills on disk: 24
+[PASS] pstack skills on disk: 60
+[PASS] work skill directories: 36
+[PASS] all playbook filenames appear in guide: 22
+[PASS] all non-principle skill names appear in guide: 36
+[PASS] all 24 principle titles appear in guide: 24
+[PASS] playbook quick-reference rows: 22
+[PASS] priority skill rows: 15
+[PASS] principle rows by group (10 + 6 + 5 + 3, where the last table holds 2 delegation and 1 meta): [10, 6, 5, 3]
+[PASS] unslop stable rule id set matches source: guide 28, source 28
+[PASS] numbered chapters: 12
+[PASS] retired typography absent: none
+[PASS] no unfinished part markers: none
+[PASS] tables exist: 22
+[PASS] table column counts consistent: all consistent
+[PASS] code fences balanced: 48
+guide size: 893 lines, 55117 characters
+RESULT: PASS (17/17 checks)
+
+exit code: 0

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="psoIconStroke" x1="4" y1="9" x2="32" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B9BFF"/>
+      <stop offset="1" stop-color="#19B8A6"/>
+    </linearGradient>
+    <linearGradient id="psoIconCore" x1="12" y1="12" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <path d="M3.9 18c3.1-6.1 8.1-9.6 14.1-9.6S29 12 32.1 18c-3.1 6-8.1 9.6-14.1 9.6S7 24 3.9 18Z" stroke="url(#psoIconStroke)" stroke-width="2.3" stroke-linejoin="round"/>
+  <circle cx="18" cy="18" r="6.2" fill="url(#psoIconCore)"/>
+  <circle cx="18" cy="18" r="2.55" fill="#FF8A3D"/>
+  <path d="M18 12.3v2.1M18 21.6v2.1M12.3 18h2.1M21.6 18h2.1" stroke="#D9FBFF" stroke-width="1.45" stroke-linecap="round" opacity=".92"/>
+</svg>

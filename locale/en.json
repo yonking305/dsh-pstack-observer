@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "pstack observer",
+    "description": "Adds a read-only observer to the sidebar for pstack runs across every project. Inspect each session's turns, tool calls, pstack tools, skills, playbooks, todos, and subagents, with live refresh. Also adds a pstack_observe tool for bounded summaries."
+  }
+}

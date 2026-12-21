@@ -1,0 +1,147 @@
+# pstack observer architecture
+
+The package name and project directory are both `dsh-pstack-observer`. A local DSH profile links to this checkout.
+
+## Goal and two shapes
+
+The observer answers two questions from any project: which pstack runs happened, and what each run actually did with tools and skills.
+
+Two shapes were considered:
+
+- **Request-time scanner.** Re-read and decode every session for every API call. Stateless, but the real local set is 255 sessions and about 139 MB compressed. A full cold scan takes tens of seconds with the public zstd API and blocks progress. Rejected.
+- **Incremental in-memory index over the append-only session logs.** Per-file cache keyed by `mtimeMs + size`; only changed files are decoded and projected. Session files remain the only source of truth. Selected.
+
+The Host owns the index and the projection. The Client renders only the normalized JSON below. The browser never reads session files or folds raw DSH events.
+
+## Source and decoding
+
+- Default root: `$DSH_HOME/sessions`, with `DSH_HOME` defaulting to `~/.dsh`.
+- Layout: `<root>/<workspace-key>/<session-id>/session.v4.jsonl.zstd`. Each file is a concatenated sequence of checksummed zstd frames. An interrupted final frame is ignored until a later refresh has the complete frame.
+- Parse the structural zstd frame boundaries; do not split on the magic bytes. Decode each complete frame. Prefer reusing one Node zstd stream handle when the running Node 24+ exposes the same private contract DSH persistence uses; fall back to `zstdDecompressSync(frame)` on other runtimes. A small injectable decoder option is useful for tests.
+- First row is the header: `{type:"session",version:4,id,createdAt,cwd?,parentSession?,origin?,delegationDepth,agentPreset?}`. Later rows are `{type,seq,time,data}`.
+- Subagent sessions live in sibling directories and point to `parentSession`. A pstack root run is the root plus every descendant session. Children can use `poteto-agent`, `comment-sicko`, `general`/`cordis`, or another preset.
+- Only read the files below the configured sessions root. Never scan unrelated home directories.
+
+## Normalized domain model
+
+All timestamps are epoch milliseconds. All text sent to the browser is plain data, never HTML.
+
+```text
+SessionStatus = "running" | "ended"
+SkillVia = "mode" | "invocation" | "skill-tool" | "file-read"
+
+SkillUse {
+  name: string
+  pstack: boolean          // loaded from dsh-pstack, or a known pstack skill name
+  via: SkillVia[]          // unique, stable order as listed above
+  count: number            // number of observations
+  firstAt: number
+}
+
+ToolCount { name: string; count: number; errors: number }
+
+TimelineEvent =
+  | { kind:"turn", at, turn:number, endedAt?:number, status:"running"|"completed"|"ended", reason?:string }
+  | { kind:"user", at, turn?:number, text:string, clipped:boolean }
+  | { kind:"assistant", at, turn?:number, step?:number, text:string, clipped:boolean }
+  | { kind:"tool", at, turn?:number, step?:number, callId:string, name:string,
+      summary:string, input:string, output?:string, status:"running"|"ok"|"error",
+      durationMs?:number, pstack:boolean, skill?:string }
+
+TodoItem { content:string; status:"pending"|"in_progress"|"completed" }
+
+AgentInsight {
+  id: string
+  parentSession?: string
+  rootSessionId: string
+  title: string
+  name?: string             // child agent name from subagent/catalog when known
+  label?: string            // child label from subagent/catalog when known
+  agentPreset?: string
+  delegationDepth: number
+  cwd: string               // "" when the header has none
+  createdAt: number
+  lastEventAt: number
+  status: SessionStatus
+  pstack: { modeActive:boolean; tools:string[] } // sorted unique pstack_* tools actually called
+  skills: SkillUse[]
+  tools: ToolCount[]         // descending count, then name
+  playbooks: { name:string; count:number }[]
+  counts: { turns:number; toolCalls:number; toolErrors:number; assistantMessages:number; userMessages:number }
+  durationMs: number         // sum of measured turn intervals; running turns count to generatedAt
+  todos: TodoItem[]          // latest todo_write snapshot; [] if none
+  timeline: TimelineEvent[]  // event order; tool status is backfilled from results
+  subagents: SubagentRef[]   // present on roots; [] on children
+}
+
+SubagentRef { id:string; name?:string; label?:string; agentPreset?:string; status:SessionStatus; toolCalls:number }
+
+SkillTotal { name:string; pstack:boolean; agents:number; count:number; via:SkillVia[] }
+
+RunSummary {
+  id: string                 // root session id
+  title: string
+  project: { path:string; name:string }
+  cwd: string
+  agentPreset?: string
+  createdAt: number
+  lastEventAt: number
+  status: SessionStatus
+  pstack: { modeActive:boolean; tools:string[] }
+  stats: { turns:number; toolCalls:number; toolErrors:number; assistantMessages:number; userMessages:number; skills:number; subagents:number }
+  tools: ToolCount[]         // aggregate over root and all descendants
+  skills: SkillTotal[]       // aggregate; agents = how many agent sessions used it
+  playbooks: { name:string; count:number }[]
+  agents: SubagentRef[]      // direct and deeper descendants, root excluded, stable creation order
+  durationMs: number
+}
+
+SessionOverview {
+  generatedAt: number
+  index: { files:number; indexed:number; errors:number }
+  totals: { runs:number; projects:number; running:number; toolCalls:number; subagents:number; skills:number }
+  projects: { path:string; name:string; runs:number; lastEventAt:number }[]
+  sessions: RunSummary[]     // newest lastEventAt first
+}
+```
+
+`SessionOverview` contains pstack roots only. A root is pstack when its own analysis shows pstack mode, a called `pstack_*` tool, or a pstack-classified skill. A child belongs to its nearest root ancestor.
+
+## Projection rules
+
+- Read the header line as metadata. Ignore malformed or torn trailing data without deleting the file.
+- Tools: `tool/call` is the event; join `tool/result` by `callId` for `status`, `durationMs`, and bounded `output` preview. `message.isError` marks an error. An unmatched call stays `running`. Keep tool names raw. `pstack=true` when the name starts with `pstack_`.
+- Bound text sent to the browser: user/assistant previews 1200 characters, tool `input` and `output` previews 1600 characters each, summary 180 characters. Set `clipped` for dialog text. Never send reasoning blocks, token streams, images, or raw session rows.
+- Tool summary: use description/name for `pstack_subagent` and `connector_subagent`; skill name for `skill`; path for `read`/`edit`/`write`; description or first command line for `bash`; concise task/query/path/URL for other tools.
+- Skills are deduced from observations, not from the catalog listing:
+  - `mode`: `<skill_content name="...">` inside `system/message` text (for example `poteto-mode`).
+  - `invocation`: `user/message` with `source.kind === "skill-invocation"` and `source.name`.
+  - `skill-tool`: a `skill` tool call; read the name from its JSON arguments. Classify from the tool result when it contains a pstack path, otherwise use the known pstack skill names.
+  - `file-read`: a `read` call whose path matches `skills/(vendored/|authored/)?<name>/SKILL.md`; classify from the path.
+- A skill is pstack when its loaded path contains `dsh-pstack` or `/pstack/skills/`, or when its name is `poteto-mode` or a known pstack skill name.
+- Playbooks: a `read` path matching `poteto-mode/playbooks/<name>.md`.
+- A pstack tool included in detection includes `pstack_catalog`, `pstack_models`, `pstack_roles`, `pstack_subagent`, `pstack_interrupt` and any future `pstack_*` call.
+- Todos: latest `todo/write.data.todos`.
+- Turns: pair `turn/start` and `turn/end`; status is `running` while any turn is open. An agent without turn events is running only while it has a pending tool call or a known running child. Root status aggregates descendants. `durationMs` sums closed turn intervals; an open interval ends at `generatedAt`.
+- Timeline stays in event order. Add one `turn` item per turn start, then user messages, visible assistant text, and tool calls. Backfill tool results without reordering.
+- Decode only what the observer needs; never store raw transcripts in the cache. Store projected `AgentInsight` for pstack sessions and minimal header/negative classification for other files.
+
+## HTTP and tool surface
+
+Host plugin exports `name = "pstack-observer"` and `inject = ["connection", "tools"]`.
+
+- `GET /api/pstack-observer/overview` → `{ok:true,value:SessionOverview}`.
+- `GET /api/pstack-observer/overview?refresh=1` → same, forcing an incremental stat scan.
+- `GET /api/pstack-observer/session?id=<sessionId>` → root detail: `{ok:true,value:AgentInsight}` including `subagents`.
+- `GET /api/pstack-observer/session?id=<childId>` → child detail `{ok:true,value:AgentInsight}` (its `rootSessionId` identifies the root).
+- Unknown id → HTTP 404 `{ok:false,error:{code:"pstack-observer/not-found",message}}`; missing id → 400.
+- All JSON responses `cache-control: no-store`. Never accept filesystem paths from requests.
+- Tool `pstack_observe`: optional `sessionId`, optional `project` substring, optional `limit` 1–300 for timeline rows. Without `sessionId` returns a concise Markdown table of runs. With it returns counts, skills, tools, playbook names and bounded timeline. Read-only and concurrency-safe.
+
+First overview builds the index. Later forced refreshes stat the tree and only decode changed files. Concurrent calls share one refresh promise. Yield to the event loop between files. A fresh cache should make refresh calls cheap; a cold scan over the local session set must not repeat on every poll.
+
+## Code ownership
+
+- Backend owner: `lib/**`, `index.js`, `test/**`. Pure projection functions exported for tests. Never write into `$DSH_HOME/sessions`. Do not edit `client.js`, locales, package metadata, icon, README, or guide files.
+- Client owner: `client.js` only. Use the frozen JSON contract above. React comes from the browser module table; no external imports or network resources. Theme via `--dsw-alias-*` tokens and `ctx.locale`.
+- Lead: package rename, Cordis patch, locales, icon, docs and guide migration, install, end-to-end verification, review and final correction.

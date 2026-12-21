@@ -1,0 +1,9 @@
+pstack 使用指南校验脚本首跑失败记录
+
+来源：本次会话中写入 /tmp 之前的实际工具输出。
+说明：脚本首跑把按主题分组的指南规则编号与按数字顺序排列的源文件规则编号做有序比较，导致下面这一项失败。指南的 28 个编号本身与源文件一致。随后把检查改为同集合比较并复跑。
+
+[FAIL] unslop stable rule ids match source: guide 28, source 28
+exit=1
+
+修正后的最终输出和退出码见 .audit/guide-validation.txt。

@@ -1,0 +1,116 @@
+/**
+ * dsh-pstack-observer Host plugin.
+ *
+ * The Host owns the incremental session index and every projection. The
+ * browser only receives the normalized JSON frozen in docs/ARCHITECTURE.md.
+ */
+import { PstackObserver } from './lib/observer.js';
+import { createPstackObserveTool } from './lib/tool.js';
+
+export const name = 'pstack-observer';
+export const inject = ['connection', 'tools'];
+
+export { PstackObserver, defaultSessionsRoot, parseSessionText, buildRunSummary } from './lib/observer.js';
+export {
+  analyzeSession,
+  clipText,
+  extractCatalog,
+  isPstackSkill,
+  playbookFromPath,
+  skillFromSkillPath,
+  summarizeToolCall,
+  SKILL_VIA_ORDER,
+  INSIGHT_LIMITS,
+  PSTACK_SKILL_NAMES,
+} from './lib/session-insight.js';
+export {
+  decodeZstdFrames,
+  scanZstdFrames,
+  createZstdFrameDecoder,
+  NodePrivateZstdFrameDecoder,
+  PublicZstdFrameDecoder,
+} from './lib/zstd-frames.js';
+export {
+  createPstackObserveTool,
+  renderOverviewMarkdown,
+  renderSessionMarkdown,
+  formatDuration,
+  normalizeLimit,
+} from './lib/tool.js';
+
+export const OVERVIEW_ROUTE = '/api/pstack-observer/overview';
+export const SESSION_ROUTE = '/api/pstack-observer/session';
+
+function jsonResponse(status, payload) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+    },
+  });
+}
+
+function errorMessage(error) {
+  const message = error && typeof error.message === 'string' ? error.message : String(error);
+  return message.length > 300 ? message.slice(0, 300) : message;
+}
+
+function errorResponse(status, code, message) {
+  return jsonResponse(status, { ok: false, error: { code, message } });
+}
+
+/**
+ * Build the two HTTP handlers over one observer. Requests never carry a
+ * filesystem path; the session id is only a lookup key in the index.
+ */
+export function createHandlers(observer) {
+  return {
+    async overview(request) {
+      try {
+        const url = new URL(request.url, 'http://localhost');
+        const refresh = url.searchParams.get('refresh') === '1';
+        const value = await observer.overview({ refresh });
+        return jsonResponse(200, { ok: true, value });
+      } catch (error) {
+        return errorResponse(500, 'pstack-observer/failed', errorMessage(error));
+      }
+    },
+    async session(request) {
+      try {
+        const url = new URL(request.url, 'http://localhost');
+        const rawId = url.searchParams.get('id');
+        const id = typeof rawId === 'string' ? rawId.trim() : '';
+        if (!id) {
+          return errorResponse(400, 'pstack-observer/missing-id', 'The id query parameter is required.');
+        }
+        const value = await observer.session(id);
+        if (!value) {
+          const shown = id.length > 200 ? `${id.slice(0, 200)}…` : id;
+          return errorResponse(404, 'pstack-observer/not-found', `Session not found in indexed pstack runs: ${shown}`);
+        }
+        return jsonResponse(200, { ok: true, value });
+      } catch (error) {
+        return errorResponse(500, 'pstack-observer/failed', errorMessage(error));
+      }
+    },
+  };
+}
+
+export function apply(ctx) {
+  const observer = new PstackObserver();
+  const handlers = createHandlers(observer);
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: OVERVIEW_ROUTE,
+    methods: ['GET'],
+    requestBody: 'buffered',
+    fetch: handlers.overview,
+  }), 'pstack-observer: overview route');
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: SESSION_ROUTE,
+    methods: ['GET'],
+    requestBody: 'buffered',
+    fetch: handlers.session,
+  }), 'pstack-observer: session route');
+  ctx.effect(() => ctx.tools.register(createPstackObserveTool(observer)), 'pstack-observer: tool');
+}

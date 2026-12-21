@@ -1,0 +1,24 @@
+[PASS] doctype and language: lang=zh-CN
+[PASS] title and generator metadata: pstack 使用指南 · 从原则到验证的现场手册
+[PASS] no external scripts, styles, images, or frames: 0 external asset elements
+[PASS] one inline stylesheet block and two inline scripts: style=1, scripts=2
+[PASS] no unresolved template markers: none
+[PASS] twelve chapter headings: 12
+[PASS] fifty-five numbered subsections: 55
+[PASS] all ids unique: 79 ids
+[PASS] sidebar links match all headings in order: 67 links
+[PASS] chapters visibly labelled without duplicate section numbers: chapter badges and single section numbers present
+[PASS] paragraphs, list items, emphasis, inline code, and links preserved: markdown={'paragraph': 122, 'list_item': 84, 'strong': 95, 'inline_code': 609, 'link': 9}, html={'paragraph': 122, 'list_item': 84, 'strong': 95, 'inline_code': 609, 'link': 9}
+[PASS] all twenty-four code blocks preserved verbatim: 24
+[PASS] every code block has a copy control: 24
+[PASS] all twenty-two tables and every row and cell preserved: markdown={'table': 22, 'tr': 204, 'th': 75, 'td': 639}, html={'table': 22, 'tr': 204, 'th': 75, 'td': 639}
+[PASS] every table wrapped and keyboard-scrollable: 22 wrappers
+[PASS] eight checklist items rendered as task rows: 8
+[PASS] nine source links open safely in a new tab: 9
+[PASS] preface keeps baseline, reading focus, and count note: three preface blocks
+[PASS] hero facts agree with source edition: version, date, counts
+[PASS] article ends with source list heading: sec-12-2
+
+RESULT: PASS (20/20 checks)
+
+exit code: 0

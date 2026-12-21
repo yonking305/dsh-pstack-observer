@@ -1,0 +1,3 @@
+- insert:
+    - id: pstack-observer
+      name: dsh-pstack-observer

@@ -1,0 +1,53 @@
+{
+  "name": "dsh-pstack-observer",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yonking305/dsh-pstack-observer.git"
+  },
+  "homepage": "https://github.com/yonking305/dsh-pstack-observer#readme",
+  "description": "Read-only DeepSeek Harness observer for pstack runs across projects: tools, skills, playbooks, plans, subagents, and live timeline.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "guide:build": "python3 guide/build.py",
+    "guide:check": "python3 guide/check-markdown.py && python3 guide/check-html.py",
+    "guide:check:browser": "node guide/check-browser.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "docs",
+    "guide",
+    "test.mjs",
+    "test"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

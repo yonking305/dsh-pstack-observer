@@ -1,0 +1,113 @@
+# pstack 观察器 · dsh-pstack-observer
+
+一个只读的 DeepSeek Harness 侧栏插件，用来观察 **任意项目** 里的 pstack 运行：哪个会话正在跑、用了哪些工具和技能、读过哪些 playbook、当前计划是什么、每个子代理做了什么，以及按时间顺序展开的完整过程。
+
+它在原 `dsh-tsv-viewer` 项目上升级而成，包名、插件 ID、侧栏标题、HTTP 路由、工具名和项目目录都已改为 `pstack-observer` / `dsh-pstack-observer`。旧的 TSV 表格与 `tsv_view` 工具已由观察器取代。
+
+## 你会看到什么
+
+- **跨项目运行列表**：从本机 DSH 会话日志中自动发现 pstack 根会话，按最近活动排序，显示项目、时间、状态、工具数、技能数、子代理数。支持按标题、项目、工具名、技能名搜索，以及按项目过滤。
+- **实时运行概览**：运行数、项目数、运行中、工具调用、子代理、去重技能数。页面可见时每 4 秒增量刷新，只重读发生变化的会话文件；首次打开会建立内存索引，本机 257 个文件实测约 7 秒，之后增量刷新约 10 至 40 毫秒。
+- **主会话与每个子代理**：每个代理显示状态、preset、调用数；点击标签可单独查看该代理自己的技能、工具分布、计划和过程，同时保留整次运行的聚合统计。
+- **技能面板**：区分 `pstack` 与外部技能，并标记技能是怎么出现的：模式注入、斜杠调用、`skill` 工具或读取 `SKILL.md` 文件。聚合视图还会显示每个技能被多少个代理使用。
+- **工具分布与时间线**：原始工具名、调用次数、错误数；`pstack_*` 工具、技能读取和委派调用有独立标记。时间线按回合展示用户消息、助手可见回复、工具调用、状态和耗时，可展开工具参数与结果预览。
+- **最新计划与 playbook**：显示最近一次 `todo_write` 的计划状态，以及读取过的 pstack playbook 名称。
+- 中英文界面、跟随 DSH 明暗主题令牌、窄宽度自动上下堆叠、键盘可达控件。
+
+## 使用
+
+1. 打开 DSH 左侧栏，选择 **pstack 观察器**（英文界面为 **pstack observer**）。
+2. 首次进入等待扫描完成。选中任意一次运行，在右侧查看主会话。
+3. 点击子代理标签查看它的独立过程；用搜索与项目下拉框缩小运行列表。
+4. 时间线默认展示前 240 项，可切换“全部 / 工具 / 对话”，或用“显示更多”继续展开。工具行可展开原始参数与输出预览。
+5. 观察器只读。它不会修改会话、技能、工作区或 pstack 配置。
+
+本机 Desktop 已安装为 `dsh-pstack-observer@0.2.0`，旧 `dsh-tsv-viewer` bundle 已移除。迁移到另一台机器时，通过 DSH 插件管理的本地目录安装入口选择本项目目录。
+
+## 给 agent 的只读工具
+
+插件同时注册 `pstack_observe`，让任意会话里的 agent 查询观察结果：
+
+| 参数 | 类型 | 作用 |
+|---|---|---|
+| `sessionId` | string，可选 | 省略时返回全部 pstack 运行的 Markdown 表；提供时返回该 root 或子代理的详情 |
+| `project` | string，可选 | 概览中按项目路径或名称做大小写不敏感的子串过滤 |
+| `limit` | integer，可选 | 详情时间线的最大条数，范围 1 至 300，默认 50 |
+
+该工具并发安全、无网络访问。未知 `sessionId` 在工具中返回说明性 Markdown，不抛异常。
+
+## 数据从哪里来
+
+唯一事实来源是本机追加写入的 DSH v4 会话日志：
+
+```text
+$DSH_HOME/sessions/<workspace-key>/<session-id>/session.v4.jsonl.zstd
+```
+
+- 每个文件是按 zstd 帧拼接的 JSONL。观察器按帧结构扫描边界，忽略正在写入或崩溃留下的不完整尾帧。
+- Header 提供 `id`、`cwd`、`createdAt`、`parentSession`、`delegationDepth`、`agentPreset`。子代理是同工作区的兄弟目录，通过 `parentSession` 归属到根运行。
+- 只投影观察需要的字段：工具调用、结果状态、可见回复、用户指令、技能观察、playbook、计划、回合与状态。**不发送 reasoning 块、token 流、图片或原始事件行。**
+- 对话框文本截断到 1200 字符，工具输入与输出各 1600 字符，工具摘要 180 字符，超过时标记 `clipped`。这些只是预览，不是完整日志导出。
+- 索引驻留 Host 内存，按文件 `mtimeMs + size` 缓存；非 pstack 会话只保留 header 与否定分类，不保留转录或投影。重启 DSH 后首次打开会重新建立索引。
+- Host 路由只接受 session id 查表，不接受任意文件路径；所有 JSON 响应 `cache-control: no-store`。
+
+更完整的数据形状、路由与选择理由见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+## pstack 运行如何识别
+
+一个根会话被视为 pstack 运行，当它自己的投影显示以下任一证据：
+
+- 系统消息注入了 `poteto-mode` 或 pstack 相关 `<skill_content>`；
+- 实际调用了 `pstack_*` 工具，例如 `pstack_subagent`、`pstack_roles`、`pstack_models`、`pstack_interrupt`；
+- 调用了由 `dsh-pstack` 路径加载或属于已知 pstack 命名的技能。
+
+技能观察有四类来源：模式注入、`skill-invocation`、`skill` 工具调用、读取 `SKILL.md` 的 `read` 调用。读取 `poteto-mode/playbooks/<name>.md` 记为对应 playbook。技能分类优先使用加载路径中的 `dsh-pstack` 或 `/pstack/skills/`，没有路径时回退到内置 pstack 技能名集合。
+
+## HTTP 接口
+
+由 Host 注册，供 Client 读取：
+
+| 方法与路径 | 结果 |
+|---|---|
+| `GET /api/pstack-observer/overview` | `{ok:true,value:SessionOverview}`，首次构建索引，之后用缓存 |
+| `GET /api/pstack-observer/overview?refresh=1` | 强制增量 stat 扫描，只解码变化文件 |
+| `GET /api/pstack-observer/session?id=<id>` | root 或后代代理的 `AgentInsight`；未知 id 为 404，缺失 id 为 400 |
+
+## 已知边界
+
+- 当前只索引 DSH 的 v4、zstd 压缩会话文件；未来格式版本、旧版迁移文件或其他 harness 的日志不会被解析。
+- 状态 `running` 依据未闭合的回合或子代理活动推导。进程异常退出而没有写入 `turn/end` 时，历史会话可能仍显示 running，观察器不修改日志来“修正”它。
+- `pstack` 标记表示来源属于 `dsh-pstack` 安装或已知 pstack 名称，包括它随包提供的 `deslop`、`control-ui` 等技能；外部同名技能可能被保守归入 pstack。
+- 读取 `SKILL.md` 只证明代理查阅过该技能文件，不等于正式调用；界面用来源标签区分。路径加载证据比静态名称更可靠。
+- 工具参数、输出和对话预览可能含用户自己的工作区文本，请只在本机 DSH 页面查看。观察器不发起外部网络请求。
+
+## 使用指南
+
+指南已迁入本项目的 `guide/`：
+
+- [pstack 使用指南（HTML 单文件）](guide/pstack-使用指南.html)
+- [pstack 使用指南（Markdown）](guide/pstack-使用指南.md)
+
+重建与校验：
+
+```sh
+python3 guide/build.py
+python3 guide/check-markdown.py
+python3 guide/check-html.py
+node guide/check-browser.mjs
+```
+
+## 开发与测试
+
+没有构建步骤，插件运行只依赖 Node 内置模块和 React（由 DSH Client 提供）。
+
+```sh
+node --test test.mjs
+ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test.mjs
+```
+
+测试全部使用合成会话夹具，不把真实用户会话写入仓库。当前套件覆盖多帧 zstd 与残缺尾帧、事件投影、技能四类来源、根与多级子代理归属、跨项目聚合、增量缓存只读重解、HTTP 错误与 `pstack_observe` 工具边界。
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

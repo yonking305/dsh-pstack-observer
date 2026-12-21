@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "pstack 观察器",
+    "description": "在左侧边栏添加只读的 pstack 运行观察器，跨项目查看每次运行的回合、工具调用、pstack 工具、技能、playbook、计划与子代理，并自动刷新。另提供 pstack_observe 工具，供 agent 查询有限长度的运行摘要。"
+  }
+}
