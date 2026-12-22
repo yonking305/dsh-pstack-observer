@@ -112,7 +112,7 @@ Browser verification used the actual updated Client and a fresh read-only snapsh
 - two hit rows stayed inside the workbench at 480 px with zero horizontal overflow;
 - no browser runtime errors occurred.
 
-For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were repeated against the final full-screen build using the new top run picker and passed 9/9, including both two-hit cases and the 480 px layout. The static audit passed with 245 matching keys per locale, 14 explicitly typed buttons, and no unsafe HTML injection.
+For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were repeated against the final full-screen build using the new top run picker and passed 9/9, including both two-hit cases and the 480 px layout. The static audit passed with 247 matching keys per locale, 14 explicitly typed buttons, and no unsafe HTML injection.
 
 ## Chinese title and description refresh
 
@@ -132,7 +132,23 @@ The Simplified Chinese workbench no longer leaves its main module headings in En
 
 The hit tag `PLAYBOOK` in the Chinese locale is now `流程手册`; the fallback tag remains `兜底`. Proper names stay intact inside descriptions and nodes: poteto-mode, architect, arena, swarm, interrogate, how, why, unslop, setup-pstack, skill paths, and playbook ids. The English locale remains English. Metric axis labels and the empty-run selector hint were also localized or corrected for the current layout.
 
-Verification: `node --check client.js` passed. The static audit passed with 245 matching keys per locale and 14 explicitly typed buttons. The simulated DSH host regression passed 6/6 with the updated render, including the composer still hidden while this view is mounted and restored on unmount. The fresh Chinese screenshot `docs/assets/workbench-preview.png` was updated from that render and reviewed: all workbench headings and mini-headings are Chinese, each has a description, and the long count text beside 质询审查 fits at 1440 px.
+Verification: `node --check client.js` passed. The static audit passed with 247 matching keys per locale and 16 explicitly typed buttons. The simulated DSH host regression passed 6/6 with the updated render, including the composer still hidden while this view is mounted and restored on unmount. The fresh Chinese screenshot `docs/assets/workbench-preview.png` was updated from that render and reviewed: all workbench headings and mini-headings are Chinese, each has a description, and the long count text beside 质询审查 fits at 1440 px.
+
+## Custom dropdown controls
+
+The active workbench no longer renders a native `<select>`. The run picker is now a reusable `WbDropdown` component used through the top request bar. It keeps the native white system menu out of the UI and replaces it with a dark blueprint popup rendered inside the workbench.
+
+Design and behavior:
+
+- The trigger is a dark outlined pill with a status dot, the selected run title, and a rotating cyan chevron. Running uses a cyan dot; ended uses a muted dot.
+- The menu is a 368 px capped dark glass panel, at most viewport width minus 56 px. It has a cyan section label, a run count, rounded option rows, selected amber border/fill with a check mark in the option marker, hover/active blue highlight, and title + project + status metadata per run.
+- While the menu is open, the clipped request bar temporarily releases its `clip-path` and raises its z-index so the popup can overhang the console without being clipped. Workbench outer clipping stays intact.
+- Pointer opening/closing, outside `pointerdown`, Escape, Tab, ArrowUp/ArrowDown wrapping, Home/End, Enter/Space selection, and focus return to the trigger are implemented. The trigger exposes `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `data-run-id`.
+- Motion is limited to a short fade/translate and chevron rotation, disabled under `prefers-reduced-motion`.
+
+Real React 19 browser verification in the simulated DSH host passed 17 checks. The native select count inside the workbench was zero. At 1440 px the menu opened at 368×259, overhanging 231 px below the request bar, remained fully hit-testable above the console, and rendered four options in real overview order: the active root with amber selection and check, then three ended runs with muted status metadata. ArrowDown, End, Home, Enter, Escape, Tab, outside pointer dismissal, mouse option selection and keyboard opening all behaved; selecting the second run updated the request, verified output and hit list; selecting `我的模块` displayed `bug-fix` + `opening-a-pr`. On a non-pstack conversation the menu opened with no false selected option, and choosing a run entered all-runs mode with the compact back control. At 480 px the open menu fit at x=39..407 with zero horizontal overflow or workbench escape. Host composer hiding stayed active while the menu was open. Browser runtime errors: none.
+
+After this refinement the other suites were rerun against the same final client and passed: host composer handoff 6/6, full-screen/run-picker interaction 15/15, per-request playbook hits 9/9, static audit with 247 matching locale keys and 16 explicitly typed buttons. The README preview now shows the custom menu open over the workbench. Screenshots are from the temporary Chrome host harness, not the native Desktop window.
 
 ## Guide migration
 
