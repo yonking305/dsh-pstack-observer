@@ -22,6 +22,7 @@ window.__ModuleLoader__.load({
         subtitle: 'Watch pstack runs across projects — skills, tools and timeline',
         viewTab: 'pstack',
         wbAutoShort: 'Auto 4s',
+        wbRunPicker: 'Select a pstack run to inspect',
         scopedCurrent: 'Current conversation',
         scopedExploreAll: 'View all runs',
         scopedBack: 'Back to this conversation',
@@ -266,6 +267,7 @@ window.__ModuleLoader__.load({
         subtitle: '跨项目观察 pstack 运行 · 技能、工具与时间线',
         viewTab: 'pstack',
         wbAutoShort: '4s 自动',
+        wbRunPicker: '选择要观察的 pstack 运行',
         scopedCurrent: '当前对话',
         scopedExploreAll: '查看全部运行',
         scopedBack: '回到当前对话',
@@ -519,7 +521,7 @@ window.__ModuleLoader__.load({
   height: 100%;
   width: 100%;
   overflow: auto;
-  padding: 20px 24px 48px;
+  padding: 10px 12px;
   background: var(--dsw-alias-bg-base);
   color: var(--dsw-alias-label-primary);
   font-family: inherit;
@@ -530,7 +532,7 @@ window.__ModuleLoader__.load({
 .pso-page *, .pso-page *::before, .pso-page *::after { box-sizing: border-box; }
 .pso-page h1, .pso-page h2, .pso-page h3, .pso-page p, .pso-page ol, .pso-page ul { margin: 0; }
 .pso-page code { font-family: var(--pso-font-mono); }
-.pso-shell { width: 100%; max-width: 1440px; margin: 0 auto; container: pso / inline-size; }
+.pso-shell { display: flex; flex-direction: column; width: 100%; max-width: none; min-height: 100%; margin: 0 auto; container: pso / inline-size; }
 .pso-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .pso-page :focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; border-radius: 4px; }
 
@@ -883,9 +885,14 @@ window.__ModuleLoader__.load({
   --wb-cut: 26px;
   --wb-edge: #234d84;
   --wb-fill: radial-gradient(900px 420px at 16% -12%, rgba(46, 124, 255, .30), transparent 68%), radial-gradient(760px 380px at 92% 0%, rgba(34, 178, 255, .15), transparent 70%), repeating-linear-gradient(0deg, transparent 0 29px, rgba(70, 130, 210, .085) 29px 30px), repeating-linear-gradient(90deg, transparent 0 29px, rgba(70, 130, 210, .085) 29px 30px), linear-gradient(180deg, #081c36 0%, #041120 100%);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
   color: var(--wb-ink);
   font-family: var(--wb-sans);
   padding: 15px 22px 20px;
+  color-scheme: dark;
   filter: drop-shadow(0 16px 36px rgba(2, 9, 22, .42));
 }
 .pso-wb :focus-visible { outline: 2px solid var(--wb-cyan); outline-offset: 2px; border-radius: 2px; }
@@ -908,6 +915,11 @@ window.__ModuleLoader__.load({
 .pso-wb-requestbar .pso-wb-sidesub { margin-top: 4px; }
 .pso-wb-requestbar .pso-wb-reqmeta { padding-left: 16px; border-left: 1px solid rgba(77, 146, 230, .24); }
 .pso-wb-requestbar .pso-wb-reqtitle { font-size: 13px; -webkit-line-clamp: 2; }
+.pso-wb-reqpick { position: relative; display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.pso-wb-runselect { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; max-width: 100%; margin: 0; padding: 0 20px 0 0; border: 0; outline: 0; background: transparent; color: var(--wb-ink); font: inherit; font-size: 13px; font-weight: 650; line-height: 1.42; text-overflow: ellipsis; cursor: pointer; }
+.pso-wb-runselect option { background: #081d38; color: #e9f3ff; }
+.pso-wb-reqpick::after { content: ""; position: absolute; right: 4px; top: 50%; width: 6px; height: 6px; border-right: 1.5px solid var(--wb-cyan); border-bottom: 1.5px solid var(--wb-cyan); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.pso-wb-reqpick:hover .pso-wb-runselect { color: #ffffff; }
 .pso-wb-requestbar .pso-wb-reqproject { margin-top: 5px; font-size: 11px; }
 .pso-wb-requestbar .pso-wb-preview { padding: 9px 11px; font-size: 11.5px; line-height: 1.58; background: linear-gradient(90deg, rgba(4, 18, 36, .76) 0%, rgba(6, 24, 46, .58) 100%); border-color: rgba(75, 142, 219, .32); }
 .pso-wb-requestbar .pso-wb-reqpreview .pso-wb-previewtext { -webkit-line-clamp: 2; }
@@ -929,9 +941,22 @@ window.__ModuleLoader__.load({
 .pso-wb-refresh:hover:not(:disabled) { --wb-edge: var(--wb-cyan); color: #ffffff; }
 .pso-wb-refresh:disabled { color: var(--wb-ink-3); cursor: default; }
 .pso-wb-refresh:focus-visible { outline-offset: -3px; --wb-edge: var(--wb-cyan); }
+.pso-wb-backbtn { --wb-cut: 6px; --wb-edge: var(--wb-cyan); --wb-fill: linear-gradient(180deg, rgba(16, 67, 106, .96) 0%, rgba(8, 36, 64, .98) 100%); display: inline-flex; align-items: center; justify-content: center; height: 27px; padding: 0 10px; border: 0; margin: 0; font-family: var(--wb-sans); font-size: 10.5px; font-weight: 650; line-height: 1; color: #dff8ff; white-space: nowrap; cursor: pointer; }
+.pso-wb-backbtn:hover { --wb-edge: #9fe9ff; color: #ffffff; }
+.pso-wb-backbtn:focus-visible { outline-offset: -3px; }
+
+/* Full-height dark empty state inside the workbench */
+.pso-wb-empty { --wb-cut: 16px; --wb-edge: #2b5f9f; --wb-fill: linear-gradient(180deg, rgba(10, 32, 61, .96) 0%, rgba(5, 21, 42, .98) 100%); flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 34px 24px; text-align: center; }
+.pso-wb-emptyicon { color: var(--wb-cyan); filter: drop-shadow(0 0 8px rgba(85, 216, 255, .35)); }
+.pso-wb-emptytitle { font-family: var(--wb-display); font-size: 24px; font-weight: 800; line-height: 1.2; color: #f3f9ff; }
+.pso-wb-emptybody { max-width: 64ch; margin: 0; font-size: 12px; line-height: 1.65; color: var(--wb-ink-2); }
+.pso-wb-emptyid { margin: 0; font-family: var(--wb-mono); font-size: 10.5px; line-height: 1.5; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-wb-emptybtn { --wb-cut: 7px; --wb-edge: var(--wb-cyan); --wb-fill: linear-gradient(180deg, rgba(20, 79, 118, .98) 0%, rgba(8, 40, 70, .98) 100%); display: inline-flex; align-items: center; justify-content: center; height: 32px; margin: 5px 0 0; padding: 0 16px; border: 0; font-family: var(--wb-sans); font-size: 12px; font-weight: 700; line-height: 1; color: #e6faff; cursor: pointer; }
+.pso-wb-emptybtn:hover { --wb-edge: #9fe9ff; color: #ffffff; }
+.pso-wb-emptybtn:focus-visible { outline-offset: -3px; }
 
 /* Flow row: the console, then the verified output it produced */
-.pso-wb-flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(164px, 210px); align-items: center; margin-top: 12px; }
+.pso-wb-flow { display: grid; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr) 24px minmax(164px, 210px); align-items: center; margin-top: 12px; }
 .pso-wb-arrow { align-self: center; justify-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; }
 .pso-wb-arrow svg { display: block; width: 23px; height: 23px; }
 .pso-wb-arrow-out { color: var(--wb-amber); filter: drop-shadow(0 0 6px rgba(255, 183, 77, .45)); }
@@ -971,8 +996,8 @@ window.__ModuleLoader__.load({
 .pso-wb-vtime { font-family: var(--wb-mono); font-size: 10px; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--wb-ink-3); }
 
 /* Central console */
-.pso-wb-console { --wb-cut: 16px; --wb-edge: #2f66a8; --wb-fill: linear-gradient(180deg, rgba(10, 31, 59, .97) 0%, rgba(5, 21, 42, .98) 100%); align-self: stretch; min-width: 0; padding: 15px 18px 14px; box-shadow: inset 0 1px 0 rgba(105, 180, 255, .12); }
-.pso-wb-cols { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.02fr) minmax(0, 1.03fr); align-items: stretch; gap: 0 16px; }
+.pso-wb-console { --wb-cut: 16px; --wb-edge: #2f66a8; --wb-fill: linear-gradient(180deg, rgba(10, 31, 59, .97) 0%, rgba(5, 21, 42, .98) 100%); display: flex; flex-direction: column; align-self: stretch; min-width: 0; padding: 15px 18px 14px; box-shadow: inset 0 1px 0 rgba(105, 180, 255, .12); }
+.pso-wb-cols { display: grid; flex: 1 1 auto; grid-template-columns: minmax(0, .95fr) minmax(0, 1.02fr) minmax(0, 1.03fr); align-items: stretch; gap: 0 16px; }
 .pso-wb-choose, .pso-wb-delegate, .pso-wb-review { min-width: 0; }
 .pso-wb-delegate, .pso-wb-review { border-left: 1px solid rgba(82, 136, 204, .28); padding-left: 16px; }
 .pso-wb-colhead { margin-bottom: 9px; }
@@ -1080,7 +1105,7 @@ window.__ModuleLoader__.load({
 .pso-wb-measure-empty { padding: 8px 0; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); }
 
 /* Bottom strip: project playbooks + setup-pstack, then supporting skills */
-.pso-wb-strip { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: start; gap: 0 16px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(82, 136, 204, .3); }
+.pso-wb-strip { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: start; gap: 0 16px; margin: 11px 0; padding-top: 10px; border-top: 1px solid rgba(82, 136, 204, .3); }
 .pso-wb-cell { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
 .pso-wb-cell + .pso-wb-cell { border-left: 1px solid rgba(82, 136, 204, .26); padding-left: 15px; }
 .pso-wb-cellicon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 31px; height: 31px; border-radius: 6px; color: var(--wb-cyan); background: rgba(26, 74, 134, .35); box-shadow: inset 0 0 0 1px rgba(85, 216, 255, .28); }
@@ -1096,7 +1121,7 @@ window.__ModuleLoader__.load({
 .pso-wb-chipname { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
 .pso-wb-chipnum { color: var(--wb-amber); font-weight: 600; }
 .pso-wb-projectempty { margin-top: 4px; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); }
-.pso-wb-support { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(82, 136, 204, .3); }
+.pso-wb-support { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(82, 136, 204, .3); }
 .pso-wb-supporthead { flex: 0 0 auto; min-width: 0; }
 .pso-wb-supporttitle { margin: 0; font-family: var(--wb-display); font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -.005em; color: #f2f8ff; white-space: nowrap; }
 .pso-wb-supportsub { margin: 2px 0 0; font-size: 10px; line-height: 1.4; color: var(--wb-ink-3); }
@@ -1621,6 +1646,9 @@ window.__ModuleLoader__.load({
           h('span', { className: 'pso-wb-autohint', title: t('autoHint') },
             h('span', { className: 'pso-wb-autodot', 'aria-hidden': 'true' }),
             t('wbAutoShort')),
+          props.isScoped && props.exploreAll
+            ? h('button', { type: 'button', className: 'pso-wb-backbtn pso-wb-cut', onClick: props.onBackToConversation }, t('scopedBack'))
+            : null,
           h('button', {
             type: 'button',
             className: 'pso-wb-refresh pso-wb-cut',
@@ -2402,6 +2430,24 @@ window.__ModuleLoader__.load({
           preview = text(userEvent.text) || t('emptyMessage');
         }
       }
+      const runs = asArray(props.runs);
+      const selectedId = text(props.selectedRootId);
+      const runPicker = runs.length > 1
+        ? h('div', { className: 'pso-wb-reqpick' },
+          h('select', {
+            className: 'pso-wb-runselect',
+            value: selectedId,
+            'aria-label': t('wbRunPicker'),
+            title: title,
+            onChange: function (event) {
+              if (props.onSelectRun) props.onSelectRun(event.target.value);
+            },
+          },
+          !selectedId ? h('option', { key: 'none', value: '', disabled: true }, t('wbRequestNoRun')) : null,
+          runs.map(function (run) {
+            return h('option', { key: run.id, value: run.id }, text(run.title) || t('untitledRun'));
+          })))
+        : h('div', { className: 'pso-wb-reqtitle', title: title }, title);
       return h('section', { className: 'pso-wb-requestbar pso-wb-cut', 'aria-label': t('wbRequestTitle') },
         h('div', { className: 'pso-wb-reqhead' },
           h('span', { className: 'pso-wb-doc pso-wb-doc-cyan', 'aria-hidden': 'true' }, h(IconDoc, { size: 34 })),
@@ -2409,7 +2455,7 @@ window.__ModuleLoader__.load({
             h('h2', { className: 'pso-wb-sidetitle' }, t('wbRequestTitle')),
             h('p', { className: 'pso-wb-sidesub' }, t('wbRequestSub')))),
         h('div', { className: 'pso-wb-reqmeta' },
-          h('div', { className: 'pso-wb-reqtitle', title: title }, title),
+          runPicker,
           h('div', { className: 'pso-wb-reqproject' },
             h('span', { className: 'pso-wb-reqproject-dot', 'aria-hidden': 'true' }),
             h('span', { className: 'pso-wb-reqproject-name', title: summary && summary.project ? text(summary.project.path) : undefined }, project))),
@@ -2421,6 +2467,9 @@ window.__ModuleLoader__.load({
           loading: props.loading,
           hasError: props.hasError,
           onRefresh: props.onRefresh,
+          isScoped: props.isScoped,
+          exploreAll: props.exploreAll,
+          onBackToConversation: props.onBackToConversation,
         }));
     }
 
@@ -2778,22 +2827,24 @@ window.__ModuleLoader__.load({
       const detail = props.rootDetail || null;
       const skills = useMemo(function () { return summary ? asArray(summary.skills) : EMPTY; }, [summary]);
       const playbooks = useMemo(function () { return summary ? asArray(summary.playbooks) : EMPTY; }, [summary]);
+      const runs = useMemo(function () { return props.overviewData ? asArray(props.overviewData.sessions) : EMPTY; }, [props.overviewData]);
       const turns = useMemo(function () { return detail ? toolCallsByTurn(detail.timeline) : EMPTY; }, [detail]);
       const requestHits = useMemo(function () { return currentRequestPlaybookHits(detail ? detail.timeline : null); }, [detail]);
       const setupCount = skillCount(skills, 'setup-pstack');
-      return h('section', { className: 'pso-wb pso-wb-cut', 'aria-label': t('wbRegionLabel') },
-        h(RequestCard, {
-          t: t,
-          summary: summary,
-          rootDetail: detail,
-          detailError: !!props.detailError,
-          overviewData: props.overviewData,
-          generatedAt: props.generatedAt,
-          loading: props.loading,
-          hasError: props.hasError,
-          onRefresh: props.onRefresh,
-        }),
-        h('div', { className: 'pso-wb-flow' },
+      const waiting = !!props.scopedMissing || !!props.noRuns;
+      let body;
+      if (waiting) {
+        const scoped = !!props.scopedMissing;
+        body = h('div', { className: 'pso-wb-empty pso-wb-cut', role: 'status' },
+          h('span', { className: 'pso-wb-emptyicon', 'aria-hidden': 'true' }, h(IconMark, { size: 34 })),
+          h('h2', { className: 'pso-wb-emptytitle' }, t(scoped ? 'scopedEmptyTitle' : 'emptyTitle')),
+          h('p', { className: 'pso-wb-emptybody' }, t(scoped ? 'scopedEmptyBody' : 'emptyBody')),
+          scoped ? h('p', { className: 'pso-wb-emptyid' }, fmt(t('scopedEmptyId'), { id: props.conversationId })) : null,
+          scoped
+            ? h('button', { type: 'button', className: 'pso-wb-emptybtn pso-wb-cut', onClick: props.onExploreAll }, t('scopedExploreAll'))
+            : null);
+      } else {
+        body = h('div', { className: 'pso-wb-flow' },
           h('div', { className: 'pso-wb-console pso-wb-cut' },
             h('div', { className: 'pso-wb-cols' },
               h(PlaybookChooser, { t: t, hits: requestHits.hits, turn: requestHits.turn, hasRun: !!summary, hasDetail: !!detail, detailError: !!props.detailError }),
@@ -2808,7 +2859,27 @@ window.__ModuleLoader__.load({
                 h('p', { className: 'pso-wb-supportsub' }, t('wbSupportSub'))),
               h(SupportingSkills, { t: t, skills: skills }))),
           h('span', { className: 'pso-wb-arrow pso-wb-arrow-out', 'aria-hidden': 'true' }, h(IconWbArrow)),
-          h(VerifiedCard, { t: t, summary: summary, rootDetail: detail, detailError: !!props.detailError })));
+          h(VerifiedCard, { t: t, summary: summary, rootDetail: detail, detailError: !!props.detailError }));
+      }
+      return h('section', { className: 'pso-wb pso-wb-cut', 'aria-label': t('wbRegionLabel') },
+        h(RequestCard, {
+          t: t,
+          summary: summary,
+          rootDetail: detail,
+          detailError: !!props.detailError,
+          overviewData: props.overviewData,
+          generatedAt: props.generatedAt,
+          loading: props.loading,
+          hasError: props.hasError,
+          onRefresh: props.onRefresh,
+          runs: runs,
+          selectedRootId: props.selectedRootId,
+          onSelectRun: props.onSelectRun,
+          isScoped: props.isScoped,
+          exploreAll: props.exploreAll,
+          onBackToConversation: props.onBackToConversation,
+        }),
+        body);
     }
 
     // ---------------------------------------------------------------------
@@ -2990,6 +3061,9 @@ window.__ModuleLoader__.load({
         scopedAppliedRef.current = '';
         setExploreAll(false);
       }, []);
+      const exploreAllRuns = useCallback(function () {
+        setExploreAll(true);
+      }, []);
 
       // Mount: first overview (plain, builds the index). Unmount: abort and
       // drop timers; the abort also makes React strict-mode remounts clean.
@@ -3167,112 +3241,39 @@ window.__ModuleLoader__.load({
 
       const scopedTarget = isScoped ? conversationTargetFor(sessions, conversationId) : null;
       const scopedMissing = isScoped && !exploreAll && !!overviewData && !scopedTarget;
-      const body = [];
-      if (overviewData) {
-        if (scopedMissing) {
-          body.push(h('div', { key: 'scoped-empty', className: 'pso-empty-state pso-scoped-empty', role: 'status' },
-            h('span', { className: 'pso-empty-mark' }, h(IconMark, { size: 22 })),
-            h('h2', null, t('scopedEmptyTitle')),
-            h('p', null, t('scopedEmptyBody')),
-            h('p', { className: 'pso-empty-meta' }, fmt(t('scopedEmptyId'), { id: conversationId })),
-            h('button', { type: 'button', className: 'pso-btn', onClick: function () { setExploreAll(true); } }, t('scopedExploreAll'))));
-        } else {
-        body.push(h('div', { key: 'sessions-head', className: 'pso-sessions-head' },
-          h('h2', { className: 'pso-sessions-title' }, t('wbSessionHeading')),
-          h('span', { className: 'pso-sessions-eyebrow' }, t('wbSessionHeadingEn'))));
-        body.push(h(Metrics, { key: 'metrics', t: t, totals: overviewData.totals || {} }));
-        if (sessions.length === 0) {
-          const index = overviewData.index || {};
-          body.push(h('div', { key: 'empty', className: 'pso-empty-state' },
-            h('span', { className: 'pso-empty-mark' }, h(IconMark, { size: 22 })),
-            h('h2', null, t('emptyTitle')),
-            h('p', null, t('emptyBody')),
-            h('p', { className: 'pso-empty-meta' }, fmt(t('emptyIndex'), { files: formatNumber(index.files), indexed: formatNumber(index.indexed), errors: formatNumber(index.errors) }))));
-        } else {
-          const mainParts = [];
-          if (!selectedRootId) {
-            mainParts.push(h('div', { key: 'hint', className: 'pso-empty-state' }, h('p', null, t('selectRunHint'))));
-          } else {
-            const isChild = activeAgentId !== selectedRootId;
-            mainParts.push(h(DetailHeader, { key: 'head', t: t, summary: selectedSummary, detail: activeDetail, rootId: selectedRootId, activeAgentId: activeAgentId, copied: copied, onCopy: handleCopy }));
-            mainParts.push(h(StatsStrip, { key: 'stats', t: t, summary: selectedSummary, detail: activeDetail, isChild: isChild }));
-            mainParts.push(h(AgentTabs, { key: 'tabs', t: t, rootId: selectedRootId, summary: selectedSummary, rootDetail: rootDetail, activeAgentId: activeAgentId, onSelect: selectAgent }));
-            if (activeError) {
-              mainParts.push(h(ErrorAlert, { key: 'err', t: t, compact: !!activeDetail, title: t(activeDetail ? 'detailStaleTitle' : 'detailErrorTitle'), error: activeError, onRetry: retryActive }));
-            }
-            if (activeDetail) {
-              const isRootView = activeAgentId === selectedRootId;
-              const useRun = isRootView && scope === 'run' && !!selectedSummary;
-              const skillList = useRun ? asArray(selectedSummary.skills) : asArray(activeDetail.skills);
-              const toolList = useRun ? asArray(selectedSummary.tools) : asArray(activeDetail.tools);
-              const playbookList = useRun ? asArray(selectedSummary.playbooks) : asArray(activeDetail.playbooks);
-              const panelScope = useRun ? 'run' : 'agent';
-              if (isRootView) {
-                mainParts.push(h('div', { key: 'scope', className: 'pso-scope-bar' },
-                  h('span', { className: 'pso-scope-label' }, t('scopeLabel')),
-                  h('div', { className: 'pso-seg', role: 'group', 'aria-label': t('scopeLabel') },
-                    h('button', { type: 'button', className: 'pso-seg-btn', 'aria-pressed': scope === 'run', onClick: function () { setScope('run'); } }, t('scopeRun')),
-                    h('button', { type: 'button', className: 'pso-seg-btn', 'aria-pressed': scope === 'self', onClick: function () { setScope('self'); } }, t('scopeSelf')))));
-              }
-              mainParts.push(h('div', { key: 'panels', className: 'pso-panels' },
-                h(SkillPanel, { t: t, skills: skillList, playbooks: playbookList, scope: panelScope }),
-                h(ToolPanel, { t: t, tools: toolList, scope: panelScope })));
-              const plan = h(PlanPanel, { key: 'plan', t: t, todos: activeDetail.todos });
-              if (plan) mainParts.push(plan);
-              mainParts.push(h(Timeline, { key: activeAgentId, t: t, events: timelineEvents, agentId: activeAgentId }));
-            } else if (!activeError) {
-              mainParts.push(h(DetailSkeleton, { key: 'loading', t: t }));
-            }
-          }
-          body.push(h('div', { key: 'layout', className: 'pso-layout' },
-            h(Rail, {
-              t: t,
-              sessions: sessions,
-              filteredSessions: filteredSessions,
-              projects: projects,
-              query: query,
-              projectFilter: projectFilter,
-              selectedRootId: selectedRootId,
-              index: overviewData.index || {},
-              onQueryChange: setQuery,
-              onProjectFilterChange: setProjectFilter,
-              onClearFilters: clearFilters,
-              onSelect: selectRoot,
-            }),
-            h('main', { className: 'pso-main', 'aria-label': t('detailLabel'), 'aria-busy': activeLoading && activeDetail ? 'true' : undefined }, mainParts)));
-        }
-        }
-      }
+      const noRuns = !!overviewData && sessions.length === 0;
 
-      return h('div', { className: 'pso-page', ref: pageRef },
-        h('style', null, css),
-        h('div', { className: 'pso-shell' },
-          h(Workbench, {
-            key: 'workbench',
-            t: t,
-            overviewData: overviewData,
-            generatedAt: overviewData ? overviewData.generatedAt : 0,
-            loading: !!overview.loading,
-            hasError: !!overview.error,
-            onRefresh: retryOverview,
-            summary: selectedSummary,
-            rootDetail: rootDetail,
-            detailError: rootDetailError,
-          }),
-          isScoped && overviewData
-            ? h('div', { key: 'scoped-bar', className: 'pso-scoped-bar' },
-              h('span', { className: 'pso-scoped-context' },
-                h('span', { className: 'pso-scoped-pill' }, h('span', { className: 'pso-scoped-dot', 'aria-hidden': 'true' }), t('scopedCurrent')),
-                h('span', { className: 'pso-scoped-id', title: conversationId }, conversationId)),
-              exploreAll
-                ? h('button', { type: 'button', className: 'pso-btn pso-btn-small', onClick: backToConversation }, t('scopedBack'))
-                : null)
-            : null,
-          overview.error
-            ? h(ErrorAlert, { t: t, compact: !!overviewData, title: t(overviewData ? 'errRefreshTitle' : 'errTitle'), error: overview.error, onRetry: retryOverview })
-            : null,
-          !overviewData && !overview.error ? h(FirstLoading, { t: t }) : null,
-          body));
+      return h('div', {
+        className: 'pso-page',
+        ref: pageRef,
+        'data-workbench-mode': isScoped ? (exploreAll ? 'all-runs' : 'conversation') : 'global',
+      },
+      h('style', null, css),
+      h('div', { className: 'pso-shell' },
+        h(Workbench, {
+          key: 'workbench',
+          t: t,
+          overviewData: overviewData,
+          generatedAt: overviewData ? overviewData.generatedAt : 0,
+          loading: !!overview.loading,
+          hasError: !!overview.error,
+          onRefresh: retryOverview,
+          summary: selectedSummary,
+          rootDetail: rootDetail,
+          detailError: rootDetailError,
+          selectedRootId: selectedRootId,
+          onSelectRun: selectRoot,
+          isScoped: isScoped,
+          exploreAll: exploreAll,
+          conversationId: conversationId,
+          scopedMissing: scopedMissing,
+          noRuns: noRuns,
+          onExploreAll: exploreAllRuns,
+          onBackToConversation: backToConversation,
+        }),
+        overview.error
+          ? h(ErrorAlert, { key: 'error', t: t, compact: !!overviewData, title: t(overviewData ? 'errRefreshTitle' : 'errTitle'), error: overview.error, onRetry: retryOverview })
+          : null));
     }
 
     function PanelIcon() {

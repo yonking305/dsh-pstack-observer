@@ -38,28 +38,31 @@ No real session content is copied into the repository tests.
 - Live Client slot inventory for `sidebar.panellist` shows occupant `pstack-observer`, id `pstack-observer`, order 30, active.
 - All theme tokens used by the Client exist in the live theme or have a live fallback. The only optional tokens are the business accent and two tertiary surface aliases.
 
-## Workbench redesign
+## Full-screen workbench
 
-The first screen is a blueprint workbench driven by the real observer projection, with the existing session explorer retained below. The Host schema, routes, tool, and index did not change.
+The workbench is now the only rendered product surface. The previous request-first redesign remains visible inside it, with a run picker and integrated scoped back control replacing the removed lower explorer.
 
-The current request-first refinement:
+Current changes:
 
-- Removed the separate `WorkbenchHeader`: there is no `<header>`, no large `poteto-mode` title row, and no client badge row in the rendered workbench.
-- `Your request` is the first child of the workbench and spans its top edge. At wide widths its heading, run metadata, request preview, and live utility share one row. At 1280 px and below the preview moves to a full-width second row; at 760 px and below the utility and metadata reflow; at 520 px and below every part stacks vertically.
-- Refresh, live/stale/scanning status, run count, generated time, and the short auto-refresh hint are retained in the compact utility area inside the request module.
-- The console now follows the request bar directly and uses the freed width. `Verified work` remains to its right with the amber output arrow at wide widths, and moves below the console at 760 px and below.
-- All playbook, delegation tree, review signals, project strip, setup card, supporting skills, scoped-tab logic, explorer, and timeline component logic is unchanged.
+- Removed the entire light-themed body below the workbench: scoped context bar, “Sessions & timeline” heading, six-cell metrics, rail, detail header, agent tabs, skill/tool panels, plan panel, and timeline. No `<header>` is rendered either.
+- Removed the page width cap and reduced outer padding. `.pso-page` and `.pso-shell` fill the available plugin viewport height; the dark workbench flexes to fill it. The console uses the remaining height, and Supporting skills anchors to the bottom when vertical room allows.
+- The top Your request title becomes a native dark-theme run selector when more than one pstack run exists. It lists all cross-project runs and replaces the removed rail. Choosing another run updates request, plan, review, playbook hits, and verified output.
+- In a conversation-scoped tab, choosing another run from the picker enters all-runs mode and shows a compact「回到当前对话」button in the status controls. Going back restores the conversation with no footer below the panel.
+- A non-pstack conversation shows a dark in-workbench empty state with its id and「查看全部运行」action. A truly global zero-run index also shows a dark in-panel empty state. Both keep the workbench filling the viewport.
+- The Host API, index, tool, and underlying retained component code were not changed for this refinement. Fine-grained per-tool timeline detail remains available through `pstack_observe`.
 
-Current verification:
+Final browser verification used the actual updated Client in local Chrome with the fresh real four-run snapshot. Fifteen checks passed:
 
-- `node --check client.js` passed. The static audit passed with 242 matching keys per locale, consistent placeholders, all `t()` keys present, 16 button declarations with explicit `type="button"`, no unsafe HTML injection, and no literal colors outside the scoped workbench palette.
-- Real React 19 in local Chrome, using the actual updated Client and the real read-only session snapshot, passed 19 checks. The checks assert there is no rendered `<header>` or old title node, `Your request` is the first workbench child, its heading/meta/preview/utility are visible, the request bar spans the top, and the console and verified card follow below.
-- At 1440×1000 the workbench measured 1392×699. The request bar was 1348×82 at the top, the console started immediately below at 1114 pixels wide, and the verified card was 210 pixels wide on the right. Everything remained inside the workbench.
-- At 1280 px the workbench was 1232×1050 with a 1188×146 request bar, 954-pixel console, and 210-pixel verified card. At 900 px it was 852×1240 with an 808-pixel request bar, 574-pixel console, and 210-pixel verified card. At 480 px the request bar became a 428×284 stacked block, followed by the console and verified card. All tested widths had zero page overflow and no module escaped the workbench.
-- Existing conversation-tab behavior stayed green in the same run: root conversation selection, non-pstack empty state, subagent mapping, view-all and return, auto-refresh selection stability, global selection isolation, and no browser runtime errors.
-- The README preview `docs/assets/workbench-preview.png` was replaced with the actual new request-first Client render. Temporary harness files live under `/tmp`, not in the package.
+- at 1440×900 the page equals the viewport; the workbench is 1416×880 at x=12, y=10, and no removed legacy section exists in the DOM or visible text;
+- the console fills vertically below the request, Verified work stays on the right, and Supporting skills anchors near the bottom of the full-height panel;
+- the run picker exposes four real runs and selecting `下单支付和订单发货` updates the request title, project, and observed hits (`figure-it-out`, `feature`);
+- at 1440×1100 the workbench stretches to 1080 px high with no page overflow;
+- at 1280, 900, and 480 px the workbench fills the available width with zero horizontal overflow; content taller than the viewport scrolls inside the plugin page only;
+- a pstack root conversation opens in conversation mode on its own run with no footer; choosing another run shows the compact back button and going back restores the original run;
+- a non-pstack conversation shows only the dark in-panel empty state; view-all opens the workbench without leaving the panel and back restores the empty state;
+- no browser runtime errors occurred.
 
-Computer Use consent for the running Desktop application timed out under the no-approval policy, so the native window was not driven or captured directly. The updated local plugin file was recomposed with `plugin_manager set_plugin` returning `application: applied`. The earlier explorer verification still applies to the retained sections: module registration, four cross-project runs, active-root selection, tool expansion, timeline filtering, subagent detail switching, search empty state, and no browser errors.
+Screenshots come from the temporary React 19 harness, not the native Desktop window. The live plugin was recomposed with `plugin_manager set_plugin` returning `application: applied`. As before, native screenshots remain unavailable under the no-approval Computer Use policy.
 
 ## Per-request playbook hits
 
@@ -89,7 +92,7 @@ Browser verification used the actual updated Client and a fresh read-only snapsh
 - two hit rows stayed inside the workbench at 480 px with zero horizontal overflow;
 - no browser runtime errors occurred.
 
-For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The existing request-first layout and conversation-tab browser regression also passed 19/19, and the static audit passed. The README preview was refreshed from the fresh snapshot's default current state.
+For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were repeated against the final full-screen build using the new top run picker and passed 9/9, including both two-hit cases and the 480 px layout. The static audit passed with 243 matching keys per locale, 14 explicitly typed buttons, and no unsafe HTML injection.
 
 ## Guide migration
 
@@ -100,21 +103,15 @@ For the two historical multi-hit UI cases the temporary harness exposed only tha
 
 ## Per-conversation view tab
 
-The Client now registers `conversation.view` id `pstack`, order `60`, label `pstack`, alongside `main` and `sidebar.panellist`. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
+The Client registers `conversation.view` id `pstack`, order `60`, label `pstack`, alongside `main` and `sidebar.panellist`. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
 
-The unchanged updated Client was bundled with React 19 and exercised in local Chrome against the same real session snapshot. Thirteen checks passed:
+Current full-screen behavior verified in the 15-check browser run:
 
-- registration options are id `pstack`, order `60`, label `pstack`, locale `pstack-observer`;
-- the global main observer still opens on the newest run and shows no scoped-context bar;
-- a pstack root conversation opens directly on its own run and shows its conversation id in the context bar;
-- conversation scope leaves the global last-selected localStorage value untouched;
-- after an automatic refresh interval, the scoped tab still shows the same conversation's run and has issued the incremental requests;
-- choosing another run from the rail switches to explore-all mode and exposes the back control;
-- going back restores the conversation's own run;
-- a non-pstack conversation shows the scoped empty state with its own id and a view-all action, and no other run is presented as its data;
-- view-all falls back to the global cross-project run list, then back returns to the empty state;
-- a subagent conversation maps to its root run, selects the child agent tab, and keeps the child id in the context bar;
-- at 900 px the scoped tab has no horizontal overflow;
+- a pstack root conversation opens the full-screen workbench directly on its own run; the top title picker shows that run and there is no separate context strip below the panel;
+- choosing another run from the picker switches to all-runs mode and exposes the compact back control inside the status utility;
+- going back restores the conversation's own run and removes the back control;
+- a non-pstack conversation shows a dark in-workbench empty state with its own id and a「查看全部运行」action, without presenting other runs as its data;
+- view-all falls back to the cross-project run and going back restores the in-panel empty state;
 - no browser runtime or console errors occurred.
 
-The retained workbench regressions also passed: static checks, 36 render groups, and the Host test suite. Native Desktop screenshot control remained unavailable under the no-approval policy; the live slot/recomposition result plus the actual Client browser harness are the verification surfaces.
+Earlier verification also established that child conversations map to their root run, automatic refresh keeps the scoped selection, conversation scope does not overwrite the global last-selected localStorage value, and the tab registration is available in every conversation. Native Desktop screenshot control remained unavailable under the no-approval policy; the live recomposition result plus the actual Client browser harness are the verification surfaces.
