@@ -112,7 +112,27 @@ Browser verification used the actual updated Client and a fresh read-only snapsh
 - two hit rows stayed inside the workbench at 480 px with zero horizontal overflow;
 - no browser runtime errors occurred.
 
-For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were repeated against the final full-screen build using the new top run picker and passed 9/9, including both two-hit cases and the 480 px layout. The static audit passed with 243 matching keys per locale, 14 explicitly typed buttons, and no unsafe HTML injection.
+For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were repeated against the final full-screen build using the new top run picker and passed 9/9, including both two-hit cases and the 480 px layout. The static audit passed with 245 matching keys per locale, 14 explicitly typed buttons, and no unsafe HTML injection.
+
+## Chinese title and description refresh
+
+The Simplified Chinese workbench no longer leaves its main module headings in English. Each module now has a Chinese title and a separate descriptive line that explains what the section shows:
+
+- 你的请求 · 当前选中运行的目标与首条用户消息
+- 选择流程手册 · 只显示当前请求实际命中的入口
+- 计划与委派 · 技能树、最新计划与真实子代理数量
+- 审查与验证 · 只展示观察到的统计，不宣称全部通过
+  - 质询审查 · interrogate 观察次数
+  - 测试校验 · 成功调用、错误调用与子代理收尾情况
+  - 指标测量 · 每个回合观察到的工具调用量
+- 已验证工作 · 运行真实状态与最后一条可见的助手输出
+- 项目流程手册 · 整次运行中观察到的流程手册读取
+- 角色模型配置 · 用 setup-pstack 配置各角色模型与推理强度
+- 支撑技能 · 与 poteto-mode 一起加载的辅助技能
+
+The hit tag `PLAYBOOK` in the Chinese locale is now `流程手册`; the fallback tag remains `兜底`. Proper names stay intact inside descriptions and nodes: poteto-mode, architect, arena, swarm, interrogate, how, why, unslop, setup-pstack, skill paths, and playbook ids. The English locale remains English. Metric axis labels and the empty-run selector hint were also localized or corrected for the current layout.
+
+Verification: `node --check client.js` passed. The static audit passed with 245 matching keys per locale and 14 explicitly typed buttons. The simulated DSH host regression passed 6/6 with the updated render, including the composer still hidden while this view is mounted and restored on unmount. The fresh Chinese screenshot `docs/assets/workbench-preview.png` was updated from that render and reviewed: all workbench headings and mini-headings are Chinese, each has a description, and the long count text beside 质询审查 fits at 1440 px.
 
 ## Guide migration
 
