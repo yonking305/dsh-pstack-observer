@@ -3276,22 +3276,13 @@ window.__ModuleLoader__.load({
           : null));
     }
 
-    function PanelIcon() {
-      return h('span', { 'aria-hidden': 'true', style: { display: 'inline-flex' } }, h(IconMark, { size: 20 }));
-    }
-
     return {
       name: 'pstack-observer',
       inject: ['slots', 'locale'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, messages), 'pstack-observer: dictionaries');
         const t = ctx.locale.bind(NS);
-        const Panel = (props) => h(Observer, Object.assign({}, props, { t }));
         const ConversationPanel = (props) => h(Observer, Object.assign({}, props, { t, conversationSessionId: props.sessionId }));
-        ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: NS, locale: NS }, Panel));
-        ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-          name: 'sidebar.panellist', id: NS, order: 30, label: () => t('title'), locale: NS,
-        }, PanelIcon));
         ctx.slots.inject('conversation.view', () => ctx.slots.register({
           name: 'conversation.view', id: 'pstack', order: 60, label: () => t('viewTab'), locale: NS,
         }, ConversationPanel));

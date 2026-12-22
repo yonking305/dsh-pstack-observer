@@ -35,7 +35,7 @@ No real session content is copied into the repository tests.
 - Desktop profile bundles contain `dsh-pstack-observer` linked to this project; the old dependency link is gone.
 - The project directory was later renamed from `dsh-tsv-viewer` to `dsh-pstack-observer`; the bundle was removed and reinstalled from the new path, and the profile now links only to the new directory.
 - Live Host plugin inventory shows `include:pstack-observer` with module `dsh-pstack-observer`, enabled, active.
-- Live Client slot inventory for `sidebar.panellist` shows occupant `pstack-observer`, id `pstack-observer`, order 30, active.
+- The separate left-menu observer was later removed: Client now registers only `conversation.view` id `pstack`. The static audit captured exactly one registration and confirmed no `main` or `sidebar.panellist` entry remains.
 - All theme tokens used by the Client exist in the live theme or have a live fallback. The only optional tokens are the business accent and two tertiary surface aliases.
 
 ## Full-screen workbench
@@ -45,13 +45,14 @@ The workbench is now the only rendered product surface. The previous request-fir
 Current changes:
 
 - Removed the entire light-themed body below the workbench: scoped context bar, “Sessions & timeline” heading, six-cell metrics, rail, detail header, agent tabs, skill/tool panels, plan panel, and timeline. No `<header>` is rendered either.
+- Removed the `main` and `sidebar.panellist` registrations, so DSH no longer shows a「pstack 观察器」row in the left menu. The conversation tab is the only entry; cross-project run selection stays in the top run picker.
 - Removed the page width cap and reduced outer padding. `.pso-page` and `.pso-shell` fill the available plugin viewport height; the dark workbench flexes to fill it. The console uses the remaining height, and Supporting skills anchors to the bottom when vertical room allows.
 - The top Your request title becomes a native dark-theme run selector when more than one pstack run exists. It lists all cross-project runs and replaces the removed rail. Choosing another run updates request, plan, review, playbook hits, and verified output.
 - In a conversation-scoped tab, choosing another run from the picker enters all-runs mode and shows a compact「回到当前对话」button in the status controls. Going back restores the conversation with no footer below the panel.
 - A non-pstack conversation shows a dark in-workbench empty state with its id and「查看全部运行」action. A truly global zero-run index also shows a dark in-panel empty state. Both keep the workbench filling the viewport.
 - The Host API, index, tool, and underlying retained component code were not changed for this refinement. Fine-grained per-tool timeline detail remains available through `pstack_observe`.
 
-Final browser verification used the actual updated Client in local Chrome with the fresh real four-run snapshot. Fifteen checks passed:
+Final browser verification used the updated Client after removing the sidebar and main registrations, in local Chrome with the fresh real four-run snapshot. Because the harness now mounts only the conversation view, all checks also confirm the workbench works without either removed entry. Fifteen checks passed:
 
 - at 1440×900 the page equals the viewport; the workbench is 1416×880 at x=12, y=10, and no removed legacy section exists in the DOM or visible text;
 - the console fills vertically below the request, Verified work stays on the right, and Supporting skills anchors near the bottom of the full-height panel;
@@ -103,7 +104,7 @@ For the two historical multi-hit UI cases the temporary harness exposed only tha
 
 ## Per-conversation view tab
 
-The Client registers `conversation.view` id `pstack`, order `60`, label `pstack`, alongside `main` and `sidebar.panellist`. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
+The Client registers only `conversation.view` id `pstack`, order `60`, label `pstack`. The static audit recorded exactly that one slot registration and verified the removed `main` and `sidebar.panellist` entries are absent. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
 
 Current full-screen behavior verified in the 15-check browser run:
 

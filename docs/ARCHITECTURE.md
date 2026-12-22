@@ -140,8 +140,10 @@ Host plugin exports `name = "pstack-observer"` and `inject = ["connection", "too
 
 ## Client surfaces
 
-- `main` key `pstack-observer` and `sidebar.panellist` id `pstack-observer` are the global cross-project observer.
-- `conversation.view` id `pstack`, order `60`, label `pstack` adds one tab to every conversation's top View row. The host passes that conversation's `sessionId`; the tab resolves it to a pstack root or to a child inside a root. Child conversations select their own agent tab. A non-pstack conversation shows a scoped empty state and can temporarily switch to the global observer without overwriting the global last-selected run.
+- `conversation.view` id `pstack`, order `60`, label `pstack` is the plugin's only slot registration. It adds one tab to every conversation's top View row.
+- The host passes that conversation's `sessionId`; the tab resolves it to a pstack root or to a child inside a root and renders the full-screen run-level workbench.
+- A non-pstack conversation shows a dark in-workbench empty state. It can temporarily switch to all runs without overwriting the stored global last-selected run, and return to the conversation.
+- No `main` or `sidebar.panellist` entry is registered, so the plugin does not add a left-menu row.
 
 First overview builds the index. Later forced refreshes stat the tree and only decode changed files. Concurrent calls share one refresh promise. Yield to the event loop between files. A fresh cache should make refresh calls cheap; a cold scan over the local session set must not repeat on every poll.
 
