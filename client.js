@@ -11,7 +11,6 @@ window.__ModuleLoader__.load({
     const TIMELINE_PAGE = 240;
     const OVERVIEW_URL = '/api/pstack-observer/overview';
     const SESSION_URL = '/api/pstack-observer/session';
-    let wbDropdownSeq = 0;
 
     // ---------------------------------------------------------------------
     // Copy: every user-facing string lives here, in both languages.
@@ -23,12 +22,7 @@ window.__ModuleLoader__.load({
         subtitle: 'Watch pstack runs across projects — skills, tools and timeline',
         viewTab: 'pstack',
         wbAutoShort: 'Auto 4s',
-        wbRunPicker: 'Select a pstack run to inspect',
-        wbRunMenuTitle: 'Switch run',
-        wbRunMenuCount: '{n} pstack runs',
         scopedCurrent: 'Current conversation',
-        scopedExploreAll: 'View all runs',
-        scopedBack: 'Back to this conversation',
         scopedEmptyTitle: 'This conversation has not used pstack yet',
         scopedEmptyBody: 'This tab is available in every conversation. It shows pstack evidence for the current conversation; no poteto-mode, pstack tool, or pstack skill has been observed here yet.',
         scopedEmptyId: 'Conversation {id}',
@@ -181,13 +175,12 @@ window.__ModuleLoader__.load({
         wbStatusError: 'Data source issue',
         wbStatusEmpty: 'No runs yet',
         wbStatusStale: 'Showing last data',
-        wbRunsLine: '{runs} runs · {running} running',
         wbUpdatedNever: 'Not updated yet',
         wbRegionLabel: 'pstack workbench',
         wbRequestTitle: 'Your request',
         wbRequestSub: 'The first user message of the selected run',
-        wbRequestNoRun: 'No run selected yet',
-        wbRequestNoRunHint: 'Pick a run from the list below to preview its request here.',
+        wbRequestNoRun: 'No workflow in this conversation',
+        wbRequestNoRunHint: 'This conversation has not produced a pstack workflow yet. Only this conversation is shown.',
         wbRequestWaiting: 'Reading the request…',
         wbRequestNoUser: 'No visible user message was recorded for this run.',
         wbVerifiedTitle: 'Verified work',
@@ -272,12 +265,7 @@ window.__ModuleLoader__.load({
         subtitle: '跨项目观察 pstack 运行 · 技能、工具与时间线',
         viewTab: 'pstack',
         wbAutoShort: '4s 自动',
-        wbRunPicker: '选择要观察的 pstack 运行',
-        wbRunMenuTitle: '切换运行',
-        wbRunMenuCount: '{n} 个 pstack 运行',
         scopedCurrent: '当前对话',
-        scopedExploreAll: '查看全部运行',
-        scopedBack: '回到当前对话',
         scopedEmptyTitle: '当前对话还没有使用 pstack',
         scopedEmptyBody: '这个标签在每个对话里都可用。它只展示当前对话里的 pstack 证据；目前还没有观察到 poteto-mode、pstack 工具或 pstack 技能。',
         scopedEmptyId: '对话 {id}',
@@ -430,13 +418,12 @@ window.__ModuleLoader__.load({
         wbStatusError: '数据源异常',
         wbStatusEmpty: '暂无运行',
         wbStatusStale: '显示上次数据',
-        wbRunsLine: '{runs} 次运行 · {running} 运行中',
         wbUpdatedNever: '尚未更新',
         wbRegionLabel: 'pstack 工作台',
         wbRequestTitle: '你的请求',
         wbRequestSub: '当前选中运行的目标与首条用户消息',
-        wbRequestNoRun: '尚未选择运行',
-        wbRequestNoRunHint: '从顶部运行下拉框选择一次运行，这里会显示它的请求预览。',
+        wbRequestNoRun: '当前会话没有工作流',
+        wbRequestNoRunHint: '当前会话还没有产生 pstack 工作流，这里只显示当前会话的数据。',
         wbRequestWaiting: '正在读取请求…',
         wbRequestNoUser: '这次运行没有记录到可见的用户消息。',
         wbVerifiedTitle: '已验证工作',
@@ -929,40 +916,10 @@ window.__ModuleLoader__.load({
 .pso-wb-requestbar .pso-wb-sidesub { margin-top: 4px; }
 .pso-wb-requestbar .pso-wb-reqmeta { padding-left: 16px; border-left: 1px solid rgba(77, 146, 230, .24); }
 .pso-wb-requestbar .pso-wb-reqtitle { font-size: 13px; -webkit-line-clamp: 2; }
-.pso-wb-reqpick { position: relative; display: block; min-width: 0; max-width: 100%; }
-.pso-wb-runpick { position: relative; min-width: 0; width: 100%; }
-.pso-wb-runtrigger { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; margin: 0; padding: 5px 8px; border: 1px solid rgba(85, 216, 255, .26); border-radius: 7px; background: linear-gradient(180deg, rgba(18, 54, 98, .72) 0%, rgba(8, 30, 58, .78) 100%); color: var(--wb-ink); font: inherit; font-size: 13px; font-weight: 650; line-height: 1.35; text-align: left; cursor: pointer; box-shadow: inset 0 1px 0 rgba(155, 217, 255, .07); transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, color .16s ease; }
-.pso-wb-runtrigger:hover { border-color: rgba(85, 216, 255, .55); background: linear-gradient(180deg, rgba(23, 67, 119, .82) 0%, rgba(9, 37, 70, .86) 100%); color: #ffffff; }
-.pso-wb-runpick.is-open .pso-wb-runtrigger { border-color: var(--wb-cyan); color: #ffffff; box-shadow: 0 0 0 2px rgba(85, 216, 255, .12), 0 0 14px rgba(85, 216, 255, .16); }
-.pso-wb-runpickdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--wb-cyan); box-shadow: 0 0 6px rgba(85, 216, 255, .75); }
-.pso-wb-runpickdot.is-ended { background: var(--wb-ink-3); box-shadow: none; }
-.pso-wb-runpicktext { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pso-wb-runchev { flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--wb-cyan); transform: rotate(90deg); transition: transform .18s ease, color .18s ease; }
-.pso-wb-runpick.is-open .pso-wb-runchev { transform: rotate(-90deg); color: #ffffff; }
-@keyframes pso-wb-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.pso-wb-menu { position: absolute; z-index: 80; top: calc(100% + 9px); left: 0; width: min(368px, calc(100vw - 56px)); padding: 8px; border: 1px solid #2d69ab; border-radius: 11px; background: radial-gradient(420px 180px at 8% 0%, rgba(49, 132, 224, .24), transparent 68%), linear-gradient(180deg, #0c294e 0%, #071a34 100%); box-shadow: 0 22px 52px rgba(1, 8, 20, .68), 0 0 0 1px rgba(7, 20, 40, .85), inset 0 1px 0 rgba(154, 220, 255, .14); transform-origin: top left; animation: pso-wb-menu-in .14s ease-out; }
-.pso-wb-menuhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; padding: 2px 5px 8px; border-bottom: 1px solid rgba(85, 145, 215, .2); }
-.pso-wb-menutitle { font-size: 10px; font-weight: 700; letter-spacing: .12em; line-height: 1.4; color: var(--wb-cyan); text-transform: uppercase; }
-.pso-wb-menucount { font-family: var(--wb-mono); font-size: 9.5px; line-height: 1.4; color: var(--wb-ink-3); white-space: nowrap; }
-.pso-wb-menuoptions { display: flex; flex-direction: column; gap: 2px; max-height: min(46vh, 340px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #2d69ab transparent; }
-.pso-wb-option { display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; margin: 0; padding: 8px 9px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--wb-ink-2); font-family: var(--wb-sans); text-align: left; cursor: pointer; transition: background .12s ease, border-color .12s ease, color .12s ease; }
-.pso-wb-option:hover, .pso-wb-option.is-active { background: rgba(41, 112, 190, .22); border-color: rgba(85, 216, 255, .16); color: #f3f9ff; }
-.pso-wb-option.is-selected { color: #ffe8b8; background: linear-gradient(90deg, rgba(107, 74, 23, .52) 0%, rgba(57, 42, 17, .22) 100%); border-color: rgba(255, 183, 77, .24); }
-.pso-wb-option.is-selected.is-active { border-color: rgba(255, 183, 77, .55); background: linear-gradient(90deg, rgba(119, 82, 25, .62) 0%, rgba(70, 49, 18, .32) 100%); }
-.pso-wb-optionmark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border: 1.5px solid #416b9d; border-radius: 50%; background: rgba(5, 20, 40, .32); color: var(--wb-amber); }
-.pso-wb-option.is-selected .pso-wb-optionmark { border-color: var(--wb-amber); background: rgba(255, 183, 77, .12); box-shadow: 0 0 8px rgba(255, 183, 77, .26); }
-.pso-wb-option.is-active:not(.is-selected) .pso-wb-optionmark { border-color: var(--wb-cyan); }
-.pso-wb-optiontext { display: flex; flex: 1 1 auto; flex-direction: column; gap: 3px; min-width: 0; }
-.pso-wb-optionlabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 650; line-height: 1.35; color: inherit; }
-.pso-wb-optionmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; min-width: 0; font-size: 10px; line-height: 1.35; color: var(--wb-ink-3); }
-.pso-wb-optionproject { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pso-wb-optionstatus { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.pso-wb-optionstatusdot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.pso-wb-optionstatus.is-running { color: var(--wb-green); }
-.pso-wb-optionstatus.is-ended { color: var(--wb-ink-3); }
-/* The request bar uses a clipped outline; while its menu is open, free the clipping box so the custom popup can overhang into the console. */
-.pso-wb-requestbar:has(.pso-wb-menu) { z-index: 30; clip-path: none; border-radius: 13px; }
-.pso-wb-requestbar:has(.pso-wb-menu)::before { clip-path: none; border-radius: 12px; }
+.pso-wb-runstatic { display: flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; padding: 5px 8px; border: 1px solid rgba(85, 216, 255, .22); border-radius: 7px; background: linear-gradient(180deg, rgba(18, 54, 98, .62) 0%, rgba(8, 30, 58, .7) 100%); color: var(--wb-ink); font-size: 13px; font-weight: 650; line-height: 1.35; box-shadow: inset 0 1px 0 rgba(155, 217, 255, .06); }
+.pso-wb-runstaticdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--wb-cyan); box-shadow: 0 0 6px rgba(85, 216, 255, .75); }
+.pso-wb-runstaticdot.is-ended { background: var(--wb-ink-3); box-shadow: none; }
+.pso-wb-runstatictext { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pso-wb-requestbar .pso-wb-reqproject { margin-top: 5px; font-size: 11px; }
 .pso-wb-requestbar .pso-wb-preview { padding: 9px 11px; font-size: 11.5px; line-height: 1.58; background: linear-gradient(90deg, rgba(4, 18, 36, .76) 0%, rgba(6, 24, 46, .58) 100%); border-color: rgba(75, 142, 219, .32); }
 .pso-wb-requestbar .pso-wb-reqpreview .pso-wb-previewtext { -webkit-line-clamp: 2; }
@@ -984,9 +941,6 @@ window.__ModuleLoader__.load({
 .pso-wb-refresh:hover:not(:disabled) { --wb-edge: var(--wb-cyan); color: #ffffff; }
 .pso-wb-refresh:disabled { color: var(--wb-ink-3); cursor: default; }
 .pso-wb-refresh:focus-visible { outline-offset: -3px; --wb-edge: var(--wb-cyan); }
-.pso-wb-backbtn { --wb-cut: 6px; --wb-edge: var(--wb-cyan); --wb-fill: linear-gradient(180deg, rgba(16, 67, 106, .96) 0%, rgba(8, 36, 64, .98) 100%); display: inline-flex; align-items: center; justify-content: center; height: 27px; padding: 0 10px; border: 0; margin: 0; font-family: var(--wb-sans); font-size: 10.5px; font-weight: 650; line-height: 1; color: #dff8ff; white-space: nowrap; cursor: pointer; }
-.pso-wb-backbtn:hover { --wb-edge: #9fe9ff; color: #ffffff; }
-.pso-wb-backbtn:focus-visible { outline-offset: -3px; }
 
 /* Full-height dark empty state inside the workbench */
 .pso-wb-empty { --wb-cut: 16px; --wb-edge: #2b5f9f; --wb-fill: linear-gradient(180deg, rgba(10, 32, 61, .96) 0%, rgba(5, 21, 42, .98) 100%); flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 34px 24px; text-align: center; }
@@ -994,9 +948,6 @@ window.__ModuleLoader__.load({
 .pso-wb-emptytitle { font-family: var(--wb-display); font-size: 24px; font-weight: 800; line-height: 1.2; color: #f3f9ff; }
 .pso-wb-emptybody { max-width: 64ch; margin: 0; font-size: 12px; line-height: 1.65; color: var(--wb-ink-2); }
 .pso-wb-emptyid { margin: 0; font-family: var(--wb-mono); font-size: 10.5px; line-height: 1.5; color: var(--wb-ink-3); overflow-wrap: anywhere; }
-.pso-wb-emptybtn { --wb-cut: 7px; --wb-edge: var(--wb-cyan); --wb-fill: linear-gradient(180deg, rgba(20, 79, 118, .98) 0%, rgba(8, 40, 70, .98) 100%); display: inline-flex; align-items: center; justify-content: center; height: 32px; margin: 5px 0 0; padding: 0 16px; border: 0; font-family: var(--wb-sans); font-size: 12px; font-weight: 700; line-height: 1; color: #e6faff; cursor: pointer; }
-.pso-wb-emptybtn:hover { --wb-edge: #9fe9ff; color: #ffffff; }
-.pso-wb-emptybtn:focus-visible { outline-offset: -3px; }
 
 /* Flow row: the console, then the verified output it produced */
 .pso-wb-flow { display: grid; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr) 24px minmax(164px, 210px); align-items: center; margin-top: 12px; }
@@ -1233,8 +1184,7 @@ window.__ModuleLoader__.load({
 }
 @media (prefers-reduced-motion: reduce) {
   .pso-wb-status-dot, .pso-wb-vdot { animation: none !important; }
-  .pso-wb-menu { animation: none; }
-  .pso-wb-refresh, .pso-wb-runtrigger, .pso-wb-runchev, .pso-wb-option { transition: none; }
+  .pso-wb-refresh { transition: none; }
 }
 `;
 
@@ -1685,15 +1635,9 @@ window.__ModuleLoader__.load({
           h('span', { className: 'pso-wb-updated', title: generatedAt ? formatDateTime(generatedAt) : undefined },
             generatedAt ? fmt(t('updatedAt'), { time: formatClock(generatedAt) }) : t('wbUpdatedNever'))),
         h('div', { className: 'pso-wb-utilrow' },
-          totals
-            ? h('span', { className: 'pso-wb-runs' }, fmt(t('wbRunsLine'), { runs: formatNumber(totals.runs), running: formatNumber(totals.running) }))
-            : null,
           h('span', { className: 'pso-wb-autohint', title: t('autoHint') },
             h('span', { className: 'pso-wb-autodot', 'aria-hidden': 'true' }),
             t('wbAutoShort')),
-          props.isScoped && props.exploreAll
-            ? h('button', { type: 'button', className: 'pso-wb-backbtn pso-wb-cut', onClick: props.onBackToConversation }, t('scopedBack'))
-            : null,
           h('button', {
             type: 'button',
             className: 'pso-wb-refresh pso-wb-cut',
@@ -2450,154 +2394,6 @@ window.__ModuleLoader__.load({
     // from the real overview summary and rootDetail.
     // ---------------------------------------------------------------------
 
-    function WbDropdown(props) {
-      const t = props.t;
-      const options = asArray(props.options).filter(Boolean);
-      const rootRef = useRef(null);
-      const triggerRef = useRef(null);
-      const listIdRef = useRef('');
-      if (!listIdRef.current) listIdRef.current = 'wb-options-' + (++wbDropdownSeq);
-      const listId = listIdRef.current;
-      const selectedIndex = options.findIndex(function (option) { return String(option.value) === String(props.value); });
-      const selected = selectedIndex >= 0 ? options[selectedIndex] : null;
-      const selectedLabel = selected ? selected.label : (props.placeholder || '');
-      const [open, setOpen] = useState(false);
-      const [activeIndex, setActiveIndex] = useState(selectedIndex >= 0 ? selectedIndex : 0);
-      const optionId = function (index) { return listId + '-opt-' + index; };
-
-      useEffect(function () {
-        if (!open) return undefined;
-        const onPointerDown = function (event) {
-          const root = rootRef.current;
-          if (root && event.target instanceof Node && !root.contains(event.target)) setOpen(false);
-        };
-        const onKeyDown = function (event) {
-          if (event.key !== 'Escape') return;
-          setOpen(false);
-          if (triggerRef.current) triggerRef.current.focus();
-        };
-        const onResize = function () { setOpen(false); };
-        document.addEventListener('pointerdown', onPointerDown, true);
-        document.addEventListener('keydown', onKeyDown);
-        window.addEventListener('resize', onResize);
-        return function () {
-          document.removeEventListener('pointerdown', onPointerDown, true);
-          document.removeEventListener('keydown', onKeyDown);
-          window.removeEventListener('resize', onResize);
-        };
-      }, [open]);
-
-      useEffect(function () {
-        if (!open || activeIndex < 0) return;
-        const node = document.getElementById(optionId(activeIndex));
-        if (node && typeof node.scrollIntoView === 'function') node.scrollIntoView({ block: 'nearest' });
-      }, [open, activeIndex, listId]);
-
-      const moveActive = function (step) {
-        const len = options.length;
-        if (!len) return;
-        setActiveIndex(function (current) {
-          const base = current >= 0 && current < len ? current : 0;
-          return (base + step + len) % len;
-        });
-      };
-      const choose = function (option) {
-        if (!option) return;
-        setOpen(false);
-        if (String(option.value) !== String(props.value) && props.onChange) props.onChange(option.value);
-        if (triggerRef.current) triggerRef.current.focus();
-      };
-      const onTriggerKeyDown = function (event) {
-        const key = event.key;
-        if (key === 'ArrowDown' || key === 'ArrowUp') {
-          event.preventDefault();
-          if (!open) {
-            setActiveIndex(selectedIndex >= 0 ? selectedIndex : (key === 'ArrowUp' && options.length ? options.length - 1 : 0));
-            setOpen(true);
-          } else {
-            moveActive(key === 'ArrowDown' ? 1 : -1);
-          }
-        } else if (open && key === 'Home') {
-          event.preventDefault();
-          setActiveIndex(0);
-        } else if (open && key === 'End') {
-          event.preventDefault();
-          setActiveIndex(Math.max(0, options.length - 1));
-        } else if (open && (key === 'Enter' || key === ' ')) {
-          event.preventDefault();
-          choose(options[activeIndex]);
-        } else if (open && key === 'Tab') {
-          setOpen(false);
-        }
-      };
-      const triggerStatus = selected && selected.status === 'running' ? '' : ' is-ended';
-      return h('div', { className: 'pso-wb-runpick' + (open ? ' is-open' : ''), ref: rootRef },
-        h('button', {
-          type: 'button',
-          ref: triggerRef,
-          className: 'pso-wb-runtrigger',
-          'aria-haspopup': 'listbox',
-          'aria-expanded': open,
-          'aria-controls': listId,
-          'aria-activedescendant': open && options[activeIndex] ? optionId(activeIndex) : undefined,
-          'aria-label': props.label + ': ' + selectedLabel,
-          'data-run-id': selected ? String(selected.value) : '',
-          title: selectedLabel,
-          onClick: function () {
-            if (open) {
-              setOpen(false);
-            } else {
-              setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
-              setOpen(true);
-            }
-          },
-          onKeyDown: onTriggerKeyDown,
-        },
-        h('span', { className: 'pso-wb-runpickdot' + triggerStatus, 'aria-hidden': 'true' }),
-        h('span', { className: 'pso-wb-runpicktext' }, selectedLabel),
-        h('span', { className: 'pso-wb-runchev', 'aria-hidden': 'true' }, h(IconChevron))),
-        open
-          ? h('div', { className: 'pso-wb-menu' },
-            h('div', { className: 'pso-wb-menuhead' },
-              h('span', { className: 'pso-wb-menutitle' }, t('wbRunMenuTitle')),
-              h('span', { className: 'pso-wb-menucount' }, fmt(t('wbRunMenuCount'), { n: formatNumber(options.length) }))),
-            h('div', { className: 'pso-wb-menuoptions', role: 'listbox', id: listId, 'aria-label': props.label },
-              options.map(function (option, index) {
-                const isSelected = String(option.value) === String(props.value);
-                const isActive = index === activeIndex;
-                const statusLabel = option.status === 'running' ? t('statusRunning') : (option.status === 'ended' ? t('statusEnded') : '');
-                return h('button', {
-                  key: String(option.value),
-                  id: optionId(index),
-                  type: 'button',
-                  role: 'option',
-                  tabIndex: -1,
-                  'aria-selected': isSelected,
-                  className: 'pso-wb-option' + (isSelected ? ' is-selected' : '') + (isActive ? ' is-active' : ''),
-                  title: option.label,
-                  onMouseEnter: function () { setActiveIndex(index); },
-                  onClick: function () { choose(option); },
-                },
-                h('span', { className: 'pso-wb-optionmark', 'aria-hidden': 'true' },
-                  isSelected
-                    ? h('svg', { width: 11, height: 11, viewBox: '0 0 12 12', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', focusable: 'false' },
-                      h('path', { d: 'M2.2 6.3L4.8 8.9 9.8 3.4' }))
-                    : null),
-                h('span', { className: 'pso-wb-optiontext' },
-                  h('span', { className: 'pso-wb-optionlabel' }, option.label),
-                  option.meta || statusLabel
-                    ? h('span', { className: 'pso-wb-optionmeta' },
-                      option.meta ? h('span', { className: 'pso-wb-optionproject' }, option.meta) : null,
-                      statusLabel
-                        ? h('span', { className: 'pso-wb-optionstatus is-' + option.status },
-                          h('span', { className: 'pso-wb-optionstatusdot', 'aria-hidden': 'true' }),
-                          statusLabel)
-                        : null)
-                    : null));
-              })))
-          : null);
-    }
-
     function RequestCard(props) {
       const t = props.t;
       const summary = props.summary || null;
@@ -2623,27 +2419,10 @@ window.__ModuleLoader__.load({
           preview = text(userEvent.text) || t('emptyMessage');
         }
       }
-      const runs = asArray(props.runs);
-      const selectedId = text(props.selectedRootId);
-      const runPicker = runs.length > 1
-        ? h('div', { className: 'pso-wb-reqpick' }, h(WbDropdown, {
-          t: t,
-          label: t('wbRunPicker'),
-          value: selectedId,
-          placeholder: t('wbRequestNoRun'),
-          options: runs.map(function (run) {
-            const projectName = run.project ? (text(run.project.name) || text(run.project.path) || t('projectFallback')) : '';
-            return {
-              value: run.id,
-              label: text(run.title) || t('untitledRun'),
-              meta: projectName,
-              status: run.status === 'running' ? 'running' : 'ended',
-            };
-          }),
-          onChange: function (value) {
-            if (props.onSelectRun) props.onSelectRun(value);
-          },
-        }))
+      const workflowTitle = summary
+        ? h('div', { className: 'pso-wb-runstatic', title: title },
+          h('span', { className: 'pso-wb-runstaticdot' + (summary.status === 'running' ? '' : ' is-ended'), 'aria-hidden': 'true' }),
+          h('span', { className: 'pso-wb-runstatictext' }, title))
         : h('div', { className: 'pso-wb-reqtitle', title: title }, title);
       return h('section', { className: 'pso-wb-requestbar pso-wb-cut', 'aria-label': t('wbRequestTitle') },
         h('div', { className: 'pso-wb-reqhead' },
@@ -2652,7 +2431,7 @@ window.__ModuleLoader__.load({
             h('h2', { className: 'pso-wb-sidetitle' }, t('wbRequestTitle')),
             h('p', { className: 'pso-wb-sidesub' }, t('wbRequestSub')))),
         h('div', { className: 'pso-wb-reqmeta' },
-          runPicker,
+          workflowTitle,
           h('div', { className: 'pso-wb-reqproject' },
             h('span', { className: 'pso-wb-reqproject-dot', 'aria-hidden': 'true' }),
             h('span', { className: 'pso-wb-reqproject-name', title: summary && summary.project ? text(summary.project.path) : undefined }, project))),
@@ -2664,9 +2443,6 @@ window.__ModuleLoader__.load({
           loading: props.loading,
           hasError: props.hasError,
           onRefresh: props.onRefresh,
-          isScoped: props.isScoped,
-          exploreAll: props.exploreAll,
-          onBackToConversation: props.onBackToConversation,
         }));
     }
 
@@ -3026,7 +2802,6 @@ window.__ModuleLoader__.load({
       const detail = props.rootDetail || null;
       const skills = useMemo(function () { return summary ? asArray(summary.skills) : EMPTY; }, [summary]);
       const playbooks = useMemo(function () { return summary ? asArray(summary.playbooks) : EMPTY; }, [summary]);
-      const runs = useMemo(function () { return props.overviewData ? asArray(props.overviewData.sessions) : EMPTY; }, [props.overviewData]);
       const turns = useMemo(function () { return detail ? toolCallsByTurn(detail.timeline) : EMPTY; }, [detail]);
       const requestHits = useMemo(function () { return currentRequestPlaybookHits(detail ? detail.timeline : null); }, [detail]);
       const setupCount = skillCount(skills, 'setup-pstack');
@@ -3038,10 +2813,7 @@ window.__ModuleLoader__.load({
           h('span', { className: 'pso-wb-emptyicon', 'aria-hidden': 'true' }, h(IconMark, { size: 34 })),
           h('h2', { className: 'pso-wb-emptytitle' }, t(scoped ? 'scopedEmptyTitle' : 'emptyTitle')),
           h('p', { className: 'pso-wb-emptybody' }, t(scoped ? 'scopedEmptyBody' : 'emptyBody')),
-          scoped ? h('p', { className: 'pso-wb-emptyid' }, fmt(t('scopedEmptyId'), { id: props.conversationId })) : null,
-          scoped
-            ? h('button', { type: 'button', className: 'pso-wb-emptybtn pso-wb-cut', onClick: props.onExploreAll }, t('scopedExploreAll'))
-            : null);
+          scoped ? h('p', { className: 'pso-wb-emptyid' }, fmt(t('scopedEmptyId'), { id: props.conversationId })) : null);
       } else {
         body = h('div', { className: 'pso-wb-flow' },
           h('div', { className: 'pso-wb-console pso-wb-cut' },
@@ -3071,12 +2843,6 @@ window.__ModuleLoader__.load({
           loading: props.loading,
           hasError: props.hasError,
           onRefresh: props.onRefresh,
-          runs: runs,
-          selectedRootId: props.selectedRootId,
-          onSelectRun: props.onSelectRun,
-          isScoped: props.isScoped,
-          exploreAll: props.exploreAll,
-          onBackToConversation: props.onBackToConversation,
         }),
         body);
     }
@@ -3255,13 +3021,6 @@ window.__ModuleLoader__.load({
       const clearFilters = useCallback(function () {
         setQuery('');
         setProjectFilter('all');
-      }, []);
-      const backToConversation = useCallback(function () {
-        scopedAppliedRef.current = '';
-        setExploreAll(false);
-      }, []);
-      const exploreAllRuns = useCallback(function () {
-        setExploreAll(true);
       }, []);
 
       // Mount: first overview (plain, builds the index). Unmount: abort and
@@ -3460,15 +3219,9 @@ window.__ModuleLoader__.load({
           summary: selectedSummary,
           rootDetail: rootDetail,
           detailError: rootDetailError,
-          selectedRootId: selectedRootId,
-          onSelectRun: selectRoot,
-          isScoped: isScoped,
-          exploreAll: exploreAll,
           conversationId: conversationId,
           scopedMissing: scopedMissing,
           noRuns: noRuns,
-          onExploreAll: exploreAllRuns,
-          onBackToConversation: backToConversation,
         }),
         overview.error
           ? h(ErrorAlert, { key: 'error', t: t, compact: !!overviewData, title: t(overviewData ? 'errRefreshTitle' : 'errTitle'), error: overview.error, onRetry: retryOverview })

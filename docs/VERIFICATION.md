@@ -40,30 +40,27 @@ No real session content is copied into the repository tests.
 
 ## Full-screen workbench
 
-The workbench is now the only rendered product surface. The previous request-first redesign remains visible inside it, with a run picker and integrated scoped back control replacing the removed lower explorer.
+The workbench is the only rendered product surface and is entirely scoped to the conversation that owns the active DSH tab.
 
-Current changes:
+- Removed the light-themed explorer below the workbench: context strip, metrics, rail, detail header, tabs, panels, and timeline. The side menu registration is gone too; `conversation.view` is the only slot.
+- `.pso-page` and `.pso-shell` fill the available plugin viewport height; the dark workbench flexes into it, with Supporting skills anchored at the bottom when room allows.
+- The top request module shows a static dark workflow badge for the current conversation's own run. It is not a dropdown and has no cross-session options. Global run counts were removed from the status utility; it now only carries live/stale status, update time, auto-refresh hint, and refresh.
+- A pstack root or child conversation renders only that root workflow. A non-pstack conversation renders a passive dark empty state with its own id. There is no「查看全部运行」or「回到当前对话」control and other run titles never appear in the workbench text.
+- Host composer hiding and the dark empty states are unchanged.
 
-- Removed the entire light-themed body below the workbench: scoped context bar, “Sessions & timeline” heading, six-cell metrics, rail, detail header, agent tabs, skill/tool panels, plan panel, and timeline. No `<header>` is rendered either.
-- Removed the `main` and `sidebar.panellist` registrations, so DSH no longer shows a「pstack 观察器」row in the left menu. The conversation tab is the only entry; cross-project run selection stays in the top run picker.
-- Removed the page width cap and reduced outer padding. `.pso-page` and `.pso-shell` fill the available plugin viewport height; the dark workbench flexes to fill it. The console uses the remaining height, and Supporting skills anchors to the bottom when vertical room allows.
-- The top Your request title becomes a native dark-theme run selector when more than one pstack run exists. It lists all cross-project runs and replaces the removed rail. Choosing another run updates request, plan, review, playbook hits, and verified output.
-- In a conversation-scoped tab, choosing another run from the picker enters all-runs mode and shows a compact「回到当前对话」button in the status controls. Going back restores the conversation with no footer below the panel.
-- A non-pstack conversation shows a dark in-workbench empty state with its id and「查看全部运行」action. A truly global zero-run index also shows a dark in-panel empty state. Both keep the workbench filling the viewport.
-- The Host API, index, tool, and underlying retained component code were not changed for this refinement. Fine-grained per-tool timeline detail remains available through `pstack_observe`.
+Current browser verification used the actual updated Client in the simulated DSH host with the fresh four-run snapshot. The dedicated session-only suite passed 9/9:
 
-Final browser verification used the updated Client after removing the sidebar and main registrations, in local Chrome with the fresh real four-run snapshot. Because the harness now mounts only the conversation view, all checks also confirm the workbench works without either removed entry. Fifteen checks passed:
-
-- at 1440×900 the page equals the viewport; the workbench is 1416×880 at x=12, y=10, and no removed legacy section exists in the DOM or visible text;
-- the console fills vertically below the request, Verified work stays on the right, and Supporting skills anchors near the bottom of the full-height panel;
-- the run picker exposes four real runs and selecting `下单支付和订单发货` updates the request title, project, and observed hits (`figure-it-out`, `feature`);
-- at 1440×1100 the workbench stretches to 1080 px high with no page overflow;
-- at 1280, 900, and 480 px the workbench fills the available width with zero horizontal overflow; content taller than the viewport scrolls inside the plugin page only;
-- a pstack root conversation opens in conversation mode on its own run with no footer; choosing another run shows the compact back button and going back restores the original run;
-- a non-pstack conversation shows only the dark in-panel empty state; view-all opens the workbench without leaving the panel and back restores the empty state;
+- at 1440×900 the root conversation rendered only its own title and data as a static badge, with zero picker/menu/option/native-select nodes, zero return controls, and no other run titles or global count text;
+- the page measured 1440×900, the workbench 1416×880 at x=12,y=10, host composer stayed hidden, and there was no overflow;
+- after an auto-refresh interval fetch count grew from 2 to 4 while title and scope stayed fixed;
+- visiting the `下单支付和订单发货` session directly showed only its title/project and `figure-it-out` + `feature` hits;
+- visiting `我的模块` showed only its title and `bug-fix` + `opening-a-pr` hits;
+- visiting a subagent conversation mapped to its root workflow with no run list;
+- visiting a non-pstack conversation showed only the passive empty state and its own id, with zero buttons in the empty panel, static placeholder「当前会话没有工作流」, no other titles, and no global count;
+- at 480 px the session-only workbench fit with zero horizontal overflow;
 - no browser runtime errors occurred.
 
-Screenshots come from the temporary React 19 harness, not the native Desktop window. The live plugin was recomposed with `plugin_manager set_plugin` returning `application: applied`. As before, native screenshots remain unavailable under the no-approval Computer Use policy.
+The Host suite (31/31), static audit, playbook-hit suite (9/9), and six-check composer handoff suite all passed on this final client. Screenshots come from the temporary React 19 Chrome harness; live plugin recomposition returned `application: applied`.
 
 ## Host composer handoff
 
@@ -82,7 +79,7 @@ Verification used a temporary host DOM transcribed from the installed `Conversat
 - the real client reported no runtime errors;
 - after unmounting the plugin subtree, its style element was gone and the host composer returned to `display: flex` at 152 px high.
 
-The existing direct conversation-view regressions were rerun unchanged after this CSS change and stayed green: 15/15 full-screen and interaction checks, 9/9 playbook-hit checks, static audit with only `conversation.view` registered, and the Host suite. This is a scoped DOM handoff verified in Chrome, not a native Desktop screenshot. If a future DSH release renames the composer/scroll data attributes, this rule must be updated or the composer will simply remain visible; no backend or data behavior depends on it.
+The six-check composer regression was rerun on the final session-only Client and stayed green. The final session-only browser suite passed 9/9, playbook-hit navigation checks passed 9/9, the static audit confirmed only `conversation.view` is registered, and the Host suite passed 31/31. This is a scoped DOM handoff verified in Chrome, not a native Desktop screenshot. If a future DSH release renames the composer/scroll data attributes, this rule must be updated or the composer will simply remain visible; no backend or data behavior depends on it.
 
 ## Per-request playbook hits
 
@@ -112,7 +109,7 @@ Browser verification used the actual updated Client and a fresh read-only snapsh
 - two hit rows stayed inside the workbench at 480 px with zero horizontal overflow;
 - no browser runtime errors occurred.
 
-For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were repeated against the final full-screen build using the new top run picker and passed 9/9, including both two-hit cases and the 480 px layout. The static audit passed with 247 matching keys per locale, 14 explicitly typed buttons, and no unsafe HTML injection.
+For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The nine hit checks were rerun against the final session-only build by navigating directly to each real session id; all 9/9 passed, including both two-hit cases and the 480 px layout. The final static audit passed with 241 matching keys per locale and 12 explicitly typed buttons.
 
 ## Chinese title and description refresh
 
@@ -132,23 +129,7 @@ The Simplified Chinese workbench no longer leaves its main module headings in En
 
 The hit tag `PLAYBOOK` in the Chinese locale is now `流程手册`; the fallback tag remains `兜底`. Proper names stay intact inside descriptions and nodes: poteto-mode, architect, arena, swarm, interrogate, how, why, unslop, setup-pstack, skill paths, and playbook ids. The English locale remains English. Metric axis labels and the empty-run selector hint were also localized or corrected for the current layout.
 
-Verification: `node --check client.js` passed. The static audit passed with 247 matching keys per locale and 16 explicitly typed buttons. The simulated DSH host regression passed 6/6 with the updated render, including the composer still hidden while this view is mounted and restored on unmount. The fresh Chinese screenshot `docs/assets/workbench-preview.png` was updated from that render and reviewed: all workbench headings and mini-headings are Chinese, each has a description, and the long count text beside 质询审查 fits at 1440 px.
-
-## Custom dropdown controls
-
-The active workbench no longer renders a native `<select>`. The run picker is now a reusable `WbDropdown` component used through the top request bar. It keeps the native white system menu out of the UI and replaces it with a dark blueprint popup rendered inside the workbench.
-
-Design and behavior:
-
-- The trigger is a dark outlined pill with a status dot, the selected run title, and a rotating cyan chevron. Running uses a cyan dot; ended uses a muted dot.
-- The menu is a 368 px capped dark glass panel, at most viewport width minus 56 px. It has a cyan section label, a run count, rounded option rows, selected amber border/fill with a check mark in the option marker, hover/active blue highlight, and title + project + status metadata per run.
-- While the menu is open, the clipped request bar temporarily releases its `clip-path` and raises its z-index so the popup can overhang the console without being clipped. Workbench outer clipping stays intact.
-- Pointer opening/closing, outside `pointerdown`, Escape, Tab, ArrowUp/ArrowDown wrapping, Home/End, Enter/Space selection, and focus return to the trigger are implemented. The trigger exposes `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, and `data-run-id`.
-- Motion is limited to a short fade/translate and chevron rotation, disabled under `prefers-reduced-motion`.
-
-Real React 19 browser verification in the simulated DSH host passed 17 checks. The native select count inside the workbench was zero. At 1440 px the menu opened at 368×259, overhanging 231 px below the request bar, remained fully hit-testable above the console, and rendered four options in real overview order: the active root with amber selection and check, then three ended runs with muted status metadata. ArrowDown, End, Home, Enter, Escape, Tab, outside pointer dismissal, mouse option selection and keyboard opening all behaved; selecting the second run updated the request, verified output and hit list; selecting `我的模块` displayed `bug-fix` + `opening-a-pr`. On a non-pstack conversation the menu opened with no false selected option, and choosing a run entered all-runs mode with the compact back control. At 480 px the open menu fit at x=39..407 with zero horizontal overflow or workbench escape. Host composer hiding stayed active while the menu was open. Browser runtime errors: none.
-
-After this refinement the other suites were rerun against the same final client and passed: host composer handoff 6/6, full-screen/run-picker interaction 15/15, per-request playbook hits 9/9, static audit with 247 matching locale keys and 16 explicitly typed buttons. The README preview now shows the custom menu open over the workbench. Screenshots are from the temporary Chrome host harness, not the native Desktop window.
+Verification: `node --check client.js` passed. The static audit passed with 241 matching keys per locale and 12 explicitly typed buttons. The simulated DSH host regression passed 6/6 with the updated render, including the composer still hidden while this view is mounted and restored on unmount. The fresh Chinese screenshot `docs/assets/workbench-preview.png` was updated from that render and reviewed: all workbench headings and mini-headings are Chinese, each has a description, and the long count text beside 质询审查 fits at 1440 px.
 
 ## Guide migration
 
@@ -159,15 +140,15 @@ After this refinement the other suites were rerun against the same final client 
 
 ## Per-conversation view tab
 
-The Client registers only `conversation.view` id `pstack`, order `60`, label `pstack`. The static audit recorded exactly that one slot registration and verified the removed `main` and `sidebar.panellist` entries are absent. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
+The Client registers only `conversation.view` id `pstack`, order `60`, label `pstack`. The static audit captured exactly that one slot registration and verified no `main` or `sidebar.panellist` entry remains. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
 
-Current full-screen behavior verified in the 15-check browser run:
+Current behavior verified in the nine-check session-only run:
 
-- a pstack root conversation opens the full-screen workbench directly on its own run; the top title picker shows that run and there is no separate context strip below the panel;
-- choosing another run from the picker switches to all-runs mode and exposes the compact back control inside the status utility;
-- going back restores the conversation's own run and removes the back control;
-- a non-pstack conversation shows a dark in-workbench empty state with its own id and a「查看全部运行」action, without presenting other runs as its data;
-- view-all falls back to the cross-project run and going back restores the in-panel empty state;
+- the tab opens the full-screen workbench directly on that conversation's own pstack root; a child conversation maps to its root;
+- the workflow title is static; there is no in-workbench dropdown, menu, option, native select, back control, or passive empty-state action;
+- different real sessions, visited as their own conversation tabs, each render only their own titles, project names, and playbook hits; none renders another session's title or workflow data;
+- a non-pstack conversation shows only the dark in-panel empty state with its own id and no button to inspect other runs;
+- auto-refresh keeps the same session and does not change scope;
 - no browser runtime or console errors occurred.
 
-Earlier verification also established that child conversations map to their root run, automatic refresh keeps the scoped selection, conversation scope does not overwrite the global last-selected localStorage value, and the tab registration is available in every conversation. Native Desktop screenshot control remained unavailable under the no-approval policy; the live recomposition result plus the actual Client browser harness are the verification surfaces.
+Native Desktop screenshot control remained unavailable under the no-approval policy; the actual Client browser harness and live recomposition are the verification surfaces.

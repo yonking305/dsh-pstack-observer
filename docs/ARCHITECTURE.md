@@ -142,7 +142,7 @@ Host plugin exports `name = "pstack-observer"` and `inject = ["connection", "too
 
 - `conversation.view` id `pstack`, order `60`, label `pstack` is the plugin's only slot registration. It adds one tab to every conversation's top View row.
 - The host passes that conversation's `sessionId`; the tab resolves it to a pstack root or to a child inside a root and renders the full-screen run-level workbench.
-- A non-pstack conversation shows a dark in-workbench empty state. It can temporarily switch to all runs without overwriting the stored global last-selected run, and return to the conversation.
+- A non-pstack conversation shows a passive dark in-workbench empty state with its own id. The UI never lists or switches to another conversation's workflow, and shows no global run totals. The single workflow title is a static badge, not a dropdown.
 - No `main` or `sidebar.panellist` entry is registered, so the plugin does not add a left-menu row.
 - DSH has no view option to remove the composer, so the mounted view's style element scopes `:has(.pso-page)` to `[data-conversation-content]`: it hides `[data-composer-seat]` and hands scrolling to the workbench. Removing the view removes the rule, restoring the host composer on other conversation tabs.
 
