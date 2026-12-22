@@ -40,20 +40,26 @@ No real session content is copied into the repository tests.
 
 ## Workbench redesign
 
-The first screen was rebuilt around the requested blueprint workbench modules while retaining the session explorer below. Only `client.js` changed for the feature; the Host schema, routes, tool, and index stayed the same.
+The first screen is a blueprint workbench driven by the real observer projection, with the existing session explorer retained below. The Host schema, routes, tool, and index did not change.
 
-- `node --check client.js` passed. The `/deslop` scan found no debug markers, placeholder tags, broad bypass casts, or unsafe HTML injection.
-- The adapted static check verified 239 matching keys per locale, consistent placeholders, all `t()` keys present, 15 button declarations with `type="button"`, no `innerHTML` / `dangerouslySetInnerHTML` / `eval`, and no literal colors outside the scoped workbench palette.
-- Adapted render tests passed 36 groups. They cover the old explorer panels plus the new request/verified cards, 22-playbook grouping, category switching, tree nodes, review signals, supporting skills, loading/error/empty states, and English copy.
-- Real React 19 in local Chrome, using a real read-only projection of this machine's observer index, passed geometry and interaction checks at 1440, 1366, 1280, 1180, 1024, 900, 768, and 480 px. No element escaped the workbench or overlapped another module; page scroll width equalled viewport width at every tested width.
-- At 1440×900 the workbench measured about 1392×721 and the explorer began below the first screen. At 900 px the console moves to a full row, with request and verified cards arranged below it.
-- Clicking Bugs changed the pressed category and displayed real observed counts for `bug-fix`, `runtime-forensics`, `trace-forensics`, `perf-issue`, and `hillclimb`. Switching runs updated the request card. Category selection survived automatic refresh.
-- Automatic refresh advanced from 4 to 8 fetches without unmounting the timeline. Manual refresh issued `overview?refresh=1` and the selected root detail request. Keyboard Tab focus showed a visible cyan outline. Browser runtime errors were none.
-- The screenshot used in the README is `docs/assets/workbench-preview.png`, captured from the actual updated Client with real session data. Temporary harness files live under `/tmp`, not in the package.
+The current request-first refinement:
 
-Computer Use consent for the running Desktop application timed out under the no-approval policy, so the native window was still not driven or captured directly. The updated local plugin file was recomposed with `plugin_manager set_plugin` returning `application: applied`; exact native-window colors and fonts remain a user spot-check.
+- Removed the separate `WorkbenchHeader`: there is no `<header>`, no large `poteto-mode` title row, and no client badge row in the rendered workbench.
+- `Your request` is the first child of the workbench and spans its top edge. At wide widths its heading, run metadata, request preview, and live utility share one row. At 1280 px and below the preview moves to a full-width second row; at 760 px and below the utility and metadata reflow; at 520 px and below every part stacks vertically.
+- Refresh, live/stale/scanning status, run count, generated time, and the short auto-refresh hint are retained in the compact utility area inside the request module.
+- The console now follows the request bar directly and uses the freed width. `Verified work` remains to its right with the amber output arrow at wide widths, and moves below the console at 760 px and below.
+- All playbook, delegation tree, review signals, project strip, setup card, supporting skills, scoped-tab logic, explorer, and timeline component logic is unchanged.
 
-The earlier explorer verification still applies to the retained sections: module registration, four cross-project runs, active-root selection, tool expansion, timeline filtering, subagent detail switching, search empty state, and no browser errors.
+Current verification:
+
+- `node --check client.js` passed. The static audit passed with 239 matching keys per locale, consistent placeholders, all `t()` keys present, 17 button declarations with explicit `type="button"`, no unsafe HTML injection, and no literal colors outside the scoped workbench palette.
+- Real React 19 in local Chrome, using the actual updated Client and the real read-only session snapshot, passed 19 checks. The checks assert there is no rendered `<header>` or old title node, `Your request` is the first workbench child, its heading/meta/preview/utility are visible, the request bar spans the top, and the console and verified card follow below.
+- At 1440×1000 the workbench measured 1392×699. The request bar was 1348×82 at the top, the console started immediately below at 1114 pixels wide, and the verified card was 210 pixels wide on the right. Everything remained inside the workbench.
+- At 1280 px the workbench was 1232×1050 with a 1188×146 request bar, 954-pixel console, and 210-pixel verified card. At 900 px it was 852×1240 with an 808-pixel request bar, 574-pixel console, and 210-pixel verified card. At 480 px the request bar became a 428×284 stacked block, followed by the console and verified card. All tested widths had zero page overflow and no module escaped the workbench.
+- Existing conversation-tab behavior stayed green in the same run: root conversation selection, non-pstack empty state, subagent mapping, view-all and return, auto-refresh selection stability, global selection isolation, and no browser runtime errors.
+- The README preview `docs/assets/workbench-preview.png` was replaced with the actual new request-first Client render. Temporary harness files live under `/tmp`, not in the package.
+
+Computer Use consent for the running Desktop application timed out under the no-approval policy, so the native window was not driven or captured directly. The updated local plugin file was recomposed with `plugin_manager set_plugin` returning `application: applied`. The earlier explorer verification still applies to the retained sections: module registration, four cross-project runs, active-root selection, tool expansion, timeline filtering, subagent detail switching, search empty state, and no browser errors.
 
 ## Guide migration
 

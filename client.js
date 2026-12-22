@@ -21,6 +21,7 @@ window.__ModuleLoader__.load({
         title: 'pstack observer',
         subtitle: 'Watch pstack runs across projects — skills, tools and timeline',
         viewTab: 'pstack',
+        wbAutoShort: 'Auto 4s',
         scopedCurrent: 'Current conversation',
         scopedExploreAll: 'View all runs',
         scopedBack: 'Back to this conversation',
@@ -170,15 +171,7 @@ window.__ModuleLoader__.load({
         detailLoading: 'Loading session details…',
         detailErrorTitle: 'Could not load session details',
         detailStaleTitle: 'Detail refresh failed — showing the previous data',
-        wbHeaderLabel: 'pstack workbench header',
-        wbSubtitle: 'pstack workbench',
-        wbClientSource: 'Current data source',
-        wbClientPortable: 'Portable targets',
-        wbClientHarness: 'DeepSeek Harness',
-        wbClientClaude: 'Claude Code',
-        wbClientCodex: 'Codex',
-        wbClientPi: 'Pi',
-        wbClientsLabel: 'pstack clients and portable targets',
+        wbHeaderLabel: 'Workbench status and refresh',
         wbStatusLive: 'Live index',
         wbStatusScanning: 'Scanning sessions',
         wbStatusError: 'Data source issue',
@@ -269,6 +262,7 @@ window.__ModuleLoader__.load({
         title: 'pstack 观察器',
         subtitle: '跨项目观察 pstack 运行 · 技能、工具与时间线',
         viewTab: 'pstack',
+        wbAutoShort: '4s 自动',
         scopedCurrent: '当前对话',
         scopedExploreAll: '查看全部运行',
         scopedBack: '回到当前对话',
@@ -418,15 +412,7 @@ window.__ModuleLoader__.load({
         detailLoading: '正在加载会话详情…',
         detailErrorTitle: '无法加载会话详情',
         detailStaleTitle: '详情刷新失败，显示的是上一次的数据',
-        wbHeaderLabel: 'pstack 工作台顶部',
-        wbSubtitle: 'pstack 工作台',
-        wbClientSource: '当前数据源',
-        wbClientPortable: '可移植目标',
-        wbClientHarness: 'DeepSeek Harness',
-        wbClientClaude: 'Claude Code',
-        wbClientCodex: 'Codex',
-        wbClientPi: 'Pi',
-        wbClientsLabel: 'pstack 客户端与可移植目标',
+        wbHeaderLabel: '工作台实时状态与刷新',
         wbStatusLive: '实时索引',
         wbStatusScanning: '正在扫描会话',
         wbStatusError: '数据源异常',
@@ -898,13 +884,29 @@ window.__ModuleLoader__.load({
 }
 .pso-wb :focus-visible { outline: 2px solid var(--wb-cyan); outline-offset: 2px; border-radius: 2px; }
 
-/* Workbench top bar: brand, real status/time, clients, refresh */
-.pso-wb-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 22px; padding-bottom: 11px; border-bottom: 1px solid rgba(77, 146, 230, .26); }
-.pso-wb-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; min-width: 0; }
-.pso-wb-title { margin: 0; font-family: var(--wb-display); font-weight: 800; font-size: 56px; line-height: .95; letter-spacing: -.03em; color: #f3f9ff; white-space: nowrap; text-shadow: 0 0 28px rgba(73, 160, 255, .35); }
-.pso-wb-brandtext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.pso-wb-subtitle { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; line-height: 1.3; color: var(--wb-cyan); white-space: nowrap; }
-.pso-wb-statusline { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 9px; font-size: 11px; line-height: 1.45; color: var(--wb-ink-2); min-width: 0; }
+/* Request bar: the first module is the conversation request; compact live controls sit at its edge. */
+.pso-wb-requestbar {
+  --wb-cut: 16px;
+  --wb-edge: #2b6aa8;
+  --wb-fill: linear-gradient(90deg, rgba(15, 48, 88, .98) 0%, rgba(10, 34, 65, .98) 48%, rgba(7, 25, 49, .98) 100%);
+  display: grid;
+  grid-template-columns: auto minmax(170px, 230px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 18px;
+  min-width: 0;
+  padding: 13px 17px 13px 15px;
+  filter: drop-shadow(0 0 18px rgba(34, 112, 206, .18));
+}
+.pso-wb-reqhead { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pso-wb-requestbar .pso-wb-sidetitle { font-size: 25px; line-height: 1.05; white-space: nowrap; }
+.pso-wb-requestbar .pso-wb-sidesub { margin-top: 4px; }
+.pso-wb-requestbar .pso-wb-reqmeta { padding-left: 16px; border-left: 1px solid rgba(77, 146, 230, .24); }
+.pso-wb-requestbar .pso-wb-reqtitle { font-size: 13px; -webkit-line-clamp: 2; }
+.pso-wb-requestbar .pso-wb-reqproject { margin-top: 5px; font-size: 11px; }
+.pso-wb-requestbar .pso-wb-preview { padding: 9px 11px; font-size: 11.5px; line-height: 1.58; background: linear-gradient(90deg, rgba(4, 18, 36, .76) 0%, rgba(6, 24, 46, .58) 100%); border-color: rgba(75, 142, 219, .32); }
+.pso-wb-requestbar .pso-wb-reqpreview .pso-wb-previewtext { -webkit-line-clamp: 2; }
+.pso-wb-requtility { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; min-width: 0; padding-left: 15px; border-left: 1px solid rgba(77, 146, 230, .24); }
+.pso-wb-utilrow { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; min-width: 0; }
 .pso-wb-status { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; white-space: nowrap; color: var(--wb-green); }
 .pso-wb-status-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(79, 227, 164, .13), 0 0 9px rgba(79, 227, 164, .7); }
 .pso-wb-status-scanning, .pso-wb-status-stale { color: var(--wb-amber); }
@@ -915,13 +917,6 @@ window.__ModuleLoader__.load({
 .pso-wb-status-empty .pso-wb-status-dot { background: var(--wb-ink-3); box-shadow: none; }
 .pso-wb-runs { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--wb-ink-2); }
 .pso-wb-updated { white-space: nowrap; font-family: var(--wb-mono); font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--wb-ink-3); }
-.pso-wb-topright { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
-.pso-wb-clients { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 5px 6px; min-width: 0; }
-.pso-wb-clientcaption { font-size: 10px; letter-spacing: .07em; line-height: 1.4; color: var(--wb-ink-3); white-space: nowrap; }
-.pso-wb-client { --wb-cut: 5px; --wb-edge: #2d5f9f; --wb-fill: rgba(15, 48, 88, .82); display: inline-flex; align-items: center; gap: 6px; height: 25px; padding: 0 10px; font-size: 11.5px; font-weight: 600; line-height: 1; color: var(--wb-ink-2); white-space: nowrap; }
-.pso-wb-client-active { --wb-edge: var(--wb-amber); --wb-fill: linear-gradient(180deg, #6a4a16 0%, #3d2a0b 100%); color: #ffe7bb; font-weight: 700; filter: drop-shadow(0 0 9px rgba(255, 183, 77, .25)); }
-.pso-wb-clientdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--wb-amber); box-shadow: 0 0 7px rgba(255, 183, 77, .85); }
-.pso-wb-controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 5px 10px; min-width: 0; }
 .pso-wb-autohint { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; line-height: 1.4; color: var(--wb-ink-3); }
 .pso-wb-autodot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--wb-green); box-shadow: 0 0 6px rgba(79, 227, 164, .8); }
 .pso-wb-refresh { --wb-cut: 6px; --wb-edge: #3a74b8; --wb-fill: linear-gradient(180deg, rgba(24, 65, 116, .95) 0%, rgba(9, 32, 62, .96) 100%); display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 27px; padding: 0 11px; border: 0; margin: 0; font-family: var(--wb-sans); font-size: 11.5px; font-weight: 650; line-height: 1; color: var(--wb-ink); white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none; transition: color .15s ease; }
@@ -929,11 +924,10 @@ window.__ModuleLoader__.load({
 .pso-wb-refresh:disabled { color: var(--wb-ink-3); cursor: default; }
 .pso-wb-refresh:focus-visible, .pso-wb-cat:focus-visible { outline-offset: -3px; --wb-edge: var(--wb-cyan); }
 
-/* Flow row: request -> console -> verified */
-.pso-wb-flow { display: grid; grid-template-columns: minmax(164px, 200px) 24px minmax(0, 1fr) 24px minmax(164px, 200px); align-items: center; margin-top: 12px; }
+/* Flow row: the console, then the verified output it produced */
+.pso-wb-flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(164px, 210px); align-items: center; margin-top: 12px; }
 .pso-wb-arrow { align-self: center; justify-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; }
 .pso-wb-arrow svg { display: block; width: 23px; height: 23px; }
-.pso-wb-arrow-in { color: var(--wb-cyan); filter: drop-shadow(0 0 6px rgba(85, 216, 255, .45)); }
 .pso-wb-arrow-out { color: var(--wb-amber); filter: drop-shadow(0 0 6px rgba(255, 183, 77, .45)); }
 
 /* Side flow cards */
@@ -1125,33 +1119,40 @@ window.__ModuleLoader__.load({
 .pso-scoped-empty { margin-top: 24px; }
 
 @container pso (max-width: 1280px) {
-  .pso-wb-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-  .pso-wb-arrow { display: none; }
-  .pso-wb-console { grid-column: 1 / -1; grid-row: 1; }
-  .pso-wb-request { grid-column: 1; grid-row: 2; }
-  .pso-wb-verified { grid-column: 2; grid-row: 2; }
+  .pso-wb-requestbar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .pso-wb-reqhead { grid-column: 1; grid-row: 1; }
+  .pso-wb-requestbar .pso-wb-reqmeta { grid-column: 2; grid-row: 1; }
+  .pso-wb-requestbar .pso-wb-requtility { grid-column: 3; grid-row: 1; }
+  .pso-wb-requestbar .pso-wb-reqpreview { grid-column: 1 / -1; grid-row: 2; }
   .pso-wb-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
   .pso-wb-review { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 12px; }
   .pso-wb-verifygrid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 }
 @container pso (max-width: 760px) {
   .pso-wb { --wb-cut: 18px; padding: 13px 14px 16px; }
-  .pso-wb-title { font-size: 46px; }
-  .pso-wb-topright { align-items: flex-start; }
-  .pso-wb-clients { justify-content: flex-start; }
-  .pso-wb-controls { justify-content: flex-start; }
+  .pso-wb-requestbar { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; padding: 12px 13px; }
+  .pso-wb-reqhead { grid-column: 1; grid-row: 1; }
+  .pso-wb-requestbar .pso-wb-requtility { grid-column: 2; grid-row: 1; }
+  .pso-wb-requestbar .pso-wb-reqmeta { grid-column: 1 / -1; grid-row: 2; padding: 9px 0 0; border-left: 0; border-top: 1px solid rgba(77, 146, 230, .24); }
+  .pso-wb-requestbar .pso-wb-reqpreview { grid-column: 1 / -1; grid-row: 3; }
   .pso-wb-cols { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .pso-wb-delegate { border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 12px; }
   .pso-wb-flow { grid-template-columns: minmax(0, 1fr); }
-  .pso-wb-request { grid-column: 1; grid-row: 2; }
-  .pso-wb-verified { grid-column: 1; grid-row: 3; }
+  .pso-wb-arrow { display: none; }
+  .pso-wb-console { grid-column: 1; grid-row: 1; }
+  .pso-wb-verified { grid-column: 1; grid-row: 2; }
   .pso-wb-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .pso-wb-cell + .pso-wb-cell { border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 9px; }
   .pso-wb-supportlist { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
 }
 @container pso (max-width: 520px) {
-  .pso-wb-title { font-size: 38px; }
-  .pso-wb-top { gap: 8px 14px; }
+  .pso-wb-requestbar { grid-template-columns: minmax(0, 1fr); }
+  .pso-wb-reqhead { grid-column: 1; grid-row: 1; }
+  .pso-wb-requestbar .pso-wb-requtility { grid-column: 1; grid-row: 2; align-items: flex-start; padding: 8px 0 0; border-left: 0; border-top: 1px dashed rgba(77, 146, 230, .24); }
+  .pso-wb-requestbar .pso-wb-utilrow { justify-content: flex-start; }
+  .pso-wb-requestbar .pso-wb-reqmeta { grid-column: 1; grid-row: 3; }
+  .pso-wb-requestbar .pso-wb-reqpreview { grid-column: 1; grid-row: 4; }
+  .pso-wb-requestbar .pso-wb-reqpreview .pso-wb-previewtext { -webkit-line-clamp: 3; }
   .pso-wb-verifygrid { grid-template-columns: minmax(0, 1fr); }
   .pso-wb-pblist { grid-template-columns: minmax(0, 1fr); }
   .pso-wb-supportlist > li { flex-basis: 100%; max-width: none; }
@@ -1560,7 +1561,7 @@ window.__ModuleLoader__.load({
     // Presentational components.
     // ---------------------------------------------------------------------
 
-    function WorkbenchHeader(props) {
+    function WorkbenchUtility(props) {
       const t = props.t;
       const data = props.overviewData || null;
       const loading = !!props.loading;
@@ -1578,44 +1579,30 @@ window.__ModuleLoader__.load({
         tone = 'empty';
       }
       const generatedAt = props.generatedAt;
-      return h('header', { className: 'pso-wb-top', 'aria-label': t('wbHeaderLabel') },
-        h('div', { className: 'pso-wb-brand' },
-          h('h1', { className: 'pso-wb-title' }, 'poteto-mode'),
-          h('div', { className: 'pso-wb-brandtext' },
-            h('p', { className: 'pso-wb-subtitle' }, t('wbSubtitle')),
-            h('div', { className: 'pso-wb-statusline' },
-              h('span', { className: 'pso-wb-status pso-wb-status-' + tone },
-                h('span', { className: 'pso-wb-status-dot', 'aria-hidden': 'true' }),
-                t(statusKey)),
-              totals
-                ? h('span', { className: 'pso-wb-runs' }, fmt(t('wbRunsLine'), { runs: formatNumber(totals.runs), running: formatNumber(totals.running) }))
-                : null,
-              h('span', { className: 'pso-wb-updated', title: generatedAt ? formatDateTime(generatedAt) : undefined },
-                generatedAt ? fmt(t('updatedAt'), { time: formatClock(generatedAt) }) : t('wbUpdatedNever'))))),
-        h('div', { className: 'pso-wb-topright' },
-          h('div', { className: 'pso-wb-clients', role: 'group', 'aria-label': t('wbClientsLabel') },
-            h('span', { className: 'pso-wb-clientcaption' }, t('wbClientSource')),
-            h('span', { className: 'pso-wb-client pso-wb-client-active pso-wb-cut', title: t('wbClientSource') },
-              h('span', { className: 'pso-wb-clientdot', 'aria-hidden': 'true' }),
-              t('wbClientHarness')),
-            h('span', { className: 'pso-wb-clientcaption' }, t('wbClientPortable')),
-            h('span', { className: 'pso-wb-client pso-wb-cut', title: t('wbClientPortable') }, t('wbClientClaude')),
-            h('span', { className: 'pso-wb-client pso-wb-cut', title: t('wbClientPortable') }, t('wbClientCodex')),
-            h('span', { className: 'pso-wb-client pso-wb-cut', title: t('wbClientPortable') }, t('wbClientPi'))),
-          h('div', { className: 'pso-wb-controls' },
-            h('span', { className: 'pso-wb-autohint' },
-              h('span', { className: 'pso-wb-autodot', 'aria-hidden': 'true' }),
-              t('autoHint')),
-            h('button', {
-              type: 'button',
-              className: 'pso-wb-refresh pso-wb-cut',
-              onClick: props.onRefresh,
-              disabled: loading,
-              'aria-busy': loading ? 'true' : undefined,
-              title: t('refreshTitle'),
-            },
-            h(IconRefresh, { spin: loading }),
-            h('span', null, loading ? t('refreshing') : t('refresh'))))));
+      return h('div', { className: 'pso-wb-requtility', role: 'group', 'aria-label': t('wbHeaderLabel'), title: t('autoHint') },
+        h('div', { className: 'pso-wb-utilrow' },
+          h('span', { className: 'pso-wb-status pso-wb-status-' + tone },
+            h('span', { className: 'pso-wb-status-dot', 'aria-hidden': 'true' }),
+            t(statusKey)),
+          h('span', { className: 'pso-wb-updated', title: generatedAt ? formatDateTime(generatedAt) : undefined },
+            generatedAt ? fmt(t('updatedAt'), { time: formatClock(generatedAt) }) : t('wbUpdatedNever'))),
+        h('div', { className: 'pso-wb-utilrow' },
+          totals
+            ? h('span', { className: 'pso-wb-runs' }, fmt(t('wbRunsLine'), { runs: formatNumber(totals.runs), running: formatNumber(totals.running) }))
+            : null,
+          h('span', { className: 'pso-wb-autohint', title: t('autoHint') },
+            h('span', { className: 'pso-wb-autodot', 'aria-hidden': 'true' }),
+            t('wbAutoShort')),
+          h('button', {
+            type: 'button',
+            className: 'pso-wb-refresh pso-wb-cut',
+            onClick: props.onRefresh,
+            disabled: loading,
+            'aria-busy': loading ? 'true' : undefined,
+            title: t('refreshTitle'),
+          },
+          h(IconRefresh, { spin: loading }),
+          h('span', null, loading ? t('refreshing') : t('refresh')))));
     }
 
     function Metrics(props) {
@@ -2387,8 +2374,8 @@ window.__ModuleLoader__.load({
           preview = text(userEvent.text) || t('emptyMessage');
         }
       }
-      return h('aside', { className: 'pso-wb-side pso-wb-request pso-wb-cut', 'aria-label': t('wbRequestTitle') },
-        h('div', { className: 'pso-wb-sidehead' },
+      return h('section', { className: 'pso-wb-requestbar pso-wb-cut', 'aria-label': t('wbRequestTitle') },
+        h('div', { className: 'pso-wb-reqhead' },
           h('span', { className: 'pso-wb-doc pso-wb-doc-cyan', 'aria-hidden': 'true' }, h(IconDoc, { size: 34 })),
           h('div', { className: 'pso-wb-sideh' },
             h('h2', { className: 'pso-wb-sidetitle' }, t('wbRequestTitle')),
@@ -2398,7 +2385,15 @@ window.__ModuleLoader__.load({
           h('div', { className: 'pso-wb-reqproject' },
             h('span', { className: 'pso-wb-reqproject-dot', 'aria-hidden': 'true' }),
             h('span', { className: 'pso-wb-reqproject-name', title: summary && summary.project ? text(summary.project.path) : undefined }, project))),
-        h('blockquote', { className: 'pso-wb-preview pso-wb-reqpreview' + (placeholder ? ' is-placeholder' : '') }, h('span', { className: 'pso-wb-previewtext' }, preview)));
+        h('blockquote', { className: 'pso-wb-preview pso-wb-reqpreview' + (placeholder ? ' is-placeholder' : '') }, h('span', { className: 'pso-wb-previewtext' }, preview)),
+        h(WorkbenchUtility, {
+          t: t,
+          overviewData: props.overviewData,
+          generatedAt: props.generatedAt,
+          loading: props.loading,
+          hasError: props.hasError,
+          onRefresh: props.onRefresh,
+        }));
     }
 
     function VerifiedCard(props) {
@@ -2753,8 +2748,11 @@ window.__ModuleLoader__.load({
       const turns = useMemo(function () { return detail ? toolCallsByTurn(detail.timeline) : EMPTY; }, [detail]);
       const setupCount = skillCount(skills, 'setup-pstack');
       return h('section', { className: 'pso-wb pso-wb-cut', 'aria-label': t('wbRegionLabel') },
-        h(WorkbenchHeader, {
+        h(RequestCard, {
           t: t,
+          summary: summary,
+          rootDetail: detail,
+          detailError: !!props.detailError,
           overviewData: props.overviewData,
           generatedAt: props.generatedAt,
           loading: props.loading,
@@ -2762,8 +2760,6 @@ window.__ModuleLoader__.load({
           onRefresh: props.onRefresh,
         }),
         h('div', { className: 'pso-wb-flow' },
-          h(RequestCard, { t: t, summary: summary, rootDetail: detail, detailError: !!props.detailError }),
-          h('span', { className: 'pso-wb-arrow pso-wb-arrow-in', 'aria-hidden': 'true' }, h(IconWbArrow)),
           h('div', { className: 'pso-wb-console pso-wb-cut' },
             h('div', { className: 'pso-wb-cols' },
               h(PlaybookChooser, { t: t, playbooks: playbooks, selected: category, onSelect: setCategory }),
