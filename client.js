@@ -199,16 +199,19 @@ window.__ModuleLoader__.load({
         wbVerifiedLast: 'Last assistant output',
         wbVerifiedErrors: '{n} tool errors',
         wbChooseTitle: 'Choose a playbook',
-        wbChooseSub: 'Pick a category to read its real pstack playbooks',
-        wbChooseFooter: 'PRs, performance, investigations...',
-        wbChooseDetail: 'Playbooks in this category · observed count',
-        wbChooseObserved: '{n} observed',
-        wbChooseAria: '{name}: {n} observations',
-        wbCatPlan: 'Plan',
-        wbCatBugs: 'Bugs',
-        wbCatFeatures: 'Features',
-        wbCatRefactor: 'Refactor',
-        wbPlaybookNever: 'not seen',
+        wbChooseSub: 'Only entries hit by the current request · 22 playbooks + 1 fallback',
+        wbChooseFooter: '22 playbooks + 1 fallback · other turns and subagents are not counted',
+        wbChooseDetail: 'Matched in this request',
+        wbHitsCount: '{n} matched',
+        wbHitsTurn: 'Turn {turn}',
+        wbHitPlaybook: 'playbook',
+        wbHitFallback: 'fallback',
+        wbHitAt: 'opened {time}',
+        wbHitsNoneTitle: 'No playbook hit observed for this request yet',
+        wbHitsNoneHint: 'Only successful opens from this request appear here. Other turns and subagents are excluded.',
+        wbHitsLoading: 'Waiting for evidence from this request…',
+        wbHitsDetailError: 'Could not read this request’s hit evidence',
+        wbHitsNoRun: 'No run selected yet',
         wbDelegateTitle: 'Plan and delegate',
         wbDelegateSub: 'Skill tree, latest plan and real subagent count',
         wbPlanLabel: 'Latest plan',
@@ -253,7 +256,7 @@ window.__ModuleLoader__.load({
         wbSessionHeadingEn: 'Runs · rail · detail · timeline',
         wbReviewLabel: 'Review and verification stats',
         wbDelegateLabel: 'Skill tree, plan and subagents',
-        wbChooseLabel: 'Playbook categories',
+        wbChooseLabel: 'Playbooks hit by the current request',
         wbSupportLabel: 'Supporting skills',
         wbProjectLabel: 'Project playbooks',
         wbSetupLabel: 'setup-pstack description',
@@ -440,16 +443,19 @@ window.__ModuleLoader__.load({
         wbVerifiedLast: '最后一条助手输出',
         wbVerifiedErrors: '工具错误 {n}',
         wbChooseTitle: 'Choose a playbook',
-        wbChooseSub: '选择 playbook · 下方列出该类的真实 playbook 与观察次数',
-        wbChooseFooter: 'PR、性能、调查……更多流程 playbook',
-        wbChooseDetail: '本类 playbook · 观察次数',
-        wbChooseObserved: '观察 {n} 次',
-        wbChooseAria: '{name}：观察 {n} 次',
-        wbCatPlan: 'Plan',
-        wbCatBugs: 'Bugs',
-        wbCatFeatures: 'Features',
-        wbCatRefactor: 'Refactor',
-        wbPlaybookNever: '未见',
+        wbChooseSub: '只看当前请求实际命中的入口 · 22 个 playbook + 1 个兜底',
+        wbChooseFooter: '22 个 playbook + 1 个兜底入口 · 不计入其他轮次或子代理',
+        wbChooseDetail: '当前请求命中',
+        wbHitsCount: '命中 {n} 个',
+        wbHitsTurn: '第 {turn} 轮',
+        wbHitPlaybook: 'playbook',
+        wbHitFallback: '兜底',
+        wbHitAt: '{time} 打开',
+        wbHitsNoneTitle: '当前请求还没有观察到 playbook 命中',
+        wbHitsNoneHint: '这里只显示当前请求里成功打开的入口，不混入其他轮次或子代理。',
+        wbHitsLoading: '等待当前请求的工具证据…',
+        wbHitsDetailError: '无法读取当前请求的命中证据',
+        wbHitsNoRun: '尚未选择运行',
         wbDelegateTitle: 'Plan and delegate',
         wbDelegateSub: '计划与委派 · 技能树、最新计划与真实子代理数',
         wbPlanLabel: '最新计划',
@@ -494,7 +500,7 @@ window.__ModuleLoader__.load({
         wbSessionHeadingEn: 'Sessions & timeline',
         wbReviewLabel: '审查与验证统计',
         wbDelegateLabel: '技能树、计划与子代理',
-        wbChooseLabel: 'playbook 类别',
+        wbChooseLabel: '当前请求命中的 playbook',
         wbSupportLabel: '支撑技能',
         wbProjectLabel: '项目 playbook',
         wbSetupLabel: 'setup-pstack 说明',
@@ -922,7 +928,7 @@ window.__ModuleLoader__.load({
 .pso-wb-refresh { --wb-cut: 6px; --wb-edge: #3a74b8; --wb-fill: linear-gradient(180deg, rgba(24, 65, 116, .95) 0%, rgba(9, 32, 62, .96) 100%); display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 27px; padding: 0 11px; border: 0; margin: 0; font-family: var(--wb-sans); font-size: 11.5px; font-weight: 650; line-height: 1; color: var(--wb-ink); white-space: nowrap; cursor: pointer; appearance: none; -webkit-appearance: none; transition: color .15s ease; }
 .pso-wb-refresh:hover:not(:disabled) { --wb-edge: var(--wb-cyan); color: #ffffff; }
 .pso-wb-refresh:disabled { color: var(--wb-ink-3); cursor: default; }
-.pso-wb-refresh:focus-visible, .pso-wb-cat:focus-visible { outline-offset: -3px; --wb-edge: var(--wb-cyan); }
+.pso-wb-refresh:focus-visible { outline-offset: -3px; --wb-edge: var(--wb-cyan); }
 
 /* Flow row: the console, then the verified output it produced */
 .pso-wb-flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(164px, 210px); align-items: center; margin-top: 12px; }
@@ -973,26 +979,24 @@ window.__ModuleLoader__.load({
 .pso-wb-h3 { margin: 0; font-size: 15px; line-height: 1.25; font-weight: 750; letter-spacing: .01em; color: #f2f8ff; white-space: nowrap; }
 .pso-wb-hsub { margin: 3px 0 0; font-size: 10.5px; line-height: 1.42; color: var(--wb-ink-3); overflow-wrap: anywhere; }
 
-/* Choose a playbook */
-.pso-wb-catlist { display: flex; flex-direction: column; gap: 6px; }
-.pso-wb-cat { --wb-cut: 8px; --wb-edge: #2a5b96; --wb-fill: linear-gradient(180deg, rgba(19, 51, 92, .88) 0%, rgba(8, 28, 54, .92) 100%); display: flex; align-items: center; gap: 9px; width: 100%; height: 36px; padding: 0 12px; border: 0; margin: 0; color: var(--wb-ink-2); font-family: var(--wb-sans); font-size: 13px; font-weight: 650; line-height: 1; text-align: left; cursor: pointer; appearance: none; -webkit-appearance: none; transition: color .15s ease; }
-.pso-wb-cat:hover { --wb-edge: #3f7cc4; --wb-fill: linear-gradient(180deg, rgba(25, 65, 116, .95) 0%, rgba(10, 35, 66, .95) 100%); color: var(--wb-ink); }
-.pso-wb-cat.is-selected, .pso-wb-cat.is-selected:hover { --wb-edge: var(--wb-amber); --wb-fill: linear-gradient(180deg, #64461a 0%, #3d2a0c 100%); color: #fff1d6; filter: drop-shadow(0 0 9px rgba(255, 183, 77, .32)); }
-.pso-wb-ring { flex: none; position: relative; width: 15px; height: 15px; border-radius: 50%; border: 2px solid #6f96c4; }
-.pso-wb-cat.is-selected .pso-wb-ring { border-color: var(--wb-amber); box-shadow: 0 0 8px rgba(255, 183, 77, .45); }
-.pso-wb-cat.is-selected .pso-wb-ring::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--wb-amber); box-shadow: 0 0 6px rgba(255, 183, 77, .8); }
-.pso-wb-catname { flex: 1 1 auto; min-width: 0; font-size: 14px; letter-spacing: .01em; white-space: nowrap; }
-.pso-wb-catcount { flex: none; font-family: var(--wb-mono); font-size: 10px; font-weight: 500; color: var(--wb-ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pso-wb-cat.is-selected .pso-wb-catcount { color: #ffd48f; }
-.pso-wb-choosefoot { margin: 8px 0 0; font-size: 10px; line-height: 1.4; color: var(--wb-ink-3); letter-spacing: .02em; }
-.pso-wb-pbdetail { margin-top: 9px; padding-top: 7px; border-top: 1px dashed rgba(88, 138, 200, .32); min-width: 0; }
-.pso-wb-pbhead { margin-bottom: 3px; font-size: 10px; letter-spacing: .03em; line-height: 1.4; color: var(--wb-ink-3); }
-.pso-wb-pblist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 1px; }
-.pso-wb-pbrow { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; padding: 1px 0; font-family: var(--wb-mono); font-size: 11px; line-height: 1.55; color: var(--wb-ink-2); }
-.pso-wb-pbrow.is-off { color: var(--wb-ink-3); opacity: .85; }
-.pso-wb-pbname { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pso-wb-pbnum { flex: none; color: var(--wb-amber); font-weight: 650; font-variant-numeric: tabular-nums; }
-.pso-wb-pbrow.is-off .pso-wb-pbnum { color: var(--wb-ink-3); font-weight: 500; }
+/* Choose a playbook: only entries observed in the current request */
+.pso-wb-hitlist { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; }
+.pso-wb-hit { --wb-cut: 8px; --wb-edge: var(--wb-amber); --wb-fill: linear-gradient(180deg, #64461a 0%, #3d2a0c 100%); display: flex; align-items: center; gap: 9px; min-height: 38px; min-width: 0; padding: 7px 11px; color: #fff1d6; filter: drop-shadow(0 0 9px rgba(255, 183, 77, .26)); }
+.pso-wb-hit.is-fallback { --wb-edge: var(--wb-cyan); --wb-fill: linear-gradient(180deg, rgba(20, 79, 118, .98) 0%, rgba(8, 40, 70, .98) 100%); color: #dff8ff; filter: drop-shadow(0 0 9px rgba(85, 216, 255, .24)); }
+.pso-wb-hitring { flex: none; position: relative; width: 15px; height: 15px; border-radius: 50%; border: 2px solid currentColor; }
+.pso-wb-hitring::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+.pso-wb-hit.is-fallback .pso-wb-hitring { border-radius: 4px; }
+.pso-wb-hit.is-fallback .pso-wb-hitring::after { border-radius: 1px; }
+.pso-wb-hitname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--wb-mono); font-size: 13px; font-weight: 700; line-height: 1.4; letter-spacing: .005em; }
+.pso-wb-hittag { flex: none; padding: 1px 6px; border: 1px solid currentColor; border-radius: 2px; font-size: 9.5px; font-weight: 700; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; opacity: .82; }
+.pso-wb-hittime { flex: none; font-family: var(--wb-mono); font-size: 9.5px; line-height: 1.4; color: currentColor; opacity: .72; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pso-wb-hitmeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(88, 138, 200, .32); min-width: 0; font-family: var(--wb-mono); font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); }
+.pso-wb-hitcount { color: #ffd48f; font-weight: 650; white-space: nowrap; }
+.pso-wb-hitempty { display: flex; flex-direction: column; gap: 5px; padding: 11px 12px; border: 1px dashed rgba(88, 138, 200, .38); border-radius: 4px; background: rgba(6, 24, 46, .48); }
+.pso-wb-hitemptytitle { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 650; line-height: 1.45; color: var(--wb-ink-2); }
+.pso-wb-hitemptydot { flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--wb-ink-3); }
+.pso-wb-hitemptyhint { margin: 0; font-size: 10px; line-height: 1.55; color: var(--wb-ink-3); }
+.pso-wb-choosefoot { margin: 9px 0 0; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); letter-spacing: .01em; }
 
 /* Plan and delegate: skill tree, latest plan, subagents */
 .pso-wb-tree { display: flex; flex-direction: column; align-items: center; padding-top: 1px; }
@@ -1127,6 +1131,7 @@ window.__ModuleLoader__.load({
   .pso-wb-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
   .pso-wb-review { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px dashed rgba(88, 138, 200, .3); padding-top: 12px; }
   .pso-wb-verifygrid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .pso-wb-hittime { display: none; }
 }
 @container pso (max-width: 760px) {
   .pso-wb { --wb-cut: 18px; padding: 13px 14px 16px; }
@@ -1154,13 +1159,12 @@ window.__ModuleLoader__.load({
   .pso-wb-requestbar .pso-wb-reqpreview { grid-column: 1; grid-row: 4; }
   .pso-wb-requestbar .pso-wb-reqpreview .pso-wb-previewtext { -webkit-line-clamp: 3; }
   .pso-wb-verifygrid { grid-template-columns: minmax(0, 1fr); }
-  .pso-wb-pblist { grid-template-columns: minmax(0, 1fr); }
   .pso-wb-supportlist > li { flex-basis: 100%; max-width: none; }
   .pso-wb-supporttitle { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pso-wb-status-dot, .pso-wb-vdot, .pso-wb-cat, .pso-wb-cat .pso-wb-ring::after { animation: none !important; transition: none; }
-  .pso-wb-cat, .pso-wb-refresh { transition: none; }
+  .pso-wb-status-dot, .pso-wb-vdot { animation: none !important; }
+  .pso-wb-refresh { transition: none; }
 }
 `;
 
@@ -1290,50 +1294,74 @@ window.__ModuleLoader__.load({
     // rootDetail shapes. Nothing here invents a count or a pass.
     // ---------------------------------------------------------------------
 
-    // The 22 real playbooks under poteto-mode/playbooks, in four groups.
-    // figure-it-out is a skill, not a playbook, so it is not in this list.
-    const PLAYBOOK_CATEGORIES = [
-      { key: 'plan', labelKey: 'wbCatPlan', items: ['investigation', 'multi-phase-plan', 'session-pickup', 'autonomous-run', 'autopilot-full', 'autopilot-stack', 'pause-safely'] },
-      { key: 'bugs', labelKey: 'wbCatBugs', items: ['bug-fix', 'runtime-forensics', 'trace-forensics', 'perf-issue', 'hillclimb'] },
-      { key: 'features', labelKey: 'wbCatFeatures', items: ['feature', 'prototype', 'visual-parity', 'eval', 'authoring-a-skill'] },
-      { key: 'refactor', labelKey: 'wbCatRefactor', items: ['refactoring', 'worktree-cleanup', 'shipping', 'opening-a-pr', 'babysit'] },
-    ];
+    // The 22 real playbook files under poteto-mode/playbooks. figure-it-out
+    // is the separate fallback entry, not a 23rd playbook.
+    const PLAYBOOK_NAMES = Object.freeze([
+      'authoring-a-skill', 'autonomous-run', 'autopilot-full', 'autopilot-stack',
+      'babysit', 'bug-fix', 'eval', 'feature', 'hillclimb', 'investigation',
+      'multi-phase-plan', 'opening-a-pr', 'pause-safely', 'perf-issue', 'prototype',
+      'refactoring', 'runtime-forensics', 'session-pickup', 'shipping',
+      'trace-forensics', 'visual-parity', 'worktree-cleanup',
+    ]);
+    const FALLBACK_ENTRY = 'figure-it-out';
+    const PLAYBOOK_PATH_RE = /(?:^|\/)poteto-mode\/playbooks\/([a-z0-9-]+)\.md$/i;
+    const FALLBACK_PATH_RE = /(?:^|\/)figure-it-out\/SKILL\.md$/i;
 
     const SUPPORT_SKILLS = ['how', 'why', 'unslop'];
 
-    function playbookId(name) {
-      let id = text(name).trim().toLowerCase();
-      if (!id) return '';
-      const slash = id.lastIndexOf('/');
-      if (slash !== -1) id = id.slice(slash + 1);
-      if (id.length > 3 && id.slice(-3) === '.md') id = id.slice(0, -3);
-      return id;
-    }
-
-    function playbookCountMap(playbooks) {
-      const map = new Map();
-      const list = asArray(playbooks);
-      for (let i = 0; i < list.length; i += 1) {
-        const item = list[i];
-        if (!item) continue;
-        const id = playbookId(item.name);
-        if (!id) continue;
-        map.set(id, (map.get(id) || 0) + num(item.count));
+    function parseToolInput(value) {
+      const raw = text(value).trim();
+      if (!raw) return {};
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (error) {
+        return {};
       }
-      return map;
     }
 
-    function playbookGroups(playbooks) {
-      const counts = playbookCountMap(playbooks);
-      return PLAYBOOK_CATEGORIES.map(function (category) {
-        let total = 0;
-        const items = category.items.map(function (id) {
-          const count = counts.get(id) || 0;
-          total += count;
-          return { id: id, count: count, observed: count > 0 };
-        });
-        return { key: category.key, labelKey: category.labelKey, count: total, items: items };
-      });
+    // Only successful, direct evidence from the latest user turn counts:
+    // a successful read of playbooks/<id>.md, or use of the figure-it-out
+    // fallback. Whole-run playbook counts include other turns and subagents.
+    function currentRequestPlaybookHits(timeline) {
+      const list = asArray(timeline);
+      let userEvent = null;
+      for (let i = 0; i < list.length; i += 1) {
+        const event = list[i];
+        if (event && event.kind === 'user' && typeof event.turn === 'number') userEvent = event;
+      }
+      if (!userEvent) return { turn: null, hits: [] };
+      const turn = userEvent.turn;
+      const hits = [];
+      const seen = new Set();
+      const add = function (id, kind, event, via) {
+        if (seen.has(id)) return;
+        seen.add(id);
+        hits.push({ id: id, kind: kind, fallback: kind === 'fallback', at: num(event.at), via: via });
+      };
+      if (/^\/figure-it-out(?:\s|$)/i.test(text(userEvent.text).trim())) {
+        add(FALLBACK_ENTRY, 'fallback', userEvent, 'invocation');
+      }
+      for (let i = 0; i < list.length; i += 1) {
+        const event = list[i];
+        if (!event || event.kind !== 'tool' || event.turn !== turn || event.status !== 'ok') continue;
+        const name = text(event.name).toLowerCase();
+        const args = parseToolInput(event.input);
+        if (name === 'read') {
+          const filePath = text(args.file_path || args.path).replace(/\\/g, '/');
+          const playbook = PLAYBOOK_PATH_RE.exec(filePath);
+          if (playbook) {
+            const id = playbook[1].toLowerCase();
+            if (PLAYBOOK_NAMES.indexOf(id) !== -1) add(id, 'playbook', event, 'read');
+            continue;
+          }
+          if (FALLBACK_PATH_RE.test(filePath)) add(FALLBACK_ENTRY, 'fallback', event, 'read');
+        } else if (name === 'skill') {
+          const skillName = text(args.name || event.skill).trim().toLowerCase();
+          if (skillName === FALLBACK_ENTRY) add(FALLBACK_ENTRY, 'fallback', event, 'skill');
+        }
+      }
+      return { turn: turn, hits: hits };
     }
 
     function skillCount(skills, name) {
@@ -2451,43 +2479,49 @@ window.__ModuleLoader__.load({
 
     function PlaybookChooser(props) {
       const t = props.t;
-      const groups = useMemo(function () { return playbookGroups(props.playbooks); }, [props.playbooks]);
-      const selectedKey = props.selected || 'plan';
-      let active = groups[0];
-      for (let i = 0; i < groups.length; i += 1) {
-        if (groups[i].key === selectedKey) active = groups[i];
+      const hits = asArray(props.hits);
+      let body;
+      if (hits.length) {
+        body = h('ol', { className: 'pso-wb-hitlist', 'aria-label': t('wbChooseDetail') }, hits.map(function (hit) {
+          const fallback = hit.kind === 'fallback';
+          return h('li', { key: hit.id, className: 'pso-wb-cut pso-wb-hit' + (fallback ? ' is-fallback' : ''), 'data-playbook': hit.id },
+            h('span', { className: 'pso-wb-hitring', 'aria-hidden': 'true' }),
+            h('span', { className: 'pso-wb-hitname' }, hit.id),
+            h('span', { className: 'pso-wb-hittag' }, fallback ? t('wbHitFallback') : t('wbHitPlaybook')),
+            hit.at
+              ? h('time', {
+                className: 'pso-wb-hittime',
+                dateTime: toIso(hit.at),
+                title: fmt(t('wbHitAt'), { time: formatClock(hit.at) }),
+              }, formatClock(hit.at))
+              : null);
+        }));
+      } else {
+        let titleKey = 'wbHitsNoneTitle';
+        let hintKey = 'wbHitsNoneHint';
+        if (!props.hasRun) {
+          titleKey = 'wbHitsNoRun';
+          hintKey = '';
+        } else if (!props.hasDetail) {
+          titleKey = props.detailError ? 'wbHitsDetailError' : 'wbHitsLoading';
+          hintKey = '';
+        }
+        body = h('div', { className: 'pso-wb-hitempty', role: 'status' },
+          h('div', { className: 'pso-wb-hitemptytitle' },
+            h('span', { className: 'pso-wb-hitemptydot', 'aria-hidden': 'true' }),
+            t(titleKey)),
+          hintKey ? h('p', { className: 'pso-wb-hitemptyhint' }, t(hintKey)) : null);
       }
       return h('section', { className: 'pso-wb-choose', 'aria-label': t('wbChooseLabel') },
         h('div', { className: 'pso-wb-colhead' },
           h('h3', { className: 'pso-wb-h3' }, t('wbChooseTitle')),
           h('p', { className: 'pso-wb-hsub' }, t('wbChooseSub'))),
-        h('div', { className: 'pso-wb-catlist', role: 'group', 'aria-label': t('wbChooseLabel') },
-          groups.map(function (group) {
-            const selected = group.key === selectedKey;
-            return h('button', {
-              key: group.key,
-              type: 'button',
-              className: 'pso-wb-cut pso-wb-cat' + (selected ? ' is-selected' : ''),
-              'aria-pressed': selected,
-              'aria-label': fmt(t('wbChooseAria'), { name: t(group.labelKey), n: formatNumber(group.count) }),
-              onClick: function () { if (props.onSelect) props.onSelect(group.key); },
-            },
-            h('span', { className: 'pso-wb-ring', 'aria-hidden': 'true' }),
-            h('span', { className: 'pso-wb-catname' }, t(group.labelKey)),
-            h('span', { className: 'pso-wb-catcount' }, fmt(t('wbChooseObserved'), { n: formatNumber(group.count) })));
-          })),
-        h('div', { className: 'pso-wb-pbdetail' },
-          h('div', { className: 'pso-wb-pbhead' }, t('wbChooseDetail')),
-          h('ul', { className: 'pso-wb-pblist', 'aria-label': t(active.labelKey) },
-            active.items.map(function (item) {
-              return h('li', {
-                key: item.id,
-                className: 'pso-wb-pbrow' + (item.count > 0 ? '' : ' is-off'),
-                title: item.count > 0 ? undefined : t('wbPlaybookNever'),
-              },
-              h('span', { className: 'pso-wb-pbname' }, item.id),
-              h('span', { className: 'pso-wb-pbnum' }, formatNumber(item.count)));
-            }))),
+        body,
+        hits.length
+          ? h('div', { className: 'pso-wb-hitmeta' },
+            h('span', null, props.turn !== null ? fmt(t('wbHitsTurn'), { turn: formatNumber(props.turn) }) : ''),
+            h('span', { className: 'pso-wb-hitcount' }, fmt(t('wbHitsCount'), { n: formatNumber(hits.length) })))
+          : null,
         h('p', { className: 'pso-wb-choosefoot' }, t('wbChooseFooter')));
     }
 
@@ -2742,10 +2776,10 @@ window.__ModuleLoader__.load({
       const t = props.t;
       const summary = props.summary || null;
       const detail = props.rootDetail || null;
-      const [category, setCategory] = useState('plan');
       const skills = useMemo(function () { return summary ? asArray(summary.skills) : EMPTY; }, [summary]);
       const playbooks = useMemo(function () { return summary ? asArray(summary.playbooks) : EMPTY; }, [summary]);
       const turns = useMemo(function () { return detail ? toolCallsByTurn(detail.timeline) : EMPTY; }, [detail]);
+      const requestHits = useMemo(function () { return currentRequestPlaybookHits(detail ? detail.timeline : null); }, [detail]);
       const setupCount = skillCount(skills, 'setup-pstack');
       return h('section', { className: 'pso-wb pso-wb-cut', 'aria-label': t('wbRegionLabel') },
         h(RequestCard, {
@@ -2762,7 +2796,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'pso-wb-flow' },
           h('div', { className: 'pso-wb-console pso-wb-cut' },
             h('div', { className: 'pso-wb-cols' },
-              h(PlaybookChooser, { t: t, playbooks: playbooks, selected: category, onSelect: setCategory }),
+              h(PlaybookChooser, { t: t, hits: requestHits.hits, turn: requestHits.turn, hasRun: !!summary, hasDetail: !!detail, detailError: !!props.detailError }),
               h(DelegateTree, { t: t, skills: skills, summary: summary, rootDetail: detail, detailError: !!props.detailError }),
               h(ReviewVerify, { t: t, skills: skills, summary: summary, rootDetail: detail, turns: turns })),
             h('div', { className: 'pso-wb-strip' },

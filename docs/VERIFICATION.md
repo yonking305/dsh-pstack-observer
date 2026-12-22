@@ -52,7 +52,7 @@ The current request-first refinement:
 
 Current verification:
 
-- `node --check client.js` passed. The static audit passed with 239 matching keys per locale, consistent placeholders, all `t()` keys present, 17 button declarations with explicit `type="button"`, no unsafe HTML injection, and no literal colors outside the scoped workbench palette.
+- `node --check client.js` passed. The static audit passed with 242 matching keys per locale, consistent placeholders, all `t()` keys present, 16 button declarations with explicit `type="button"`, no unsafe HTML injection, and no literal colors outside the scoped workbench palette.
 - Real React 19 in local Chrome, using the actual updated Client and the real read-only session snapshot, passed 19 checks. The checks assert there is no rendered `<header>` or old title node, `Your request` is the first workbench child, its heading/meta/preview/utility are visible, the request bar spans the top, and the console and verified card follow below.
 - At 1440×1000 the workbench measured 1392×699. The request bar was 1348×82 at the top, the console started immediately below at 1114 pixels wide, and the verified card was 210 pixels wide on the right. Everything remained inside the workbench.
 - At 1280 px the workbench was 1232×1050 with a 1188×146 request bar, 954-pixel console, and 210-pixel verified card. At 900 px it was 852×1240 with an 808-pixel request bar, 574-pixel console, and 210-pixel verified card. At 480 px the request bar became a 428×284 stacked block, followed by the console and verified card. All tested widths had zero page overflow and no module escaped the workbench.
@@ -60,6 +60,36 @@ Current verification:
 - The README preview `docs/assets/workbench-preview.png` was replaced with the actual new request-first Client render. Temporary harness files live under `/tmp`, not in the package.
 
 Computer Use consent for the running Desktop application timed out under the no-approval policy, so the native window was not driven or captured directly. The updated local plugin file was recomposed with `plugin_manager set_plugin` returning `application: applied`. The earlier explorer verification still applies to the retained sections: module registration, four cross-project runs, active-root selection, tool expansion, timeline filtering, subagent detail switching, search empty state, and no browser errors.
+
+## Per-request playbook hits
+
+`Choose a playbook` now has a catalog of exactly the 22 playbook files installed under `poteto-mode/playbooks`, plus the separate fallback `figure-it-out`. The client catalog was compared with the installed filenames: 22 unique names, exact match, no missing or extra entries.
+
+The panel projects evidence from the latest user turn in the selected root's `timeline`:
+
+- Only a successful (`status === 'ok'`) `read` of `playbooks/<id>.md`, successful `read` of `figure-it-out/SKILL.md`, successful `skill` call named `figure-it-out`, or explicit `/figure-it-out` invocation counts.
+- Failed reads, mentions in task descriptions or shell commands, whole-run summary counts, older turns and subagent timelines do not count.
+- Hits are deduplicated by entry and ordered by first successful open. Multiple different entries can appear for one request.
+- If there is no successful hit yet, the panel shows an empty state and no playbook names from the catalog. The footer still states the 22 + 1 catalog size.
+- Bottom `Project playbooks` remains the explicit whole-run aggregate and is not presented as current-request evidence.
+
+Real log findings from this machine:
+
+- The current guide conversation's latest turn had no direct playbook evidence, so the default panel correctly showed the empty state even though the whole-run aggregate contained many historical reads.
+- In the `下单支付和订单发货` run, historical turn 15 (user asked to build transactions and learn pstack) successfully opened `figure-it-out/SKILL.md` first, then `poteto-mode/playbooks/feature.md` about 9 seconds later. Both appear in observed order when that turn is treated as current.
+- In the `我的模块` run, historical turn 1 successfully opened `bug-fix.md`, then `opening-a-pr.md` about 2 minutes later. This is the nested terminal playbook case and appears as two non-fallback hits.
+- The currently latest turns of the four indexed runs had no direct playbook evidence. The normal normative routing in poteto-mode tells the agent to match a task to a playbook and fall back to figure-it-out; a turn can nevertheless record several successful opens through fallback exploration, nested playbooks such as opening-a-pr, reference reading, or re-routing. Reads prove observed opens, not a final hidden routing label.
+
+Browser verification used the actual updated Client and a fresh read-only snapshot of all four real runs. Nine checks passed:
+
+- default newest run showed the empty state with the 22 + 1 catalog description and no unhit names;
+- a historical real turn with both fallback and feature evidence showed exactly `figure-it-out` (cyan, fallback tag) then `feature` (amber, playbook tag), with local times and turn 15 / 2 matched;
+- the `bug-fix → opening-a-pr` real turn showed exactly those two rows in order;
+- a run with only older-turn evidence showed the empty state again;
+- two hit rows stayed inside the workbench at 480 px with zero horizontal overflow;
+- no browser runtime errors occurred.
+
+For the two historical multi-hit UI cases the temporary harness exposed only that real turn's timeline as the selected detail, so the panel could be exercised as it looked when that turn was current. Recorded timestamps are shown in Asia/Shanghai local time. The existing request-first layout and conversation-tab browser regression also passed 19/19, and the static audit passed. The README preview was refreshed from the fresh snapshot's default current state.
 
 ## Guide migration
 
