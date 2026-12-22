@@ -302,6 +302,59 @@ window.__ModuleLoader__.load({
         wfOutcomeRunning: 'running',
         wfOutcomeError: 'failed',
         wfToolOk: 'ok',
+        wfKeyToolsTitle: 'Key evidence and outputs',
+        wfKeyToolsSub: 'Only actions that shaped the result. Full calls stay available on demand.',
+        wfSkillEvidenceTitle: 'Skill evidence',
+        wfSkillEvidenceSub: 'Only actual invocations stand out. Skill docs that were merely read stay at the end.',
+        wfActionArtifactsTitle: 'Files changed and produced',
+        wfActionArtifactsWhy: 'Writes implementation, docs, or generated artifacts to files so the work produces a concrete deliverable.',
+        wfActionArtifactsResult: 'Updated {n} file(s): {files}',
+        wfActionArtifactsMore: '+{n} more',
+        wfActionArtifactsOps: 'Completed {n} script or file operation(s)',
+        wfActionDeliveryTitle: 'Commit, push, and release',
+        wfActionDeliveryWhy: 'Turns verified changes into a deliverable version in git or a release channel.',
+        wfActionDeliveryCommit: 'commit {hash} · {message}',
+        wfActionDeliveryPush: 'pushed to remote',
+        wfActionDeliveryResult: 'Completed git or release actions',
+        wfActionDispatchTitle: 'Delegation and collaboration',
+        wfActionDispatchWhy: 'Hands independent subtasks to subagents so they can proceed in parallel.',
+        wfActionDispatchResult: 'Delegated: {names}',
+        wfActionConfigTitle: 'Plan, goal, and configuration updates',
+        wfActionConfigWhy: 'Updates the execution plan, goal state, or plugin configuration.',
+        wfActionTodoResult: 'Plan updated · {done}/{total} todos completed',
+        wfActionPluginResult: 'Plugin change applied ({action})',
+        wfActionGoalResult: 'Goal state updated ({status})',
+        wfActionGoalUpdated: 'Goal state updated',
+        wfActionVerifyTitle: 'Verification and checks',
+        wfActionVerifyWhy: 'Runs tests, checks, or builds to confirm the change works.',
+        wfActionVerifyResult: '{ok} succeeded · {running} running · {failed} failed',
+        wfActionResearchTitle: 'Research and reading',
+        wfActionResearchWhy: 'Reads code, rules, or runs analysis commands to provide the basis for decisions and edits.',
+        wfActionResearchResult: 'Consulted {files} file source(s) · {n} total calls',
+        wfActionResearchNoFiles: 'Ran {n} read, search, or analysis call(s)',
+        wfActionWhyLabel: 'Why',
+        wfActionResultLabel: 'Output',
+        wfActionErrorsTitle: 'Tool failures recorded',
+        wfActionErrorsWhy: 'These calls returned errors and may affect the result or need later review.',
+        wfActionErrorsExample: 'Example: {message}',
+        wfRawDetail: 'View related calls and recorded I/O',
+        wfRawShown: 'Showing {shown} of {total}',
+        wfOtherCalls: 'Other supporting calls',
+        wfOtherCallsSub: 'Reads, searches, and analysis · collapsed by default',
+        wfKeySkillsInvoked: 'Actually invoked',
+        wfKeySkillsSlash: 'Slash invocation',
+        wfKeySkillsLoaded: 'Skill content loaded',
+        wfKeySkillsUse: 'Loaded explicitly to guide and constrain this request.',
+        wfKeySkillsRelated: 'Other key actions in this node: {actions}',
+        wfKeySkillsWhyTool: 'Explicitly loaded through the skill tool for this work.',
+        wfKeySkillsWhySlash: 'Explicitly invoked by the user with a slash command.',
+        wfKeySkillsReadSummary: 'Also read {n} skill docs',
+        wfKeySkillsReadNote: 'File reads only. This does not count as invoking a skill.',
+        wfKeySkillsReadNone: 'No skill invocation observed. Docs that were merely read are not counted as used.',
+        wfKeySkillsNone: 'No invoked or read skill was observed for this node.',
+        wfStatSkillsInvoked: 'Skills invoked',
+        wfStatSkillsReadNote: '{n} docs read only',
+
         wfJoinTitle: 'Evidence join',
         wfJoinRunning: '◌ verification running',
         wfJoinFailed: '✗ failed action found',
@@ -673,6 +726,59 @@ window.__ModuleLoader__.load({
         wfOutcomeRunning: '运行中',
         wfOutcomeError: '失败',
         wfToolOk: '成功',
+        wfKeyToolsTitle: '关键证据与产出',
+        wfKeyToolsSub: '只突出影响结果的动作，完整调用默认收起、按需查看',
+        wfSkillEvidenceTitle: '技能证据',
+        wfSkillEvidenceSub: '只突出实际调用，仅查阅说明的技能收在末尾',
+        wfActionArtifactsTitle: '文件改动与产出',
+        wfActionArtifactsWhy: '把实现、文档或生成的产物写入文件，形成可检查的交付物。',
+        wfActionArtifactsResult: '更新 {n} 个文件：{files}',
+        wfActionArtifactsMore: '另 {n} 个',
+        wfActionArtifactsOps: '完成 {n} 次脚本或文件操作',
+        wfActionDeliveryTitle: '提交、推送与发布',
+        wfActionDeliveryWhy: '把完成的改动提交、推送或发布为可交付版本。',
+        wfActionDeliveryCommit: '提交 {hash} · {message}',
+        wfActionDeliveryPush: '已推送到远程',
+        wfActionDeliveryResult: '已完成提交或发布动作',
+        wfActionDispatchTitle: '派发与协作',
+        wfActionDispatchWhy: '把独立子任务交给子代理并行处理。',
+        wfActionDispatchResult: '已派发：{names}',
+        wfActionConfigTitle: '计划、目标与配置更新',
+        wfActionConfigWhy: '更新执行计划、目标状态或插件配置。',
+        wfActionTodoResult: '计划已更新 · {done}/{total} 项已完成',
+        wfActionPluginResult: '插件变更已生效（{action}）',
+        wfActionGoalResult: '目标状态已更新（{status}）',
+        wfActionGoalUpdated: '目标状态已更新',
+        wfActionVerifyTitle: '验证与检查结果',
+        wfActionVerifyWhy: '运行测试、检查或构建，确认改动是否有效。',
+        wfActionVerifyResult: '{ok} 次成功 · {running} 次运行中 · {failed} 次失败',
+        wfActionResearchTitle: '调研与读取',
+        wfActionResearchWhy: '读取代码、规则或执行分析命令，为后续判断和修改提供依据。',
+        wfActionResearchResult: '查阅 {files} 个文件来源 · 共 {n} 次调用',
+        wfActionResearchNoFiles: '执行 {n} 次读取、搜索或分析调用',
+        wfActionWhyLabel: '原因',
+        wfActionResultLabel: '产出',
+        wfActionErrorsTitle: '记录到的失败动作',
+        wfActionErrorsWhy: '这些调用返回错误，可能影响结果或需要后续复核。',
+        wfActionErrorsExample: '例如：{message}',
+        wfRawDetail: '查看相关调用与记录的输入输出',
+        wfRawShown: '已列 {shown} / {total} 条',
+        wfOtherCalls: '其他辅助调用',
+        wfOtherCallsSub: '读取、搜索与分析记录 · 默认收起',
+        wfKeySkillsInvoked: '实际调用',
+        wfKeySkillsSlash: '斜杠调用',
+        wfKeySkillsLoaded: '技能内容已加载',
+        wfKeySkillsUse: '显式加载技能，用来约束和指导本轮操作。',
+        wfKeySkillsRelated: '同节点关键动作：{actions}',
+        wfKeySkillsWhyTool: '本轮通过 skill 工具显式加载该技能。',
+        wfKeySkillsWhySlash: '用户在请求中通过斜杠命令显式调用该技能。',
+        wfKeySkillsReadSummary: '另查阅 {n} 份技能说明',
+        wfKeySkillsReadNote: '仅文件读取，不代表实际调用',
+        wfKeySkillsReadNone: '没有观察到实际调用技能，仅查阅说明的文档不计为使用。',
+        wfKeySkillsNone: '该节点没有观察到实际调用或查阅技能。',
+        wfStatSkillsInvoked: '实际调用技能',
+        wfStatSkillsReadNote: '{n} 份仅查阅',
+
         wfJoinTitle: '验收汇合',
         wfJoinRunning: '◌ 验证进行中',
         wfJoinFailed: '✗ 有失败动作',
@@ -1630,6 +1736,61 @@ window.__ModuleLoader__.load({
 .pso-wf-why p { margin-top: 2px; font-size: 9.2px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
 .pso-wf-whysrc { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin-top: 4px; font-size: 8.4px; color: var(--wb-ink-3); }
 .pso-wf-whysrc .tagx { padding: 1px 5px; border: 1px solid rgba(84,227,168,.25); border-radius: 3px; background: rgba(33,112,90,.15); color: var(--wb-green); font: 500 8.2px/1.45 var(--wb-mono); white-space: nowrap; } .pso-wf-whysrc .tagx.is-amber { color: #ffdfa6; border-color: rgba(255,183,77,.28); background: rgba(112,75,21,.19); } .pso-wf-whysrc code { font-family: var(--wb-mono); color: #9edcff; }
+.pso-wf-actions { display: flex; flex-direction: column; gap: 6px; }
+.pso-wf-action { position: relative; padding: 8px 9px 7px 10px; border: 1px solid rgba(86,143,214,.26); border-left: 2px solid #55c9ef; border-radius: 7px; background: linear-gradient(105deg, rgba(13,44,78,.62), rgba(7,27,52,.5)); }
+.pso-wf-action.is-verify { border-color: rgba(84,227,168,.27); border-left-color: var(--wb-green); background: linear-gradient(105deg, rgba(12,49,53,.58), rgba(7,28,49,.5)); }
+.pso-wf-action.is-delivery { border-color: rgba(170,165,255,.3); border-left-color: #aaa5ff; background: linear-gradient(105deg, rgba(37,39,89,.55), rgba(7,28,49,.5)); }
+.pso-wf-action.is-dispatch, .pso-wf-action.is-config { border-color: rgba(255,183,77,.28); border-left-color: var(--wb-amber); background: linear-gradient(105deg, rgba(65,46,21,.48), rgba(7,28,49,.5)); }
+.pso-wf-action.is-research { border-left-color: #6ba9df; }
+.pso-wf-action.is-error { border-color: rgba(255,128,128,.34); border-left-color: var(--wb-red); background: linear-gradient(105deg, rgba(76,32,43,.45), rgba(7,28,49,.5)); }
+.pso-wf-actionhead { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pso-wf-actionmark { flex: none; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(85,216,255,.34); border-radius: 5px; color: var(--wb-cyan); background: rgba(24,91,135,.2); font: 700 10px/1 var(--wb-mono); }
+.pso-wf-action.is-verify .pso-wf-actionmark { color: var(--wb-green); border-color: rgba(84,227,168,.32); background: rgba(30,108,84,.18); }
+.pso-wf-action.is-delivery .pso-wf-actionmark { color: #b9b5ff; border-color: rgba(170,165,255,.34); background: rgba(80,72,155,.2); }
+.pso-wf-action.is-dispatch .pso-wf-actionmark, .pso-wf-action.is-config .pso-wf-actionmark { color: var(--wb-amber); border-color: rgba(255,183,77,.32); background: rgba(112,75,21,.2); }
+.pso-wf-action.is-error .pso-wf-actionmark { color: var(--wb-red); border-color: rgba(255,128,128,.36); background: rgba(110,40,52,.22); }
+.pso-wf-actionhead h4 { margin: 0; min-width: 0; font-size: 10.8px; line-height: 1.4; font-weight: 700; color: #eff8ff; letter-spacing: .015em; }
+.pso-wf-actionbadge { margin-left: auto; flex: none; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 5px; border: 1px solid rgba(96,143,204,.25); border-radius: 4px; color: var(--wb-ink-3); background: rgba(5,22,42,.45); font: 500 8px/1.5 var(--wb-mono); }
+.pso-wf-actionline, .pso-wf-actionresult, .pso-wf-skillline, .pso-wf-skillresult { display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: 4px; margin-top: 4px; }
+.pso-wf-action .lbl, .pso-wf-skillcards .lbl { padding-top: 1px; font-size: 8.4px; font-weight: 650; line-height: 1.55; letter-spacing: .03em; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wf-actionline p { margin: 0; font-size: 9.3px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-wf-actionresult { margin-top: 5px; padding-top: 5px; border-top: 1px dashed rgba(91,143,207,.22); }
+.pso-wf-actionresult .lbl { color: var(--wb-green); }
+.pso-wf-actionresult p { margin: 0; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(84,227,168,.18); background: rgba(8,38,44,.55); color: #d7f8e9; font-size: 9.4px; line-height: 1.55; font-weight: 500; overflow-wrap: anywhere; }
+.pso-wf-action.is-error .pso-wf-actionresult .lbl { color: var(--wb-red); } .pso-wf-action.is-error .pso-wf-actionresult p { color: #ffd9d9; border-color: rgba(255,128,128,.25); background: rgba(68,27,38,.45); }
+.pso-wf-action.is-delivery .pso-wf-actionresult .lbl { color: #b9b5ff; } .pso-wf-action.is-delivery .pso-wf-actionresult p { color: #e4e2ff; border-color: rgba(170,165,255,.23); background: rgba(38,35,83,.42); }
+.pso-wf-action.is-dispatch .pso-wf-actionresult .lbl, .pso-wf-action.is-config .pso-wf-actionresult .lbl { color: var(--wb-amber); } .pso-wf-action.is-dispatch .pso-wf-actionresult p, .pso-wf-action.is-config .pso-wf-actionresult p { color: #ffeaca; border-color: rgba(255,183,77,.21); background: rgba(62,44,18,.37); }
+.pso-wf-action.is-research .pso-wf-actionresult .lbl { color: #8fcfff; } .pso-wf-action.is-research .pso-wf-actionresult p { color: #d6efff; border-color: rgba(85,180,235,.22); background: rgba(14,52,88,.42); }
+.pso-wf-actionraw { margin-top: 6px; padding-top: 2px; border-top: 1px dashed rgba(87,137,196,.22); }
+.pso-wf-actionraw summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 1px 1px; cursor: pointer; color: var(--wb-ink-3); font-size: 8.6px; line-height: 1.5; }
+.pso-wf-actionraw summary::-webkit-details-marker { display: none; }
+.pso-wf-actionraw summary span::before { content: "▸ "; color: var(--wb-cyan); } .pso-wf-actionraw[open] summary span::before { content: "▾ "; }
+.pso-wf-actionraw summary:hover { color: var(--wb-cyan); } .pso-wf-actionraw summary small { font: 8px/1.5 var(--wb-mono); color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wf-rawlist { margin-top: 4px; }
+.pso-wf-aux { margin-top: 7px; padding: 0 8px; border: 1px dashed rgba(112,148,194,.32); border-radius: 7px; background: rgba(8,29,53,.42); }
+.pso-wf-aux summary, .pso-wf-skilldocs summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 7px 0; cursor: pointer; }
+.pso-wf-aux summary::-webkit-details-marker, .pso-wf-skilldocs summary::-webkit-details-marker { display: none; }
+.pso-wf-auxplus { flex: none; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(86,143,214,.35); border-radius: 4px; color: var(--wb-cyan); font: 600 10px/1 var(--wb-mono); background: rgba(18,60,100,.4); }
+.pso-wf-aux[open] .pso-wf-auxplus, .pso-wf-skilldocs[open] .pso-wf-auxplus { transform: rotate(45deg); }
+.pso-wf-aux summary strong, .pso-wf-skilldocs summary strong { font-size: 9.6px; line-height: 1.45; font-weight: 650; color: var(--wb-ink-2); }
+.pso-wf-aux summary:hover strong, .pso-wf-skilldocs summary:hover strong { color: var(--wb-cyan); }
+.pso-wf-auxcount { padding: 0 5px; border-radius: 999px; background: rgba(55,107,159,.3); color: var(--wb-ink-2); font: 600 8px/1.55 var(--wb-mono); }
+.pso-wf-aux summary small, .pso-wf-skilldocs summary small { margin-left: auto; font-size: 8.3px; line-height: 1.45; color: var(--wb-ink-3); }
+.pso-wf-auxbody { padding: 4px 0 6px; border-top: 1px solid rgba(85,130,185,.18); }
+.pso-wf-skillcards { display: flex; flex-direction: column; gap: 5px; }
+.pso-wf-skillcard { padding: 7px 9px 8px; border: 1px solid rgba(97,151,221,.3); border-left: 2px solid var(--wb-cyan); border-radius: 7px; background: linear-gradient(105deg, rgba(17,54,91,.58), rgba(7,27,52,.48)); }
+.pso-wf-skillcardhead { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pso-wf-skillname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c7f3ff; font: 650 11px/1.45 var(--wb-mono); }
+.pso-wf-skillvia { flex: none; padding: 1px 5px; border: 1px solid rgba(170,165,255,.32); border-radius: 4px; color: #c4c0ff; background: rgba(75,68,145,.25); font: 600 8px/1.45 var(--wb-mono); }
+.pso-wf-skillcount { margin-left: auto; flex: none; padding: 1px 5px; border-radius: 4px; color: var(--wb-green); background: rgba(33,112,90,.2); font: 600 8.4px/1.45 var(--wb-mono); }
+.pso-wf-skillline p { margin: 0; font-size: 9.3px; line-height: 1.55; color: var(--wb-ink-2); }
+.pso-wf-skillresult { margin-top: 5px; padding-top: 5px; border-top: 1px dashed rgba(91,143,207,.22); }
+.pso-wf-skillresult .lbl { color: var(--wb-green); }
+.pso-wf-skillresult p { margin: 0; padding: 2px 6px; border: 1px solid rgba(84,227,168,.18); border-radius: 4px; background: rgba(8,38,44,.5); color: #d7f8e9; font-size: 9.3px; line-height: 1.55; }
+.pso-wf-skilldocs { margin-top: 7px; padding: 0 8px; border: 1px dashed rgba(112,148,194,.3); border-radius: 7px; background: rgba(8,29,53,.4); }
+.pso-wf-skilldocs summary small { margin-left: 0; flex-basis: 100%; padding-left: 21px; }
+.pso-wf-skilldocs[open] summary { border-bottom: 1px solid rgba(87,132,186,.2); }
+.pso-wf-skilldocs .pso-wf-skillwrap { padding: 7px 0 8px; }
 .pso-wf-drawerfoot { margin-top: 7px; padding-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px dashed rgba(88,145,215,.25); font-size: 8.8px; color: var(--wb-ink-3); }
 @media (min-width: 1620px) {
   .pso-wf.is-detail-open > .pso-wf-flow .pso-wf-canvas { transform: translateX(-60px) scale(.96); transform-origin: left center; }
@@ -3324,6 +3485,255 @@ window.__ModuleLoader__.load({
       return t('wfOutcomeOk');
     }
 
+    function wfBaseName(value) {
+      const normalized = text(value).replace(/\\/g, '/').replace(/^['"]|['"]$/g, '');
+      const parts = normalized.split('/').filter(Boolean);
+      return parts.length ? parts[parts.length - 1] : normalized;
+    }
+
+    function wfExtractFiles(event) {
+      const args = parseToolInput(event && event.input);
+      const names = [];
+      const add = function (value) {
+        const base = wfBaseName(value);
+        if (base && base.length < 120 && names.indexOf(base) === -1) names.push(base);
+      };
+      const direct = args.file_path || args.path || args.filename || args.file;
+      if (typeof direct === 'string') add(direct);
+      const patch = text(args.input);
+      if (patch) {
+        const re = /^\*\*\* (?:Update|Add|Delete) File:\s*(.+)$/gm;
+        let match;
+        while ((match = re.exec(patch)) !== null) add(match[1].trim());
+      }
+      const output = text(event && event.output);
+      if (output) {
+        const reOut = /^[MAD]\s+(.+)$/gm;
+        let match;
+        while ((match = reOut.exec(output)) !== null) add(match[1].trim());
+      }
+      return names;
+    }
+
+    function wfOutputGist(event, max) {
+      const raw = text(event && event.output).replace(/\u001b\[[0-9;]*m/g, '');
+      const lines = raw.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+      if (!lines.length) return '';
+      const chosen = lines[0];
+      const limit = max || 130;
+      return chosen.length > limit ? chosen.slice(0, limit - 1) + '…' : chosen;
+    }
+
+    function wfClassifyEvent(event) {
+      const name = text(event && event.name).toLowerCase();
+      const args = parseToolInput(event && event.input);
+      if (/^(apply_patch|write|edit|multiedit|create_file|delete_file|notebook_edit|str_replace_editor)$/.test(name)) return 'artifact';
+      if (/^(pstack_subagent|connector_subagent|subagent|task)$/.test(name)) return 'dispatch';
+      if (/^(todo_write|update_goal)$/.test(name)) return 'config';
+      if (name === 'plugin_manager') {
+        const action = text(args.action || '').trim();
+        return /^(?:list_|get_|describe_|inspect|discover)/.test(action) || !action ? 'research' : 'config';
+      }
+      if (wfIsVerification(event)) return 'verify';
+      if (/^(bash|shell|exec|terminal|powershell|run_command)$/.test(name)) {
+        const command = text(args.command || args.cmd || '');
+        const description = text(args.description || event.summary || '');
+        if (/\bgit\b[^\n]{0,140}\b(commit|push)\b|gh\s+pr\s+(create|merge)|git\s+push|(?:npm|pnpm)\s+publish/i.test(command) || /^(commit|push|publish|release|deploy|merge pull request)\b/i.test(description)) return 'delivery';
+        if (/\b(?:write_text|writeFileSync|writeFile\s*\(|sed\s+-i|tee\s+|cp\s+|mv\s+|rm\s+)/.test(command)) return 'artifact';
+      }
+      return 'research';
+    }
+
+    function wfToolMix(events) {
+      const counts = {};
+      for (let i = 0; i < events.length; i += 1) {
+        const name = text(events[i].name) || 'tool';
+        counts[name] = (counts[name] || 0) + 1;
+      }
+      return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3).map(function (name) { return name + ' ×' + counts[name]; }).join(' · ');
+    }
+
+    function wfDeliveryOutcome(events, t) {
+      const pieces = []; let pushed = false;
+      for (let i = 0; i < events.length; i += 1) {
+        const ev = events[i];
+        const args = parseToolInput(ev.input);
+        const out = text(ev.output);
+        const command = text(args.command || '');
+        const commit = /\[[^\]\n]+\s+([0-9a-f]{7,})\]\s*([^\n]+)/i.exec(out);
+        if (commit && pieces.indexOf(fmt(t('wfActionDeliveryCommit'), { hash: commit[1], message: commit[2].trim().slice(0, 70) })) === -1) pieces.push(fmt(t('wfActionDeliveryCommit'), { hash: commit[1], message: commit[2].trim().slice(0, 70) }));
+        if (/->\s*[\w/-]+|To\s+https?:\/\/|Everything up-to-date|remote sha/i.test(out) || /\bgit\s+push\b/.test(command)) pushed = true;
+      }
+      if (pushed) pieces.push(t('wfActionDeliveryPush'));
+      return pieces.length ? pieces.join(' · ') : t('wfActionDeliveryResult');
+    }
+
+    function wfConfigOutcome(event, t) {
+      const name = text(event.name).toLowerCase();
+      const args = parseToolInput(event.input);
+      if (name === 'todo_write') {
+        const todos = asArray(args.todos);
+        let done = 0;
+        for (let i = 0; i < todos.length; i += 1) if (todos[i] && todos[i].status === 'completed') done += 1;
+        return fmt(t('wfActionTodoResult'), { done: done, total: todos.length });
+      }
+      if (name === 'plugin_manager') {
+        let parsed = null;
+        try { parsed = JSON.parse(text(event.output)); } catch (err) { parsed = null; }
+        const action = text(args.action || (parsed && parsed.action) || '').trim();
+        if (action) return fmt(t('wfActionPluginResult'), { action: action });
+        const gist = wfOutputGist(event, 90);
+        return gist || t('wfToolOk');
+      }
+      if (name === 'update_goal') {
+        let parsed = null;
+        try { parsed = JSON.parse(text(event.output)); } catch (err) { parsed = null; }
+        const goal = parsed && (parsed.goal || parsed);
+        const status = goal && goal.status ? text(goal.status) : '';
+        return status ? fmt(t('wfActionGoalResult'), { status: status }) : t('wfActionGoalUpdated');
+      }
+      return t('wfToolOk');
+    }
+
+    function wfBuildKeyActions(events, t) {
+      const groups = { artifact: [], delivery: [], dispatch: [], config: [], verify: [], research: [] };
+      for (let i = 0; i < events.length; i += 1) groups[wfClassifyEvent(events[i])].push(events[i]);
+      const actions = [];
+      const highKinds = ['artifact', 'delivery', 'dispatch', 'config', 'verify'];
+      let hasHigh = false;
+      for (let i = 0; i < highKinds.length; i += 1) if (groups[highKinds[i]].length) hasHigh = true;
+
+      if (groups.artifact.length) {
+        const fileCounts = {};
+        let okCount = 0; let failedCount = 0;
+        for (let i = 0; i < groups.artifact.length; i += 1) {
+          const ev = groups.artifact[i];
+          if (ev.status === 'error') { failedCount += 1; continue; }
+          okCount += 1;
+          const found = wfExtractFiles(ev);
+          for (let j = 0; j < found.length; j += 1) fileCounts[found[j]] = (fileCounts[found[j]] || 0) + 1;
+        }
+        const files = Object.keys(fileCounts).sort(function (a, b) { return fileCounts[b] - fileCounts[a] || a.localeCompare(b); });
+        let result;
+        if (files.length) {
+          const shown = files.slice(0, 4);
+          const extra = files.length - shown.length;
+          result = fmt(t('wfActionArtifactsResult'), { n: files.length, files: shown.join('、') + (extra > 0 ? ' · ' + fmt(t('wfActionArtifactsMore'), { n: extra }) : '') });
+        } else if (okCount > 0) result = fmt(t('wfActionArtifactsOps'), { n: okCount });
+        else result = t('wfOutcomeError');
+        actions.push({ key: 'artifact', tone: failedCount > 0 && okCount === 0 ? 'error' : 'artifact', title: t('wfActionArtifactsTitle'), why: t('wfActionArtifactsWhy'), result: result, badge: wfToolMix(groups.artifact), events: groups.artifact });
+      }
+      if (groups.delivery.length) {
+        const whyList = [];
+        for (let i = 0; i < groups.delivery.length; i += 1) {
+          const args = parseToolInput(groups.delivery[i].input);
+          const desc = text(args.description || '');
+          if (desc && whyList.indexOf(desc) === -1) whyList.push(desc);
+        }
+        actions.push({ key: 'delivery', tone: 'delivery', title: t('wfActionDeliveryTitle'), why: whyList.length ? whyList.slice(0, 2).join('；') : t('wfActionDeliveryWhy'), result: wfDeliveryOutcome(groups.delivery, t), badge: wfToolMix(groups.delivery), events: groups.delivery });
+      }
+      if (groups.dispatch.length) {
+        const names = [];
+        for (let i = 0; i < groups.dispatch.length; i += 1) {
+          const args = parseToolInput(groups.dispatch[i].input);
+          const started = /started subagent\s+([A-Za-z0-9._-]+)/i.exec(text(groups.dispatch[i].output));
+          const n = text(args.name || args.label || args.description || (started && started[1]) || '').trim();
+          if (n && names.indexOf(n) === -1) names.push(n);
+        }
+        actions.push({ key: 'dispatch', tone: 'dispatch', title: t('wfActionDispatchTitle'), why: t('wfActionDispatchWhy'), result: names.length ? fmt(t('wfActionDispatchResult'), { names: names.slice(0, 4).join('、') }) : wfOutputGist(groups.dispatch[groups.dispatch.length - 1], 100) || t('wfToolOk'), badge: wfToolMix(groups.dispatch), events: groups.dispatch });
+      }
+      if (groups.config.length) {
+        const results = []; let latestTodo = null;
+        for (let i = 0; i < groups.config.length; i += 1) {
+          const ev = groups.config[i];
+          if (text(ev.name).toLowerCase() === 'todo_write') { latestTodo = ev; continue; }
+          const item = wfConfigOutcome(ev, t);
+          if (item && results.indexOf(item) === -1) results.push(item);
+        }
+        if (latestTodo) {
+          const todoResult = wfConfigOutcome(latestTodo, t);
+          if (todoResult && results.indexOf(todoResult) === -1) results.push(todoResult);
+        }
+        actions.push({ key: 'config', tone: 'config', title: t('wfActionConfigTitle'), why: t('wfActionConfigWhy'), result: results.slice(0, 3).join('；'), badge: wfToolMix(groups.config), events: groups.config });
+      }
+      if (groups.verify.length) {
+        const counts = wfToneCounts(wfBuildEvidence(groups.verify, t));
+        actions.push({ key: 'verify', tone: 'verify', title: t('wfActionVerifyTitle'), why: t('wfActionVerifyWhy'), result: fmt(t('wfActionVerifyResult'), { ok: counts.ok, running: counts.running, failed: counts.failed }), badge: wfToolMix(groups.verify), events: groups.verify });
+      }
+
+      let researchRendered = false;
+      if (!hasHigh && groups.research.length) {
+        researchRendered = true;
+        const files = [];
+        for (let i = 0; i < groups.research.length; i += 1) {
+          const ev = groups.research[i];
+          if (ev.name !== 'read') continue;
+          const found = wfExtractFiles(ev);
+          for (let j = 0; j < found.length; j += 1) if (files.indexOf(found[j]) === -1) files.push(found[j]);
+        }
+        let result;
+        if (files.length) result = fmt(t('wfActionResearchResult'), { files: files.slice(0, 5).join('、') + (files.length > 5 ? ' · +' + (files.length - 5) : ''), n: groups.research.length });
+        else result = fmt(t('wfActionResearchNoFiles'), { n: groups.research.length });
+        actions.push({ key: 'research', tone: 'research', title: t('wfActionResearchTitle'), why: t('wfActionResearchWhy'), result: result, badge: wfToolMix(groups.research), events: groups.research });
+      }
+
+      const errorEvents = [];
+      for (let i = 0; i < events.length; i += 1) if (events[i].status === 'error') errorEvents.push(events[i]);
+      if (errorEvents.length) {
+        const sample = wfOutputGist(errorEvents[errorEvents.length - 1], 115) || t('wfOutcomeError');
+        actions.push({ key: 'errors', tone: 'error', title: fmt(t('wfActionErrorsTitle'), { n: errorEvents.length }), why: t('wfActionErrorsWhy'), result: fmt(t('wfActionErrorsExample'), { message: sample }), badge: wfToolMix(errorEvents), events: errorEvents });
+      }
+      return { actions: actions, otherEvents: researchRendered ? [] : groups.research };
+    }
+
+    function wfDeriveSkillEvidence(events, t) {
+      const invokedMap = {}; const readMap = {};
+      for (let i = 0; i < events.length; i += 1) {
+        const ev = events[i];
+        if (!ev || ev.kind !== 'tool') continue;
+        const args = parseToolInput(ev.input);
+        const name = text(ev.name).toLowerCase();
+        if (name === 'skill') {
+          const skillName = text(args.name || args.skill || ev.summary).trim();
+          if (!skillName) continue;
+          if (!invokedMap[skillName]) invokedMap[skillName] = { name: skillName, count: 0, events: [], ok: 0, via: 'tool', why: t('wfKeySkillsWhyTool'), result: t('wfKeySkillsLoaded') };
+          invokedMap[skillName].count += 1;
+          invokedMap[skillName].events.push(ev);
+          if (ev.status === 'ok') invokedMap[skillName].ok += 1;
+        } else if (name === 'read') {
+          const path = text(args.file_path || args.path || ev.summary).replace(/\\/g, '/');
+          const match = /(?:^|\/)skills?\/([^/]+)\/([^/]+\.md)$/i.exec(path);
+          if (!match) continue;
+          if (!/^(?:skill|worker)\.md$/i.test(match[2])) continue;
+          const skillName = match[1];
+          if (!readMap[skillName]) readMap[skillName] = { name: skillName, count: 0 };
+          readMap[skillName].count += 1;
+        }
+      }
+      const invoked = Object.keys(invokedMap).map(function (key) { return invokedMap[key]; });
+      invoked.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+      const readOnly = Object.keys(readMap).map(function (key) { return readMap[key]; });
+      readOnly.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+      let readCount = 0;
+      for (let i = 0; i < readOnly.length; i += 1) readCount += readOnly[i].count;
+      return { invoked: invoked, readOnly: readOnly, readCount: readCount };
+    }
+
+    function wfDeriveRootSkillEvidence(events, t, requestText, rootDetail) {
+      const evidence = wfDeriveSkillEvidence(events, t);
+      const slash = /^\/([A-Za-z][A-Za-z0-9_-]*)(?:\s|$)/.exec(text(requestText).trim());
+      if (slash) {
+        const known = asArray(rootDetail && rootDetail.skills).some(function (item) { return item && item.name === slash[1]; });
+        if (known) {
+          let found = null;
+          for (let i = 0; i < evidence.invoked.length; i += 1) if (evidence.invoked[i].name === slash[1]) found = evidence.invoked[i];
+          if (found) { found.via = 'slash'; found.count += 1; found.why = t('wfKeySkillsWhySlash'); }
+          else evidence.invoked.push({ name: slash[1], count: 1, events: [], ok: 1, via: 'slash', why: t('wfKeySkillsWhySlash'), result: t('wfKeySkillsLoaded') });
+        }
+      }
+      return evidence;
+    }
+
     function wfLatestTurn(timeline) {
       const list = asArray(timeline);
       let user = null;
@@ -3487,16 +3897,22 @@ window.__ModuleLoader__.load({
         const counts = wfToneCounts(candidates);
         const gateTone = wfGateTone(counts, candidates.length);
         const childRunning = running;
+        const rootSkillEvidence = wfDeriveRootSkillEvidence(rootTools, t, requestText, rootDetail);
+        const rootKeyEvidence = wfBuildKeyActions(rootTools, t);
+        const rootCounts = {};
+        for (let ti = 0; ti < rootTools.length; ti += 1) { const tn = text(rootTools[ti].name); if (tn) rootCounts[tn] = (rootCounts[tn] || 0) + 1; }
+        const rootChips = Object.keys(rootCounts).sort(function (a, b) { return rootCounts[b] - rootCounts[a]; }).slice(0, 2).map(function (tn) { return { text: tn + ' ×' + formatNumber(rootCounts[tn]), tone: 'cyan' }; });
         const work = {
           id: 'branch-root-work', kind: 'work', tone: childRunning ? 'active' : 'done', accent: '',
           title: t('wfMainOwner'), kickerLabel: ownerMain, kickerState: childRunning ? t('wfWorkRunning') : t('wfWorkEnded'), stateTone: childRunning ? 'active' : 'done',
           meta: preset + ' · ' + fmt(t('wfToolsCount'), { n: formatNumber(rootTools.length) }),
           startedAt: requestAt, endedAt: requestEndAt, durationMs: elapsedMs,
-          owner: ownerMain, preset: preset, events: rootTools, candidates: [], skills: asArray(rootDetail.skills), stats: [
+          owner: ownerMain, preset: preset, events: rootTools, candidates: [], skills: [],
+          skillEvidence: rootSkillEvidence, keyActions: rootKeyEvidence.actions, otherEvents: rootKeyEvidence.otherEvents, stats: [
             { num: rootTools.length, label: t('wfStatTools'), note: preset, tone: 'cyan' },
-            { num: asArray(rootDetail.skills).length, label: t('wfStatSkills'), note: '', tone: '' },
+            { num: rootSkillEvidence.invoked.length, label: t('wfStatSkillsInvoked'), note: rootSkillEvidence.readOnly.length ? fmt(t('wfStatSkillsReadNote'), { n: formatNumber(rootSkillEvidence.readOnly.length) }) : '', tone: '' },
             { num: turnErrors, label: t('wfStatErrors'), note: '', tone: turnErrors > 0 ? 'error' : '' },
-          ], chips: asArray(rootDetail.tools).slice(0, 2).map(function (tool) { return { text: tool.name + ' ×' + formatNumber(tool.count), tone: 'cyan' }; }),
+          ], chips: rootChips,
           rationale: [{ title: t('wfMainOwner'), text: t('wfWhyWorkRoot'), tag: t('wfObservedTag'), sources: 'root session · ' + formatClock(requestAt) }],
           upstream: t('wfRouteTitle'), downstream: [t('wfGateTitle')], isRoot: true,
         };
@@ -3530,15 +3946,18 @@ window.__ModuleLoader__.load({
           const candidates = wfBuildEvidence(childEvents, t);
           const counts = wfToneCounts(candidates);
           const gateTone = wfGateTone(counts, candidates.length);
+          const childSkillEvidence = wfDeriveSkillEvidence(childEvents, t);
+          const childKeyEvidence = wfBuildKeyActions(childEvents, t);
           const work = {
             id: 'branch-' + i + '-work', kind: 'work', tone: childRunning ? 'active' : 'done', accent: isReview ? 'review' : '',
             title: label, kickerLabel: owner, kickerState: childRunning ? t('wfWorkRunning') : t('wfWorkEnded'), stateTone: childRunning ? 'active' : 'done',
             meta: (text(child.agentPreset) || 'agent') + ' · ' + fmt(t('wfToolsCount'), { n: formatNumber(childEvents.length) }),
             startedAt: startedAt, endedAt: endedAt, durationMs: durationMs,
-            owner: owner, preset: text(child.agentPreset) || 'agent', events: childEvents, candidates: [], skills: asArray(child.skills),
+            owner: owner, preset: text(child.agentPreset) || 'agent', events: childEvents, candidates: [], skills: [],
+            skillEvidence: childSkillEvidence, keyActions: childKeyEvidence.actions, otherEvents: childKeyEvidence.otherEvents,
             stats: [
               { num: childEvents.length, label: t('wfStatTools'), note: topTools.length ? topTools.map(function (tool) { return tool.name; }).join(', ') : '', tone: 'cyan' },
-              { num: asArray(child.skills).length, label: t('wfStatSkills'), note: '', tone: '' },
+              { num: childSkillEvidence.invoked.length, label: t('wfStatSkillsInvoked'), note: childSkillEvidence.readOnly.length ? fmt(t('wfStatSkillsReadNote'), { n: formatNumber(childSkillEvidence.readOnly.length) }) : '', tone: '' },
               { num: errors, label: t('wfStatErrors'), note: '', tone: errors > 0 ? 'error' : '' },
             ],
             chips: topTools.map(function (tool) { return { text: tool.name + ' ×' + formatNumber(tool.count), tone: isReview ? 'violet' : 'cyan' }; }),
@@ -3813,6 +4232,88 @@ window.__ModuleLoader__.load({
       }).filter(Boolean).join(' / ');
     }
 
+    function WorkflowToolRow(props) {
+      const t = props.t; const ev = props.event; const i = props.index;
+      const evTone = ev.status === 'running' ? 'active' : (ev.status === 'error' ? 'error' : 'done');
+      const mark = ev.status === 'running' ? '◌' : (ev.status === 'error' ? '✗' : '✓');
+      const label = wfToolLabel(ev);
+      const duration = ev.durationMs !== undefined ? ' · ' + formatDuration(num(ev.durationMs)) : '';
+      const input = text(ev.input) || '—';
+      const output = text(ev.output);
+      return h('details', { key: ev.callId || i, className: 'pso-wf-tool' },
+        h('summary', null,
+          h('time', null, formatClock(ev.at)),
+          h('span', { className: 'pso-wf-toolname' }, ev.name || 'tool'),
+          h('span', { className: 'pso-wf-tooldesc', title: label }, label),
+          h('span', { className: 'pso-wf-toolstate is-' + evTone }, mark + ' ' + (ev.status === 'running' ? t('wfOutcomeRunning') : (ev.status === 'error' ? t('wfOutcomeError') : t('wfToolOk'))) + duration)),
+        h('div', { className: 'pso-wf-toolbody' },
+          h('label', null, t('wfInputLabel')), h('pre', null, input),
+          h('label', null, t('wfOutputLabel')), h('pre', null, output || t('wfNoOutput'))));
+    }
+
+    function WorkflowRawCalls(props) {
+      const t = props.t; const events = asArray(props.events); const limit = props.limit || 30;
+      const shown = events.length > limit ? events.slice(-limit) : events;
+      return h('details', { className: 'pso-wf-actionraw' },
+        h('summary', null,
+          h('span', null, t('wfRawDetail')),
+          h('small', null, shown.length < events.length ? fmt(t('wfRawShown'), { shown: shown.length, total: events.length }) : formatNumber(events.length))),
+        h('div', { className: 'pso-wf-rawlist' }, shown.map(function (ev, i) { return h(WorkflowToolRow, { key: ev.callId || i, t: t, event: ev, index: i }); })));
+    }
+
+    function WorkflowKeyActions(props) {
+      const t = props.t; const node = props.node; const events = asArray(node.events); const actions = asArray(node.keyActions);
+      const other = asArray(node.otherEvents);
+      const marks = { artifact: '◆', delivery: '↑', dispatch: '⑂', config: '⚙', verify: '✓', research: '◎', error: '!' };
+      return h('section', { className: 'pso-wf-section' },
+        h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfKeyToolsTitle')), h('p', null, t('wfKeyToolsSub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(events.length) + ' ' + t('wfStatTools'))),
+        actions.length ? h('div', { className: 'pso-wf-actions' }, actions.map(function (action) {
+          return h('article', { key: action.key, className: 'pso-wf-action is-' + action.tone, 'data-action': action.key },
+            h('div', { className: 'pso-wf-actionhead' },
+              h('span', { className: 'pso-wf-actionmark', 'aria-hidden': 'true' }, marks[action.key] || '•'),
+              h('h4', null, action.title),
+              h('span', { className: 'pso-wf-actionbadge' }, action.badge)),
+            h('div', { className: 'pso-wf-actionline' }, h('span', { className: 'lbl' }, t('wfActionWhyLabel')), h('p', null, action.why)),
+            h('div', { className: 'pso-wf-actionresult' }, h('span', { className: 'lbl' }, t('wfActionResultLabel')), h('p', null, action.result)),
+            action.events && action.events.length ? h(WorkflowRawCalls, { t: t, events: action.events, limit: 24 }) : null);
+        })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoTools')),
+        other.length ? h('details', { className: 'pso-wf-aux' },
+          h('summary', null,
+            h('span', { className: 'pso-wf-auxplus', 'aria-hidden': 'true' }, '+'),
+            h('strong', null, t('wfOtherCalls')),
+            h('span', { className: 'pso-wf-auxcount' }, formatNumber(other.length)),
+            h('small', null, t('wfOtherCallsSub'))),
+          h('div', { className: 'pso-wf-auxbody' }, other.slice(-30).map(function (ev, i) { return h(WorkflowToolRow, { key: ev.callId || i, t: t, event: ev, index: i }); }))) : null);
+    }
+
+    function WorkflowSkillEvidence(props) {
+      const t = props.t; const node = props.node;
+      const evidence = node.skillEvidence || { invoked: [], readOnly: [], readCount: 0 };
+      const invoked = asArray(evidence.invoked); const readOnly = asArray(evidence.readOnly);
+      return h('section', { className: 'pso-wf-section' },
+        h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfSkillEvidenceTitle')), h('p', null, t('wfSkillEvidenceSub'))),
+          h('span', { className: 'pso-wf-seccount' + (invoked.length ? ' is-active' : '') }, invoked.length ? formatNumber(invoked.length) + ' ' + t('wfKeySkillsInvoked') : fmt(t('wfKeySkillsReadSummary'), { n: formatNumber(readOnly.length) }))),
+        invoked.length ? h('div', { className: 'pso-wf-skillcards' }, invoked.map(function (skill) {
+          const related = asArray(node.keyActions).filter(function (action) { return /^(artifact|delivery|verify|dispatch)$/.test(action.key); }).map(function (action) { return action.title; });
+          const skillOutcome = skill.result + ' · ' + (related.length ? fmt(t('wfKeySkillsRelated'), { actions: related.join('、') }) : t('wfKeySkillsUse'));
+          return h('article', { key: skill.name, className: 'pso-wf-skillcard', 'data-skill': skill.name },
+            h('div', { className: 'pso-wf-skillcardhead' },
+              h('span', { className: 'pso-wf-skillname' }, skill.name),
+              h('span', { className: 'pso-wf-skillvia' }, skill.via === 'slash' ? t('wfKeySkillsSlash') : 'skill'),
+              h('span', { className: 'pso-wf-skillcount' }, '×' + formatNumber(skill.count))),
+            h('div', { className: 'pso-wf-skillline' }, h('span', { className: 'lbl' }, t('wfActionWhyLabel')), h('p', null, skill.why)),
+            h('div', { className: 'pso-wf-skillresult' }, h('span', { className: 'lbl' }, t('wfActionResultLabel')), h('p', null, skillOutcome)));
+        })) : h('div', { className: 'pso-wf-noitem' }, readOnly.length ? t('wfKeySkillsReadNone') : t('wfKeySkillsNone')),
+        readOnly.length ? h('details', { className: 'pso-wf-skilldocs' },
+          h('summary', null,
+            h('span', { className: 'pso-wf-auxplus', 'aria-hidden': 'true' }, '+'),
+            h('strong', null, fmt(t('wfKeySkillsReadSummary'), { n: formatNumber(readOnly.length) })),
+            h('small', null, t('wfKeySkillsReadNote'))),
+          h('div', { className: 'pso-wf-skillwrap' }, readOnly.map(function (skill) {
+            return h('span', { key: skill.name, className: 'pso-wf-skill is-file' }, h('b', null, skill.name), ' ×' + formatNumber(skill.count));
+          }))) : null);
+    }
+
     function WorkflowDrawer(props) {
       const t = props.t; const node = props.node; const model = props.model;
       const closeRef = useRef(null);
@@ -3823,8 +4324,10 @@ window.__ModuleLoader__.load({
       const events = asArray(node.events);
       const skills = asArray(node.skills);
       const showEvidence = node.kind === 'gate' || node.kind === 'join';
+      const keyToolNode = node.kind === 'work' && Array.isArray(node.keyActions);
+      const keySkillNode = node.kind === 'work' && !!node.skillEvidence;
       const showTools = !showEvidence && (node.kind === 'work' || node.kind === 'plan' || events.length > 0);
-      const showSkills = node.kind === 'work' || node.kind === 'plan' || node.kind === 'route';
+      const showSkills = keySkillNode || node.kind === 'plan' || node.kind === 'route';
       const upstream = typeof node.upstream === 'string' ? [node.upstream] : asArray(node.upstream);
       const downstream = typeof node.downstream === 'string' ? [node.downstream] : asArray(node.downstream);
       const subtitleParts = [node.owner, node.preset].filter(Boolean);
@@ -3868,7 +4371,8 @@ window.__ModuleLoader__.load({
                 output ? h('div', { className: 'pso-wf-term' }, h('div', { className: 'pso-wf-termhead' }, h('span', null, t('wfOutputLabel')), h('span', null, t('wfUpdatedLabel') + ' ' + formatClock(ev && ev.at))), h('pre', null, output)) : null);
             })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoEvidenceDetail')),
             h('div', { className: 'pso-wf-evnote' }, t('wfEvidenceNote'))) : null,
-          showTools ? h('section', { className: 'pso-wf-section' },
+          keyToolNode ? h(WorkflowKeyActions, { t: t, node: node }) : (
+                      showTools ? h('section', { className: 'pso-wf-section' },
             h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfToolsTitle')), h('p', null, t('wfToolsSub'))), h('span', { className: 'pso-wf-seccount' }, events.length + ' ' + t('wfStatTools'))),
             events.length ? h('div', null, events.map(function (ev, i) {
               const evTone = ev.status === 'running' ? 'active' : (ev.status === 'error' ? 'error' : 'done');
@@ -3886,15 +4390,16 @@ window.__ModuleLoader__.load({
                 h('div', { className: 'pso-wf-toolbody' },
                   h('label', null, t('wfInputLabel')), h('pre', null, input),
                   h('label', null, t('wfOutputLabel')), h('pre', null, output || t('wfNoOutput'))));
-            })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoTools'))) : null,
-          showSkills ? h('section', { className: 'pso-wf-section' },
+            })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoTools'))) : null),
+          keySkillNode ? h(WorkflowSkillEvidence, { t: t, node: node }) : (
+                      showSkills ? h('section', { className: 'pso-wf-section' },
             h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfSkillsTitle')), h('p', null, t('wfSkillsSub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(skills.length + (node.kind === 'route' && model.modeActive ? 1 : 0)) + ' ' + t('wfStatSkills'))),
             (skills.length || (node.kind === 'route' && model.modeActive)) ? h('div', { className: 'pso-wf-skillwrap' },
               node.kind === 'route' && model.modeActive ? h('span', { key: 'mode', className: 'pso-wf-skill' }, h('b', null, 'poteto-mode'), ' ×1 · ' + t('wfSkillMode')) : null,
               skills.map(function (skill) {
                 const onlyFile = asArray(skill.via).length === 1 && skill.via[0] === 'file-read';
                 return h('span', { key: skill.name, className: 'pso-wf-skill' + (onlyFile ? ' is-file' : '') }, h('b', null, skill.name), ' ×' + formatNumber(skill.count), skill.via ? ' · ' + wfViaText(t, skill.via) : '');
-              })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoSkills'))) : null,
+              })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoSkills'))) : null),
           h('section', { className: 'pso-wf-section' },
             h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfWhyTitle')), h('p', null, t('wfWhySub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(asArray(node.rationale).length) + ' ' + t('wfPriorEvidence'))),
             asArray(node.rationale).map(function (why, i) {

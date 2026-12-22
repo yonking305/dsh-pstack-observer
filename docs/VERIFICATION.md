@@ -64,17 +64,36 @@ The fixture also confirms no fabricated data: gate commands and outputs come fro
 
 Clicking any flow node selects it and opens the right detail drawer. At wide viewports the canvas shifts left to keep the selected node visible; at 1440 the canvas remains unshifted so the start node is never clipped. Escape, close button, and scrim dismiss the drawer and clear selection.
 
-The second half of the 13-check workflow suite passed:
+The final 14-check core workflow and inspector suite passed:
 
-- clicking active backend verification gate opens `验收证据` with owner/preset/status, real evidence cards, actual command lines, durations, recorded output excerpts, and the explicit note that observations are not an automatic pass verdict;
-- selecting a work node opens real child title and task label, 80 concrete tool rows, 1 observed skill marked as file read only, stats for tools/skills/errors, and delegation rationale from the real task label;
-- expanding a tool row reveals recorded input JSON and recorded output excerpt (or an explicit no-output placeholder);
+- clicking the active backend verification gate opens `验收证据` with owner/preset/status, real evidence cards, actual command lines, durations, recorded output excerpts, and the explicit note that observations are not an automatic pass verdict;
+- selecting the backend work node leads with compact evidence groups instead of a flat ledger. Raw tool DOM still exists for on-demand disclosure, but no action or auxiliary group is open by default. Its stats show 80 tool calls, `0 实际调用技能`, `1 份仅查阅`, and 0 tool errors. Rationale still comes from the real task label;
+- grouped action cards explain both why and what was produced. The verify group reports observed success/running/failure counts; the artifact group lists updated files;
+- expanding one key action and one nested call reveals the recorded input JSON and recorded output excerpt (or an explicit no-output placeholder);
 - selecting the route node shows mode and `poteto-mode` skill evidence with observed rationale and no fabricated tool/evidence rows;
 - selecting the waiting reviewer gate shows the unverified state and no-evidence explanation;
 - at 900 px document width does not overflow and drawer remains inside the workbench; the canvas scrolls internally;
 - no browser runtime errors.
 
-Screenshots `docs/assets/workbench-preview.png` and `docs/assets/workflow-detail-preview.png` come from this implemented UI and fixture. They are local React 19 Chrome captures, not native Desktop screenshots. Native window CUA control remains unavailable under the no-approval policy.
+Screenshots `docs/assets/workbench-preview.png`, `docs/assets/workflow-detail-preview.png`, and `docs/assets/workflow-evidence-preview.png` come from this implemented UI and fixture. They are local React 19 Chrome captures, not native Desktop screenshots. Native window CUA control remains unavailable under the no-approval policy.
+
+## Evidence-focused tools and skills
+
+The evidence-focused drawer was verified separately with four checks on a rich main-session turn and four checks on a research child branch, all passing with no browser errors.
+
+Historical main-session request `#4` (synthetic branch fixture restores its true main-session-only status) contains 143 tool events. Its drawer now opens on five compact evidence cards rather than 64 rendered tool rows in the visible body:
+
+- `文件改动与产出`: `apply_patch ×7 · bash ×4 · write ×1`, output `更新 12 个文件：ARCHITECTURE.md、build.py、check-browser.mjs、check-html.py · 另 8 个`. File names come from real apply/write inputs and recorded outputs, ranked by frequency.
+- `派发与协作`: `pstack_subagent ×2`, output `已派发：backend-owner、frontend-owner`, parsed from real arguments/output.
+- `计划、目标与配置更新`: only the latest todo update is shown instead of every intermediate progress, plus real plugin changes and a concise goal-state result. Read-only `list_plugins`/list bundles calls are classified as research, not configuration changes.
+- `验证与检查结果`: `bash ×5`, output `5 次成功 · 0 次运行中 · 0 次失败`.
+- `记录到的失败动作`: four real errors aggregated with one sanitized error example.
+
+The 113 research/read/search calls are collapsed under `其他辅助调用`. Opening the first evidence group's raw disclosure exposes real recorded calls and their input/output labels; no raw group is open by default.
+
+Skills for the same turn: the old aggregate could show many run-wide read-only skills. Now stats show `2 实际调用技能` and `1 份仅查阅`. Only `computer-use` and `dsh-doc` appear as invocation cards because each has a real `skill` tool event in that turn. Their outcome names the actual related key actions in the same node. The one merely read skill doc sits behind `另查阅 1 份技能说明 · 仅文件读取，不代表实际调用`, collapsed by default.
+
+Research child branch `research-skills` in request `#1` is the stress case: 117 tool calls and 60 distinct skill documents read. Its drawer shows only two key cards (`write ×1 · apply_patch ×1` produced `skills.md`; one real stale-revision error), folds 115 supporting calls, shows `0 实际调用技能`, explicitly says docs read are not invocations, and keeps all 60 names behind a collapsed disclosure. Opening raw evidence still reveals real input/output labels. These behaviors match the principle that the drawer should expose important evidence and outcomes, not a chronological activity log.
 
 ## Multiple requests in one conversation
 
@@ -100,7 +119,7 @@ Seven-check real-data attribution run against the untouched fresh observer snaps
 - returning to `#23` restores the latest workflow;
 - no browser runtime errors.
 
-The core workflow suite was rerun on final code at 13/13, static audit passes with 369 English and 369 Chinese keys, all 18 buttons are typed `button`, and the Host suite remains 31/31. Documentation screenshots now include `docs/assets/workflow-history-preview.png` for historical selection.
+The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 421 English and 421 Chinese dictionary keys and all 18 buttons explicitly typed `button`; the Host suite remains 31/31. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
 
