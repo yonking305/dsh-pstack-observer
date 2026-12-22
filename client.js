@@ -20,6 +20,13 @@ window.__ModuleLoader__.load({
       en: {
         title: 'pstack observer',
         subtitle: 'Watch pstack runs across projects — skills, tools and timeline',
+        viewTab: 'pstack',
+        scopedCurrent: 'Current conversation',
+        scopedExploreAll: 'View all runs',
+        scopedBack: 'Back to this conversation',
+        scopedEmptyTitle: 'This conversation has not used pstack yet',
+        scopedEmptyBody: 'This tab is available in every conversation. It shows pstack evidence for the current conversation; no poteto-mode, pstack tool, or pstack skill has been observed here yet.',
+        scopedEmptyId: 'Conversation {id}',
         autoHint: 'Auto-refresh every 4s while this page is visible',
         updatedAt: 'Updated {time}',
         refresh: 'Refresh',
@@ -261,6 +268,13 @@ window.__ModuleLoader__.load({
       zh: {
         title: 'pstack 观察器',
         subtitle: '跨项目观察 pstack 运行 · 技能、工具与时间线',
+        viewTab: 'pstack',
+        scopedCurrent: '当前对话',
+        scopedExploreAll: '查看全部运行',
+        scopedBack: '回到当前对话',
+        scopedEmptyTitle: '当前对话还没有使用 pstack',
+        scopedEmptyBody: '这个标签在每个对话里都可用。它只展示当前对话里的 pstack 证据；目前还没有观察到 poteto-mode、pstack 工具或 pstack 技能。',
+        scopedEmptyId: '对话 {id}',
         autoHint: '每 4 秒自动刷新 · 仅在页面可见时',
         updatedAt: '更新于 {time}',
         refresh: '刷新',
@@ -1103,6 +1117,12 @@ window.__ModuleLoader__.load({
 .pso-sessions-title { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.35; letter-spacing: .01em; color: var(--dsw-alias-label-primary); }
 .pso-sessions-eyebrow { font-size: 11px; line-height: 1.4; letter-spacing: .04em; color: var(--dsw-alias-label-secondary); }
 .pso-sessions-head::after { content: ""; flex: 1 1 60px; align-self: center; height: 1px; background: var(--dsw-alias-border-l1); }
+.pso-scoped-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--dsw-alias-label-secondary); }
+.pso-scoped-context { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.pso-scoped-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 999px; background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); font-weight: 600; }
+.pso-scoped-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--dsw-alias-brand-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 16%, transparent); }
+.pso-scoped-id { overflow: hidden; max-width: 46ch; font-family: var(--pso-font-mono); font-size: 10.5px; color: var(--dsw-alias-label-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.pso-scoped-empty { margin-top: 24px; }
 
 @container pso (max-width: 1280px) {
   .pso-wb-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
@@ -1375,6 +1395,26 @@ window.__ModuleLoader__.load({
       const reported = summary && summary.stats ? num(summary.stats.subagents) : 0;
       if (total === 0 && reported > 0) total = reported;
       return { total: total, ended: ended };
+    }
+
+    // Resolve a DSH conversation id to its pstack workspace. A conversation
+    // can be a root run or one of its subagents. Non-pstack conversations
+    // return null so the per-conversation tab can show an honest empty state.
+    function conversationTargetFor(sessions, conversationId) {
+      if (!conversationId) return null;
+      const list = asArray(sessions);
+      for (let i = 0; i < list.length; i += 1) {
+        const session = list[i];
+        if (!session) continue;
+        if (session.id === conversationId) return { rootId: session.id, agentId: session.id };
+        const agents = asArray(session.agents);
+        for (let j = 0; j < agents.length; j += 1) {
+          if (agents[j] && agents[j].id === conversationId) {
+            return { rootId: session.id, agentId: conversationId };
+          }
+        }
+      }
+      return null;
     }
 
     function readStoredRoot() {
@@ -2749,15 +2789,18 @@ window.__ModuleLoader__.load({
 
     function Observer(props) {
       const t = props.t || function (key) { return key; };
+      const conversationId = text(props.conversationSessionId);
+      const isScoped = conversationId !== '';
 
       const bootRef = useRef(null);
-      if (bootRef.current === null) bootRef.current = { rootId: readStoredRoot() };
+      if (bootRef.current === null) bootRef.current = { rootId: isScoped ? '' : readStoredRoot() };
       const bootRoot = bootRef.current.rootId;
 
       const [overview, setOverview] = useState(function () { return { data: null, loading: true, error: null }; });
       const [details, setDetails] = useState(function () { return {}; });
       const [selectedRootId, setSelectedRootId] = useState(bootRoot);
       const [activeAgentId, setActiveAgentId] = useState(bootRoot);
+      const [exploreAll, setExploreAll] = useState(!isScoped);
       const [query, setQuery] = useState('');
       const [projectFilter, setProjectFilter] = useState('all');
       const [scope, setScope] = useState('run');
@@ -2766,6 +2809,7 @@ window.__ModuleLoader__.load({
       const pageRef = useRef(null);
       const rootIdRef = useRef(bootRoot);
       const agentIdRef = useRef(bootRoot);
+      const scopedAppliedRef = useRef('');
       const overviewCtrlRef = useRef(null);
       const overviewSeqRef = useRef(0);
       const detailCtrlRef = useRef(null);
@@ -2856,18 +2900,21 @@ window.__ModuleLoader__.load({
         detailCtrlRef.current.clear();
       }, []);
 
-      const applyRoot = useCallback(function (nextId) {
+      const applyRoot = useCallback(function (nextId, nextAgentId) {
         const id = nextId || '';
+        const agent = nextAgentId || id;
         rootIdRef.current = id;
-        agentIdRef.current = id;
+        agentIdRef.current = agent;
         setSelectedRootId(id);
-        setActiveAgentId(id);
-        storeRoot(id);
+        setActiveAgentId(agent);
+        if (!isScoped) storeRoot(id);
         setScope('run');
-      }, []);
+        if (agent && agent !== id) loadDetail(agent);
+      }, [isScoped, loadDetail]);
 
       const selectRoot = useCallback(function (id) {
         if (!id) return;
+        if (isScoped && !exploreAll) setExploreAll(true);
         if (rootIdRef.current === id) {
           if (agentIdRef.current !== id) {
             agentIdRef.current = id;
@@ -2880,9 +2927,9 @@ window.__ModuleLoader__.load({
         agentIdRef.current = id;
         setSelectedRootId(id);
         setActiveAgentId(id);
-        storeRoot(id);
+        if (!isScoped) storeRoot(id);
         setScope('run');
-      }, [loadDetail]);
+      }, [isScoped, exploreAll, loadDetail]);
 
       const selectAgent = useCallback(function (agentId) {
         if (!agentId) return;
@@ -2909,6 +2956,10 @@ window.__ModuleLoader__.load({
         setQuery('');
         setProjectFilter('all');
       }, []);
+      const backToConversation = useCallback(function () {
+        scopedAppliedRef.current = '';
+        setExploreAll(false);
+      }, []);
 
       // Mount: first overview (plain, builds the index). Unmount: abort and
       // drop timers; the abort also makes React strict-mode remounts clean.
@@ -2925,6 +2976,13 @@ window.__ModuleLoader__.load({
           }
         };
       }, [abortAll]);
+
+      // A conversation-scoped tab starts on its own conversation. Switching
+      // to another conversation resets any temporary "view all runs" choice.
+      useEffect(function () {
+        scopedAppliedRef.current = '';
+        setExploreAll(!isScoped);
+      }, [conversationId, isScoped]);
 
       // Visible-only auto refresh. Each channel skips while its own request
       // is still running, so slow hosts never accumulate overlapping polls.
@@ -2948,11 +3006,29 @@ window.__ModuleLoader__.load({
         };
       }, [loadOverview, loadDetail]);
 
-      // Keep a still-existing selection; otherwise fall back to the newest
-      // run (sessions are newest lastEventAt first).
+      // Conversation tabs lock onto their own conversation. The global
+      // observer, or a scoped tab after choosing "view all runs", keeps a
+      // still-existing selection or falls back to the newest run.
       useEffect(function () {
         if (!overview.data) return;
         const list = asArray(overview.data.sessions);
+        if (isScoped && !exploreAll) {
+          const target = conversationTargetFor(list, conversationId);
+          if (target) {
+            if (rootIdRef.current !== target.rootId || scopedAppliedRef.current !== conversationId) {
+              scopedAppliedRef.current = conversationId;
+              applyRoot(target.rootId, target.agentId);
+            }
+          } else if (rootIdRef.current || agentIdRef.current) {
+            scopedAppliedRef.current = '';
+            rootIdRef.current = '';
+            agentIdRef.current = '';
+            setSelectedRootId('');
+            setActiveAgentId('');
+            setScope('run');
+          }
+          return;
+        }
         const current = rootIdRef.current;
         if (current) {
           for (let i = 0; i < list.length; i += 1) {
@@ -2964,7 +3040,7 @@ window.__ModuleLoader__.load({
           if (list[i] && typeof list[i].id === 'string' && list[i].id) { next = list[i].id; break; }
         }
         if (next !== current) applyRoot(next);
-      }, [overview.data, applyRoot]);
+      }, [overview.data, applyRoot, isScoped, exploreAll, conversationId]);
 
       // Fetch the root detail exactly when the overview first arrives or the
       // selected root changes. Later overview polls do not re-trigger it.
@@ -3059,8 +3135,18 @@ window.__ModuleLoader__.load({
         if (id) loadDetail(id);
       }, [loadDetail]);
 
+      const scopedTarget = isScoped ? conversationTargetFor(sessions, conversationId) : null;
+      const scopedMissing = isScoped && !exploreAll && !!overviewData && !scopedTarget;
       const body = [];
       if (overviewData) {
+        if (scopedMissing) {
+          body.push(h('div', { key: 'scoped-empty', className: 'pso-empty-state pso-scoped-empty', role: 'status' },
+            h('span', { className: 'pso-empty-mark' }, h(IconMark, { size: 22 })),
+            h('h2', null, t('scopedEmptyTitle')),
+            h('p', null, t('scopedEmptyBody')),
+            h('p', { className: 'pso-empty-meta' }, fmt(t('scopedEmptyId'), { id: conversationId })),
+            h('button', { type: 'button', className: 'pso-btn', onClick: function () { setExploreAll(true); } }, t('scopedExploreAll'))));
+        } else {
         body.push(h('div', { key: 'sessions-head', className: 'pso-sessions-head' },
           h('h2', { className: 'pso-sessions-title' }, t('wbSessionHeading')),
           h('span', { className: 'pso-sessions-eyebrow' }, t('wbSessionHeadingEn'))));
@@ -3125,6 +3211,7 @@ window.__ModuleLoader__.load({
             }),
             h('main', { className: 'pso-main', 'aria-label': t('detailLabel'), 'aria-busy': activeLoading && activeDetail ? 'true' : undefined }, mainParts)));
         }
+        }
       }
 
       return h('div', { className: 'pso-page', ref: pageRef },
@@ -3142,6 +3229,15 @@ window.__ModuleLoader__.load({
             rootDetail: rootDetail,
             detailError: rootDetailError,
           }),
+          isScoped && overviewData
+            ? h('div', { key: 'scoped-bar', className: 'pso-scoped-bar' },
+              h('span', { className: 'pso-scoped-context' },
+                h('span', { className: 'pso-scoped-pill' }, h('span', { className: 'pso-scoped-dot', 'aria-hidden': 'true' }), t('scopedCurrent')),
+                h('span', { className: 'pso-scoped-id', title: conversationId }, conversationId)),
+              exploreAll
+                ? h('button', { type: 'button', className: 'pso-btn pso-btn-small', onClick: backToConversation }, t('scopedBack'))
+                : null)
+            : null,
           overview.error
             ? h(ErrorAlert, { t: t, compact: !!overviewData, title: t(overviewData ? 'errRefreshTitle' : 'errTitle'), error: overview.error, onRetry: retryOverview })
             : null,
@@ -3160,10 +3256,14 @@ window.__ModuleLoader__.load({
         ctx.effect(() => ctx.locale.register(NS, messages), 'pstack-observer: dictionaries');
         const t = ctx.locale.bind(NS);
         const Panel = (props) => h(Observer, Object.assign({}, props, { t }));
+        const ConversationPanel = (props) => h(Observer, Object.assign({}, props, { t, conversationSessionId: props.sessionId }));
         ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: NS, locale: NS }, Panel));
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist', id: NS, order: 30, label: () => t('title'), locale: NS,
         }, PanelIcon));
+        ctx.slots.inject('conversation.view', () => ctx.slots.register({
+          name: 'conversation.view', id: 'pstack', order: 60, label: () => t('viewTab'), locale: NS,
+        }, ConversationPanel));
       },
     };
   },

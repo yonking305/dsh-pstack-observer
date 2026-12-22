@@ -61,3 +61,24 @@ The earlier explorer verification still applies to the retained sections: module
 - Theme source, generator, Markdown checker, HTML checker, browser checker and reports moved with them.
 - All generator and checker paths were updated; rebuild, content checks and Chrome checks passed from the new location.
 - Historical `.audit` decision logs for the previous documentation run remain in the lab root; product and build sources live in the plugin project.
+
+## Per-conversation view tab
+
+The Client now registers `conversation.view` id `pstack`, order `60`, label `pstack`, alongside `main` and `sidebar.panellist`. The live Host recomposed the updated plugin with `plugin_manager set_plugin` returning `application: applied`, `warnings: []`.
+
+The unchanged updated Client was bundled with React 19 and exercised in local Chrome against the same real session snapshot. Thirteen checks passed:
+
+- registration options are id `pstack`, order `60`, label `pstack`, locale `pstack-observer`;
+- the global main observer still opens on the newest run and shows no scoped-context bar;
+- a pstack root conversation opens directly on its own run and shows its conversation id in the context bar;
+- conversation scope leaves the global last-selected localStorage value untouched;
+- after an automatic refresh interval, the scoped tab still shows the same conversation's run and has issued the incremental requests;
+- choosing another run from the rail switches to explore-all mode and exposes the back control;
+- going back restores the conversation's own run;
+- a non-pstack conversation shows the scoped empty state with its own id and a view-all action, and no other run is presented as its data;
+- view-all falls back to the global cross-project run list, then back returns to the empty state;
+- a subagent conversation maps to its root run, selects the child agent tab, and keeps the child id in the context bar;
+- at 900 px the scoped tab has no horizontal overflow;
+- no browser runtime or console errors occurred.
+
+The retained workbench regressions also passed: static checks, 36 render groups, and the Host test suite. Native Desktop screenshot control remained unavailable under the no-approval policy; the live slot/recomposition result plus the actual Client browser harness are the verification surfaces.

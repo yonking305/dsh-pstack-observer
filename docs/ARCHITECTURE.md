@@ -138,6 +138,11 @@ Host plugin exports `name = "pstack-observer"` and `inject = ["connection", "too
 - All JSON responses `cache-control: no-store`. Never accept filesystem paths from requests.
 - Tool `pstack_observe`: optional `sessionId`, optional `project` substring, optional `limit` 1–300 for timeline rows. Without `sessionId` returns a concise Markdown table of runs. With it returns counts, skills, tools, playbook names and bounded timeline. Read-only and concurrency-safe.
 
+## Client surfaces
+
+- `main` key `pstack-observer` and `sidebar.panellist` id `pstack-observer` are the global cross-project observer.
+- `conversation.view` id `pstack`, order `60`, label `pstack` adds one tab to every conversation's top View row. The host passes that conversation's `sessionId`; the tab resolves it to a pstack root or to a child inside a root. Child conversations select their own agent tab. A non-pstack conversation shows a scoped empty state and can temporarily switch to the global observer without overwriting the global last-selected run.
+
 First overview builds the index. Later forced refreshes stat the tree and only decode changed files. Concurrent calls share one refresh promise. Yield to the event loop between files. A fresh cache should make refresh calls cheap; a cold scan over the local session set must not repeat on every poll.
 
 ## Code ownership
