@@ -259,6 +259,13 @@ window.__ModuleLoader__.load({
         wbSupportLabel: 'Supporting skills',
         wbProjectLabel: 'Project playbooks',
         wbSetupLabel: 'setup-pstack description',
+        wfRequestsLabel: 'Conversation requests',
+        wfRequestsSub: 'Pick any user request in this conversation',
+        wfRequestsCount: '{n} requests',
+        wfRequestShort: 'Request #{n}',
+        wfRequestNow: 'Latest request',
+        wfRequestRunning: 'running',
+        wfRequestEnded: 'ended',
         wfTitle: 'Workflow overview',
         wfSubtitle: 'See the full path first, then open node details',
         wfFromTo: 'From request to finish',
@@ -308,7 +315,7 @@ window.__ModuleLoader__.load({
         wfEndReached: '✓ wrapped up',
         wfEndWaiting: '◌ still running',
         wfEndEndedMeta: 'ended · {duration}',
-        wfEndRunningMeta: 'waiting for the session to finish',
+        wfEndRunningMeta: 'waiting for this request to finish',
         wfEndErrors: '{n} tool errors',
         wfDispatchNote: 'Fork · main session delegated {n} parallel subagents',
         wfDirectNote: 'Main session executes and verifies directly',
@@ -378,6 +385,7 @@ window.__ModuleLoader__.load({
         wfWhyJoin: 'The join groups verification actions from {branches} branch(es): {ok} succeeded, {running} still running, {failed} failed.',
         wfWhyEndRunning: 'The root conversation is still running, so the finish node has not been reached.',
         wfWhyEndEnded: 'The root conversation ended. This means the session wrapped up; it does not by itself prove every acceptance criterion passed.',
+        wfWhyTurnEnded: 'This user request has finished. The turn wrapped up, but that alone does not prove every acceptance criterion passed.',
         wfEmptyNoNarrative: 'No additional narrative was recorded for this node.',
       },
       zh: {
@@ -622,6 +630,13 @@ window.__ModuleLoader__.load({
         wbSupportLabel: '支撑技能',
         wbProjectLabel: '项目 playbook',
         wbSetupLabel: 'setup-pstack 说明',
+        wfRequestsLabel: '会话请求',
+        wfRequestsSub: '同一会话的每次需求各有独立工作流',
+        wfRequestsCount: '{n} 次需求',
+        wfRequestShort: '请求 #{n}',
+        wfRequestNow: '最新请求',
+        wfRequestRunning: '进行中',
+        wfRequestEnded: '已结束',
         wfTitle: '工作流纵览',
         wfSubtitle: '先看全路径，再按需展开节点细节',
         wfFromTo: '从请求到收尾',
@@ -671,7 +686,7 @@ window.__ModuleLoader__.load({
         wfEndReached: '✓ 已收尾',
         wfEndWaiting: '◌ 仍在运行',
         wfEndEndedMeta: '已结束 · {duration}',
-        wfEndRunningMeta: '等待当前会话收尾',
+        wfEndRunningMeta: '等待当前请求收尾',
         wfEndErrors: '{n} 次工具错误',
         wfDispatchNote: '分叉点 · 主会话派发 {n} 个并行子代理',
         wfDirectNote: '主会话直接执行与验收',
@@ -741,6 +756,7 @@ window.__ModuleLoader__.load({
         wfWhyJoin: '汇合节点汇总 {branches} 条分支的验证动作：{ok} 条成功，{running} 条运行中，{failed} 条失败。',
         wfWhyEndRunning: '根会话仍在运行，因此还没有到达收尾节点。',
         wfWhyEndEnded: '根会话已经结束，代表会话收尾；这本身不证明每一条验收判据都已通过。',
+        wfWhyTurnEnded: '当前用户请求的回合已经结束，代表这一请求收尾；这本身不证明每一条验收判据都已通过。',
         wfEmptyNoNarrative: '该节点没有更多记录到的说明。',
       },
     };
@@ -1427,6 +1443,20 @@ window.__ModuleLoader__.load({
 .pso-wf { gap: 11px; padding: 15px 18px 13px; }
 .pso-wf *, .pso-wf *::before, .pso-wf *::after { box-sizing: border-box; }
 .pso-wf h1, .pso-wf h2, .pso-wf h3, .pso-wf p, .pso-wf ol, .pso-wf ul { margin: 0; }
+.pso-wf-requests { flex: none; display: flex; align-items: center; gap: 11px; min-width: 0; min-height: 52px; padding: 7px 10px 7px 13px; border: 1px solid rgba(47,108,170,.5); border-radius: 10px; background: linear-gradient(90deg, rgba(8,31,58,.92), rgba(5,21,42,.86)); box-shadow: inset 0 1px 0 rgba(129,194,255,.06); }
+.pso-wf-requests-label { flex: none; display: flex; flex-direction: column; gap: 2px; padding-right: 12px; border-right: 1px solid rgba(82,136,204,.3); }
+.pso-wf-requests-label strong { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--wb-ink); white-space: nowrap; }
+.pso-wf-requests-label strong b { padding: 1px 6px; border: 1px solid rgba(85,216,255,.24); border-radius: 999px; color: var(--wb-cyan); background: rgba(25,92,138,.16); font: 600 8.8px/1.45 var(--wb-mono); }
+.pso-wf-requests-label small { font-size: 8.8px; line-height: 1.4; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wf-reqrail { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; overflow-x: auto; padding: 2px 1px; scrollbar-width: thin; scrollbar-color: #2d69ab transparent; }
+.pso-wf-reqchip { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 228px; padding: 5px 9px; margin: 0; border: 1px solid rgba(82,135,198,.28); border-radius: 6px; background: rgba(11,39,70,.62); color: var(--wb-ink-2); font-family: var(--wb-sans); cursor: pointer; transition: border-color .14s ease, background .14s ease, color .14s ease; }
+.pso-wf-reqchip:hover { border-color: rgba(85,216,255,.52); color: #f1fbff; background: rgba(18,61,105,.72); }
+.pso-wf-reqchip.is-selected { border-color: rgba(255,183,77,.68); background: linear-gradient(180deg, rgba(99,69,23,.62), rgba(54,38,14,.58)); color: #fff0d2; box-shadow: 0 0 0 2px rgba(255,183,77,.07); }
+.pso-wf-reqid { flex: none; font: 600 8.6px/1.4 var(--wb-mono); color: var(--wb-ink-3); }
+.pso-wf-reqchip.is-selected .pso-wf-reqid { color: #ffd58f; }
+.pso-wf-reqtext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.3px; line-height: 1.45; }
+.pso-wf-reqdot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--wb-green); box-shadow: 0 0 5px rgba(84,227,168,.6); }
+.pso-wf-reqdot.is-running { background: var(--wb-amber); box-shadow: 0 0 5px rgba(255,183,77,.75); }
 .pso-wf-hero { display: grid; grid-template-columns: minmax(220px, 290px) minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 12px 18px 12px 16px; border: 1px solid #2b6baa; border-radius: 12px; background: linear-gradient(90deg, rgba(15,50,92,.97), rgba(10,36,68,.97) 48%, rgba(7,26,51,.97)); box-shadow: inset 0 1px 0 rgba(140,204,255,.09), 0 12px 30px rgba(0,8,20,.22); }
 .pso-wf-hero-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .pso-wf-hero-icon { width: 38px; height: 38px; flex: none; color: var(--wb-cyan); filter: drop-shadow(0 0 8px rgba(85,216,255,.36)); }
@@ -3310,6 +3340,33 @@ window.__ModuleLoader__.load({
       return { turn: user.turn, user: user, turnItem: turnItem };
     }
 
+    function wfTurnInfo(timeline, turnNumber) {
+      const list = asArray(timeline);
+      let user = null; let turnItem = null;
+      for (let i = 0; i < list.length; i += 1) {
+        const ev = list[i];
+        if (!ev) continue;
+        if (ev.kind === 'user' && ev.turn === turnNumber && !user) user = ev;
+        if (ev.kind === 'turn' && ev.turn === turnNumber) turnItem = ev;
+      }
+      return { turn: typeof turnNumber === 'number' ? turnNumber : null, user: user, turnItem: turnItem };
+    }
+
+    function wfBuildRequestIndex(timeline, t) {
+      const list = asArray(timeline);
+      const seen = new Set(); const requests = [];
+      for (let i = 0; i < list.length; i += 1) {
+        const ev = list[i];
+        if (!ev || ev.kind !== 'user' || typeof ev.turn !== 'number' || seen.has(ev.turn)) continue;
+        seen.add(ev.turn);
+        const raw = text(ev.text).replace(/\s+/g, ' ').trim();
+        const info = wfTurnInfo(list, ev.turn);
+        const running = !!(info.turnItem && info.turnItem.status === 'running');
+        requests.push({ turn: ev.turn, at: num(ev.at), endedAt: info.turnItem && info.turnItem.endedAt ? num(info.turnItem.endedAt) : 0, text: raw || t('emptyMessage'), title: raw || ('#' + ev.turn), running: running, user: ev, turnItem: info.turnItem });
+      }
+      return requests;
+    }
+
     function wfBuildEvidence(events, t) {
       const list = [];
       for (let i = 0; i < events.length; i += 1) {
@@ -3356,20 +3413,21 @@ window.__ModuleLoader__.load({
       return t('wfGateNone');
     }
 
-    function wfBuildModel(props, t) {
+    function wfBuildModel(props, t, turnOverride) {
       const rootDetail = props.rootDetail || null;
       if (!rootDetail) return null;
       const summary = props.summary || {};
       const generatedAt = num(props.generatedAt) || Date.now();
       const timeline = asArray(rootDetail.timeline);
-      const latest = wfLatestTurn(timeline);
+      const latestAll = wfLatestTurn(timeline);
+      const latest = typeof turnOverride === 'number' ? wfTurnInfo(timeline, turnOverride) : latestAll;
       const turn = latest.turn;
       const requestEvents = turn === null ? timeline : timeline.filter(function (ev) { return ev && ev.turn === turn; });
       const rootTools = requestEvents.filter(function (ev) { return ev && ev.kind === 'tool'; });
       const requestAt = latest.user ? num(latest.user.at, rootDetail.createdAt) : num(rootDetail.createdAt);
       const requestEndAt = latest.turnItem && latest.turnItem.endedAt ? num(latest.turnItem.endedAt) : num(rootDetail.lastEventAt, requestAt);
       const requestText = latest.user ? (text(latest.user.text) || t('emptyMessage')) : t('wfDirectNote');
-      const running = rootDetail.status === 'running';
+      const running = latest.turnItem ? latest.turnItem.status === 'running' : (latest.turn === latestAll.turn && rootDetail.status === 'running');
       const elapsedMs = Math.max(0, (running ? generatedAt : requestEndAt) - requestAt);
       const preset = text(summary.agentPreset || rootDetail.agentPreset) || 'standard';
       const modeActive = !!(rootDetail.pstack && rootDetail.pstack.modeActive) || !!(summary.pstack && summary.pstack.modeActive);
@@ -3415,9 +3473,13 @@ window.__ModuleLoader__.load({
         if (!insight) continue;
         const createdAt = num(insight.createdAt);
         if (latest.user && createdAt && createdAt < requestAt - 1000) continue;
+        if (latest.user && createdAt && latest.turnItem && latest.turnItem.endedAt && createdAt > num(latest.turnItem.endedAt) + 1500) continue;
         childInsights.push(insight);
       }
       childInsights.sort(function (a, b) { return num(a.createdAt) - num(b.createdAt); });
+      let turnErrors = 0;
+      for (let i = 0; i < rootTools.length; i += 1) if (rootTools[i].status === 'error') turnErrors += 1;
+      for (let i = 0; i < childInsights.length; i += 1) turnErrors += num(childInsights[i].counts && childInsights[i].counts.toolErrors);
 
       const branches = [];
       if (childInsights.length === 0) {
@@ -3433,7 +3495,7 @@ window.__ModuleLoader__.load({
           owner: ownerMain, preset: preset, events: rootTools, candidates: [], skills: asArray(rootDetail.skills), stats: [
             { num: rootTools.length, label: t('wfStatTools'), note: preset, tone: 'cyan' },
             { num: asArray(rootDetail.skills).length, label: t('wfStatSkills'), note: '', tone: '' },
-            { num: num(summary.stats && summary.stats.toolErrors), label: t('wfStatErrors'), note: '', tone: num(summary.stats && summary.stats.toolErrors) > 0 ? 'error' : '' },
+            { num: turnErrors, label: t('wfStatErrors'), note: '', tone: turnErrors > 0 ? 'error' : '' },
           ], chips: asArray(rootDetail.tools).slice(0, 2).map(function (tool) { return { text: tool.name + ' ×' + formatNumber(tool.count), tone: 'cyan' }; }),
           rationale: [{ title: t('wfMainOwner'), text: t('wfWhyWorkRoot'), tag: t('wfObservedTag'), sources: 'root session · ' + formatClock(requestAt) }],
           upstream: t('wfRouteTitle'), downstream: [t('wfGateTitle')], isRoot: true,
@@ -3553,7 +3615,7 @@ window.__ModuleLoader__.load({
       if (totalCounts.ok) joinRows.push({ tone: 'done', mark: '✓', text: fmt(t('wfJoinOkRow'), { n: formatNumber(totalCounts.ok) }), result: formatNumber(totalCounts.ok) });
       if (totalCounts.running) joinRows.push({ tone: 'active', mark: '◌', text: fmt(t('wfJoinRunRow'), { n: formatNumber(totalCounts.running) }), result: t('wfOutcomeRunning') });
       if (totalCounts.failed) joinRows.push({ tone: 'error', mark: '✗', text: fmt(t('wfJoinErrRow'), { n: formatNumber(totalCounts.failed) }), result: t('wfOutcomeError') });
-      if (!joinRows.length) joinRows.push({ tone: 'waiting', mark: '○', text: t('wfJoinNoneRow'), result: t('wfGateNone') });
+      if (!joinRows.length) joinRows.push({ tone: 'waiting', mark: '○', text: t('wfJoinNoneRow'), result: '' });
       const joinNode = {
         id: 'join', kind: 'join', tone: joinTone, accent: '', title: t('wfJoinTitle'), kickerLabel: t('wfStatEvidence'), kickerState: joinState, stateTone: joinTone,
         meta: totalCounts.ok + ' / ' + allCandidates.length + ' ' + t('wfOutcomeOk'),
@@ -3569,18 +3631,18 @@ window.__ModuleLoader__.load({
         upstream: branches.map(function (b) { return b.owner + ' · ' + t('wfGateTitle'); }), downstream: [t('wfEndTitle')],
       };
 
-      const errors = num(rootDetail.counts && rootDetail.counts.toolErrors);
+      const errors = turnErrors;
       const endTone = running ? 'waiting' : (errors > 0 ? 'active' : 'done');
       const endNode = {
         id: 'end', kind: 'end', tone: endTone, accent: '', title: t('wfEndTitle'), kickerLabel: '', kickerState: running ? t('wfEndWaiting') : t('wfEndReached'), stateTone: endTone, custom: 'end',
-        meta: running ? t('wfEndRunningMeta') : fmt(t('wfEndEndedMeta'), { duration: formatDuration(rootDetail.durationMs) }),
+        meta: running ? t('wfEndRunningMeta') : fmt(t('wfEndEndedMeta'), { duration: formatDuration(elapsedMs) }),
         startedAt: requestAt, endedAt: running ? generatedAt : requestEndAt, durationMs: elapsedMs,
         owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], chips: errors > 0 ? [{ text: fmt(t('wfEndErrors'), { n: formatNumber(errors) }), tone: 'amber' }] : [],
         stats: [
           { num: branches.length, label: t('wfStatBranches'), note: '', tone: 'cyan' },
           { num: errors, label: t('wfStatErrors'), note: '', tone: errors > 0 ? 'error' : '' },
         ],
-        rationale: [{ title: t('wfEndTitle'), text: running ? t('wfWhyEndRunning') : t('wfWhyEndEnded'), tag: running ? t('wfInferredTag') : t('wfObservedTag'), sources: 'session status · ' + text(rootDetail.status) }],
+        rationale: [{ title: t('wfEndTitle'), text: running ? t('wfWhyEndRunning') : t('wfWhyTurnEnded'), tag: running ? t('wfInferredTag') : t('wfObservedTag'), sources: 'turn status · ' + (running ? 'running' : 'ended') }],
         upstream: [t('wfJoinTitle')], downstream: [],
       };
 
@@ -3845,8 +3907,30 @@ window.__ModuleLoader__.load({
 
     function WorkflowBoard(props) {
       const t = props.t;
-      const model = useMemo(function () { return wfBuildModel(props, t); }, [props.summary, props.rootDetail, props.details, props.generatedAt, t]);
+      const requests = useMemo(function () { return props.rootDetail ? wfBuildRequestIndex(props.rootDetail.timeline, t) : EMPTY; }, [props.rootDetail, t]);
+      const [selectedTurn, setSelectedTurn] = useState(null);
+      const latestTurn = requests.length ? requests[requests.length - 1].turn : null;
+      let activeTurn = latestTurn;
+      if (selectedTurn !== null) {
+        for (let i = 0; i < requests.length; i += 1) if (requests[i].turn === selectedTurn) { activeTurn = selectedTurn; break; }
+      }
+      const model = useMemo(function () { return wfBuildModel(props, t, activeTurn); }, [props.summary, props.rootDetail, props.details, props.generatedAt, t, activeTurn]);
       const [selectedId, setSelectedId] = useState(null);
+      const railRef = useRef(null);
+      useEffect(function () {
+        setSelectedTurn(null);
+        setSelectedId(null);
+      }, [props.summary && props.summary.id, props.conversationId]);
+      useEffect(function () {
+        const rail = railRef.current;
+        if (!rail) return;
+        const target = rail.querySelector('[aria-selected="true"]');
+        if (!target) return;
+        const tr = target.getBoundingClientRect();
+        const rr = rail.getBoundingClientRect();
+        if (tr.right > rr.right - 6) rail.scrollLeft += tr.right - rr.right + 6;
+        else if (tr.left < rr.left + 6) rail.scrollLeft -= rr.left + 6 - tr.left;
+      }, [activeTurn, requests.length]);
       useEffect(function () {
         if (selectedId && (!model || !model.nodeById[selectedId])) setSelectedId(null);
       }, [model, selectedId]);
@@ -3878,7 +3962,7 @@ window.__ModuleLoader__.load({
         : t('wfJoinNone');
       const anyChild = model.branches.some(function (b) { return !!b.child; });
       const activeGate = model.nodes.find(function (n) { return n.kind === 'gate' && n.tone === 'active'; });
-      const topLiveTone = model.running ? 'is-amber' : '';
+      const topLiveTone = model.running ? ' is-amber' : '';
       return h('section', { className: 'pso-wb pso-wb-cut pso-wf' + (selected ? ' is-detail-open' : ''), 'aria-label': t('wbRegionLabel') },
         h('header', { className: 'pso-wf-hero pso-wb-cut' },
           h('div', { className: 'pso-wf-hero-brand' },
@@ -3895,6 +3979,24 @@ window.__ModuleLoader__.load({
             h('div', { className: 'pso-wf-live' + topLiveTone }, h('span', { className: 'pso-wf-pulse', 'aria-hidden': 'true' }), (model.running ? t('wfWorking') : t('wfEndedTop')) + ' · ' + formatDuration(model.elapsedMs)),
             h('div', { className: 'pso-wf-statusline' }, h('b', null, fmt(t('updatedAt'), { time: formatClock(model.generatedAt) }) + ' · ' + t('autoHint'))),
             h('div', { className: 'pso-wf-statusline' }, t('wfPresetLabel') + ' ' + model.preset + ' · ' + (model.modeActive ? t('wfModeActiveText') : t('wfModeInactiveText'))))),
+        requests.length > 1 ? h('nav', { className: 'pso-wf-requests', 'aria-label': t('wfRequestsLabel') },
+          h('div', { className: 'pso-wf-requests-label' }, h('strong', null, t('wfRequestsLabel'), h('b', null, fmt(t('wfRequestsCount'), { n: formatNumber(requests.length) }))), h('small', null, t('wfRequestsSub'))),
+          h('div', { className: 'pso-wf-reqrail', role: 'tablist', 'aria-label': t('wfRequestsLabel'), ref: railRef },
+            requests.map(function (req) {
+              const selectedReq = req.turn === activeTurn;
+              const shortText = req.text.length > 26 ? req.text.slice(0, 26) + '…' : req.text;
+              return h('button', {
+                key: req.turn, type: 'button', role: 'tab', 'aria-selected': selectedReq,
+                className: 'pso-wf-reqchip' + (selectedReq ? ' is-selected' : ''), title: req.text,
+                'data-request-turn': req.turn,
+                'aria-label': fmt(t('wfRequestShort'), { n: formatNumber(req.turn) }) + ' · ' + req.text + ' · ' + (req.running ? t('wfRequestRunning') : t('wfRequestEnded')),
+                onClick: function () { setSelectedTurn(req.turn === latestTurn ? null : req.turn); setSelectedId(null); },
+              },
+              h('span', { className: 'pso-wf-reqid' }, '#' + String(req.turn).padStart(2, '0')),
+              h('span', { className: 'pso-wf-reqtext' }, shortText),
+              h('span', { className: 'pso-wf-reqdot' + (req.running ? ' is-running' : ''), 'aria-hidden': 'true' }));
+            })))
+          : null,
         h('div', { className: 'pso-wf-flow' },
           h('div', { className: 'pso-wf-head' },
             h('div', null, h('h2', null, t('wfFromTo')), h('p', null, t('wfFromToSub'))),

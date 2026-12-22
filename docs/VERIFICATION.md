@@ -42,7 +42,7 @@ No real session content is copied into the repository tests.
 
 The current workbench is a real client-side workflow projection plus interactive flow graph. Only `client.js` changed. The Host schema, routes, tool, and append-only log format are unchanged.
 
-- `wfBuildModel` projects the current conversation's root insight, latest user turn, and child `AgentInsight` records loaded through the existing session endpoint. Child insights are refreshed on each existing poll and filtered to those created during the latest request.
+- `wfBuildRequestIndex` projects every user event with a turn number; `wfBuildModel` projects the current conversation's root insight, the selected request turn, and child `AgentInsight` records loaded through the existing session endpoint. Child insights are refreshed on each existing poll and filtered to those created inside the selected turn interval.
 - Start → mode/route → optional observed architect/todo plan → real child branches or a single main-session branch → verification-evidence gate per branch → evidence join → workflow finish. Trunk plan is omitted when no architect or todo evidence exists in the request.
 - Each branch node uses real child name, task label, preset, status, tool count, top tools, skills, and timeline. Review presets such as `cordis` receive a distinct violet accent.
 - Verification gates include only explicit test/check/build/lint command patterns. Running, successful, and output-detected failures use amber, green, and red. A branch with no verification command stays dashed and unverified. Join counts are observed actions, not business acceptance verdicts. Finish reflects only whether the root session is still running or ended.
@@ -75,6 +75,32 @@ The second half of the 13-check workflow suite passed:
 - no browser runtime errors.
 
 Screenshots `docs/assets/workbench-preview.png` and `docs/assets/workflow-detail-preview.png` come from this implemented UI and fixture. They are local React 19 Chrome captures, not native Desktop screenshots. Native window CUA control remains unavailable under the no-approval policy.
+
+## Multiple requests in one conversation
+
+The request rail is verified on both the branch fixture and the unmodified fresh real snapshot.
+
+Nine-check request-switching suite on the final code:
+
+- the real conversation timeline produces 23 request chips with `#23 好，那就按这个做` selected by default, amber running status, and ten nodes for the latest fixture workflow;
+- the selected latest chip is scrolled fully into the visible rail; at 900 px the rail stays inside the viewport with no document overflow;
+- clicking historical request `#18 你先别做，给我出个效果图` switches the hero preview, green ended status, elapsed time, and graph to that request's main-session-only workflow; no synthetic child branch leaks into it;
+- the selected historical chip scrolls fully into view; opening its route drawer shows historical context and closing with Escape does not jump back to latest;
+- with the page visible, auto-refresh advances the fetch count from 51 to 73 while `#18`, its preview, and ended status remain selected;
+- clicking `#23` returns to the live latest workflow with its own branches;
+- no browser runtime errors.
+
+Seven-check real-data attribution run against the untouched fresh observer snapshot, with no shifted timestamps or statuses:
+
+- default latest request `#23` is the running main-session-only workflow;
+- request `#1` shows its six real delegated branches: `research-playbooks`, `research-skills`, `research-install`, `research-principles`, `research-parallel`, `verify-guide`;
+- request `#2 /show-me-your-work` shows only its real `trail-reviewer` branch;
+- request `#4` shows its own real `backend-owner` and `frontend-owner` branches;
+- request `#7` shows its own real `workbench-ui` branch;
+- returning to `#23` restores the latest workflow;
+- no browser runtime errors.
+
+The core workflow suite was rerun on final code at 13/13, static audit passes with 369 English and 369 Chinese keys, all 18 buttons are typed `button`, and the Host suite remains 31/31. Documentation screenshots now include `docs/assets/workflow-history-preview.png` for historical selection.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
 
