@@ -518,7 +518,9 @@ window.__ModuleLoader__.load({
   --pso-accent: var(--dsw-alias-state-business-primary, var(--dsw-alias-brand-primary));
   --pso-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   box-sizing: border-box;
+  flex: 1 1 auto;
   height: 100%;
+  min-height: 0;
   width: 100%;
   overflow: auto;
   padding: 10px 12px;
@@ -535,6 +537,9 @@ window.__ModuleLoader__.load({
 .pso-shell { display: flex; flex-direction: column; width: 100%; max-width: none; min-height: 100%; margin: 0 auto; container: pso / inline-size; }
 .pso-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .pso-page :focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; border-radius: 4px; }
+/* Host hand-off: only while this view is mounted, hide the conversation composer and keep scrolling inside the workbench. The rules disappear with this style element when another view is selected. */
+[data-conversation-content]:has(.pso-page) [data-composer-seat] { display: none !important; }
+[data-conversation-content]:has(.pso-page) [data-conversation-scroll] { overflow: hidden !important; scrollbar-gutter: auto !important; }
 
 /* Header */
 .pso-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-bottom: 12px; }

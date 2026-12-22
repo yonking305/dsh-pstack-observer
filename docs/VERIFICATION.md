@@ -65,6 +65,25 @@ Final browser verification used the updated Client after removing the sidebar an
 
 Screenshots come from the temporary React 19 harness, not the native Desktop window. The live plugin was recomposed with `plugin_manager set_plugin` returning `application: applied`. As before, native screenshots remain unavailable under the no-approval Computer Use policy.
 
+## Host composer handoff
+
+DSH 0.3.0-rc.3 always renders the conversation composer seat after the active view. Its official custom-view hook `data-conversation-composer-overlay` only makes the composer float above the view; it does not remove it. To hide the bottom task bar, input, and token status while pstack is active, the view's own style element now contains:
+
+- `[data-conversation-content]:has(.pso-page) [data-composer-seat] { display: none !important; }`
+- `[data-conversation-content]:has(.pso-page) [data-conversation-scroll] { overflow: hidden !important; scrollbar-gutter: auto !important; }`
+
+The rules are inside the dynamically rendered pstack style tag. They only exist while the pstack conversation view is mounted; switching to Chat or Trajectory unmounts them with the component, so the host composer is untouched on every other tab. The workbench page is also a flex-growing child so it takes all reclaimed height and keeps its own overflow scroller.
+
+Verification used a temporary host DOM transcribed from the installed `ConversationContent.tsx`: a full-height `[data-conversation-content]` containing `[data-conversation-scroll]`, the view area with the actual compiled Client, and a 152 px `[data-composer-seat]` fake footer. Six checks passed at 1440×900:
+
+- with the pstack view mounted, the composer seat computed to `display: none` and measured 0×0;
+- the actual page and workbench grew to fill the entire 900 px host instead of the previous 748 px area above the composer: workbench was 1416×880 at x=12, y=10, with its footer still anchored at the bottom;
+- the host scroll container computed to `overflow-y: hidden` and `scrollbar-gutter: auto`, with no page overflow and no second gutter;
+- the real client reported no runtime errors;
+- after unmounting the plugin subtree, its style element was gone and the host composer returned to `display: flex` at 152 px high.
+
+The existing direct conversation-view regressions were rerun unchanged after this CSS change and stayed green: 15/15 full-screen and interaction checks, 9/9 playbook-hit checks, static audit with only `conversation.view` registered, and the Host suite. This is a scoped DOM handoff verified in Chrome, not a native Desktop screenshot. If a future DSH release renames the composer/scroll data attributes, this rule must be updated or the composer will simply remain visible; no backend or data behavior depends on it.
+
 ## Per-request playbook hits
 
 `Choose a playbook` now has a catalog of exactly the 22 playbook files installed under `poteto-mode/playbooks`, plus the separate fallback `figure-it-out`. The client catalog was compared with the installed filenames: 22 unique names, exact match, no missing or extra entries.
