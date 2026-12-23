@@ -158,7 +158,25 @@ Windows-specific execution was not available in this macOS environment; the impl
 
 `docs/assets/workflow-skin-menu.png`, `docs/assets/workflow-skin-jade-guide.png`, `docs/assets/workflow-skin-dusk-guide.png`, and the refreshed `docs/assets/workflow-guide-preview.png` are actual captures from this implementation.
 
-Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 438 English and 438 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 32/32.
+Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 465 English and 465 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 32/32.
+
+## Route wording and preset reference
+
+The workflow routing copy now names the root `agentPreset` as a DSH session preset rather than a role. The route node title is `模式识别与会话预设`, the hero statusline reads `DSH 会话预设 standard · poteto-mode 已激活`, and the route rationale states that the DSH session preset selects persona, tools, and permissions while pstack model-routing roles are configured separately in `models.json`.
+
+A focused Chrome suite passed 10/10 checks on the final client:
+
+- initial workbench shows route title `模式识别与会话预设` and hero statusline with `DSH 会话预设 standard`; neither `主会话角色为` nor `角色预设` appears anywhere in the workbench;
+- opening the route node shows title `模式识别与会话预设`, subtitle `负责代理 主会话 · standard`, status pill `DSH 会话预设 standard`, and the reference heading `DSH 会话预设说明` with explanation that `agentPreset` is not a pstack model-routing role. The current badge reads `当前：standard`;
+- the reference has two groups. `DSH 自带预设 / Web 组合随包提供 · 5 个` lists `standard`, `chat`, `ptc`, `minimal`, `cordis`; `pstack 增加的预设 / dsh-pstack 注册 · 3 个` lists `poteto-agent`, `comment-sicko`, `readonly`. Every row has a non-empty Chinese positioning description;
+- exactly one row (`standard`) is highlighted with class `is-current` and one `当前` badge;
+- notes explain that `general` is not a global preset but the default `pstack_subagent` option that joins and inherits the parent preset, and list all nine separately configured pstack model-routing entries (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `arena cross-judge pool`, `swarm workers`, `interrogate reviewers`);
+- the rationale card contains the new wording, `models.json`, and the observed `poteto-mode` evidence. Two skill observations remain visible. No old wording is present in the drawer;
+- the reference renders at 499 px wide inside the drawer at x=895 with its full content present; the drawer body scrolls as designed;
+- a normal work node shows status `DSH 会话预设 poteto-agent` and does not repeat the full route-only reference;
+- no browser runtime errors.
+
+`docs/assets/workflow-route-presets-preview.png` is the actual route-detail capture. Final regressions: core workflow/inspector 14/14, request navigation 9/9, evidence drawer 4/4, route wording/reference 10/10. Static audit passes with 465 English and 465 Chinese keys and all 25 buttons explicitly typed.
 
 ## Multiple requests in one conversation
 
@@ -186,7 +204,7 @@ Seven-check real-data attribution run against the untouched fresh observer snaps
 
 Request-rail scrollbar regression: the rail reserves a 12 px bottom gutter (`padding-bottom: 12px; overflow-y: hidden`) so overlay or classic horizontal scrollbars stay beneath the chips. Five Chrome checks with visible classic scrollbars pass: the client is 41 px tall with an 11 px scrollbar (offset height 52 px); at 1440 the selected chip bottom is y=154 while the rail bottom is y=177, leaving 23 px clear. Selecting historical request `#18` and resizing to 900 px preserve the same 23 px clearance and full chip visibility, with no runtime errors. The existing request-navigation suite also passes 9/9.
 
-The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 438 English and 438 Chinese dictionary keys and all 25 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
+The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 465 English and 465 Chinese dictionary keys and all 25 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
 

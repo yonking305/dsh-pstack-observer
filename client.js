@@ -18,6 +18,16 @@ window.__ModuleLoader__.load({
       { id: 'jade', nameKey: 'wfSkinJade', descKey: 'wfSkinJadeDesc', swatch: ['#071c18', '#64ead3', '#f4c56a'] },
       { id: 'dusk', nameKey: 'wfSkinDusk', descKey: 'wfSkinDuskDesc', swatch: ['#1b1116', '#ffab85', '#ffd166'] },
     ];
+    const DSH_SESSION_PRESETS = [
+      { id: 'standard', group: 'dsh', nameKey: 'wfPresetStandardName', descKey: 'wfPresetStandardDesc' },
+      { id: 'chat', group: 'dsh', nameKey: 'wfPresetChatName', descKey: 'wfPresetChatDesc' },
+      { id: 'ptc', group: 'dsh', nameKey: 'wfPresetPtcName', descKey: 'wfPresetPtcDesc' },
+      { id: 'minimal', group: 'dsh', nameKey: 'wfPresetMinimalName', descKey: 'wfPresetMinimalDesc' },
+      { id: 'cordis', group: 'dsh', nameKey: 'wfPresetCordisName', descKey: 'wfPresetCordisDesc' },
+      { id: 'poteto-agent', group: 'pstack', nameKey: 'wfPresetPotetoName', descKey: 'wfPresetPotetoDesc' },
+      { id: 'comment-sicko', group: 'pstack', nameKey: 'wfPresetCommentName', descKey: 'wfPresetCommentDesc' },
+      { id: 'readonly', group: 'pstack', nameKey: 'wfPresetReadonlyName', descKey: 'wfPresetReadonlyDesc' },
+    ];
 
     function wfReadStoredSkin() {
       try {
@@ -321,11 +331,38 @@ window.__ModuleLoader__.load({
         wfEnterMode: 'enters poteto-mode',
         wfEnterWork: 'current request enters workflow',
         wfMainOwner: 'main session',
-        wfRouteTitle: 'Mode and workflow routing',
-        wfRouteGeneric: 'Workflow routing',
+        wfPresetRefTitle: 'DSH session preset reference',
+        wfPresetRefSub: 'agentPreset selects persona, tools, and permissions. It is not a pstack model-routing role.',
+        wfPresetRefCurrentValue: 'Current: {preset}',
+        wfPresetRefCurrent: 'Current',
+        wfPresetGroupDsh: 'Shipped with DSH Desktop',
+        wfPresetGroupDshSub: '5 Web app presets',
+        wfPresetGroupPstack: 'Registered by pstack',
+        wfPresetGroupPstackSub: '3 delegation presets added by dsh-pstack',
+        wfPresetRefGeneral: 'general is not a global preset. It is the default pstack_subagent option that joins the parent preset and inherits its tools.',
+        wfPresetModelTitle: 'pstack model-routing roles (configured separately)',
+        wfPresetModelText: 'feature, refactoring · bug-fix · perf-issue · hillclimb · judgment and prose · arena runners · arena cross-judge pool · swarm workers · interrogate reviewers',
+        wfPresetStandardName: 'Default coding agent',
+        wfPresetStandardDesc: 'Full persona and tools: file read/write, shell, search, skills, plans, goals, todos, web, and subagents.',
+        wfPresetChatName: 'Chat only',
+        wfPresetChatDesc: 'Only web search and fetch are exposed. No file or shell tools.',
+        wfPresetPtcName: 'Programmatic tool calling',
+        wfPresetPtcDesc: 'Keeps full task capability, but tools are used through a programmatic calling entry instead of direct calls.',
+        wfPresetMinimalName: 'Minimal mode',
+        wfPresetMinimalDesc: 'Only the filesystem and a persistent shell remain. No web or subagent tools.',
+        wfPresetCordisName: 'DSH and Cordis plugin development',
+        wfPresetCordisDesc: 'Full coding tools plus Cordis, plugin management, and skill filesystem tools for developing DSH plugins.',
+        wfPresetPotetoName: 'pstack implementation agent',
+        wfPresetPotetoDesc: 'Follows poteto-mode discipline for one implementation task. Can write files and delegate within a bounded depth.',
+        wfPresetCommentName: 'Comment review',
+        wfPresetCommentDesc: 'Reports comments to delete and symbols that need refactoring to remove the need for explanation. Primarily a read-only report.',
+        wfPresetReadonlyName: 'Read-only research',
+        wfPresetReadonlyDesc: 'Collects evidence and reports only. File edits and shell writes are rejected.',
+        wfRouteTitle: 'Mode and session preset',
+        wfRouteGeneric: 'Mode and routing',
         wfModeActiveText: 'poteto-mode active',
         wfModeInactiveText: 'no mode injection observed',
-        wfRouteDone: '✓ routed',
+        wfRouteDone: '✓ identified',
         wfPlanTitle: 'Execution plan',
         wfDesignTitle: 'Architecture design',
         wfPlanDone: '✓ observed',
@@ -431,7 +468,7 @@ window.__ModuleLoader__.load({
         wfUpdatedLabel: 'Latest output',
         wfDurationLabel: 'Duration',
         wfOwnerLabel: 'Owner',
-        wfPresetLabel: 'Preset',
+        wfPresetLabel: 'DSH preset',
         wfStatTools: 'Tool calls',
         wfStatSkills: 'Skills observed',
         wfStatEvidence: 'Verification actions',
@@ -467,8 +504,8 @@ window.__ModuleLoader__.load({
         wfSources: 'Sources',
         wfAt: 'at {time}',
         wfWhyStart: 'This is the first visible user message of the current request.',
-        wfWhyRouteActive: 'poteto-mode was observed in this conversation. The preset is {preset}.',
-        wfWhyRouteInactive: 'No poteto-mode injection was observed; this workflow is described from its observed tools and skills.',
+        wfWhyRouteActive: 'poteto-mode injection was observed in this conversation. The main session uses DSH session preset {preset}, which selects its persona, tools, and permissions. pstack model-routing roles are configured separately.',
+        wfWhyRouteInactive: 'No poteto-mode injection was observed. The current DSH session preset is {preset}; this workflow is described from its observed tools and skills.',
         wfWhyRouteHits: 'Playbooks opened during this request: {names}.',
         wfWhyPlanArchitect: 'The architect skill was invoked in this request to shape the data and boundaries before implementation.',
         wfWhyPlanTodo: 'The main session wrote an execution plan with {n} todos.',
@@ -762,11 +799,38 @@ window.__ModuleLoader__.load({
         wfEnterMode: '进入 poteto-mode',
         wfEnterWork: '当前请求进入工作流',
         wfMainOwner: '主会话',
-        wfRouteTitle: '模式识别与流程路由',
-        wfRouteGeneric: '工作流路由',
+        wfPresetRefTitle: 'DSH 会话预设说明',
+        wfPresetRefSub: 'agentPreset 决定会话的人格、工具与权限，不是 pstack 的模型路由角色。',
+        wfPresetRefCurrentValue: '当前：{preset}',
+        wfPresetRefCurrent: '当前',
+        wfPresetGroupDsh: 'DSH 自带预设',
+        wfPresetGroupDshSub: 'Web 组合随包提供 · 5 个',
+        wfPresetGroupPstack: 'pstack 增加的预设',
+        wfPresetGroupPstackSub: 'dsh-pstack 注册 · 3 个',
+        wfPresetRefGeneral: 'general 不是全局预设，而是 pstack_subagent 的默认选项：加入父代理的预设并继承其工具。',
+        wfPresetModelTitle: 'pstack 模型路由角色（另行配置）',
+        wfPresetModelText: 'feature, refactoring · bug-fix · perf-issue · hillclimb · judgment and prose · arena runners · arena cross-judge pool · swarm workers · interrogate reviewers',
+        wfPresetStandardName: '默认完整编码代理',
+        wfPresetStandardDesc: '人格与工具齐全：文件读写、Shell、搜索、技能、计划、目标、待办、网页与子代理。',
+        wfPresetChatName: '纯聊天模式',
+        wfPresetChatDesc: '只开放网页搜索与抓取，不提供文件与 Shell 工具。',
+        wfPresetPtcName: '程序化工具调用',
+        wfPresetPtcDesc: '保留完整任务能力，但工具通过程序化调用入口使用，而不是逐个直接调用。',
+        wfPresetMinimalName: '极简模式',
+        wfPresetMinimalDesc: '只保留文件系统与持久 Shell 等最小能力，没有网页与子代理等完整工具面。',
+        wfPresetCordisName: 'DSH 与 Cordis 插件开发',
+        wfPresetCordisDesc: '完整编码工具之外增加 Cordis、插件管理与技能文件系统等工具，主要面向 DSH 插件开发。',
+        wfPresetPotetoName: 'pstack 实现代理',
+        wfPresetPotetoDesc: '遵循 poteto-mode 纪律完成单个任务。可写文件，具备 Shell、搜索、待办等工具，并可在限制深度内继续派发。',
+        wfPresetCommentName: '注释审查',
+        wfPresetCommentDesc: '报告应删除的注释和需通过重构消除解释需求的符号。以只读报告为主，主要靠人格与工具配置约束。',
+        wfPresetReadonlyName: '只读研究',
+        wfPresetReadonlyDesc: '只收集证据与汇报，文件编辑和 Shell 写入都会被拒绝。',
+        wfRouteTitle: '模式识别与会话预设',
+        wfRouteGeneric: '模式与路由',
         wfModeActiveText: 'poteto-mode 已激活',
         wfModeInactiveText: '未观察到模式注入',
-        wfRouteDone: '✓ 路由完成',
+        wfRouteDone: '✓ 已识别',
         wfPlanTitle: '制定执行计划',
         wfDesignTitle: '架构设计',
         wfPlanDone: '✓ 已观察',
@@ -872,7 +936,7 @@ window.__ModuleLoader__.load({
         wfUpdatedLabel: '最近输出',
         wfDurationLabel: '耗时',
         wfOwnerLabel: '负责代理',
-        wfPresetLabel: '角色预设',
+        wfPresetLabel: 'DSH 会话预设',
         wfStatTools: '工具调用',
         wfStatSkills: '观察到的技能',
         wfStatEvidence: '验证动作',
@@ -908,8 +972,8 @@ window.__ModuleLoader__.load({
         wfSources: '来源',
         wfAt: '时间 {time}',
         wfWhyStart: '这是当前请求的第一条可见用户消息。',
-        wfWhyRouteActive: '该会话检测到 poteto-mode 模式注入，主会话角色为 {preset}。',
-        wfWhyRouteInactive: '未检测到 poteto-mode 模式注入，此流程依据实际观察到的工具与技能描述。',
+        wfWhyRouteActive: '该会话检测到 poteto-mode 模式注入。主会话使用 DSH 的会话预设 {preset}，它决定会话挂载的人格、工具与权限；pstack 的模型路由角色由 models.json 单独配置。',
+        wfWhyRouteInactive: '未检测到 poteto-mode 模式注入。当前 DSH 会话预设为 {preset}，此流程依据实际观察到的工具与技能描述。',
         wfWhyRouteHits: '当前请求打开过的流程手册：{names}。',
         wfWhyPlanArchitect: '当前请求调用了 architect 技能，在实现前先梳理数据形状与边界。',
         wfWhyPlanTodo: '主会话写入了包含 {n} 个条目的执行计划。',
@@ -2005,6 +2069,24 @@ window.__ModuleLoader__.load({
 .pso-wf-skinoptioncopy strong { font-size: 10.6px; line-height: 1.45; font-weight: 680; color: var(--wb-ink-bright); letter-spacing: .015em; }
 .pso-wf-skinoptioncopy small { font-size: 8.7px; line-height: 1.45; color: var(--wb-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pso-wf-skincheck { flex: none; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--wb-amber); background: rgba(var(--wb-amber-rgb), .14); border: 1px solid rgba(var(--wb-amber-rgb), .38); font: 700 9px/1 var(--wb-mono); }
+.pso-wf-presetref { padding: 0; }
+.pso-wf-presetgroup { margin-top: 7px; }
+.pso-wf-presetgrouphead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px 4px; }
+.pso-wf-presetgrouphead strong { font-size: 9.8px; line-height: 1.45; font-weight: 680; color: var(--wb-cyan-soft); letter-spacing: .02em; }
+.pso-wf-presetgrouphead small { font-size: 8.3px; line-height: 1.4; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wf-presetlist { display: flex; flex-direction: column; gap: 4px; }
+.pso-wf-preset { padding: 6px 8px 7px 9px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-left: 2px solid rgba(var(--wb-edge-rgb), .48); border-radius: 7px; background: rgba(var(--wb-surface-rgb), .48); }
+.pso-wf-preset.is-current { border-color: rgba(var(--wb-amber-rgb), .62); border-left-color: var(--wb-amber); background: linear-gradient(95deg, rgba(var(--wb-amber-rgb), .14), rgba(var(--wb-surface-rgb), .5) 72%); box-shadow: 0 0 0 2px rgba(var(--wb-amber-rgb), .05); }
+.pso-wf-presethead { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pso-wf-presetid { flex: none; padding: 1px 5px; border: 1px solid rgba(var(--wb-cyan-rgb), .24); border-radius: 4px; background: rgba(var(--wb-accent-deep-rgb), .3); color: var(--wb-cyan-soft); font: 600 8.7px/1.45 var(--wb-mono); }
+.pso-wf-preset.is-current .pso-wf-presetid { color: #ffe1a6; border-color: rgba(var(--wb-amber-rgb), .36); background: rgba(105,72,22,.28); }
+.pso-wf-presetname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.1px; line-height: 1.45; font-weight: 650; color: var(--wb-ink-bright); }
+.pso-wf-presetcurrent { margin-left: auto; flex: none; padding: 1px 6px; border: 1px solid rgba(var(--wb-amber-rgb), .4); border-radius: 999px; color: #ffe0a3; background: rgba(var(--wb-amber-rgb), .12); font-size: 8.2px; line-height: 1.5; font-weight: 650; white-space: nowrap; }
+.pso-wf-preset p { margin: 3px 0 0; font-size: 9.1px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-wf-presetnotes { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.pso-wf-presetnotes p { margin: 0; padding: 6px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .27); border-radius: 6px; background: rgba(var(--wb-surface-rgb), .38); font-size: 8.8px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-wf-presetnotes p.is-model { border-style: solid; border-left: 2px solid var(--wb-cyan); border-radius: 2px 6px 6px 2px; background: rgba(var(--wb-accent-deep-rgb), .16); }
+.pso-wf-presetnotes strong { font-weight: 680; color: var(--wb-cyan-soft); }
 .pso-wf-drawerfoot { margin-top: 7px; padding-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .25); font-size: 8.8px; color: var(--wb-ink-3); }
 @media (min-width: 1620px) {
   .pso-wf.is-detail-open > .pso-wf-flow .pso-wf-canvas { transform: translateX(-60px) scale(.96); transform-origin: left center; }
@@ -2027,6 +2109,8 @@ window.__ModuleLoader__.load({
   .pso-wf-guidehead-copy small { display: none; }
   .pso-wf > .pso-wf-hero { padding-right: 92px; }
   .pso-wf-skinmenu { top: 62px; right: 24px; width: min(312px, calc(100% - 48px)); }
+  .pso-wf-presetgrouphead { flex-wrap: wrap; gap: 1px 6px; }
+  .pso-wf-presetname { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4085,7 +4169,7 @@ window.__ModuleLoader__.load({
         stats: [], chips: [],
         rationale: [{
           title: t('wfRouteTitle'),
-          text: (modeActive ? fmt(t('wfWhyRouteActive'), { preset: preset }) : t('wfWhyRouteInactive')) + (hitNames.length ? ' ' + fmt(t('wfWhyRouteHits'), { names: hitNames.join(', ') }) : ''),
+          text: (modeActive ? fmt(t('wfWhyRouteActive'), { preset: preset }) : fmt(t('wfWhyRouteInactive'), { preset: preset })) + (hitNames.length ? ' ' + fmt(t('wfWhyRouteHits'), { names: hitNames.join(', ') }) : ''),
           tag: modeActive ? t('wfObservedTag') : t('wfInferredTag'),
           sources: (modeActive ? 'system/message · poteto-mode' : 'session projection') + (hitResult.hits.length ? ' · ' + hitResult.hits.map(function (hit) { return hit.id + ' @ ' + formatClock(hit.at); }).join(', ') : ''),
         }],
@@ -4533,6 +4617,35 @@ window.__ModuleLoader__.load({
           }))) : null);
     }
 
+    function WorkflowPresetReference(props) {
+      const t = props.t; const current = text(props.current) || 'standard';
+      const groups = [
+        { key: 'dsh', title: 'wfPresetGroupDsh', sub: 'wfPresetGroupDshSub' },
+        { key: 'pstack', title: 'wfPresetGroupPstack', sub: 'wfPresetGroupPstackSub' },
+      ];
+      return h('section', { className: 'pso-wf-section pso-wf-presetref', 'data-preset-reference': 'true' },
+        h('div', { className: 'pso-wf-sechead' },
+          h('div', null, h('h3', null, t('wfPresetRefTitle')), h('p', null, t('wfPresetRefSub'))),
+          h('span', { className: 'pso-wf-seccount is-active' }, fmt(t('wfPresetRefCurrentValue'), { preset: current }))),
+        groups.map(function (group) {
+          const items = DSH_SESSION_PRESETS.filter(function (item) { return item.group === group.key; });
+          return h('div', { key: group.key, className: 'pso-wf-presetgroup', 'data-preset-group': group.key },
+            h('div', { className: 'pso-wf-presetgrouphead' }, h('strong', null, t(group.title)), h('small', null, t(group.sub))),
+            h('div', { className: 'pso-wf-presetlist' }, items.map(function (item) {
+              const active = item.id === current;
+              return h('article', { key: item.id, className: 'pso-wf-preset' + (active ? ' is-current' : ''), 'data-preset-row': item.id },
+                h('div', { className: 'pso-wf-presethead' },
+                  h('code', { className: 'pso-wf-presetid' }, item.id),
+                  h('span', { className: 'pso-wf-presetname' }, t(item.nameKey)),
+                  active ? h('span', { className: 'pso-wf-presetcurrent' }, t('wfPresetRefCurrent')) : null),
+                h('p', null, t(item.descKey)));
+            })));
+        }),
+        h('div', { className: 'pso-wf-presetnotes' },
+          h('p', null, t('wfPresetRefGeneral')),
+          h('p', { className: 'is-model' }, h('strong', null, t('wfPresetModelTitle')), ' ', t('wfPresetModelText'))));
+    }
+
     function WorkflowDrawer(props) {
       const t = props.t; const node = props.node; const model = props.model;
       const closeRef = useRef(null);
@@ -4576,6 +4689,7 @@ window.__ModuleLoader__.load({
             h('span', { className: 'pso-wf-stat-copy' }, h('strong', null, stat.label), stat.note ? h('small', null, stat.note) : null));
         })) : null,
         h('div', { className: 'pso-wf-body' },
+          node.kind === 'route' ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
           showEvidence ? h('section', { className: 'pso-wf-section' },
             h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfEvidenceTitle')), h('p', null, t('wfEvidenceSub'))), h('span', { className: 'pso-wf-seccount' + (candidates.some(function (c) { return c.tone === 'active'; }) ? ' is-active' : '') }, candidates.length ? formatNumber(candidates.length) + ' ' + t('wfStatEvidence') : t('wfNoCandidates'))),
             candidates.length ? h('div', { className: 'pso-wf-evidences' }, candidates.map(function (cand) {
