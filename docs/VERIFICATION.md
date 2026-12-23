@@ -168,6 +168,26 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
+## Pstack principle docs: successful reads vs failed path attempts
+
+A real mall-builder session (`创建小型商城项目`, builder child, 203 tools at capture) showed highlighted ENOENT errors reading `skills/poteto-mode/principle-prove-it-works/SKILL.md`, `principle-foundational-thinking/SKILL.md`, and `principle-boundary-discipline/SKILL.md`. Inspecting real logs and installed files showed the principles live flat under `skills/<name>/SKILL.md`; the nested reads failed, then builder successfully re-read prove-it-works, boundary-discipline, and experience-first from the flat paths. These are file reads, not explicit `skill` or slash invocations.
+
+### Implementation
+
+- `wfDeriveSkillEvidence` now parses both flat installed skill docs and nested attempted paths. Successful reads populate `readOnly`; error reads (status error or cannot-read/ENOENT output) populate separate `failedReads`, never incrementing successful read counts.
+- Work node drawer shows actual invocation cards only for `skill` tool/slash calls; when none, it states no explicit invocation was observed. Successful read-only docs are expanded by default with names, counts, and amber/violet `仅查阅` badges (`principle-*` violet). Failed attempts appear in a separate red dashed box named `技能文档读取失败`, with count, unreadable reason, original attempted paths in title, and a note that they are neither read docs nor actual invocations. Raw tool failures remain in the generic error group below.
+
+### Verification
+
+Chrome suite on an actual local mall session snapshot from the read-only observer passed **5/5**:
+
+- builder node (203 tools at capture) opens drawer `Build Shanhe mall application`; stats `0 实际调用技能 / 4 份仅查阅`; zero `.pso-wf-skillcard`, explicit no-invocation explanation;
+- successful read-only section is open by default; four unique names: `poteto-mode` (two file reads: skill + worker), `principle-prove-it-works`, `principle-boundary-discipline`, `principle-experience-first`; each principle chip has violet `is-principle`, displays `仅查阅 ×1`;
+- failed block shows `技能文档读取失败 · 3 次 · 路径不存在或不可读`; three named attempts `principle-prove-it-works`, `principle-foundational-thinking`, `principle-boundary-discipline`, each red `读取失败 ×1`, with original nested `/skills/poteto-mode/.../SKILL.md` path in title; note states not counted as read docs or actual calls;
+- raw generic error action still exists (1 card) preserving all failed calls; no browser runtime errors. `docs/assets/workflow-skill-docs-preview.png` is the capture of this real session data.
+
+Final static audit passes with 601 English and 601 Chinese keys, all 26 buttons explicitly typed. Host tests remain 41/41; core workflow regression updated for read-only docs expanded by default.
+
 ## Clipped DSH commands and main-session Test evidence
 
 The latest packaging requirement showed 13 root bash calls and `Test · 0` even though DSH visibly reported 41 passing tests. Real session inspection showed the verification event existed in the main-session turn: its `input` was a string truncated at about 1600 characters, ending inside the command, and its real output was `# tests 41 / # pass 41 / # fail 0`. The command tail containing `node --test` was cut off; old `JSON.parse` returned `{}` and old verification detection ignored the event. This was not a pstack-origin filter: root and child tools use the same detector.

@@ -467,9 +467,14 @@ window.__ModuleLoader__.load({
         wfKeySkillsRelated: 'Other key actions in this node: {actions}',
         wfKeySkillsWhyTool: 'Explicitly loaded through the skill tool for this work.',
         wfKeySkillsWhySlash: 'Explicitly invoked by the user with a slash command.',
+        wfSkillFailedBadge: 'read failed',
+        wfKeySkillsReadBadge: 'read only',
+        wfSkillFailedReadsTitle: 'Skill-doc reads failed · {n} attempt(s)',
+        wfSkillFailedReadsNote: 'The path did not exist or the read failed. These attempts are not counted as read skills and are not actual invocations. The original failed paths remain under the recorded failures below.',
+        wfSkillReadFailureReason: 'path missing or unreadable',
         wfKeySkillsReadSummary: 'Also read {n} skill docs',
         wfKeySkillsReadNote: 'File reads only. This does not count as invoking a skill.',
-        wfKeySkillsReadNone: 'No skill invocation observed. Docs that were merely read are not counted as used.',
+        wfKeySkillsReadNone: 'No explicit skill or slash invocation observed. Only file reads are listed below; they do not count as actually invoked.',
         wfKeySkillsNone: 'No invoked or read skill was observed for this node.',
         wfStatSkillsInvoked: 'Skills invoked',
         wfStatSkillsReadNote: '{n} docs read only',
@@ -1066,9 +1071,14 @@ window.__ModuleLoader__.load({
         wfKeySkillsRelated: '同节点关键动作：{actions}',
         wfKeySkillsWhyTool: '本轮通过 skill 工具显式加载该技能。',
         wfKeySkillsWhySlash: '用户在请求中通过斜杠命令显式调用该技能。',
+        wfSkillFailedBadge: '读取失败',
+        wfKeySkillsReadBadge: '仅查阅',
+        wfSkillFailedReadsTitle: '技能文档读取失败 · {n} 次',
+        wfSkillFailedReadsNote: '这些路径不存在或读取失败，因此既不计入已查阅技能，也不算实际调用。原始失败路径保留在下方的「记录到的失败动作」。',
+        wfSkillReadFailureReason: '路径不存在或不可读',
         wfKeySkillsReadSummary: '另查阅 {n} 份技能说明',
         wfKeySkillsReadNote: '仅文件读取，不代表实际调用',
-        wfKeySkillsReadNone: '没有观察到实际调用技能，仅查阅说明的文档不计为使用。',
+        wfKeySkillsReadNone: '没有观察到通过 skill 工具或斜杠实际调用技能；下面只列出文件查阅，不计为实际调用。',
         wfKeySkillsNone: '该节点没有观察到实际调用或查阅技能。',
         wfStatSkillsInvoked: '实际调用技能',
         wfStatSkillsReadNote: '{n} 份仅查阅',
@@ -2426,6 +2436,20 @@ window.__ModuleLoader__.load({
 .pso-wf-skilldocs summary small { margin-left: 0; flex-basis: 100%; padding-left: 21px; }
 .pso-wf-skilldocs[open] summary { border-bottom: 1px solid rgba(var(--wb-edge-rgb), .2); }
 .pso-wf-skilldocs .pso-wf-skillwrap { padding: 7px 0 8px; }
+.pso-wf-skillevidence .pso-wf-noitem { margin-bottom: 0; }
+.pso-wf-skill i { font-style: normal; padding: 0 3px; border: 1px solid rgba(var(--wb-amber-rgb), .24); border-radius: 3px; background: rgba(var(--wb-amber-rgb), .07); color: var(--wb-amber); font: 600 7.6px/1.45 var(--wb-mono); }
+.pso-wf-skill.is-principle { border-color: rgba(var(--wb-violet-rgb), .34); background: rgba(var(--wb-violet-rgb), .07); }
+.pso-wf-skill.is-principle b { color: rgb(var(--wb-violet-rgb)); }
+.pso-wf-skill.is-principle i { border-color: rgba(var(--wb-violet-rgb), .28); background: rgba(var(--wb-violet-rgb), .08); color: rgb(var(--wb-violet-rgb)); }
+.pso-wf-skill.is-failed { border-color: rgba(var(--wb-red-rgb), .36); background: rgba(var(--wb-red-rgb), .07); }
+.pso-wf-skill.is-failed b { color: var(--wb-red); }
+.pso-wf-skill.is-failed i { border-color: rgba(var(--wb-red-rgb), .3); background: rgba(var(--wb-red-rgb), .08); color: var(--wb-red); }
+.pso-wf-skillfailures { margin-top: 7px; padding: 7px 8px; border: 1px dashed rgba(var(--wb-red-rgb), .34); border-radius: 7px; background: rgba(var(--wb-red-rgb), .045); }
+.pso-wf-skillfailureshead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; }
+.pso-wf-skillfailureshead strong { font-size: 9.2px; line-height: 1.45; font-weight: 680; color: var(--wb-red); }
+.pso-wf-skillfailureshead small { margin-left: auto; font: 8.2px/1.45 var(--wb-mono); color: var(--wb-ink-3); }
+.pso-wf-skillfailuresnote { margin: 3px 0 6px; font-size: 8.8px; line-height: 1.55; color: var(--wb-ink-2); }
+.pso-wf-skillfailures .pso-wf-skillwrap { padding: 0; }
 .pso-wf > .pso-wf-hero { position: relative; padding-right: 98px; }
 .pso-wf-guidebtn, .pso-wf-skinbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(var(--wb-cyan-rgb), .4); border-radius: 8px; background: linear-gradient(180deg, rgba(var(--wb-accent-deep-rgb), .85), rgba(var(--wb-surface-rgb), .9)); color: var(--wb-cyan-soft); cursor: pointer; box-shadow: inset 0 1px 0 rgba(var(--wb-highlight-rgb), .12), 0 5px 14px rgba(var(--wb-deep-rgb), .25); transition: transform .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease; }
 .pso-wf-guidebtn svg, .pso-wf-skinbtn svg { width: 19px; height: 19px; display: block; }
@@ -4899,8 +4923,20 @@ window.__ModuleLoader__.load({
       return { actions: actions, otherEvents: researchRendered ? [] : groups.research };
     }
 
+    function wfSkillDocPath(value) {
+      const path = text(value).replace(/\\/g, '/');
+      // A real pstack skill lives at skills/<name>/SKILL.md (or worker.md).
+      // A nested path like skills/poteto-mode/<name>/SKILL.md is a common wrong
+      // lookup: keep it as an attempted read of <name> under its parent.
+      const nested = /(?:^|\/)skills?\/([^/]+)\/([^/]+)\/(?:SKILL|worker)\.md$/i.exec(path);
+      if (nested) return { name: nested[2], parent: nested[1], nested: true, path: path };
+      const flat = /(?:^|\/)skills?\/([^/]+)\/(?:SKILL|worker)\.md$/i.exec(path);
+      if (flat) return { name: flat[1], parent: '', nested: false, path: path };
+      return null;
+    }
+
     function wfDeriveSkillEvidence(events, t) {
-      const invokedMap = {}; const readMap = {};
+      const invokedMap = {}; const readMap = {}; const failedMap = {};
       for (let i = 0; i < events.length; i += 1) {
         const ev = events[i];
         if (!ev || ev.kind !== 'tool') continue;
@@ -4914,22 +4950,31 @@ window.__ModuleLoader__.load({
           invokedMap[skillName].events.push(ev);
           if (ev.status === 'ok') invokedMap[skillName].ok += 1;
         } else if (name === 'read') {
-          const path = text(args.file_path || args.path || ev.summary).replace(/\\/g, '/');
-          const match = /(?:^|\/)skills?\/([^/]+)\/([^/]+\.md)$/i.exec(path);
-          if (!match) continue;
-          if (!/^(?:skill|worker)\.md$/i.test(match[2])) continue;
-          const skillName = match[1];
-          if (!readMap[skillName]) readMap[skillName] = { name: skillName, count: 0 };
-          readMap[skillName].count += 1;
+          const doc = wfSkillDocPath(args.file_path || args.path || ev.summary);
+          if (!doc) continue;
+          const failed = ev.status === 'error' || /^(?:Error:\s*)?(?:cannot read|ENOENT)\b/i.test(text(ev.output));
+          if (failed) {
+            if (!failedMap[doc.name]) failedMap[doc.name] = { name: doc.name, count: 0, parent: doc.parent, nested: doc.nested, paths: [], reason: t('wfSkillReadFailureReason') };
+            failedMap[doc.name].count += 1;
+            if (doc.path && failedMap[doc.name].paths.indexOf(doc.path) === -1) failedMap[doc.name].paths.push(doc.path);
+          } else {
+            if (!readMap[doc.name]) readMap[doc.name] = { name: doc.name, count: 0, ok: 0 };
+            readMap[doc.name].count += 1;
+            readMap[doc.name].ok += 1;
+          }
         }
       }
       const invoked = Object.keys(invokedMap).map(function (key) { return invokedMap[key]; });
       invoked.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
       const readOnly = Object.keys(readMap).map(function (key) { return readMap[key]; });
       readOnly.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+      const failedReads = Object.keys(failedMap).map(function (key) { return failedMap[key]; });
+      failedReads.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
       let readCount = 0;
       for (let i = 0; i < readOnly.length; i += 1) readCount += readOnly[i].count;
-      return { invoked: invoked, readOnly: readOnly, readCount: readCount };
+      let failedReadCount = 0;
+      for (let i = 0; i < failedReads.length; i += 1) failedReadCount += failedReads[i].count;
+      return { invoked: invoked, readOnly: readOnly, readCount: readCount, failedReads: failedReads, failedReadCount: failedReadCount };
     }
 
     function wfDeriveRootSkillEvidence(events, t, requestText, rootDetail) {
@@ -5611,9 +5656,9 @@ window.__ModuleLoader__.load({
 
     function WorkflowSkillEvidence(props) {
       const t = props.t; const node = props.node;
-      const evidence = node.skillEvidence || { invoked: [], readOnly: [], readCount: 0 };
-      const invoked = asArray(evidence.invoked); const readOnly = asArray(evidence.readOnly);
-      return h('section', { className: 'pso-wf-section' },
+      const evidence = node.skillEvidence || { invoked: [], readOnly: [], readCount: 0, failedReads: [], failedReadCount: 0 };
+      const invoked = asArray(evidence.invoked); const readOnly = asArray(evidence.readOnly); const failedReads = asArray(evidence.failedReads);
+      return h('section', { className: 'pso-wf-section pso-wf-skillevidence', 'data-skill-evidence': '1' },
         h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfSkillEvidenceTitle')), h('p', null, t('wfSkillEvidenceSub'))),
           h('span', { className: 'pso-wf-seccount' + (invoked.length ? ' is-active' : '') }, invoked.length ? formatNumber(invoked.length) + ' ' + t('wfKeySkillsInvoked') : fmt(t('wfKeySkillsReadSummary'), { n: formatNumber(readOnly.length) }))),
         invoked.length ? h('div', { className: 'pso-wf-skillcards' }, invoked.map(function (skill) {
@@ -5627,13 +5672,20 @@ window.__ModuleLoader__.load({
             h('div', { className: 'pso-wf-skillline' }, h('span', { className: 'lbl' }, t('wfActionWhyLabel')), h('p', null, skill.why)),
             h('div', { className: 'pso-wf-skillresult' }, h('span', { className: 'lbl' }, t('wfActionResultLabel')), h('p', null, skillOutcome)));
         })) : h('div', { className: 'pso-wf-noitem' }, readOnly.length ? t('wfKeySkillsReadNone') : t('wfKeySkillsNone')),
-        readOnly.length ? h('details', { className: 'pso-wf-skilldocs' },
+        readOnly.length ? h('details', { className: 'pso-wf-skilldocs', open: true, 'data-skill-docs': '1' },
           h('summary', null,
             h('span', { className: 'pso-wf-auxplus', 'aria-hidden': 'true' }, '+'),
             h('strong', null, fmt(t('wfKeySkillsReadSummary'), { n: formatNumber(readOnly.length) })),
             h('small', null, t('wfKeySkillsReadNote'))),
           h('div', { className: 'pso-wf-skillwrap' }, readOnly.map(function (skill) {
-            return h('span', { key: skill.name, className: 'pso-wf-skill is-file' }, h('b', null, skill.name), ' ×' + formatNumber(skill.count));
+            return h('span', { key: skill.name, className: 'pso-wf-skill is-file' + (/^principle-/.test(skill.name) ? ' is-principle' : ''), 'data-skill-read': skill.name, title: t('wfKeySkillsReadNote') },
+              h('b', null, skill.name), h('i', null, t('wfKeySkillsReadBadge')), ' ×' + formatNumber(skill.count));
+          }))) : null,
+        failedReads.length ? h('div', { className: 'pso-wf-skillfailures', 'data-skill-failures': '1' },
+          h('div', { className: 'pso-wf-skillfailureshead' }, h('strong', null, fmt(t('wfSkillFailedReadsTitle'), { n: formatNumber(evidence.failedReadCount || failedReads.length) })), h('small', null, t('wfSkillReadFailureReason'))),
+          h('p', { className: 'pso-wf-skillfailuresnote' }, t('wfSkillFailedReadsNote')),
+          h('div', { className: 'pso-wf-skillwrap' }, failedReads.map(function (skill) {
+            return h('span', { key: skill.name, className: 'pso-wf-skill is-failed', 'data-skill-failed': skill.name, title: asArray(skill.paths).join('\n') || t('wfSkillReadFailureReason') }, h('b', null, skill.name), h('i', null, t('wfSkillFailedBadge')), ' ×' + formatNumber(skill.count));
           }))) : null);
     }
 
