@@ -1,13 +1,13 @@
 # Verification record
 
-Date: 2026-12-21. Running profile: DSH Desktop `desktop`, DSH runtime Node `24.22.3`.
+Date: 2026-12-23. Running profile: DSH Desktop `desktop`, DSH runtime Node `24.22.3`.
 
 ## Automated
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Backend suite on PATH Node 22.22.3 | `node --test test/*.test.mjs` | 31 pass, 0 fail |
-| Backend suite on DSH Node 24.22.3 | `ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test/*.test.mjs` | 31 pass, 0 fail |
+| Backend suite on PATH Node 22.22.3 | `node --test test.mjs` | 37 pass, 0 fail |
+| Backend suite on DSH Node 24.22.3 | `ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test.mjs` | 37 pass, 0 fail |
 | Guide Markdown | `python3 guide/check-markdown.py` | 17/17 pass, exit 0 |
 | Guide HTML completeness | `python3 guide/check-html.py` | 20/20 pass, exit 0 |
 | Guide in Chrome | `node guide/check-browser.mjs` | 25/25 pass, exit 0 |
@@ -144,17 +144,25 @@ Guide content update: section **2.6 DSH 的会话预设与 pstack 的模型角�
 
 The generated guide keeps its single-file form: Markdown verification passes 17/17, HTML validation 20/20, and the existing standalone guide Chrome regression passes 25/25. The default standalone file still opens in its original light palette with its own light/dark toggle when no workbench skin is present.
 
-The print button was intentionally hidden: `guide/build.py` no longer emits `.print-button`, the generated HTML has zero occurrences of `print-button` or `打印或导出 PDF`, and `guide/assets/app.js` has no print click listener. Existing print styles may remain for browser-native Ctrl/Cmd+P, but no print control is shown in the guide UI.
+The print button remains intentionally hidden: `guide/build.py` does not emit `.print-button`, the generated HTML has no print-button class or `打印或导出 PDF`, and `guide/assets/app.js` has no print listener. Browser-native Ctrl/Cmd+P print styles may remain, but no print control is shown.
 
-The earlier anchor-only browser action depended on navigating to a Host API URL from an iframe and could be ineffective in DSH. It was replaced by a direct, platform-neutral browser-tab hand-off:
+The previous embedded `Blob` + `window.open` approach worked in ordinary Chrome but was still ineffective in the user's DSH Desktop host. Installed DSH documentation states that Electron loads its renderer over `file://` and carries `/api` fetch over an IPC bridge; a renderer may deny popups from an embedded iframe. The hand-off therefore moved to the Host:
 
-- the colored conic-gradient Chrome mark and label `浏览器` remain at the right of the guide top bar, now immediately after Search (the print button is gone). It keeps accessible name and tooltip `在浏览器中打开使用指南`, link role, and fallback `target="_blank" rel="noopener noreferrer"`;
-- the click handler prevents route navigation and uses only Web APIs (`Blob`, `URL.createObjectURL`, `window.open`) to open a self-contained snapshot of the current guide in a new browser tab. It removes `data-embedded` and transient modal state while retaining `data-skin`, so the new tab has the same workbench skin and full guide. A user-gesture anchor click is the fallback when `window.open` is blocked. No macOS `open`, Windows `start`, PowerShell, or other OS-specific command is used;
-- a new six-check Chrome test performs a trusted mouse click on the icon at its actual screen coordinates. It observes a new browser page target with a `blob:` URL whose title is `pstack 使用指南 · 从原则到验证的现场手册`; the new tab has `data-skin="jade"`, no `data-embedded`, `--paper #061711`, accent `#64ead3`, body background `rgb(6, 23, 17)`, 12 chapter TOC entries, working search trigger, no print button or `打印` text, no standalone theme toggle, and a visible Chrome action. Clicking the Chrome icon again inside that already browser-opened guide creates another blob tab successfully;
-- a standalone guide explicitly opened with `?skin=jade` still reads the query for presentation. A normal standalone page opens its own `location.href` on Chrome-icon click; a non-blob standalone page does not need the snapshot clone;
-- the generated self-contained guide is about 238 KB and passes all content and browser checks.
+- the colored Chrome mark and label `浏览器` stay at the right of the guide top bar after Search. In embedded mode `guide/assets/app.js` prevents link navigation, ignores a second click while pending, sets `aria-busy`, shows `正在打开…`, and posts `pstack-guide-open-browser` with the current skin to its parent. It no longer calls `window.open` or `URL.createObjectURL` in that mode;
+- `WorkflowBoard` validates the message source, POSTs `{skin}` to `/api/pstack-observer/guide/open`, and sends `pstack-guide-browser-result` back. The guide icon changes to `已打开` for 2.6 seconds on Host success, or `打开失败 · 浏览器打开失败，请重试` for 3.6 seconds on failure; retry works. The panel remains open;
+- `lib/guide-browser.js` lazily binds a `node:http` server to `127.0.0.1` on port 0. It serves only `/guide/<random 18-byte base64url token>`; wrong path and token return 404, only GET/HEAD are accepted. The page is the packaged self-contained guide with root rewritten to `data-theme="dark" data-skin="<id>"` and no `data-embedded`, so a normal browser needs no DSH cookie or API bridge. Plugin disposal closes all connections;
+- Host browser commands are `/usr/bin/open <url>` for macOS, `cmd.exe /d /s /c start "" "<url>"` with verbatim arguments for Windows, and `xdg-open` on Linux. The child is detached with ignored stdio. Exit code 0 or the alive watch resolves; spawn errors and non-zero exits reject and reach the UI as `打开失败`.
 
-Windows-specific execution was not available in this macOS environment; the implementation contains no OS branch and uses browser APIs supported by Chrome and Edge on both macOS and Windows. The macOS Chrome trusted-click result is measured above.
+Verification on the final code:
+
+- Host suite passes **37/37**. New tests verify platform command shapes, detached ignored-stdio spawning and non-zero exit rejection with an injected child process, the loopback server serving the dusk guide with the expected root and headers, wrong token/path returning 404, unknown skin normalized to blueprint, package print removal, and 503 `guide-open-failed` when launch rejects;
+- embedded renderer Chrome suite passes **7/7**. With `iframe.contentWindow.open` and `URL.createObjectURL` deliberately overridden to count forbidden calls, a trusted-coordinate mouse click on the Chrome icon sends one JSON POST `{skin:"jade"}`, shows pending feedback, produces zero renderer popup/blob calls and zero new page targets, then shows `已打开` and resets to `浏览器`. Forced Host failure shows the retryable state; turning failure off and clicking again succeeds;
+- real loopback integration passes **4/4**. A Host helper with a captured launch callback produced `http://127.0.0.1:<port>/guide/e2e-loopback-token?skin=dusk`; headless Chrome loaded the full standalone guide over HTTP with dusk palette, `rgb(23,15,13)` background and no print button. A trusted click on its Chrome icon opened a second real browser tab at the same loopback URL with no runtime errors;
+- the generated guide is about 240 KB and all existing content, navigation, skin and browser checks still pass.
+
+`docs/assets/workflow-browser-open-preview.png` shows the embedded guide after a successful Host launch request, with the button reading `已打开`.
+
+The actual macOS `/usr/bin/open` call was not executed by automated tests because it would open a visible desktop application; command selection and child process lifecycle were verified with injected spawn implementations. Windows launcher arguments were verified structurally but not executed on a Windows host. Computer Use access to the running DSH NEXT window timed out without approval, so the final end-to-end confirmation to look for is the system default browser appearing after clicking the Chrome icon in the embedded guide, with the guide button showing `已打开`.
 
 `docs/assets/workflow-skin-menu.png`, `docs/assets/workflow-skin-jade-guide.png`, `docs/assets/workflow-skin-dusk-guide.png`, and the refreshed `docs/assets/workflow-guide-preview.png` are actual captures from this implementation.
 

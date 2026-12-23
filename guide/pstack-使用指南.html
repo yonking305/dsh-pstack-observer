@@ -641,6 +641,9 @@ a {
 
 /* Browser-open control: a colored Chrome mark that also works inside the embedded panel. */
 .browser-open { text-decoration: none; }
+.browser-open.is-pending { cursor: progress; opacity: 0.72; }
+.browser-open.is-launched { border-color: var(--focus); color: var(--accent-ink); }
+.browser-open.is-failed { border-color: var(--accent); color: var(--accent-ink); }
 .chrome-logo {
   position: relative;
   flex: 0 0 auto;
@@ -4805,26 +4808,21 @@ find "$PKG/skills" -mindepth 1 -maxdepth 1 -type d | wc -l                      
   }
 
   // Browser hand-off --------------------------------------------------------
-  // Workbench themes, pop-up policies, and URL routing differ between hosts and
-  // operating systems. Open a self-contained snapshot of the current guide
-  // directly in a new browser tab instead of navigating to a Host API route.
+  // A standalone browser page may open its own URL in another tab. When the
+  // guide is embedded in DSH Desktop, renderer pop-up restrictions can block
+  // window.open, so ask the Host to launch the system default browser instead.
   const browserOpen = document.querySelector(".browser-open");
+  const browserLabel = browserOpen ? browserOpen.querySelector(".btn-label") : null;
+  let browserResetTimer = 0;
 
-  function standaloneGuideMarkup() {
-    const clone = root.cloneNode(true);
-    clone.removeAttribute("data-embedded");
-    const cloneBody = clone.querySelector("body");
-    if (cloneBody) cloneBody.className = "";
-    const search = clone.querySelector("#search-dialog");
-    if (search) search.setAttribute("hidden", "");
-    const backToTop = clone.querySelector(".back-to-top");
-    if (backToTop) backToTop.classList.remove("is-visible");
-    const link = clone.querySelector(".browser-open");
-    if (link) {
-      const skin = clone.dataset.skin || "blueprint";
-      link.setAttribute("href", `?mode=browser&skin=${encodeURIComponent(skin)}`);
-    }
-    return `<!doctype html>\n${clone.outerHTML}`;
+  function setBrowserButton(label, ariaLabel, busy) {
+    if (browserLabel) browserLabel.textContent = label;
+    if (!browserOpen) return;
+    browserOpen.setAttribute("aria-label", ariaLabel);
+    browserOpen.title = ariaLabel;
+    browserOpen.classList.toggle("is-pending", busy === true);
+    if (busy === true) browserOpen.setAttribute("aria-busy", "true");
+    else browserOpen.removeAttribute("aria-busy");
   }
 
   function openBrowserTab(url) {
@@ -4864,16 +4862,43 @@ find "$PKG/skills" -mindepth 1 -maxdepth 1 -type d | wc -l                      
       const skin = encodeURIComponent(root.dataset.skin);
       browserOpen.setAttribute("href", `?mode=browser&skin=${skin}`);
     }
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent) return;
+      const data = event.data;
+      if (!data || data.type !== "pstack-guide-browser-result") return;
+      window.clearTimeout(browserResetTimer);
+      browserOpen.classList.remove("is-pending", "is-failed", "is-launched");
+      if (data.ok) {
+        setBrowserButton("已打开", "已在浏览器中打开使用指南", false);
+        browserOpen.classList.add("is-launched");
+      } else {
+        setBrowserButton("打开失败", "浏览器打开失败，请重试", false);
+        browserOpen.classList.add("is-failed");
+      }
+      browserResetTimer = window.setTimeout(() => {
+        browserOpen.classList.remove("is-launched", "is-failed");
+        setBrowserButton("浏览器", "在浏览器中打开使用指南", false);
+      }, data.ok ? 2600 : 3600);
+    });
     browserOpen.addEventListener("click", (event) => {
       event.preventDefault();
-      let url = location.href;
-      if (root.dataset.embedded === "true" || location.protocol === "blob:") {
-        const blob = new Blob([standaloneGuideMarkup()], {
-          type: "text/html;charset=utf-8",
-        });
-        url = URL.createObjectURL(blob);
+      if (browserOpen.classList.contains("is-pending")) return;
+      if (root.dataset.embedded === "true") {
+        window.clearTimeout(browserResetTimer);
+        browserOpen.classList.remove("is-failed", "is-launched");
+        setBrowserButton("正在打开…", "正在请求在浏览器中打开使用指南", true);
+        try {
+          window.parent.postMessage({
+            type: "pstack-guide-open-browser",
+            skin: root.dataset.skin || "blueprint",
+          }, "*");
+        } catch (_) {
+          setBrowserButton("打开失败", "浏览器打开失败，请重试", false);
+          browserOpen.classList.add("is-failed");
+        }
+        return;
       }
-      openBrowserTab(url);
+      openBrowserTab(location.href);
     });
   }
 

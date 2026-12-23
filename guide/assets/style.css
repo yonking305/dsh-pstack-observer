@@ -615,6 +615,9 @@ a {
 
 /* Browser-open control: a colored Chrome mark that also works inside the embedded panel. */
 .browser-open { text-decoration: none; }
+.browser-open.is-pending { cursor: progress; opacity: 0.72; }
+.browser-open.is-launched { border-color: var(--focus); color: var(--accent-ink); }
+.browser-open.is-failed { border-color: var(--accent); color: var(--accent-ink); }
 .chrome-logo {
   position: relative;
   flex: 0 0 auto;

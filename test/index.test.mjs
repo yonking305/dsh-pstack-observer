@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import {
   name,
   inject,
@@ -13,6 +14,11 @@ import {
   OVERVIEW_ROUTE,
   SESSION_ROUTE,
   GUIDE_ROUTE,
+  OPEN_GUIDE_ROUTE,
+  browserGuideHtml,
+  createGuideBrowser,
+  guideLaunchCommand,
+  openInDefaultBrowser,
 } from '../index.js';
 import {
   cleanupRoot,
@@ -39,12 +45,13 @@ async function jsonBody(response) {
   return JSON.parse(await response.text());
 }
 
-test('plugin metadata and apply register three GET routes and the tool', async () => {
+test('plugin metadata and apply register four routes and the tool', async () => {
   assert.equal(name, 'pstack-observer');
   assert.deepEqual(inject, ['connection', 'tools']);
   assert.equal(OVERVIEW_ROUTE, '/api/pstack-observer/overview');
   assert.equal(SESSION_ROUTE, '/api/pstack-observer/session');
   assert.equal(GUIDE_ROUTE, '/api/pstack-observer/guide');
+  assert.equal(OPEN_GUIDE_ROUTE, '/api/pstack-observer/guide/open');
 
   const fixture = await makeTempSessionsRoot();
   await writeSession(fixture.sessionsRoot, 'ws-a', 'root-a', makeHeader({
@@ -81,14 +88,15 @@ test('plugin metadata and apply register three GET routes and the tool', async (
       },
     };
     apply(ctx);
-    assert.equal(effects.length, 4);
-    assert.equal(routes.length, 3);
+    assert.equal(effects.length, 6);
+    assert.equal(routes.length, 4);
     assert.equal(tools.length, 1);
     assert.equal(routes[0].path, OVERVIEW_ROUTE);
     assert.equal(routes[1].path, SESSION_ROUTE);
     assert.equal(routes[2].path, GUIDE_ROUTE);
+    assert.equal(routes[3].path, OPEN_GUIDE_ROUTE);
     for (const route of routes) {
-      assert.deepEqual(route.methods, ['GET']);
+      assert.deepEqual(route.methods, route === routes[3] ? ['POST'] : ['GET']);
       assert.equal(route.requestBody, 'buffered');
       assert.equal(typeof route.fetch, 'function');
     }
@@ -124,6 +132,120 @@ test('guide route serves the packaged self-contained HTML read-only', async () =
   assert.ok(Buffer.byteLength(html, 'utf8') > 200000);
   // The guide is self-contained: no network stylesheet, script, or image is needed.
   assert.equal(/<(?:script|img|link)\b[^>]*\b(?:src|href)="https?:/i.test(html), false);
+});
+
+test('browser guide uses native launcher commands on macOS, Windows, and Linux', () => {
+  const url = 'http://127.0.0.1:43210/guide/token?skin=jade';
+  assert.deepEqual(guideLaunchCommand('darwin', url), { command: '/usr/bin/open', args: [url], verbatim: false });
+  const windows = guideLaunchCommand('win32', url, { ComSpec: 'C:\\Windows\\System32\\cmd.exe', COMSPEC: '' });
+  assert.equal(windows.command, 'C:\\Windows\\System32\\cmd.exe');
+  assert.equal(windows.verbatim, true);
+  assert.deepEqual(windows.args.slice(0, 3), ['/d', '/s', '/c']);
+  assert.ok(windows.args[3].includes(`start "" "${url}"`));
+  assert.deepEqual(guideLaunchCommand('linux', url), { command: 'xdg-open', args: [url], verbatim: false });
+});
+
+test('default-browser launcher detaches the child and reports non-zero exits', async () => {
+  const url = 'http://127.0.0.1:43210/guide/token?skin=jade';
+  const calls = [];
+  class FakeChild extends EventEmitter {
+    constructor() { super(); this.unrefd = false; }
+    unref() { this.unrefd = true; }
+  }
+  const spawnOk = (command, args, options) => {
+    const child = new FakeChild();
+    calls.push({ command, args, options, child });
+    queueMicrotask(() => child.emit('exit', 0, null));
+    return child;
+  };
+  await openInDefaultBrowser(url, { platform: 'darwin', spawnImpl: spawnOk, timeoutMs: 100 });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].command, '/usr/bin/open');
+  assert.deepEqual(calls[0].args, [url]);
+  assert.equal(calls[0].options.detached, true);
+  assert.equal(calls[0].options.stdio, 'ignore');
+  assert.equal(calls[0].child.unrefd, true);
+  const spawnFail = () => {
+    const child = new FakeChild();
+    queueMicrotask(() => child.emit('exit', 1, null));
+    return child;
+  };
+  await assert.rejects(
+    openInDefaultBrowser(url, { platform: 'win32', spawnImpl: spawnFail, timeoutMs: 100 }),
+    /code 1/,
+  );
+});
+
+test('browserGuideHtml applies only supported skins on a standalone root', () => {
+  const light = '<!doctype html><html lang="zh-CN" data-theme="light"><head></head></html>';
+  assert.equal(
+    browserGuideHtml(light, 'jade'),
+    '<!doctype html><html lang="zh-CN" data-theme="dark" data-skin="jade"><head></head></html>',
+  );
+  assert.ok(browserGuideHtml(light, '"><script>').includes('data-skin="blueprint"'));
+  assert.equal(browserGuideHtml(light, 'evil').includes('data-embedded'), false);
+});
+
+test('open-guide route launches a token-protected loopback guide in the chosen skin', async () => {
+  let launched = '';
+  const browser = createGuideBrowser({
+    platform: 'darwin',
+    tokenFactory: () => 'test-token',
+    launch: async (url) => { launched = url; },
+  });
+  try {
+    const handlers = createHandlers({}, { guideBrowser: browser });
+    const response = await handlers.openGuide(new Request('http://localhost/api/pstack-observer/guide/open', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ skin: 'dusk' }),
+    }));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, value: { opened: true, skin: 'dusk' } });
+    assert.match(launched, /^http:\/\/127\.0\.0\.1:\d+\/guide\/test-token\?skin=dusk$/);
+    const page = await fetch(launched);
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get('content-type'), /^text\/html; charset=utf-8/);
+    assert.equal(page.headers.get('cache-control'), 'no-store');
+    assert.equal(page.headers.get('x-content-type-options'), 'nosniff');
+    const html = await page.text();
+    assert.ok(html.includes('<html lang="zh-CN" data-theme="dark" data-skin="dusk">'));
+    assert.equal(/<html\b[^>]*data-embedded/.test(html), false);
+    assert.ok(html.includes('<title>pstack 使用指南'));
+    assert.equal(html.includes('print-button'), false);
+    const base = new URL(launched).origin;
+    assert.equal((await fetch(`${base}/guide/wrong-token?skin=dusk`)).status, 404);
+    assert.equal((await fetch(`${base}/?skin=dusk`)).status, 404);
+    // Unknown skins normalize to the default blueprint palette.
+    const second = await handlers.openGuide(new Request('http://localhost/api/pstack-observer/guide/open', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skin: '"><script>' }),
+    }));
+    assert.deepEqual(await second.json(), { ok: true, value: { opened: true, skin: 'blueprint' } });
+    assert.match(launched, /\?skin=blueprint$/);
+  } finally {
+    await browser.close();
+  }
+});
+
+test('open-guide route reports a browser launcher failure', async () => {
+  const browser = createGuideBrowser({
+    platform: 'darwin',
+    tokenFactory: () => 'failure-token',
+    launch: async () => { throw new Error('default browser unavailable'); },
+  });
+  try {
+    const handlers = createHandlers({}, { guideBrowser: browser });
+    const response = await handlers.openGuide(new Request('http://localhost/api/pstack-observer/guide/open', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skin: 'jade' }),
+    }));
+    assert.equal(response.status, 503);
+    const body = await response.json();
+    assert.equal(body.ok, false);
+    assert.equal(body.error.code, 'pstack-observer/guide-open-failed');
+    assert.match(body.error.message, /default browser unavailable/);
+  } finally {
+    await browser.close();
+  }
 });
 
 test('overview route returns the frozen shape and only re-stats with refresh=1', async () => {

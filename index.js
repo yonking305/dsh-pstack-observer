@@ -6,6 +6,7 @@
  */
 import { PstackObserver } from './lib/observer.js';
 import { createPstackObserveTool } from './lib/tool.js';
+import { createGuideBrowser } from './lib/guide-browser.js';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -39,10 +40,20 @@ export {
   formatDuration,
   normalizeLimit,
 } from './lib/tool.js';
+export {
+  GUIDE_FILE,
+  GUIDE_SKINS,
+  browserGuideHtml,
+  createGuideBrowser,
+  guideLaunchCommand,
+  normalizeGuideSkin,
+  openInDefaultBrowser,
+} from './lib/guide-browser.js';
 
 export const OVERVIEW_ROUTE = '/api/pstack-observer/overview';
 export const SESSION_ROUTE = '/api/pstack-observer/session';
 export const GUIDE_ROUTE = '/api/pstack-observer/guide';
+export const OPEN_GUIDE_ROUTE = '/api/pstack-observer/guide/open';
 
 const GUIDE_FILE = fileURLToPath(new URL('./guide/pstack-使用指南.html', import.meta.url));
 
@@ -70,7 +81,8 @@ function errorResponse(status, code, message) {
  * filesystem path; the session id is only a lookup key in the index.
  * The guide route always serves the one packaged, self-contained HTML file.
  */
-export function createHandlers(observer) {
+export function createHandlers(observer, options = {}) {
+  const guideBrowser = options.guideBrowser || createGuideBrowser();
   return {
     async overview(request) {
       try {
@@ -121,12 +133,28 @@ export function createHandlers(observer) {
         });
       }
     },
+    async openGuide(request) {
+      try {
+        let requestedSkin = 'blueprint';
+        try {
+          const body = await request.json();
+          if (body && typeof body.skin === 'string') requestedSkin = body.skin;
+        } catch {
+          // An empty or malformed body falls back to the default skin.
+        }
+        const result = await guideBrowser.open(requestedSkin);
+        return jsonResponse(200, { ok: true, value: { opened: true, skin: result.skin } });
+      } catch (error) {
+        return errorResponse(503, 'pstack-observer/guide-open-failed', errorMessage(error));
+      }
+    },
   };
 }
 
 export function apply(ctx) {
   const observer = new PstackObserver();
-  const handlers = createHandlers(observer);
+  const guideBrowser = createGuideBrowser();
+  const handlers = createHandlers(observer, { guideBrowser });
   ctx.effect(() => ctx.connection.fetch.register({
     path: OVERVIEW_ROUTE,
     methods: ['GET'],
@@ -145,5 +173,12 @@ export function apply(ctx) {
     requestBody: 'buffered',
     fetch: handlers.guide,
   }), 'pstack-observer: guide route');
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: OPEN_GUIDE_ROUTE,
+    methods: ['POST'],
+    requestBody: 'buffered',
+    fetch: handlers.openGuide,
+  }), 'pstack-observer: open guide in browser route');
+  ctx.effect(() => () => guideBrowser.close(), 'pstack-observer: guide browser cleanup');
   ctx.effect(() => ctx.tools.register(createPstackObserveTool(observer)), 'pstack-observer: tool');
 }

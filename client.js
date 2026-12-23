@@ -12,6 +12,7 @@ window.__ModuleLoader__.load({
     const OVERVIEW_URL = '/api/pstack-observer/overview';
     const SESSION_URL = '/api/pstack-observer/session';
     const GUIDE_URL = '/api/pstack-observer/guide';
+    const OPEN_GUIDE_BROWSER_URL = '/api/pstack-observer/guide/open';
     const SKIN_STORAGE_KEY = 'pstack-observer-skin';
     const WORKFLOW_SKINS = [
       { id: 'blueprint', nameKey: 'wfSkinBlueprint', descKey: 'wfSkinBlueprintDesc', swatch: ['#081c36', '#55d8ff', '#ffb74d'] },
@@ -4768,6 +4769,7 @@ window.__ModuleLoader__.load({
       const guideTicketRef = useRef(0);
       const guideAbortRef = useRef(null);
       const guideFrameRef = useRef(null);
+      const guideLaunchTicketRef = useRef(0);
       const loadGuide = useCallback(function () {
         const ticket = ++guideTicketRef.current;
         if (guideAbortRef.current) { try { guideAbortRef.current.abort(); } catch (err) { /* ignore stale abort */ } }
@@ -4806,6 +4808,31 @@ window.__ModuleLoader__.load({
         setSkinOpen(false);
         try { window.localStorage.setItem(SKIN_STORAGE_KEY, id); } catch (err) { /* preference stays in memory when storage is unavailable */ }
       }, []);
+      const requestGuideBrowser = useCallback(function (requestedSkin) {
+        const ticket = ++guideLaunchTicketRef.current;
+        const reply = function (ok) {
+          if (ticket !== guideLaunchTicketRef.current) return;
+          const frame = guideFrameRef.current;
+          if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'pstack-guide-browser-result', ok: !!ok }, '*');
+        };
+        const chosen = WORKFLOW_SKINS.some(function (item) { return item.id === requestedSkin; }) ? requestedSkin : 'blueprint';
+        fetch(OPEN_GUIDE_BROWSER_URL, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ skin: chosen }),
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return null; }).then(function (payload) {
+              if (!response.ok || !payload || !payload.ok) {
+                const message = payload && payload.error && payload.error.message ? payload.error.message : 'HTTP ' + response.status;
+                throw new Error(message);
+              }
+              return payload;
+            });
+          })
+          .then(function () { reply(true); })
+          .catch(function () { reply(false); });
+      }, []);
       useEffect(function () {
         setSelectedTurn(null);
         setSelectedId(null);
@@ -4830,11 +4857,13 @@ window.__ModuleLoader__.load({
         const onMessage = function (event) {
           const frame = guideFrameRef.current;
           if (!frame || event.source !== frame.contentWindow) return;
-          if (event.data && event.data.type === 'pstack-guide-escape') setGuideOpen(false);
+          const data = event.data || {};
+          if (data.type === 'pstack-guide-escape') setGuideOpen(false);
+          else if (data.type === 'pstack-guide-open-browser') requestGuideBrowser(text(data.skin) || 'blueprint');
         };
         window.addEventListener('message', onMessage);
         return function () { window.removeEventListener('message', onMessage); };
-      }, [guideOpen, guide.status]);
+      }, [guideOpen, guide.status, requestGuideBrowser]);
       useEffect(function () {
         if (skinOpen) {
           skinWasOpen.current = true;

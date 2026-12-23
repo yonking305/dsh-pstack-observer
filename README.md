@@ -77,7 +77,7 @@
 ![赤陶暮光：暖炭工作台与珊瑚色指南](docs/assets/workflow-skin-dusk-guide.png)
 
 - 工作台把当前皮肤写入内嵌指南页面的 `data-skin`、深色主题和嵌入标记，页面首帧就是对应皮肤。
-- 直接打开原始指南文件时仍保留原有的日间/夜间模式。通过 Chrome 图标进入独立浏览器标签页时，会以当前工作台皮肤生成自包含指南快照。
+- 直接打开原始指南文件时仍保留原有的日间/夜间模式。通过 Chrome 图标进入系统默认浏览器时，会打开同一份自包含指南并沿用当前工作台皮肤。
 - 左侧章节与子小节目录、封面返回、正文摘要链接、搜索结果点击和回车跳转在嵌入模式下都只滚动指南 iframe 内部，不修改 iframe 地址、不写 `location.hash`，因此不会把 DSH 页面加载进面板导致白屏。独立浏览器页面仍保留原生锚点与地址栏 hash 行为。
 - 焦点在嵌入指南内部时，未处理的 `Esc` 会转发给工作台关闭面板；搜索弹层、目录抽屉等仍优先处理自己的 `Esc`。
 
@@ -87,10 +87,11 @@
 
 ![点击右上角图标打开内嵌使用指南](docs/assets/workflow-guide-preview.png)
 
-- 指南页面本身完整可用：章节侧栏、目录跳转、搜索、阅读进度和浏览器打开都由原 HTML 的内联脚本和样式提供，不是截图或简化副本。独立打开原始文件时仍保留原来的日间/夜间切换；嵌入工作台时由工作台皮肤控制。打印按钮已暂时隐藏，脚本中的打印监听也已移除。
-- 指南右上角、搜索按钮右侧新增彩色 **Chrome 图标 +「浏览器」** 打开入口。它保留可访问的链接语义和新标签页属性，同时由点击事件直接调用浏览器标准打开能力，不再依赖 `target="_blank"` 导航到 DSH 的 API 路由。
-- 在工作台面板内点击时，脚本把当前指南页面（包含当前皮肤、章节状态与内联脚本样式）克隆为独立 HTML，移除嵌入标记和临时弹层状态，通过 `Blob` 与 `URL.createObjectURL` 生成自包含页面，再用 `window.open` 在真实的新浏览器标签页中打开。若 `window.open` 被拦截，会回退到一次带 `target="_blank"` 与 `noopener noreferrer` 的用户手势锚点点击。
-- 实现只使用浏览器标准 API，不调用系统命令、不依赖 macOS `open` 或 Windows `start`，因此在 Windows 与 macOS 的 Chrome/Edge 中走同一套代码路径。已经由浏览器打开的指南再次点击 Chrome 图标时，也会生成新的 Blob 标签页，而不是重载父级 DSH 页面或访问失效的相对 URL。
+- 指南页面本身完整可用：章节侧栏、目录跳转、搜索、阅读进度和独立页面打开都由原 HTML 的内联脚本和样式提供，不是截图或简化副本。独立打开原始文件时仍保留原来的日间/夜间切换；嵌入工作台时由工作台皮肤控制。打印按钮已暂时隐藏，脚本中的打印监听也已移除。
+- 指南右上角、搜索按钮右侧是彩色 **Chrome 图标 +「浏览器」** 入口。嵌入面板内点击时，它不再尝试在 DSH Desktop 的 WebView 中 `window.open` 或访问 `blob:`，而是向父工作台发送 `pstack-guide-open-browser` 请求并显示「正在打开…」。成功显示「已打开」，失败显示「打开失败」并可再次点击重试。
+- 工作台向 Host 发 `POST /api/pstack-observer/guide/open`（JSON `{ "skin": "jade" }`）。Host 按需在 `127.0.0.1` 的随机端口启动一个只服务指南的临时 HTTP 服务，路径包含每次插件实例随机的不可猜测令牌，只接受该路径的 GET/HEAD；`/guide/<token>?skin=<id>` 返回当前皮肤的完整单文件指南，其它路径和错误令牌均为 404。插件卸载或重载时清理服务与连接。
+- Host 调用系统默认浏览器打开该回环地址：macOS 使用 `/usr/bin/open <url>`，Windows 使用 `cmd.exe /d /s /c start "" "<url>"`，Linux 使用 `xdg-open`。这避开了 Electron 渲染层对 iframe 弹窗的限制；Windows 与 macOS 的浏览器进程、路径与命令分支分别处理，不需要用户安装额外软件。
+- 已由默认浏览器打开的指南是正常独立页面，再次点击其 Chrome 图标会用自己的地址打开新标签页。它不再依赖 DSH 登录态或 `/api` 导航，因此外部浏览器无需 DSH 会话凭据也能加载指南。
 - 面板打开期间有独立的加载状态。页面读取后会缓存，关闭再打开不会重复请求；加载失败时显示错误原因和「重试」按钮。换肤后重新打开会重新生成对应皮肤的 `srcDoc`。
 - 点击面板关闭按钮、点击外部遮罩或按 `Esc` 可以关闭指南，键盘焦点回到右上角图标。窄屏时面板缩到工作台内部宽度，不造成页面横向溢出。
 - 图标是普通带 `aria-expanded` / `aria-controls` 的 `button`；面板是带标签的 `dialog`，内嵌页面使用隔离的 iframe。
@@ -169,6 +170,7 @@ $DSH_HOME/sessions/<workspace-key>/<session-id>/session.v4.jsonl.zstd
 | `GET /api/pstack-observer/overview?refresh=1` | 强制增量 stat 扫描，只解码变化文件 |
 | `GET /api/pstack-observer/session?id=<id>` | root 或后代代理的 `AgentInsight`；未知 id 为 404，缺失 id 为 400 |
 | `GET /api/pstack-observer/guide` | 读取包内 `guide/pstack-使用指南.html`，返回 `text/html; charset=utf-8`，不接收任何路径参数；可选 `mode=browser&skin=<id>` 由页面内联脚本读取 |
+| `POST /api/pstack-observer/guide/open` | JSON `{ "skin": "blueprint" \| "jade" \| "dusk" }`；由 Host 启动仅回环的令牌保护指南服务并调用系统默认浏览器，返回 `{ok:true,value:{opened:true,skin}}`；启动失败返回 503 `pstack-observer/guide-open-failed` |
 
 ## 已知边界
 
