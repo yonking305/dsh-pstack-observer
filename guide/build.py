@@ -268,10 +268,6 @@ __TOC__
             <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
             <span class="btn-label theme-label">夜间</span>
           </button>
-          <button class="pill-btn print-button" type="button" aria-label="打印或导出 PDF">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
-            <span class="btn-label">打印</span>
-          </button>
           <a class="pill-btn browser-open" href="?mode=browser" target="_blank" rel="noopener noreferrer" aria-label="在浏览器中打开使用指南" title="在浏览器中打开使用指南">
             <span class="chrome-logo" aria-hidden="true"></span><span class="btn-label">浏览器</span>
           </a>

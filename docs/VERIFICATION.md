@@ -122,16 +122,21 @@ The same run verifies that embedded guide skin is driven by the workbench:
 
 The updated 11-check guide-panel suite passes as well. Default embedded guide is now the dark blueprint palette (`--paper #071a30`, accent `#55d8ff`, body `rgb(7,26,48)`) with its theme toggle hidden; opening search inside the iframe still works from the inline script. Loading, one-time fetch caching, error/retry, focus restoration, scrim/Escape close and 900px panel containment all continue to pass.
 
-### Chrome icon in the guide
+### Chrome browser action and hidden print
 
 The generated guide keeps its single-file form: Markdown verification passes 17/17, HTML validation 20/20, and the existing standalone guide Chrome regression passes 25/25. The default standalone file still opens in its original light palette with its own light/dark toggle when no workbench skin is present.
 
-The new colored Chrome mark is a real anchor in the guide top bar, after Search, Print and (when standalone) Theme:
+The print button was intentionally hidden: `guide/build.py` no longer emits `.print-button`, the generated HTML has zero occurrences of `print-button` or `打印或导出 PDF`, and `guide/assets/app.js` has no print click listener. Existing print styles may remain for browser-native Ctrl/Cmd+P, but no print control is shown in the guide UI.
 
-- at the right edge of the embedded top bar it renders a colored conic-gradient Chrome mark plus label `浏览器`, with accessible name and tooltip `在浏览器中打开使用指南`;
-- inside the panel the link is `/api/pstack-observer/guide?mode=browser&skin=jade` (or `dusk` after switching), `target="_blank"`, `rel="noopener noreferrer"`. Clicking it therefore requests the same packaged HTML route in a new browser tab rather than navigating the iframe;
-- a standalone guide opened with `?mode=browser&skin=jade` starts with `data-skin="jade"`, dark blueprint-derived palette `#061711 / #64ead3`, hides the conflicting theme toggle, and its Chrome link carries `?mode=browser&skin=jade` forward for subsequent browser tabs;
-- the generated self-contained guide remains about 235 KB and passes all existing content and browser checks.
+The earlier anchor-only browser action depended on navigating to a Host API URL from an iframe and could be ineffective in DSH. It was replaced by a direct, platform-neutral browser-tab hand-off:
+
+- the colored conic-gradient Chrome mark and label `浏览器` remain at the right of the guide top bar, now immediately after Search (the print button is gone). It keeps accessible name and tooltip `在浏览器中打开使用指南`, link role, and fallback `target="_blank" rel="noopener noreferrer"`;
+- the click handler prevents route navigation and uses only Web APIs (`Blob`, `URL.createObjectURL`, `window.open`) to open a self-contained snapshot of the current guide in a new browser tab. It removes `data-embedded` and transient modal state while retaining `data-skin`, so the new tab has the same workbench skin and full guide. A user-gesture anchor click is the fallback when `window.open` is blocked. No macOS `open`, Windows `start`, PowerShell, or other OS-specific command is used;
+- a new six-check Chrome test performs a trusted mouse click on the icon at its actual screen coordinates. It observes a new browser page target with a `blob:` URL whose title is `pstack 使用指南 · 从原则到验证的现场手册`; the new tab has `data-skin="jade"`, no `data-embedded`, `--paper #061711`, accent `#64ead3`, body background `rgb(6, 23, 17)`, 12 chapter TOC entries, working search trigger, no print button or `打印` text, no standalone theme toggle, and a visible Chrome action. Clicking the Chrome icon again inside that already browser-opened guide creates another blob tab successfully;
+- a standalone guide explicitly opened with `?skin=jade` still reads the query for presentation. A normal standalone page opens its own `location.href` on Chrome-icon click; a non-blob standalone page does not need the snapshot clone;
+- the generated self-contained guide is about 237 KB and passes all content and browser checks.
+
+Windows-specific execution was not available in this macOS environment; the implementation contains no OS branch and uses browser APIs supported by Chrome and Edge on both macOS and Windows. The macOS Chrome trusted-click result is measured above.
 
 `docs/assets/workflow-skin-menu.png`, `docs/assets/workflow-skin-jade-guide.png`, `docs/assets/workflow-skin-dusk-guide.png`, and the refreshed `docs/assets/workflow-guide-preview.png` are actual captures from this implementation.
 

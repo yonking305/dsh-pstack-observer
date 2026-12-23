@@ -38,18 +38,76 @@
   }
 
   // Browser hand-off --------------------------------------------------------
-  // Inside the observatory panel, a relative query would resolve against the
-  // host application URL. Point the Chrome button at the packaged guide route
-  // and carry the current workbench skin into the standalone browser tab.
+  // Workbench themes, pop-up policies, and URL routing differ between hosts and
+  // operating systems. Open a self-contained snapshot of the current guide
+  // directly in a new browser tab instead of navigating to a Host API route.
   const browserOpen = document.querySelector(".browser-open");
-  if (browserOpen && root.dataset.skin) {
-    const skin = encodeURIComponent(root.dataset.skin);
-    browserOpen.setAttribute(
-      "href",
-      root.dataset.embedded === "true"
-        ? `/api/pstack-observer/guide?mode=browser&skin=${skin}`
-        : `?mode=browser&skin=${skin}`
-    );
+
+  function standaloneGuideMarkup() {
+    const clone = root.cloneNode(true);
+    clone.removeAttribute("data-embedded");
+    const cloneBody = clone.querySelector("body");
+    if (cloneBody) cloneBody.className = "";
+    const search = clone.querySelector("#search-dialog");
+    if (search) search.setAttribute("hidden", "");
+    const backToTop = clone.querySelector(".back-to-top");
+    if (backToTop) backToTop.classList.remove("is-visible");
+    const link = clone.querySelector(".browser-open");
+    if (link) {
+      const skin = clone.dataset.skin || "blueprint";
+      link.setAttribute("href", `?mode=browser&skin=${encodeURIComponent(skin)}`);
+    }
+    return `<!doctype html>\n${clone.outerHTML}`;
+  }
+
+  function openBrowserTab(url) {
+    let opened = null;
+    try {
+      opened = window.open(url, "_blank");
+    } catch (_) {
+      opened = null;
+    }
+    if (opened) {
+      try {
+        opened.opener = null;
+      } catch (_) {
+        // Some hosts expose a restricted WindowProxy.
+      }
+      return true;
+    }
+    // Pop-up blocked or restricted: a user-gesture anchor click is the most
+    // widely supported fallback on Chrome/Edge for macOS and Windows.
+    try {
+      const fallback = document.createElement("a");
+      fallback.href = url;
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+      fallback.style.display = "none";
+      document.body.appendChild(fallback);
+      fallback.click();
+      fallback.remove();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  if (browserOpen) {
+    if (root.dataset.skin) {
+      const skin = encodeURIComponent(root.dataset.skin);
+      browserOpen.setAttribute("href", `?mode=browser&skin=${skin}`);
+    }
+    browserOpen.addEventListener("click", (event) => {
+      event.preventDefault();
+      let url = location.href;
+      if (root.dataset.embedded === "true" || location.protocol === "blob:") {
+        const blob = new Blob([standaloneGuideMarkup()], {
+          type: "text/html;charset=utf-8",
+        });
+        url = URL.createObjectURL(blob);
+      }
+      openBrowserTab(url);
+    });
   }
 
   // When focus sits inside the embedded guide, forward an otherwise
@@ -229,10 +287,6 @@
       }, 1600);
     });
   });
-
-  // Print -------------------------------------------------------------------
-  const printButton = document.querySelector(".print-button");
-  if (printButton) printButton.addEventListener("click", () => window.print());
 
   // Full-text search --------------------------------------------------------
   const dialog = byId("search-dialog");
