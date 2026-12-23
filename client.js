@@ -2671,6 +2671,36 @@ window.__ModuleLoader__.load({
 
     const SUPPORT_SKILLS = ['how', 'why', 'unslop'];
 
+    function recoverClippedString(raw, key) {
+      const marker = '"' + key + '"';
+      let from = 0;
+      while (from < raw.length) {
+        const idx = raw.indexOf(marker, from);
+        if (idx === -1) return null;
+        let cursor = idx + marker.length;
+        while (cursor < raw.length && /\s/.test(raw[cursor])) cursor += 1;
+        if (raw[cursor] !== ':') { from = idx + marker.length; continue; }
+        cursor += 1;
+        while (cursor < raw.length && /\s/.test(raw[cursor])) cursor += 1;
+        if (raw[cursor] !== '"') { from = idx + marker.length; continue; }
+        cursor += 1;
+        let out = '';
+        for (; cursor < raw.length; cursor += 1) {
+          const ch = raw[cursor];
+          if (ch === '\\') {
+            if (cursor + 1 >= raw.length) break;
+            out += ch + raw[cursor + 1];
+            cursor += 1;
+          } else if (ch === '"') break;
+          else out += ch;
+        }
+        try { return JSON.parse('"' + out + '"'); } catch (error) {
+          return out.replace(/\\n/g, '\n').replace(/\\r/g, '\r').replace(/\\t/g, '\t').replace(/\\"/g, '"').replace(/\\\\/g, '\\');
+        }
+      }
+      return null;
+    }
+
     function parseToolInput(value) {
       const raw = text(value).trim();
       if (!raw) return {};
@@ -2678,7 +2708,17 @@ window.__ModuleLoader__.load({
         const parsed = JSON.parse(raw);
         return parsed && typeof parsed === 'object' ? parsed : {};
       } catch (error) {
-        return {};
+        if (raw.charAt(0) !== '{') return {};
+        // DSH clips long tool inputs (about 1600 characters) in its read model.
+        // Recover complete leading fields or the visible command prefix instead
+        // of discarding the whole input just because its JSON tail was cut off.
+        const recovered = {};
+        const keys = ['description', 'command', 'cmd', 'file_path', 'path', 'pattern', 'query', 'prompt', 'input', 'name'];
+        for (let i = 0; i < keys.length; i += 1) {
+          const found = recoverClippedString(raw, keys[i]);
+          if (found !== null) recovered[keys[i]] = found;
+        }
+        return recovered;
       }
     }
 
@@ -4157,12 +4197,25 @@ window.__ModuleLoader__.load({
       return text(args.command || args.cmd || args.description || event && event.summary || '').replace(/\s+/g, ' ').trim();
     }
 
+    function wfOutputIndicatesTestRun(output) {
+      const value = text(output).replace(/\u001b\[[0-9;]*m/g, '');
+      if (!value) return false;
+      if (/(?:^|\n)\s*(?:#|ℹ)\s*(?:tests|pass|fail)\s+\d+/i.test(value)) return true;
+      if (/(?:^|\n)\s*Tests:\s+.*(?:\d+\s+(?:passed|failed)|passed|failed)/i.test(value)) return true;
+      if (/(?:^|\n)\s*Test Files\s+\d+\s+(?:passed|failed)/i.test(value)) return true;
+      if (/(?:^|\n)\s*Ran\s+\d+\s+tests?\s+in\s+/i.test(value)) return true;
+      if (/(?:^|\n)\s*(?:not ok\s+\d+\s*-|\u2716\s+|FAILED\s+\S+)/.test(value)) return true;
+      if (/\b(?:AssertionError|ERR_ASSERTION|failing tests\s*:)/.test(value)) return true;
+      return false;
+    }
+
     function wfIsVerification(event) {
       if (!event || event.kind !== 'tool') return false;
       const name = text(event.name).toLowerCase();
       if (/test|verify|check|lint/.test(name) && name !== 'bash' && name !== 'shell') return true;
       const args = parseToolInput(event.input);
       const command = text(args.command || args.cmd || '');
+      if (wfOutputIndicatesTestRun(event.output)) return true;
       if (!command) return false;
       const segmentPattern = /(?:^|[\n;&|]\s*|[\n;&|])(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*(?:npx\s+|pnpm\s+exec\s+|pnpm\s+|yarn\s+|bun\s+)?(?:node|nodejs)\s+--(?:test|experimental-test|check)|(?:^|[\n;&|]\s*|[\n;&|])(?:[A-Za-z_][A-Za-z0-9_]*=\S*\s+)*(?:npx\s+|pnpm\s+exec\s+|pnpm\s+|yarn\s+|bun\s+)?(?:"?\$\{?[A-Z_][A-Z0-9_]*\}?"?|node|nodejs)\s+--test|(?:npx\s+|pnpm\s+exec\s+|pnpm\s+|yarn\s+|bun\s+)?(?:playwright\s+test|cypress\s+run|jest|vitest(?:\s+run)?|mocha|pytest|tsc(?:\s|$)|eslint|ruff(?:\s+check)?|mypy|shellcheck|go\s+(?:test|build)|cargo\s+(?:test|check|build)|dotnet\s+test|make\s+(?:test|check))|(?:npm|pnpm|yarn|bun)(?:\s+run)?\s+(?:test|check|lint|build|typecheck|verify)(?:\s|$)|(?:node|nodejs|python[0-9.]*|bash|sh)\s+\S*(?:\/|^)(?:check|verify|test)[A-Za-z0-9._-]*\.(?:m?js|cjs|ts|py|sh)(?:\s|$)/i;
       return segmentPattern.test(command);
@@ -4211,6 +4264,7 @@ window.__ModuleLoader__.load({
       const description = text(args.description || event && event.summary || '');
       const haystack = command + ' ' + description;
       if (/node\s+--check\b|py_compile|--noEmit|syntax[- ]check/i.test(haystack)) return 'syntax';
+      if (wfOutputIndicatesTestRun(event && event.output)) return 'test';
       if (/(?:^|[\s;&|])(?:node\s+--test|npm\s+(?:run\s+)?test|pnpm\s+(?:run\s+)?test|yarn\s+(?:run\s+)?test|bun\s+test|pytest|jest|vitest|mocha|go\s+test|cargo\s+test|dotnet\s+test)\b|--test\b|\b(?:run|rerun)\b[^.\n]{0,40}\btests?\b/i.test(haystack)) return 'test';
       if (/\b(?:eslint|ruff|mypy|shellcheck|pylint|stylelint|lint)\b/i.test(haystack)) return 'lint';
       if (/\b(?:tsc|tsc\s+--noEmit|build|compile|webpack|vite\s+build|rollup)\b/i.test(haystack)) return 'build';

@@ -168,6 +168,28 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
+## Clipped DSH commands and main-session Test evidence
+
+The latest packaging requirement showed 13 root bash calls and `Test · 0` even though DSH visibly reported 41 passing tests. Real session inspection showed the verification event existed in the main-session turn: its `input` was a string truncated at about 1600 characters, ending inside the command, and its real output was `# tests 41 / # pass 41 / # fail 0`. The command tail containing `node --test` was cut off; old `JSON.parse` returned `{}` and old verification detection ignored the event. This was not a pstack-origin filter: root and child tools use the same detector.
+
+### Fix
+
+- Added tolerant `parseToolInput` recovery for clipped JSON objects. It recovers complete leading string fields and the visible command prefix from unterminated strings. This also restores description/command-based artifact and delivery classification for long shell calls.
+- Added `wfOutputIndicatesTestRun` using authentic runner output patterns, checked by `wfIsVerification` and `wfVerificationKind` when the command pattern is unavailable. A root/main-session test invocation with clipped input now counts as Test evidence; pstack is not required.
+- The evidence card displays the recovered command prefix honestly (not a fabricated full command), keeps the real raw output collapsible, and explains parsed TAP counts.
+
+### Verification
+
+Focused Chrome suite passed **4/4** with a synthetic event matching the real shape: description `Add packaging helper tests and document launch targets and output format`, full command 2649 chars, stored input clipped to 700 chars with invalid JSON and no visible `node --test`, real output `# tests 41 / # pass 41 / # fail 0`.
+
+- overview overall `Test 1 ✓`; root gate class `is-done`, row `Test · 1 次动作 1 ✓`;
+- drawer title `验收与核实`, status `✓ 已记录核实`; Test tile done `1 ✓`; Interrogate and Measure tiles idle unobserved;
+- exactly one EV card, class `自动化测试`, outcome `41 ✓`, Chinese read note `共运行 41 项测试，通过 41 项，失败 0 项。本次测试套件记录到的测试全部通过。`, artifact note warns script/file writes, raw output contains `# tests 41`;
+- recovered command display contains `cat > test/package.test.mjs <<'EOF'` and ends at clipped payload, proving recovery rather than using the synthetic complete command;
+- no browser runtime errors. `docs/assets/workflow-clipped-command-preview.png` is the capture. Host suite remains 41/41; code syntax and static audit pass.
+
+Boundary remains: if both command prefix and output are clipped before any identifiable verification marker, the observer still cannot infer that hidden command ran tests. It never upgrades a totally silent event; it only recovers visible metadata or authentic runner output.
+
 ## Requirement synthesis at the start node
 
 The start node and drawer were still presenting `用户请求` backed only by the first visible message. They now expose the grouped requirement unit.

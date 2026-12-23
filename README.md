@@ -28,7 +28,7 @@
 - **用户需求**：起点节点标题改为「用户需求」，显示开始时间与归并输入数量，例如 `归并 3 条输入`。它不再只是第一条消息的快照，而是把一个动作需求关联的原始输入整理在一起。
 - **计划与设计**：只有当当前请求实际调用了 `architect` 或 `todo_write` 时才出现，分别显示架构设计或执行计划证据。
 - **并行分支**：按当前请求真正派生的子代理生成泳道。每个子代理显示名称、任务标签、DSH 会话预设、运行或收尾状态、工具总数和主要工具。带 `cordis` 预设等特定来源的分支使用紫色区分。
-- **验收与核实**：分支节点显示该节点实际观察到的核实方法。**Test** 汇总明确的测试、检查、类型检查、构建和 lint 动作；**Interrogate** 只有在观察到 `skill:interrogate` 或 root 的 `/interrogate` 调用时出现；**Measure** 只有在观察到 `benchmark-checklist`、`explain-the-number` 或对应斜杠调用时出现。只查阅这些技能的 `SKILL.md` 不算调用。概览只列出实际观察到的方法：Test 显示动作成功、运行中和失败数量，Interrogate 显示已复现 findings 或待报告，Measure 显示 verdict 或待结论。没有观察到方法活动的分支保持虚线，不冒充通过。
+- **验收与核实**：分支节点显示该节点实际观察到的核实方法。**Test** 汇总明确的测试、检查、类型检查、构建和 lint 动作，主会话自己执行的测试同样计入，不要求来自 pstack 子代理；**Interrogate** 只有在观察到 `skill:interrogate` 或 root 的 `/interrogate` 调用时出现；**Measure** 只有在观察到 `benchmark-checklist`、`explain-the-number` 或对应斜杠调用时出现。只查阅这些技能的 `SKILL.md` 不算调用。概览只列出实际观察到的方法：Test 显示动作成功、运行中和失败数量，Interrogate 显示已复现 findings 或待报告，Measure 显示 verdict 或待结论。没有观察到方法活动的分支保持虚线，不冒充通过。
 - **证据汇合**：按方法分别汇总全部分支与主会话的报告，不再把不同证据加成一个通过率。Test 统计验证动作；Interrogate 统计运行证实的 findings；Measure 保留 `faster`、`slower`、`no measurable difference` 或 `inconclusive`。存在 Test 失败或已复现缺陷显示红色，仍有运行中、待报告或 `inconclusive` 显示琥珀色。它是证据汇合，不自动把业务验收判为通过。
 - **工作流收尾**：选中请求的回合仍在运行时为虚线等待；该回合结束后才显示已收尾，并展示这次请求累计的工具错误数与耗时。请求回合收尾不等于所有验收判据通过。
 
@@ -195,6 +195,7 @@ $DSH_HOME/sessions/<workspace-key>/<session-id>/session.v4.jsonl.zstd
 - 状态 `running` 依据未闭合的回合或子代理活动推导。进程异常退出而没有写入 `turn/end` 时，历史会话可能仍显示 running，观察器不修改日志来“修正”它。
 - `pstack` 标记表示来源属于 `dsh-pstack` 安装或已知 pstack 名称，包括它随包提供的 `deslop`、`control-ui` 等技能；外部同名技能可能被保守归入 pstack。
 - 读取 `SKILL.md` 只证明代理查阅过该技能文件，不等于正式调用；界面用来源标签区分。路径加载证据比静态名称更可靠。
+- DSH 的只读投影会截断过长的工具输入（约 1600 字符）。观察器会恢复截断前的 `description`、`command` 等可见前缀，不再因 JSON 尾部缺失而丢弃整个调用；如果测试命令本身落在截断之外，则只依据真实运行输出里的 TAP/Node 摘要或明确失败标记确认它是 Test 证据。因此当前可见前缀可能不是完整命令，原始输出才是事实来源。
 - 工具参数、输出和对话预览可能含用户自己的工作区文本，请只在本机 DSH 页面查看。观察器不发起外部网络请求。
 
 ## 使用指南
