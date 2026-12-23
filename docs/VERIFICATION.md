@@ -168,6 +168,32 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
+## Requirement units, inquiry-only discussions, and route removal
+
+Two late product findings were implemented: the main-session mode/route node always showed the same `standard` preset and added no decision to every graph; and treating every DSH user turn as a work request misrepresented questions and split one need across several clarification turns.
+
+### Implementation
+
+- Removed the mode/route node and its stage from every action graph. The canvas is now 1160 px wide, directly connects start to optional design or the branch bus, and uses dynamic numbered stages. Hero status shows `DSH 会话预设 standard · poteto-mode 已激活 · 预设说明 ›`; clicking the preset button opens the same virtual preset reference drawer with all five DSH and three pstack presets, current highlight, `general` note, and nine model roles. Playbook hits, when observed, appear on the hero line.
+- `wfBuildRequestIndex` now emits requirement units. Explicit modifying/delivery text or strong observed work signals (artifact edits, delegation, verification, delivery, mutating plugin manager) make an action unit. Research/read-only and explanatory question turns are inquiries. Consecutive inquiries before an action merge into that action requirement as context; trailing inquiry-only runs merge into one `discussion` unit. Matching is deterministic text/tool heuristics, not semantic certainty from a model.
+- Rail chips now represent units: action with context shows `+N 问`; inquiry-only shows ranges like `#24–25` and a `咨询` tag, no work-status dot. Counts reflect needs/discussion groups. Action selection shows hero context such as `由 #21 的提问澄清后进入这次工作；这些提问与本次工作合并为同一个需求。`
+- Selecting a discussion renders `咨询与澄清 / 这段是在询问，不是在派活` with a summary that no file-change, delegation, verification, or delivery actions were observed, lists each grouped question with turn/time, and provides collapsed original answer excerpts. It has no canvas, nodes, branches, verification, or finish state.
+
+### Verification
+
+- **New requirement-unit and preset suite passes 10/10**. Fixture: original representative conversation with trailing synthetic inquiry turns #24 (pstack review concepts; one documentation read) and #25 (how to show it in the flow), no action turns after them.
+  - rail label `会话需求与讨论 23 项需求与讨论`; chips count is less than raw user turns; original #21 question + #22 action merge into one action chip `turns="21,22"`, `contextCount=1`, `+1 问`; #24–25 become one selected discussion chip with range, first question, and `咨询`;
+  - discussion view overall `仅咨询 · 不构成工作需求`, badge `咨询`, heading `咨询与澄清`, kicker `合并 2 条提问`, title and body; no canvas, zero workflow nodes; both questions retained with original answer text available inside collapsed details; foot states inquiry turns are not separate work needs;
+  - selecting action #22 shows its hero context `由 #21 的提问澄清后进入这次工作；这些提问与本次工作合并为同一个需求。`;
+  - selecting action #23 renders nine nodes (start, three work, three verification gates, join, end), no `route` node or route stage, five dynamic stages `01 起点 / 02 并行分支 / 03 验收与核实 / 04 证据汇合 / 05 工作流收尾`, and `Test 13 ✓ 3 ✗` overall;
+  - preset trigger reads `DSH 会话预设 standard · poteto-mode 已激活 预设说明 ›`; clicking opens drawer title `模式识别与会话预设`, status with `DSH 会话预设 standard`, reference title, current `standard`, eight rows in proper groups, `aria-expanded=true`; closing returns to canvas with trigger collapsed; no runtime errors.
+- **Ordinary core regression passes 14/14** after updating obsolete route-node assertions: nine nodes, no route node, preset button in hero, the rest of drawer/tool/action/narrow tests unchanged. **Request navigation passes 9/9**: 22 grouped units from the original fixture, latest selected, historical action #18 switches graph/status, preset info opens without switching history, refresh preserves selection, return to #23 restores live branches and nine nodes, narrow rail contained. **Evidence drawer passes 4/4**. Verification-method suite remains **12/12**, cleaned variant **4/4**, pending variant **4/4**. Host tests remain **37/37**.
+- Static audit passes with 574 English and 574 Chinese keys, all 26 buttons explicitly typed `button`, and all referenced `pso-` classes defined.
+
+Refreshed captures: `docs/assets/workbench-preview.png` and `docs/assets/workflow-detail-preview.png` from the ordinary fixture; `docs/assets/workflow-history-preview.png` from request navigation; `docs/assets/workflow-discussion-preview.png` from the trailing synthetic inquiry fixture; method/detail previews from their representative synthetic fixture. All synthetic fixtures were restored to the ordinary snapshot after checks.
+
+Boundary: grouping is heuristic. An ambiguous utterance with no imperative wording and no work tools is shown as an inquiry until/unless work signals appear; a question that actually causes substantial work becomes an action unit once such signals are recorded. This avoids inventing work on pure questions but does not claim perfect human intent classification.
+
 ## Verification methods: Test, Interrogate, and Measure
 
 The workflow projection now groups verification by method instead of summing every action into one pass count. Test candidates are explicit verification commands. Interrogate and Measure are observed only from actual skill calls or root slash invocation; reading a skill's documentation remains research, not an invocation. Child portfolios cover that child's events; the root portfolio covers root events plus the visible assistant report; the join merges root and branch portfolios with each method's unit intact.
