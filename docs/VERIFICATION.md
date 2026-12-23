@@ -161,6 +161,8 @@ Seven-check real-data attribution run against the untouched fresh observer snaps
 - returning to `#23` restores the latest workflow;
 - no browser runtime errors.
 
+Request-rail scrollbar regression: the rail reserves a 12 px bottom gutter (`padding-bottom: 12px; overflow-y: hidden`) so overlay or classic horizontal scrollbars stay beneath the chips. Five Chrome checks with visible classic scrollbars pass: the client is 41 px tall with an 11 px scrollbar (offset height 52 px); at 1440 the selected chip bottom is y=154 while the rail bottom is y=177, leaving 23 px clear. Selecting historical request `#18` and resizing to 900 px preserve the same 23 px clearance and full chip visibility, with no runtime errors. The existing request-navigation suite also passes 9/9.
+
 The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 438 English and 438 Chinese dictionary keys and all 25 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
