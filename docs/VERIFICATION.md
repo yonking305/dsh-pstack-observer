@@ -168,6 +168,40 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
+## Verification methods: Test, Interrogate, and Measure
+
+The workflow projection now groups verification by method instead of summing every action into one pass count. Test candidates are explicit verification commands. Interrogate and Measure are observed only from actual skill calls or root slash invocation; reading a skill's documentation remains research, not an invocation. Child portfolios cover that child's events; the root portfolio covers root events plus the visible assistant report; the join merges root and branch portfolios with each method's unit intact.
+
+### Implemented behavior
+
+- Gate nodes are titled `验收与核实`; join nodes are titled `证据汇合` and widened from 144 to 164 px. Overview gate/join rows carry method-colored labels: Test cyan with verification-action counts, Interrogate violet with reproduced-finding or pending status, Measure gold with a compact verdict. Unobserved methods are omitted from overview rows, and branches with no observed method remain dashed waiting.
+- The join header overall badge reads separate segments, for example `Test 13 ✓ 3 ✗ · Interrogate 2 项已复现 · Measure 证据不足`.
+- Drawer header uses `核实方法与证据` and always shows three compact tiles for Test, Interrogate, and Measure. Idle methods show `未观察到` and distinct notes (`不等于行为已经通过`, `不等于审查通过`, or no numeric performance claim needs Measure). Panels use cyan/violet/gold method accents while result tones stay semantic.
+- **Test** keeps every EV card with its Chinese category, why/read/artifact explanations, and collapsed raw output.
+- **Interrogate** parses visible assistant report sections `Intent`, `Findings`, and `Dropped`. Top-level bullets only are counted; nested repro details are not separate findings. `no verified findings` renders `0 项可复现` with done tone. An invocation without a parseable report renders amber `观察到调用 · 待报告` with no invented findings or dropped counts. Raw report excerpt is collapsed behind `查看报告摘要`; a visible note states raw tool logs remain the source of truth.
+- **Measure** parses a labeled `Verdict:` or a report beginning with a canonical verdict and optional labeled Metric/Result/Unit/Runs/Range/Limiter/Errors/Work fields. `inconclusive` stays amber `证据不足`; `faster`, `slower`, and `no measurable difference` render as recorded conclusions without claiming the business target was met. An invocation without a verdict stays `待结论`.
+
+### Verification results
+
+All checks below ran in Chrome with React 19 against bundled current Client code. Interrogate/Measure reports in the fixture are representative synthetic visible assistant excerpts because ordinary sessions in the fixture do not contain these reports; synthetic fixtures were restored before ordinary regression.
+
+- **Main methods suite passes 12/12**:
+  - overview gate shows Test `7 次动作 · 4 ✓ · 3 ✗`; join shows three rows: Test `16 次动作 · 13 ✓ · 3 ✗`, Interrogate `2 项已复现`, Measure `证据不足`; join width 164 and within viewport;
+  - branch with no observed methods remains waiting `尚无验证证据`;
+  - join drawer title `证据汇合`, status `✗ 有失败或已复现缺陷`, and three tiles Test/Interrogate/Measure;
+  - Test panel retains 16 EV cards and Chinese explanations;
+  - Interrogate panel has violet/red error tone, `2 项已复现`, invocation `skill:interrogate`, parsed Intent, two top-level F-01/F-02 findings with repro details inside each bullet, two dropped reviewer items, collapsed raw report;
+  - Measure panel has amber active tone, `inconclusive · 证据不足`, seven labeled fields (metric `export p50 latency`, result `41 ms → 33 ms`, runs `7 per side`, range `32–35 ms`, limiter `not established`, errors `0`, work `120,000 rows`), raw excerpt collapsed;
+  - drawer scrolls vertically with zero horizontal overflow; scrolling reaches Interrogate and Measure panels; expanding both raw reports shows original text;
+  - waiting branch shows all three tiles/panels idle, zero EV cards, and distinct non-pass notes; no browser runtime errors.
+- **Zero-findings / faster variant passes 4/4**: Interrogate shows `0 项可复现` in done tone, visible `no verified findings · 没有经运行证实的缺陷`, retains one dropped list and no findings list; Measure shows `faster · 更快`, concluded styling rather than inconclusive, and seven fields including limiter, runs, errors, work; no runtime errors.
+- **Pending-invocation variant passes 4/4**: only `skill:interrogate` observed and no report yields `Interrogate 待报告`, amber tile and panel, pending note with no `pso-wf-report`; Measure remains unobserved idle; no runtime errors.
+- **Ordinary regressions** on the original fixture: core workflow/inspector 14/14 after updating obsolete assertions to method titles and rows; curated work drawer 4/4; request navigation 9/9; Chinese EV explanation suite 7/7. Static audit passes with 556 English and 556 Chinese dictionary keys, all 25 buttons explicitly typed, and every referenced `pso-` class defined. Host tests remain 37/37.
+
+Screenshots `docs/assets/workflow-methods-overview-preview.png`, `docs/assets/workflow-methods-detail-preview.png`, and `docs/assets/workflow-methods-reports-preview.png` are captures of the implemented synthetic representative fixture. `docs/assets/workflow-evidence-chinese-preview.png`, `docs/assets/workbench-preview.png`, and `docs/assets/workflow-detail-preview.png` were refreshed from current UI captures.
+
+Boundary: findings, dropped items, verdict, and measurement fields are deterministic parses of the visible assistant report excerpt after an observed skill invocation, not structured records emitted by pstack itself. The observer does not rerun adversaries or validate benchmark methodology; it presents what the report says and keeps missing/unstructured reports pending. There is no new Host route, journal file, or backend storage in this change.
+
 ## Chinese verification evidence explanations
 
 Each verification evidence card now includes a deterministic Chinese interpretation derived from its real command, status, and recorded output. `wfVerificationKind` classifies syntax, test, lint, build, or general verification actions; `wfVerificationExplanation` creates the read/artifact notes; `wfParseOutcome` also extracts total test counts; and `wfFailedTestNames` names failed TAP, Node, or pytest items. This is an explanation layer only; raw commands and output remain unchanged and the evidence is still not an automated business verdict.

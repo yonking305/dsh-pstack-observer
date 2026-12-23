@@ -371,12 +371,12 @@ window.__ModuleLoader__.load({
         wfWorkRunning: '◌ running',
         wfWorkEnded: '✓ wrapped up',
         wfToolsCount: '{n} tool calls',
-        wfGateTitle: 'Verification evidence',
+        wfGateTitle: 'Verification and evidence',
         wfGateRunning: '◌ verifying',
         wfGateDone: '✓ {n} observed',
         wfGateFailed: '✗ failed action',
         wfGateNone: '○ no evidence yet',
-        wfGateNoneHint: 'No test, check, or verification command observed.',
+        wfGateNoneHint: 'No Test, Interrogate, or Measure activity observed yet.',
         wfOutcomeOk: 'command succeeded',
         wfOutcomeRunning: 'running',
         wfOutcomeError: 'failed',
@@ -438,7 +438,7 @@ window.__ModuleLoader__.load({
         wfJoinRunning: '◌ verification running',
         wfJoinFailed: '✗ failed action found',
         wfJoinEvidence: '✓ evidence collected',
-        wfJoinNone: '○ no evidence yet',
+        wfJoinNone: '○ no verification evidence yet',
         wfJoinOkRow: '{n} commands succeeded',
         wfJoinRunRow: '{n} verifications running',
         wfJoinErrRow: '{n} verification actions failed',
@@ -472,11 +472,71 @@ window.__ModuleLoader__.load({
         wfPresetLabel: 'DSH preset',
         wfStatTools: 'Tool calls',
         wfStatSkills: 'Skills observed',
-        wfStatEvidence: 'Verification actions',
+        wfStatEvidence: 'Verification evidence',
         wfStatBranches: 'Parallel branches',
         wfStatErrors: 'Tool errors',
         wfEvidenceTitle: 'Verification actions and evidence',
         wfEvidenceSub: 'Real commands, status, duration, and output summary observed in this node',
+        wfGateRecorded: '✓ verification recorded',
+        wfGatePending: '◌ evidence still pending',
+        wfGateFailedMixed: '✗ failure or reproduced defect',
+        wfMethodTestRow: 'Test · {n} actions',
+        wfMethodStatusPending: 'verdict pending',
+        wfInterrogateShortPending: 'report pending',
+        wfMeasureShortPending: 'verdict pending',
+        wfVerdictShortFaster: 'faster',
+        wfVerdictShortSlower: 'slower',
+        wfVerdictShortNoDifference: 'no measurable diff.',
+        wfVerdictShortInconclusive: 'inconclusive',
+        wfMethodStatusIdle: 'not observed',
+        wfMethodPendingReport: 'observed call · report pending',
+        wfMethodPendingVerdict: 'observed call · verdict pending',
+        wfMethodFindings: '{n} reproduced finding(s)',
+        wfMethodNoFindings: '0 reproduced findings',
+        wfVerdictFaster: 'faster',
+        wfVerdictSlower: 'slower',
+        wfVerdictNoDifference: 'no measurable difference',
+        wfVerdictInconclusive: 'inconclusive · insufficient evidence',
+        wfPortfolioTitle: 'Verification methods and evidence',
+        wfPortfolioSub: 'Test checks behavior. Interrogate tries to reproduce defects. Measure vets the numbers. Each method keeps its own unit of evidence.',
+        wfPortfolioObserved: '{n} method(s) observed',
+        wfMethodTestTitle: 'Behavior verification',
+        wfMethodInterrogateTitle: 'Adversarial review',
+        wfMethodMeasureTitle: 'Measurement and numbers',
+        wfMethodTestDesc: 'Tests and explicit checks show whether behavior matches the requirements.',
+        wfMethodInterrogateDesc: 'Adversaries try to break the change. Only findings reproduced by a real run survive.',
+        wfMethodMeasureDesc: 'A benchmark verdict is reported with its metric, runs, range, limiter, errors, and work counts.',
+        wfMethodIdleTest: 'No test, check, or build command was observed for this node. This is not evidence that behavior passes.',
+        wfMethodIdleInterrogate: 'No Interrogate invocation or report was observed for this node. This does not mean the review passed.',
+        wfMethodIdleMeasure: 'No Measure invocation or report was observed. A task with no numeric performance claim does not need this evidence.',
+        wfMethodInvocations: '{n} observed call(s)',
+        wfMethodSlash: 'slash invocation',
+        wfMethodPendingInterrogate: 'An Interrogate call was observed, but no parseable report with Intent, Findings, and Dropped is available yet.',
+        wfMethodPendingMeasure: 'A measurement skill call was observed, but the report has no clear verdict yet.',
+        wfMethodStructuredNote: 'Derived only from the visible assistant report excerpt; raw tool logs remain the source of truth.',
+        wfInterrogateIntent: 'Intent',
+        wfInterrogateFindings: 'Findings',
+        wfInterrogateDropped: 'Dropped',
+        wfInterrogateNoFindings: 'no verified findings',
+        wfInterrogateUnparsed: 'A report excerpt was found, but its findings could not be parsed into complete sections.',
+        wfInterrogateDroppedNone: 'No dropped items were listed.',
+        wfMeasureVerdict: 'Verdict',
+        wfMeasureFields: 'Reported measurement details',
+        wfMeasureMetric: 'Metric',
+        wfMeasureResult: 'Result',
+        wfMeasureRuns: 'Runs',
+        wfMeasureRange: 'Range',
+        wfMeasureLimiter: 'Limiter',
+        wfMeasureErrors: 'Errors',
+        wfMeasureWork: 'Work count',
+        wfMeasureUnit: 'Unit',
+        wfMeasureFieldsMissing: 'The report did not include labeled measurement details. Expand the report excerpt to inspect what was actually recorded.',
+        wfReportExcerpt: 'View report excerpt',
+        wfStatFindings: 'reproduced findings',
+        wfStatDropped: 'dropped items',
+        wfStatInvocations: 'observed calls',
+        wfWhyPortfolioGate: 'Group {owner} verification by method. Test covers behavior checks, Interrogate keeps reproduced findings, and Measure records a measurement verdict; each method keeps its own evidence unit.',
+        wfWhyPortfolioJoin: 'Join the verification evidence from {branches} branch(es) by method. Test counts behavior checks and assertions, Interrogate keeps only findings proven by a run, and Measure records a verdict. The three are never combined into one pass rate.',
         wfEvidenceWhyLabel: 'Why run it',
         wfEvidenceReadLabel: 'How to read the result',
         wfEvidenceArtifactLabel: 'Output and side effects',
@@ -544,7 +604,7 @@ window.__ModuleLoader__.load({
         wfWhyWorkChild: 'The main session delegated this task with label: {label}',
         wfWhyWorkRoot: 'No subagent was spawned for this request, so the work and verification are attributed directly to the main session.',
         wfWhyGate: 'This node summarizes verification-like commands actually recorded for {owner}. It shows evidence, not an automatic pass verdict.',
-        wfWhyGateNone: 'No test, check, or verification command has been recorded for {owner} yet, so no evidence can be shown.',
+        wfWhyGateNone: 'No Test, Interrogate, or Measure activity has been recorded for {owner} yet; all three methods remain unverified.',
         wfWhyJoin: 'The join groups verification actions from {branches} branch(es): {ok} succeeded, {running} still running, {failed} failed.',
         wfWhyEndRunning: 'The root conversation is still running, so the finish node has not been reached.',
         wfWhyEndEnded: 'The root conversation ended. This means the session wrapped up; it does not by itself prove every acceptance criterion passed.',
@@ -870,12 +930,12 @@ window.__ModuleLoader__.load({
         wfWorkRunning: '◌ 运行中',
         wfWorkEnded: '✓ 已收尾',
         wfToolsCount: '{n} 次工具调用',
-        wfGateTitle: '验收证据',
+        wfGateTitle: '验收与核实',
         wfGateRunning: '◌ 验证中',
         wfGateDone: '✓ 已观察 {n} 条',
         wfGateFailed: '✗ 有失败动作',
         wfGateNone: '○ 尚无验证证据',
-        wfGateNoneHint: '尚未观察到测试、检查或验证命令。',
+        wfGateNoneHint: '尚未观察到 Test、Interrogate 或 Measure 动作。',
         wfOutcomeOk: '命令成功',
         wfOutcomeRunning: '运行中',
         wfOutcomeError: '失败',
@@ -933,11 +993,11 @@ window.__ModuleLoader__.load({
         wfStatSkillsInvoked: '实际调用技能',
         wfStatSkillsReadNote: '{n} 份仅查阅',
 
-        wfJoinTitle: '验收汇合',
+        wfJoinTitle: '证据汇合',
         wfJoinRunning: '◌ 验证进行中',
         wfJoinFailed: '✗ 有失败动作',
         wfJoinEvidence: '✓ 已汇集证据',
-        wfJoinNone: '○ 尚无验证证据',
+        wfJoinNone: '○ 尚无核实证据',
         wfJoinOkRow: '{n} 条命令成功',
         wfJoinRunRow: '{n} 条验证运行中',
         wfJoinErrRow: '{n} 条验证动作失败',
@@ -971,11 +1031,71 @@ window.__ModuleLoader__.load({
         wfPresetLabel: 'DSH 会话预设',
         wfStatTools: '工具调用',
         wfStatSkills: '观察到的技能',
-        wfStatEvidence: '验证动作',
+        wfStatEvidence: '核实证据',
         wfStatBranches: '并行分支',
         wfStatErrors: '工具错误',
         wfEvidenceTitle: '验证动作与证据',
         wfEvidenceSub: '实际执行的命令、状态、耗时与输出摘要',
+        wfGateRecorded: '✓ 已记录核实',
+        wfGatePending: '◌ 核实待补证据',
+        wfGateFailedMixed: '✗ 有失败或已复现缺陷',
+        wfMethodTestRow: 'Test · {n} 次动作',
+        wfMethodStatusPending: '待明确 verdict',
+        wfInterrogateShortPending: '待报告',
+        wfMeasureShortPending: '待结论',
+        wfVerdictShortFaster: '更快',
+        wfVerdictShortSlower: '更慢',
+        wfVerdictShortNoDifference: '无显著差异',
+        wfVerdictShortInconclusive: '证据不足',
+        wfMethodStatusIdle: '未观察到',
+        wfMethodPendingReport: '观察到调用 · 待报告',
+        wfMethodPendingVerdict: '观察到调用 · 待结论',
+        wfMethodFindings: '{n} 项已复现',
+        wfMethodNoFindings: '0 项可复现',
+        wfVerdictFaster: 'faster · 更快',
+        wfVerdictSlower: 'slower · 更慢',
+        wfVerdictNoDifference: 'no measurable difference · 无可测差异',
+        wfVerdictInconclusive: 'inconclusive · 证据不足',
+        wfPortfolioTitle: '核实方法与证据',
+        wfPortfolioSub: 'Test 看行为是否符合预期，Interrogate 看能否复现缺陷，Measure 看数字是否可信。三种方法各按自己的单位记录。',
+        wfPortfolioObserved: '已观察 {n} 种方法',
+        wfMethodTestTitle: '行为验证',
+        wfMethodInterrogateTitle: '对抗审查',
+        wfMethodMeasureTitle: '测量与数字',
+        wfMethodTestDesc: '测试与明确的检查命令用来确认行为是否符合需求。',
+        wfMethodInterrogateDesc: '对抗者尝试打破改动，只有真实运行复现的 finding 才会保留。',
+        wfMethodMeasureDesc: '测量结论必须交代指标、run 数、范围、limiter、错误与工作计数。',
+        wfMethodIdleTest: '该节点没有观察到测试、检查或构建命令，这不等于行为已经通过。',
+        wfMethodIdleInterrogate: '该节点没有观察到 Interrogate 调用或报告，这不等于审查通过。',
+        wfMethodIdleMeasure: '没有观察到 Measure 调用或报告。没有数字性能声明的任务不需要补这项证据。',
+        wfMethodInvocations: '观察到 {n} 次调用',
+        wfMethodSlash: '斜杠调用',
+        wfMethodPendingInterrogate: '观察到 Interrogate 调用，但还没有可解析的完整报告（Intent、Findings、Dropped）。',
+        wfMethodPendingMeasure: '观察到测量技能调用，但报告里还没有明确的 verdict。',
+        wfMethodStructuredNote: '这里只解析可见的助手报告摘要，原始工具日志才是事实来源。',
+        wfInterrogateIntent: 'Intent · 审查意图',
+        wfInterrogateFindings: 'Findings · 已复现缺陷',
+        wfInterrogateDropped: 'Dropped · 被丢弃意见',
+        wfInterrogateNoFindings: 'no verified findings · 没有经运行证实的缺陷',
+        wfInterrogateUnparsed: '找到了报告摘要，但无法把发现解析成完整章节。',
+        wfInterrogateDroppedNone: '报告没有列出被丢弃的意见。',
+        wfMeasureVerdict: 'Verdict · 测量结论',
+        wfMeasureFields: '报告中的测量要点',
+        wfMeasureMetric: '指标',
+        wfMeasureResult: '结果或前后对比',
+        wfMeasureRuns: '运行次数',
+        wfMeasureRange: '范围',
+        wfMeasureLimiter: '限制因素',
+        wfMeasureErrors: '错误计数',
+        wfMeasureWork: '工作计数',
+        wfMeasureUnit: '单位',
+        wfMeasureFieldsMissing: '报告没有提供带标签的测量细节，可展开原始报告摘要核对实际记录。',
+        wfReportExcerpt: '查看报告摘要',
+        wfStatFindings: '已复现缺陷',
+        wfStatDropped: '丢弃意见',
+        wfStatInvocations: '观察到调用',
+        wfWhyPortfolioGate: '{owner} 的核实证据按方法归组：Test 看行为检查，Interrogate 只保留可复现的 finding，Measure 记录测量 verdict；每种方法保留自己的证据单位。',
+        wfWhyPortfolioJoin: '汇合 {branches} 个分支的核实证据并按方法分组：Test 统计行为检查与断言结果，Interrogate 只保留运行证实的 finding，Measure 记录测量 verdict；三者不合成一个通过率。',
         wfEvidenceWhyLabel: '为什么执行',
         wfEvidenceReadLabel: '结果怎么读',
         wfEvidenceArtifactLabel: '产出与影响',
@@ -1043,7 +1163,7 @@ window.__ModuleLoader__.load({
         wfWhyWorkChild: '主会话派发该子代理时的任务标签是：{label}',
         wfWhyWorkRoot: '当前请求没有派生子代理，执行与验证直接归属主会话。',
         wfWhyGate: '该节点汇总 {owner} 实际记录的验证类命令，只展示证据，不自动判定通过。',
-        wfWhyGateNone: '{owner} 尚未记录测试、检查或验证命令，因此没有可展示的证据。',
+        wfWhyGateNone: '{owner} 尚未观察到 Test、Interrogate 或 Measure 动作，三种方法都保持未核实状态。',
         wfWhyJoin: '汇合节点汇总 {branches} 条分支的验证动作：{ok} 条成功，{running} 条运行中，{failed} 条失败。',
         wfWhyEndRunning: '根会话仍在运行，因此还没有到达收尾节点。',
         wfWhyEndEnded: '根会话已经结束，代表会话收尾；这本身不证明每一条验收判据都已通过。',
@@ -1993,6 +2113,72 @@ window.__ModuleLoader__.load({
 .pso-wf-sechead p { margin-top: 2px; font-size: 9px; line-height: 1.45; color: var(--wb-ink-3); }
 .pso-wf-seccount { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--wb-cyan-rgb), .24); border-radius: 999px; color: var(--wb-cyan); font: 500 8.8px/1.55 var(--wb-mono); background: rgba(var(--wb-accent-deep-rgb), .15); white-space: nowrap; }
 .pso-wf-seccount.is-active { color: var(--wb-amber); border-color: rgba(var(--wb-amber-rgb), .3); background: rgba(112,75,21,.18); }
+.pso-wf-checkrow.is-method-test .label { color: rgb(var(--wb-cyan-rgb)); font-weight: 650; }
+.pso-wf-checkrow.is-method-interrogate .label { color: rgb(var(--wb-violet-rgb)); font-weight: 650; }
+.pso-wf-checkrow.is-method-measure .label { color: rgb(var(--wb-amber-rgb)); font-weight: 650; }
+.pso-wf-portfolio .pso-wf-methods { margin-top: 6px; }
+.pso-wf-methodoverview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 6px 0 8px; }
+.pso-wf-methodtile { --method-rgb: var(--wb-cyan-rgb); min-width: 0; padding: 5px 6px; border: 1px solid rgba(var(--method-rgb), .25); border-top: 2px solid rgb(var(--method-rgb)); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .34); }
+.pso-wf-methodtile.is-interrogate { --method-rgb: var(--wb-violet-rgb); }
+.pso-wf-methodtile.is-measure { --method-rgb: var(--wb-amber-rgb); }
+.pso-wf-methodtile.is-idle { --method-rgb: var(--wb-edge-rgb); border-top-color: var(--wb-edge); }
+.pso-wf-methodtile .name { display: flex; align-items: center; gap: 4px; font: 700 8.8px/1.4 var(--wb-mono); color: rgb(var(--method-rgb)); white-space: nowrap; }
+.pso-wf-methodtile .name i { font-style: normal; display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid rgba(var(--method-rgb), .4); border-radius: 3px; font-size: 8px; }
+.pso-wf-methodtile strong { display: block; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 8.7px/1.5 var(--wb-mono); color: var(--wb-ink); }
+.pso-wf-methodtile.is-idle strong { color: var(--wb-ink-3); font-weight: 400; }
+.pso-wf-methodtile.is-error strong { color: var(--wb-red); }
+.pso-wf-methodtile.is-active strong { color: var(--wb-amber); }
+.pso-wf-methodtile.is-done strong { color: var(--wb-green); }
+.pso-wf-methods { display: flex; flex-direction: column; gap: 8px; }
+.pso-wf-method { --method-rgb: var(--wb-cyan-rgb); position: relative; border: 1px solid rgba(var(--wb-edge-rgb), .26); border-left: 3px solid rgb(var(--method-rgb)); border-radius: 8px; background: rgba(var(--wb-surface-rgb), .42); overflow: hidden; }
+.pso-wf-method.is-test { --method-rgb: var(--wb-cyan-rgb); }
+.pso-wf-method.is-interrogate { --method-rgb: var(--wb-violet-rgb); }
+.pso-wf-method.is-measure { --method-rgb: var(--wb-amber-rgb); }
+.pso-wf-method.is-idle { --method-rgb: var(--wb-edge-rgb); border-style: dashed; border-left-style: solid; background: rgba(var(--wb-deep-rgb), .26); }
+.pso-wf-methodhead { display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; background: linear-gradient(90deg, rgba(var(--method-rgb), .085), transparent 70%); }
+.pso-wf-methodmark { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; border: 1px solid rgba(var(--method-rgb), .38); background: rgba(var(--method-rgb), .1); color: rgb(var(--method-rgb)); font: 800 10px/1 var(--wb-mono); }
+.pso-wf-methodcopy { flex: 1; min-width: 0; }
+.pso-wf-methodname { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
+.pso-wf-methodname strong { font-size: 11.4px; line-height: 1.3; font-weight: 760; letter-spacing: .01em; color: rgb(var(--method-rgb)); }
+.pso-wf-methodname span { font-size: 8.9px; font-weight: 600; color: var(--wb-ink-2); }
+.pso-wf-methodcopy p { margin: 2px 0 0; font-size: 8.8px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-wf-methodstate { flex: none; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(var(--wb-edge-rgb), .3); background: rgba(var(--wb-deep-rgb), .35); color: var(--wb-ink-3); font: 600 8.4px/1.55 var(--wb-mono); white-space: nowrap; }
+.pso-wf-methodstate.is-done { color: var(--wb-green); border-color: rgba(var(--wb-green-rgb), .28); background: rgba(var(--wb-green-rgb), .08); }
+.pso-wf-methodstate.is-active { color: var(--wb-amber); border-color: rgba(var(--wb-amber-rgb), .3); background: rgba(var(--wb-amber-rgb), .08); }
+.pso-wf-methodstate.is-error { color: var(--wb-red); border-color: rgba(var(--wb-red-rgb), .32); background: rgba(var(--wb-red-rgb), .09); }
+.pso-wf-methodbody { padding: 0 9px 9px; }
+.pso-wf-methodnote { padding: 7px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .24); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .3); font-size: 9px; line-height: 1.55; color: var(--wb-ink-2); }
+.pso-wf-methodcalls { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin-bottom: 6px; font-size: 8.6px; color: var(--wb-ink-3); }
+.pso-wf-methodcalls code { padding: 1px 4px; border-radius: 3px; background: rgba(var(--wb-deep-rgb), .45); color: var(--wb-ink-2); font: 8.2px/1.5 var(--wb-mono); }
+.pso-wf-report { display: flex; flex-direction: column; gap: 6px; }
+.pso-wf-report + .pso-wf-report { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(var(--wb-edge-rgb), .16); }
+.pso-wf-reportblock { padding: 6px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .16); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .3); }
+.pso-wf-reportlabel { margin-bottom: 2px; font-size: 8.5px; font-weight: 680; letter-spacing: .02em; color: rgb(var(--method-rgb)); }
+.pso-wf-reportblock p { margin: 0; font-size: 9.3px; line-height: 1.58; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-wf-reportlist { display: flex; flex-direction: column; gap: 3px; margin: 0; padding-left: 15px; font-size: 9.2px; line-height: 1.55; color: var(--wb-ink); }
+.pso-wf-reportlist li { padding-left: 1px; overflow-wrap: anywhere; }
+.pso-wf-reportlist li::marker { color: rgb(var(--method-rgb)); }
+.pso-wf-reportlist.is-dropped { color: var(--wb-ink-2); }
+.pso-wf-reportblock p.pso-wf-nofindings { color: var(--wb-green); font-weight: 600; }
+.pso-wf-methodhint { margin: 5px 0 0; font-size: 8.5px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-wf-reportraw-wrap { margin-top: 5px; }
+.pso-wf-reportraw { border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .32); overflow: hidden; }
+.pso-wf-reportraw summary { list-style: none; cursor: pointer; padding: 5px 7px; font-size: 8.8px; line-height: 1.5; font-weight: 600; color: var(--wb-ink-2); }
+.pso-wf-reportraw summary::-webkit-details-marker { display: none; }
+.pso-wf-reportraw summary::before { content: "▸ "; color: rgb(var(--method-rgb)); }
+.pso-wf-reportraw[open] summary::before { content: "▾ "; }
+.pso-wf-reportraw summary:hover { color: rgb(var(--method-rgb)); }
+.pso-wf-reportraw[open] summary { border-bottom: 1px solid rgba(var(--wb-edge-rgb), .18); }
+.pso-wf-reportraw pre { margin: 0; padding: 7px 8px; max-height: 190px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(var(--wb-deep-rgb), .45); color: var(--wb-ink-2); font: 9px/1.58 var(--wb-mono); }
+.pso-wf-measureverdict { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; padding: 7px 8px; border: 1px solid rgba(var(--wb-green-rgb), .24); border-radius: 6px; background: rgba(var(--wb-green-rgb), .07); }
+.pso-wf-measureverdict span { font-size: 8.5px; letter-spacing: .02em; color: var(--wb-ink-2); }
+.pso-wf-measureverdict strong { font: 700 10.5px/1.45 var(--wb-mono); color: var(--wb-green); text-align: right; }
+.pso-wf-measureverdict.is-inconclusive { border-color: rgba(var(--wb-amber-rgb), .3); background: rgba(var(--wb-amber-rgb), .08); }
+.pso-wf-measureverdict.is-inconclusive strong { color: var(--wb-amber); }
+.pso-wf-measurefields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 6px 0 0; }
+.pso-wf-measurefield { min-width: 0; padding: 5px 7px; border: 1px solid rgba(var(--wb-edge-rgb), .15); border-radius: 5px; background: rgba(var(--wb-deep-rgb), .32); }
+.pso-wf-measurefield dt { font-size: 8.3px; line-height: 1.4; font-weight: 600; color: var(--wb-ink-3); }
+.pso-wf-measurefield dd { margin: 1px 0 0; font-size: 9.1px; line-height: 1.5; color: var(--wb-ink); overflow-wrap: anywhere; }
 .pso-wf-evidences { display: flex; flex-direction: column; gap: 6px; }
 .pso-wf-ev { border: 1px solid rgba(var(--wb-green-rgb), .24); border-radius: 7px; padding: 7px 8px; background: linear-gradient(90deg, rgba(var(--wb-done-bg-rgb), .58), rgba(var(--wb-deep-rgb), .5)); }
 .pso-wf-ev.is-active { border-color: rgba(var(--wb-amber-rgb), .44); background: linear-gradient(180deg, rgba(55,42,20,.53), rgba(var(--wb-deep-rgb), .58)); } .pso-wf-ev.is-error { border-color: rgba(var(--wb-red-rgb), .42); background: linear-gradient(180deg, rgba(69,34,44,.5), rgba(var(--wb-deep-rgb), .58)); } .pso-wf-ev.is-waiting { border-style: dashed; border-color: rgba(var(--wb-edge-rgb), .38); background: rgba(var(--wb-surface-rgb), .48); }
@@ -2199,6 +2385,12 @@ window.__ModuleLoader__.load({
   .pso-wf-skinmenu { top: 62px; right: 24px; width: min(312px, calc(100% - 48px)); }
   .pso-wf-presetgrouphead { flex-wrap: wrap; gap: 1px 6px; }
   .pso-wf-presetname { white-space: normal; }
+  .pso-wf-methodhead { flex-wrap: wrap; }
+  .pso-wf-methodstate { margin-left: 32px; }
+  .pso-wf-methodoverview { grid-template-columns: minmax(0, 1fr); }
+  .pso-wf-methodtile { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pso-wf-methodtile strong { margin-top: 0; white-space: normal; text-align: right; }
+  .pso-wf-measurefields { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3977,6 +4169,351 @@ window.__ModuleLoader__.load({
       return { read: read, artifact: artifact, warnings: warnings, parsed: parsed };
     }
 
+    function wfSkillInvocations(events, names) {
+      const wanted = names.map(function (name) { return name.toLowerCase(); });
+      const list = [];
+      for (let i = 0; i < events.length; i += 1) {
+        const ev = events[i];
+        if (!ev || ev.kind !== 'tool' || text(ev.name).toLowerCase() !== 'skill') continue;
+        const args = parseToolInput(ev.input);
+        const name = text(args.name || args.skill || ev.summary).trim().toLowerCase();
+        if (wanted.indexOf(name) !== -1) list.push({ name: name, at: num(ev.at), event: ev });
+      }
+      return list;
+    }
+
+    function wfReportMessage(messages, afterAt) {
+      let found = null;
+      for (let i = 0; i < messages.length; i += 1) {
+        const ev = messages[i];
+        if (!ev || ev.kind !== 'assistant') continue;
+        if (num(ev.at) < afterAt) continue;
+        const value = text(ev.text).trim();
+        if (value) found = value;
+      }
+      return found;
+    }
+
+    function wfReportSections(raw) {
+      const value = text(raw).replace(/\r\n/g, '\n');
+      const labels = ['Intent', 'Findings', 'Dropped'];
+      const found = {};
+      const header = /\b(Intent|Findings|Dropped)\b\s*[:：]?/gi;
+      let match;
+      while ((match = header.exec(value)) !== null) {
+        const key = match[1].toLowerCase();
+        if (!found[key]) found[key] = { start: match.index, end: match.index + match[0].length };
+      }
+      const entries = Object.keys(found).map(function (key) { return { key: key, value: found[key] }; }).sort(function (a, b) { return a.value.start - b.value.start; });
+      const sections = {};
+      for (let i = 0; i < entries.length; i += 1) {
+        const next = i + 1 < entries.length ? entries[i + 1].value.start : value.length;
+        sections[entries[i].key] = value.slice(entries[i].value.end, next).trim();
+      }
+      return { text: value, labels: entries.map(function (item) { return item.key; }), sections: sections };
+    }
+
+    function wfTopBulletItems(section) {
+      const lines = text(section).split(/\r?\n/);
+      const items = [];
+      let minIndent = null;
+      for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i];
+        const match = /^(\s*)(?:[-*•]|\d+[.)])\s+(.+)$/.exec(line);
+        if (!match) continue;
+        const indent = match[1].replace(/\t/g, '  ').length;
+        if (minIndent === null || indent < minIndent) minIndent = indent;
+        if (indent === minIndent) {
+          const cleaned = match[2].replace(/\*\*|__|`/g, '').trim();
+          if (cleaned) items.push(cleaned);
+        }
+      }
+      return items;
+    }
+
+    function wfParseInterrogateReport(raw) {
+      if (!raw) return null;
+      const parsed = wfReportSections(raw);
+      if (parsed.labels.length < 2) return { raw: parsed.text, structured: false, complete: false, intent: '', findings: null, dropped: null };
+      const complete = parsed.labels.indexOf('intent') !== -1 && parsed.labels.indexOf('findings') !== -1 && parsed.labels.indexOf('dropped') !== -1;
+      const findingsText = text(parsed.sections.findings);
+      const noVerified = /no verified findings|无已证(?:实的)?\s*findings|没有可复现(?:的)?\s*finding/i.test(findingsText + ' ' + findingsText);
+      let findings = wfTopBulletItems(findingsText);
+      if (noVerified && !findings.length) findings = [];
+      else if (!findings.length && findingsText && !/^(?:none|nil|n\/a|—|-)$/i.test(findingsText.trim())) findings = null;
+      else if (!findings.length) findings = [];
+      const dropped = wfTopBulletItems(text(parsed.sections.dropped));
+      return {
+        raw: parsed.text,
+        structured: true,
+        complete: complete,
+        intent: text(parsed.sections.intent).replace(/\s+/g, ' ').trim(),
+        findings: findings,
+        dropped: dropped,
+        noVerified: noVerified,
+      };
+    }
+
+    function wfNormalizeVerdict(value) {
+      const v = text(value).toLowerCase().replace(/[‐‑‒–—]/g, '-').replace(/\s+/g, ' ').trim().replace(/[.。]+$/, '');
+      if (v === 'faster' || v === 'slower' || v === 'no measurable difference' || v === 'inconclusive') return v;
+      if (/^no[- ]?measurable[- ]?difference\b/.test(v)) return 'no measurable difference';
+      return '';
+    }
+
+    function wfParseMeasureReport(raw) {
+      if (!raw) return null;
+      const value = text(raw).replace(/\r\n/g, '\n');
+      const fields = {};
+      const lineRe = /^\s*(?:[-*]\s*)?(?:\*\*)?([A-Za-z][A-Za-z -]{1,24}?)(?:\*\*)?\s*[:：]\s*(.+?)\s*$/gm;
+      let match;
+      while ((match = lineRe.exec(value)) !== null) {
+        const key = match[1].toLowerCase().replace(/\s+/g, ' ').trim();
+        if (!fields[key]) fields[key] = match[2].replace(/^\*\*|\*\*$/g, '').trim();
+      }
+      let verdict = wfNormalizeVerdict(fields.verdict || '');
+      if (!verdict) {
+        const first = value.split(/\r?\n/).map(function (line) { return line.replace(/^[\s>#*\-]+/, '').trim(); }).filter(Boolean)[0] || '';
+        verdict = wfNormalizeVerdict(first.split(/[—–:,。.]/)[0] || '');
+      }
+      if (!verdict) return { raw: value, structured: false, verdict: '', fields: fields };
+      const aliases = {
+        metric: ['metric', '指标', 'measure', '声明'],
+        result: ['result', 'before/after', 'baseline → after', '基线 → 修改后', '结果'],
+        runs: ['runs', 'run count', '运行次数'],
+        range: ['range', '范围'],
+        limiter: ['limiter', '限制因素'],
+        errors: ['errors', 'error count', '错误', '错误计数'],
+        work: ['work', 'work count', '工作计数'],
+        unit: ['unit', '单位'],
+      };
+      const picked = {};
+      for (const key of Object.keys(aliases)) {
+        for (let i = 0; i < aliases[key].length; i += 1) {
+          if (fields[aliases[key][i]]) { picked[key] = fields[aliases[key][i]]; break; }
+        }
+      }
+      return { raw: value, structured: true, verdict: verdict, fields: picked };
+    }
+
+    function wfBuildPortfolio(input, t) {
+      const events = asArray(input.events);
+      const messages = asArray(input.messages);
+      const candidates = input.candidates || wfBuildEvidence(events, t);
+      const counts = wfToneCounts(candidates);
+      const testTone = wfGateTone(counts, candidates.length);
+
+      const slash = /^\/([A-Za-z][A-Za-z0-9_-]*)(?:\s|$)/.exec(text(input.requestText).trim());
+      const slashName = slash ? slash[1].toLowerCase() : '';
+      const interInv = wfSkillInvocations(events, ['interrogate']);
+      const interObserved = interInv.length > 0 || slashName === 'interrogate';
+      let interrogateReport = null;
+      if (interObserved) {
+        const afterAt = interInv.length ? interInv[0].at : num(input.requestAt);
+        const raw = wfReportMessage(messages, afterAt);
+        interrogateReport = wfParseInterrogateReport(raw);
+      }
+      let interrogateTone = 'idle';
+      if (interObserved) {
+        if (interrogateReport && interrogateReport.structured && Array.isArray(interrogateReport.findings)) interrogateTone = interrogateReport.findings.length > 0 ? 'error' : 'done';
+        else interrogateTone = 'active';
+      }
+
+      const measureNames = ['benchmark-checklist', 'explain-the-number'];
+      const measureInv = wfSkillInvocations(events, measureNames);
+      const measureSlash = measureNames.indexOf(slashName) !== -1;
+      const measureObserved = measureInv.length > 0 || measureSlash;
+      let measureReport = null;
+      if (measureObserved) {
+        const afterAt = measureInv.length ? measureInv[0].at : num(input.requestAt);
+        const raw = wfReportMessage(messages, afterAt);
+        measureReport = wfParseMeasureReport(raw);
+      }
+      let measureTone = 'idle';
+      if (measureObserved) {
+        if (measureReport && measureReport.structured) measureTone = measureReport.verdict === 'inconclusive' ? 'active' : 'done';
+        else measureTone = 'active';
+      }
+
+      const observedTones = [];
+      if (candidates.length) observedTones.push(testTone);
+      if (interObserved) observedTones.push(interrogateTone);
+      if (measureObserved) observedTones.push(measureTone);
+      let tone = 'waiting';
+      if (observedTones.indexOf('error') !== -1) tone = 'error';
+      else if (observedTones.indexOf('active') !== -1) tone = 'active';
+      else if (observedTones.length) tone = 'done';
+
+      return {
+        test: { observed: candidates.length > 0, candidates: candidates, counts: counts, tone: testTone },
+        interrogate: { observed: interObserved, invocations: interInv, slash: slashName === 'interrogate', slashName: slashName === 'interrogate' ? 'interrogate' : '', report: interrogateReport, tone: interrogateTone },
+        measure: { observed: measureObserved, invocations: measureInv, slash: measureSlash, slashName: measureSlash ? slashName : '', report: measureReport, tone: measureTone },
+        tone: tone,
+        observedCount: (candidates.length ? 1 : 0) + (interObserved ? 1 : 0) + (measureObserved ? 1 : 0),
+      };
+    }
+
+    function wfMergePortfolios(list, t) {
+      const merged = {
+        test: { observed: false, candidates: [], counts: { ok: 0, running: 0, failed: 0 }, tone: 'waiting' },
+        interrogate: { observed: false, invocations: [], slash: false, report: null, reports: [], tone: 'idle' },
+        measure: { observed: false, invocations: [], slash: false, report: null, reports: [], tone: 'idle' },
+        tone: 'waiting', observedCount: 0,
+      };
+      for (let i = 0; i < list.length; i += 1) {
+        const p = list[i]; if (!p) continue;
+        for (let j = 0; j < p.test.candidates.length; j += 1) merged.test.candidates.push(p.test.candidates[j]);
+        if (p.interrogate.observed) { merged.interrogate.observed = true; merged.interrogate.invocations = merged.interrogate.invocations.concat(p.interrogate.invocations); merged.interrogate.slash = merged.interrogate.slash || p.interrogate.slash; merged.interrogate.slashName = merged.interrogate.slashName || p.interrogate.slashName || ''; if (p.interrogate.report) merged.interrogate.reports.push(p.interrogate.report); }
+        if (p.measure.observed) { merged.measure.observed = true; merged.measure.invocations = merged.measure.invocations.concat(p.measure.invocations); merged.measure.slash = merged.measure.slash || p.measure.slash; merged.measure.slashName = merged.measure.slashName || p.measure.slashName || ''; if (p.measure.report) merged.measure.reports.push(p.measure.report); }
+      }
+      merged.test.counts = wfToneCounts(merged.test.candidates);
+      merged.test.observed = merged.test.candidates.length > 0;
+      merged.test.tone = wfGateTone(merged.test.counts, merged.test.candidates.length);
+      merged.interrogate.report = merged.interrogate.reports.length ? merged.interrogate.reports[merged.interrogate.reports.length - 1] : null;
+      merged.measure.report = merged.measure.reports.length ? merged.measure.reports[merged.measure.reports.length - 1] : null;
+      if (merged.interrogate.observed) {
+        merged.interrogate.tone = 'active';
+        for (let i = merged.interrogate.reports.length - 1; i >= 0; i -= 1) {
+          const r = merged.interrogate.reports[i];
+          if (r.structured && Array.isArray(r.findings)) { merged.interrogate.tone = r.findings.length > 0 ? 'error' : 'done'; break; }
+        }
+      }
+      if (merged.measure.observed) {
+        merged.measure.tone = 'active';
+        for (let i = merged.measure.reports.length - 1; i >= 0; i -= 1) {
+          const r = merged.measure.reports[i];
+          if (r.structured && r.verdict) { merged.measure.tone = r.verdict === 'inconclusive' ? 'active' : 'done'; break; }
+        }
+      }
+      const tones = [];
+      if (merged.test.observed) tones.push(merged.test.tone);
+      if (merged.interrogate.observed) tones.push(merged.interrogate.tone);
+      if (merged.measure.observed) tones.push(merged.measure.tone);
+      merged.tone = tones.indexOf('error') !== -1 ? 'error' : (tones.indexOf('active') !== -1 ? 'active' : (tones.length ? 'done' : 'waiting'));
+      merged.observedCount = (merged.test.observed ? 1 : 0) + (merged.interrogate.observed ? 1 : 0) + (merged.measure.observed ? 1 : 0);
+      return merged;
+    }
+
+    function wfVerdictLabel(verdict, t) {
+      if (verdict === 'faster') return t('wfVerdictFaster');
+      if (verdict === 'slower') return t('wfVerdictSlower');
+      if (verdict === 'no measurable difference') return t('wfVerdictNoDifference');
+      if (verdict === 'inconclusive') return t('wfVerdictInconclusive');
+      return text(verdict) || t('wfMethodStatusPending');
+    }
+
+    function wfVerdictShort(verdict, t) {
+      if (verdict === 'faster') return t('wfVerdictShortFaster');
+      if (verdict === 'slower') return t('wfVerdictShortSlower');
+      if (verdict === 'no measurable difference') return t('wfVerdictShortNoDifference');
+      if (verdict === 'inconclusive') return t('wfVerdictShortInconclusive');
+      return t('wfMethodStatusPending');
+    }
+
+    function wfInterrogateSummary(method, t) {
+      if (!method.observed) return t('wfMethodStatusIdle');
+      const reports = method.reports && method.reports.length ? method.reports : (method.report ? [method.report] : []);
+      let structured = 0; let findings = 0; let known = false;
+      for (let i = 0; i < reports.length; i += 1) {
+        const r = reports[i];
+        if (r.structured && Array.isArray(r.findings)) { structured += 1; findings += r.findings.length; known = true; }
+      }
+      if (!reports.length) return t('wfMethodPendingReport');
+      if (!structured) return t('wfMethodPendingReport');
+      if (!known) return t('wfMethodPendingReport');
+      if (findings > 0) return fmt(t('wfMethodFindings'), { n: findings });
+      return t('wfMethodNoFindings');
+    }
+
+    function wfMeasureSummary(method, t) {
+      if (!method.observed) return t('wfMethodStatusIdle');
+      const reports = method.reports && method.reports.length ? method.reports : (method.report ? [method.report] : []);
+      if (!reports.length) return t('wfMethodPendingVerdict');
+      for (let i = reports.length - 1; i >= 0; i -= 1) if (reports[i].structured && reports[i].verdict) return wfVerdictLabel(reports[i].verdict, t);
+      return t('wfMethodPendingVerdict');
+    }
+
+    function wfMeasureShort(method, t) {
+      if (!method.observed) return t('wfMethodStatusIdle');
+      const reports = method.reports && method.reports.length ? method.reports : (method.report ? [method.report] : []);
+      if (!reports.length) return t('wfMeasureShortPending');
+      for (let i = reports.length - 1; i >= 0; i -= 1) if (reports[i].structured && reports[i].verdict) return wfVerdictShort(reports[i].verdict, t);
+      return t('wfMeasureShortPending');
+    }
+
+    function wfInterrogateShort(method, t) {
+      if (!method.observed) return t('wfMethodStatusIdle');
+      const reports = method.reports && method.reports.length ? method.reports : (method.report ? [method.report] : []);
+      let structured = false; let findings = 0;
+      for (let i = 0; i < reports.length; i += 1) if (reports[i].structured && Array.isArray(reports[i].findings)) { structured = true; findings += reports[i].findings.length; }
+      if (!structured) return t('wfInterrogateShortPending');
+      return findings > 0 ? fmt(t('wfMethodFindings'), { n: findings }) : t('wfMethodNoFindings');
+    }
+
+    function wfPortfolioRows(portfolio, t) {
+      const rows = [];
+      if (portfolio.test.observed) {
+        const c = portfolio.test.counts;
+        const mark = c.failed > 0 ? '✗' : (c.running > 0 ? '◌' : '✓');
+        const parts = [];
+        if (c.ok) parts.push(c.ok + ' ✓');
+        if (c.running) parts.push(c.running + ' ◌');
+        if (c.failed) parts.push(c.failed + ' ✗');
+        rows.push({ method: 'test', tone: portfolio.test.tone, mark: mark, label: fmt(t('wfMethodTestRow'), { n: portfolio.test.candidates.length }), result: parts.join(' · ') });
+      }
+      if (portfolio.interrogate.observed) {
+        const m = portfolio.interrogate;
+        const reports = m.reports && m.reports.length ? m.reports : (m.report ? [m.report] : []);
+        let findings = 0; let structured = false;
+        for (let i = 0; i < reports.length; i += 1) if (reports[i].structured && Array.isArray(reports[i].findings)) { structured = true; findings += reports[i].findings.length; }
+        rows.push({ method: 'interrogate', tone: m.tone, mark: findings > 0 ? '!' : (structured ? '✓' : '◌'), label: 'Interrogate', result: wfInterrogateShort(m, t) });
+      }
+      if (portfolio.measure.observed) {
+        const m = portfolio.measure;
+        rows.push({ method: 'measure', tone: m.tone, mark: m.tone === 'done' ? '✓' : '◌', label: 'Measure', result: wfMeasureShort(m, t) });
+      }
+      if (!rows.length) rows.push({ method: 'none', tone: 'waiting', mark: '○', label: t('wfJoinNoneRow'), result: '' });
+      return rows;
+    }
+
+    function wfPortfolioOverview(portfolio, t) {
+      const parts = [];
+      if (portfolio.test.observed) {
+        const c = portfolio.test.counts;
+        parts.push('Test ' + [c.ok ? c.ok + ' ✓' : '', c.running ? c.running + ' ◌' : '', c.failed ? c.failed + ' ✗' : ''].filter(Boolean).join(' '));
+      }
+      if (portfolio.interrogate.observed) parts.push('Interrogate ' + wfInterrogateShort(portfolio.interrogate, t));
+      if (portfolio.measure.observed) parts.push('Measure ' + wfMeasureShort(portfolio.measure, t));
+      return parts.length ? parts.join(' · ') : t('wfJoinNone');
+    }
+
+    function wfPortfolioState(t, portfolio) {
+      if (portfolio.tone === 'active') {
+        if (portfolio.test.observed && portfolio.test.counts.running > 0) return t('wfGateRunning');
+        return t('wfGatePending');
+      }
+      if (portfolio.tone === 'error') {
+        if (portfolio.test.counts.failed > 0 && portfolio.interrogate.tone !== 'error') return t('wfGateFailed');
+        return t('wfGateFailedMixed');
+      }
+      if (portfolio.tone === 'done') return t('wfGateRecorded');
+      return t('wfGateNone');
+    }
+
+    function wfPortfolioSources(portfolio) {
+      const out = [];
+      const test = portfolio.test;
+      if (test && test.observed) for (let i = 0; i < test.candidates.length; i += 1) out.push(text(test.candidates[i].event.name) + ' @ ' + formatClock(test.candidates[i].at));
+      const add = function (method, name) {
+        if (!method || !method.observed) return;
+        if (method.slash) out.push('/' + (method.slashName || name) + ' @ request');
+        for (let i = 0; i < method.invocations.length; i += 1) out.push('skill:' + method.invocations[i].name + ' @ ' + formatClock(method.invocations[i].at));
+      };
+      add(portfolio.interrogate, 'interrogate');
+      add(portfolio.measure, 'benchmark-checklist');
+      return out.length ? out.join(', ') : 'timeline';
+    }
+
     function wfBaseName(value) {
       const normalized = text(value).replace(/\\/g, '/').replace(/^['"]|['"]$/g, '');
       const parts = normalized.split('/').filter(Boolean);
@@ -4336,6 +4873,8 @@ window.__ModuleLoader__.load({
       const requestAt = latest.user ? num(latest.user.at, rootDetail.createdAt) : num(rootDetail.createdAt);
       const requestEndAt = latest.turnItem && latest.turnItem.endedAt ? num(latest.turnItem.endedAt) : num(rootDetail.lastEventAt, requestAt);
       const requestText = latest.user ? (text(latest.user.text) || t('emptyMessage')) : t('wfDirectNote');
+      const rootMessages = requestEvents.filter(function (ev) { return ev && ev.kind === 'assistant'; });
+      const rootPortfolio = wfBuildPortfolio({ events: rootTools, candidates: wfBuildEvidence(rootTools, t), messages: rootMessages, requestText: requestText, requestAt: requestAt }, t);
       const running = latest.turnItem ? latest.turnItem.status === 'running' : (latest.turn === latestAll.turn && rootDetail.status === 'running');
       const elapsedMs = Math.max(0, (running ? generatedAt : requestEndAt) - requestAt);
       const preset = text(summary.agentPreset || rootDetail.agentPreset) || 'standard';
@@ -4392,9 +4931,9 @@ window.__ModuleLoader__.load({
 
       const branches = [];
       if (childInsights.length === 0) {
-        const candidates = wfBuildEvidence(rootTools, t);
-        const counts = wfToneCounts(candidates);
-        const gateTone = wfGateTone(counts, candidates.length);
+        const candidates = rootPortfolio.test.candidates;
+        const counts = rootPortfolio.test.counts;
+        const gateTone = rootPortfolio.tone;
         const childRunning = running;
         const rootSkillEvidence = wfDeriveRootSkillEvidence(rootTools, t, requestText, rootDetail);
         const rootKeyEvidence = wfBuildKeyActions(rootTools, t);
@@ -4417,15 +4956,15 @@ window.__ModuleLoader__.load({
         };
         const gate = {
           id: 'branch-root-gate', kind: 'gate', tone: gateTone, accent: '', title: t('wfGateTitle'),
-          kickerLabel: ownerMain, kickerState: wfGateState(t, gateTone, candidates.length), stateTone: gateTone,
+          kickerLabel: ownerMain, kickerState: wfPortfolioState(t, rootPortfolio), stateTone: gateTone,
           startedAt: candidates.length ? candidates[0].at : requestEndAt, endedAt: candidates.length ? num(candidates[candidates.length - 1].event.at) : requestEndAt,
-          owner: ownerMain, preset: preset, events: candidates.map(function (c) { return c.event; }), candidates: candidates, skills: [], chips: [],
+          owner: ownerMain, preset: preset, events: candidates.map(function (c) { return c.event; }), candidates: candidates, portfolio: rootPortfolio, portfolioRows: wfPortfolioRows(rootPortfolio, t), skills: [], chips: [],
           stats: [
             { num: counts.ok, label: t('wfOutcomeOk'), note: t('wfStatEvidence'), tone: '' },
             { num: counts.running, label: t('wfOutcomeRunning'), note: t('wfStatEvidence'), tone: 'active' },
             { num: counts.failed, label: t('wfOutcomeError'), note: t('wfStatEvidence'), tone: 'error' },
           ],
-          rationale: [{ title: t('wfGateTitle') + ' · ' + ownerMain, text: candidates.length ? fmt(t('wfWhyGate'), { owner: ownerMain }) : fmt(t('wfWhyGateNone'), { owner: ownerMain }), tag: t('wfObservedTag'), sources: candidates.length ? candidates.map(function (c) { return c.event.name + ' @ ' + formatClock(c.at); }).join(', ') : 'timeline' }],
+          rationale: [{ title: t('wfGateTitle') + ' · ' + ownerMain, text: rootPortfolio.observedCount ? fmt(t('wfWhyPortfolioGate'), { owner: ownerMain }) : fmt(t('wfWhyGateNone'), { owner: ownerMain }), tag: t('wfObservedTag'), sources: wfPortfolioSources(rootPortfolio) }],
           upstream: [work.title], downstream: [t('wfJoinTitle')], isRoot: true,
         };
         branches.push({ key: 'root', owner: ownerMain, work: work, gate: gate });
@@ -4444,7 +4983,9 @@ window.__ModuleLoader__.load({
           const topTools = asArray(child.tools).slice(0, 2);
           const candidates = wfBuildEvidence(childEvents, t);
           const counts = wfToneCounts(candidates);
-          const gateTone = wfGateTone(counts, candidates.length);
+          const childMessages = asArray(child.timeline).filter(function (ev) { return ev && ev.kind === 'assistant'; });
+          const childPortfolio = wfBuildPortfolio({ events: childEvents, candidates: candidates, messages: childMessages, requestText: '', requestAt: startedAt }, t);
+          const gateTone = childPortfolio.tone;
           const childSkillEvidence = wfDeriveSkillEvidence(childEvents, t);
           const childKeyEvidence = wfBuildKeyActions(childEvents, t);
           const work = {
@@ -4465,15 +5006,15 @@ window.__ModuleLoader__.load({
           };
           const gate = {
             id: 'branch-' + i + '-gate', kind: 'gate', tone: gateTone, accent: isReview ? 'review' : '', title: t('wfGateTitle'),
-            kickerLabel: owner, kickerState: wfGateState(t, gateTone, candidates.length), stateTone: gateTone,
+            kickerLabel: owner, kickerState: wfPortfolioState(t, childPortfolio), stateTone: gateTone,
             startedAt: candidates.length ? candidates[0].at : endedAt, endedAt: candidates.length ? num(candidates[candidates.length - 1].event.at) : endedAt,
-            owner: owner, preset: text(child.agentPreset) || 'agent', events: candidates.map(function (c) { return c.event; }), candidates: candidates, skills: [], chips: [],
+            owner: owner, preset: text(child.agentPreset) || 'agent', events: candidates.map(function (c) { return c.event; }), candidates: candidates, portfolio: childPortfolio, portfolioRows: wfPortfolioRows(childPortfolio, t), skills: [], chips: [],
             stats: [
               { num: counts.ok, label: t('wfOutcomeOk'), note: t('wfStatEvidence'), tone: '' },
               { num: counts.running, label: t('wfOutcomeRunning'), note: t('wfStatEvidence'), tone: 'active' },
               { num: counts.failed, label: t('wfOutcomeError'), note: t('wfStatEvidence'), tone: 'error' },
             ],
-            rationale: [{ title: t('wfGateTitle') + ' · ' + owner, text: candidates.length ? fmt(t('wfWhyGate'), { owner: owner }) : fmt(t('wfWhyGateNone'), { owner: owner }), tag: t('wfObservedTag'), sources: candidates.length ? candidates.map(function (c) { return c.event.name + ' @ ' + formatClock(c.at); }).join(', ') : 'child timeline' }],
+            rationale: [{ title: t('wfGateTitle') + ' · ' + owner, text: childPortfolio.observedCount ? fmt(t('wfWhyPortfolioGate'), { owner: owner }) : fmt(t('wfWhyGateNone'), { owner: owner }), tag: t('wfObservedTag'), sources: wfPortfolioSources(childPortfolio) }],
             upstream: [label], downstream: [t('wfJoinTitle')], childId: child.id,
           };
           branches.push({ key: 'child-' + i, owner: owner, preset: work.preset, work: work, gate: gate, child: child });
@@ -4519,33 +5060,24 @@ window.__ModuleLoader__.load({
       }
       function planNodeTitle(arch, tt) { return arch ? tt('wfDesignTitle') : tt('wfPlanTitle'); }
 
-      const allCandidates = [];
-      for (let i = 0; i < branches.length; i += 1) {
-        for (let j = 0; j < branches[i].gate.candidates.length; j += 1) allCandidates.push(branches[i].gate.candidates[j]);
-      }
-      const totalCounts = wfToneCounts(allCandidates);
-      let joinTone = 'waiting';
-      let joinState = t('wfJoinNone');
-      if (totalCounts.running > 0) { joinTone = 'active'; joinState = t('wfJoinRunning'); }
-      else if (totalCounts.failed > 0) { joinTone = 'error'; joinState = t('wfJoinFailed'); }
-      else if (totalCounts.ok > 0) { joinTone = 'done'; joinState = t('wfJoinEvidence'); }
-      const joinRows = [];
-      if (totalCounts.ok) joinRows.push({ tone: 'done', mark: '✓', text: fmt(t('wfJoinOkRow'), { n: formatNumber(totalCounts.ok) }), result: formatNumber(totalCounts.ok) });
-      if (totalCounts.running) joinRows.push({ tone: 'active', mark: '◌', text: fmt(t('wfJoinRunRow'), { n: formatNumber(totalCounts.running) }), result: t('wfOutcomeRunning') });
-      if (totalCounts.failed) joinRows.push({ tone: 'error', mark: '✗', text: fmt(t('wfJoinErrRow'), { n: formatNumber(totalCounts.failed) }), result: t('wfOutcomeError') });
-      if (!joinRows.length) joinRows.push({ tone: 'waiting', mark: '○', text: t('wfJoinNoneRow'), result: '' });
+      const mergedPortfolio = childInsights.length === 0 ? rootPortfolio : wfMergePortfolios([rootPortfolio].concat(branches.map(function (b) { return b.gate.portfolio; })), t);
+      const allCandidates = mergedPortfolio.test.candidates;
+      const totalCounts = mergedPortfolio.test.counts;
+      const joinTone = mergedPortfolio.tone;
+      const joinState = wfPortfolioState(t, mergedPortfolio);
+      const joinRows = wfPortfolioRows(mergedPortfolio, t);
       const joinNode = {
         id: 'join', kind: 'join', tone: joinTone, accent: '', title: t('wfJoinTitle'), kickerLabel: t('wfStatEvidence'), kickerState: joinState, stateTone: joinTone,
-        meta: totalCounts.ok + ' / ' + allCandidates.length + ' ' + t('wfOutcomeOk'),
+        meta: fmt(t('wfPortfolioObserved'), { n: mergedPortfolio.observedCount }),
         startedAt: allCandidates.length ? allCandidates[0].at : requestEndAt, endedAt: generatedAt,
-        owner: t('wfOverviewBadge'), preset: preset, events: allCandidates.map(function (c) { return c.event; }), candidates: allCandidates, skills: [], chips: [],
+        owner: t('wfOverviewBadge'), preset: preset, events: allCandidates.map(function (c) { return c.event; }), candidates: allCandidates, portfolio: mergedPortfolio, portfolioRows: joinRows, skills: [], chips: [],
         joinRows: joinRows,
         stats: [
           { num: totalCounts.ok, label: t('wfOutcomeOk'), note: t('wfStatEvidence'), tone: '' },
           { num: totalCounts.running, label: t('wfOutcomeRunning'), note: t('wfStatEvidence'), tone: 'active' },
           { num: totalCounts.failed, label: t('wfOutcomeError'), note: t('wfStatEvidence'), tone: 'error' },
         ],
-        rationale: [{ title: t('wfJoinTitle'), text: fmt(t('wfWhyJoin'), { branches: formatNumber(branches.length), ok: formatNumber(totalCounts.ok), running: formatNumber(totalCounts.running), failed: formatNumber(totalCounts.failed) }), tag: t('wfObservedTag'), sources: 'timeline · ' + branches.length + ' branch(es)' }],
+        rationale: [{ title: t('wfJoinTitle'), text: fmt(t('wfWhyPortfolioJoin'), { branches: formatNumber(branches.length) }), tag: t('wfObservedTag'), sources: wfPortfolioSources(mergedPortfolio) }],
         upstream: branches.map(function (b) { return b.owner + ' · ' + t('wfGateTitle'); }), downstream: [t('wfEndTitle')],
       };
 
@@ -4593,7 +5125,7 @@ window.__ModuleLoader__.load({
           gate: { x: 818, y: branchCenters[i] - 64, w: 208, h: 128 },
           centerY: branchCenters[i],
         }; }),
-        join: { x: 1042, y: mainY - 75, w: 144, h: 150 },
+        join: { x: 1036, y: mainY - 75, w: 164, h: 150 },
         end: { x: 1208, y: mainY - 66, w: 104, h: 132 },
         forkNote: { x: 596, y: top - 30 },
         forkDot: { x: busX, y: mainY },
@@ -4615,7 +5147,7 @@ window.__ModuleLoader__.load({
         running: running, modeActive: modeActive, preset: preset, turn: turn,
         requestAt: requestAt, requestText: requestText, elapsedMs: elapsedMs,
         branches: branches, nodes: nodes, nodeById: nodeById, layout: layout,
-        joinCounts: totalCounts, evidenceTotal: allCandidates.length,
+        joinCounts: totalCounts, evidenceTotal: allCandidates.length, portfolio: mergedPortfolio,
         generatedAt: generatedAt,
       };
     }
@@ -4700,22 +5232,22 @@ window.__ModuleLoader__.load({
       if (node.meta) body.push(h('div', { key: 'm', className: 'pso-wf-node-meta' }, node.meta));
       if (node.chips && node.chips.length) body.push(h('div', { key: 'c', className: 'pso-wf-node-chips' }, node.chips.map(function (chip, i) { return h('span', { key: i, className: 'pso-wf-chip-x is-' + chip.tone }, chip.text); })));
       if (node.kind === 'gate') {
-        if (node.candidates.length) {
-          body.push(h('div', { key: 'checks', className: 'pso-wf-checks' }, node.candidates.slice(0, 3).map(function (cand) {
-            const mark = cand.tone === 'active' ? '◌' : (cand.tone === 'error' ? '✗' : '✓');
-            return h('div', { key: cand.id, className: 'pso-wf-checkrow is-' + cand.tone },
-              h('span', { className: 'mark' }, mark),
-              h('span', { className: 'label' }, 'EV-0' + cand.index + ' ' + cand.title),
-              h('span', { className: 'res' }, cand.outcome));
+        const rows = asArray(node.portfolioRows);
+        if (rows.length) {
+          body.push(h('div', { key: 'checks', className: 'pso-wf-checks is-methods' }, rows.slice(0, 3).map(function (row, i) {
+            return h('div', { key: row.method + '-' + i, className: 'pso-wf-checkrow is-' + row.tone + ' is-method-' + row.method, 'data-method': row.method },
+              h('span', { className: 'mark' }, row.mark),
+              h('span', { className: 'label' }, row.label),
+              h('span', { className: 'res' }, row.result));
           })));
         } else {
           body.push(h('div', { key: 'empty', className: 'pso-wf-emptymsg' }, t('wfGateNoneHint')));
         }
       }
       if (node.kind === 'join') {
-        body.push(h('div', { key: 'checks', className: 'pso-wf-checks' }, node.joinRows.map(function (row, i) {
-          return h('div', { key: i, className: 'pso-wf-checkrow is-' + row.tone },
-            h('span', { className: 'mark' }, row.mark), h('span', { className: 'label' }, row.text), h('span', { className: 'res' }, row.result));
+        body.push(h('div', { key: 'checks', className: 'pso-wf-checks is-methods' }, node.joinRows.map(function (row, i) {
+          return h('div', { key: row.method + '-' + i, className: 'pso-wf-checkrow is-' + row.tone + ' is-method-' + row.method, 'data-method': row.method },
+            h('span', { className: 'mark' }, row.mark), h('span', { className: 'label' }, row.label), h('span', { className: 'res' }, row.result));
         })));
       }
       return h('button', { key: node.id, type: 'button', style: style, className: cls, 'data-node-id': node.id, 'data-selected-label': t('wfSelected'), 'aria-haspopup': 'dialog', 'aria-expanded': !!props.selected, title: node.title, onClick: function () { props.onSelect(node.id); } }, body);
@@ -4842,6 +5374,132 @@ window.__ModuleLoader__.load({
           h('p', { className: 'is-model' }, h('strong', null, t('wfPresetModelTitle')), ' ', t('wfPresetModelText'))));
     }
 
+    function wfEvidenceCard(cand, t, owner) {
+      const mark = cand.tone === 'active' ? '◌' : (cand.tone === 'error' ? '✗' : '✓');
+      const ev = cand.event;
+      const output = text(ev && ev.output);
+      const rawLines = output ? output.split(/\r?\n/).filter(function (line) { return line.trim().length > 0; }).length : 0;
+      const taken = ev && (ev.durationMs || ev.at) ? formatDuration(num(ev.durationMs)) : '';
+      return h('article', { key: cand.id, className: 'pso-wf-ev is-' + cand.tone, 'data-evidence': 'EV-0' + cand.index, 'data-evidence-kind': cand.kind },
+        h('div', { className: 'pso-wf-ev-head' }, h('span', { className: 'pso-wf-ev-mark' }, mark), h('span', { className: 'pso-wf-ev-id' }, 'EV-0' + cand.index), h('span', { className: 'pso-wf-ev-kind' }, cand.kindLabel), h('span', { className: 'pso-wf-ev-title', title: cand.title }, cand.title), h('span', { className: 'pso-wf-ev-badge' }, cand.outcome)),
+        h('div', { className: 'pso-wf-cmd' }, h('span', { className: 'prompt' }, '$'), h('code', { title: cand.command }, cand.command), h('span', { className: 'out' }, cand.outcome)),
+        h('div', { className: 'pso-wf-evmeta' }, h('span', null, t('wfVerifier') + ' ', h('b', null, text(ev && ev.name) + (owner ? ' · ' + owner : ''))), h('span', null, formatClock(cand.at)), taken ? h('span', null, taken) : null),
+        h('div', { className: 'pso-wf-ev-explain' },
+          h('div', { className: 'pso-wf-ev-note is-purpose' }, h('span', { className: 'lbl' }, t('wfEvidenceWhyLabel')), h('p', null, cand.purpose)),
+          h('div', { className: 'pso-wf-ev-note is-read' }, h('span', { className: 'lbl' }, t('wfEvidenceReadLabel')), h('p', null, cand.readNote)),
+          h('div', { className: 'pso-wf-ev-note is-artifact' }, h('span', { className: 'lbl' }, t('wfEvidenceArtifactLabel')), h('p', null, cand.artifactNote))),
+        output ? h('details', { className: 'pso-wf-evraw' },
+          h('summary', null, h('span', null, t('wfEvidenceRawLabel')), h('small', null, fmt(t('wfEvidenceRawLines'), { n: rawLines }) + ' · ' + formatClock(ev && ev.at))),
+          h('div', { className: 'pso-wf-term' }, h('pre', null, output))) : null);
+    }
+
+    function WorkflowPortfolioEvidence(props) {
+      const t = props.t; const portfolio = props.portfolio; const owner = props.owner;
+      const reportDetails = function (raw) {
+        return h('details', { className: 'pso-wf-reportraw' }, h('summary', null, t('wfReportExcerpt')), h('pre', null, raw));
+      };
+      const methodArticle = function (key, letter, name, full, desc, status, tone, observed, body) {
+        return h('article', { key: key, className: 'pso-wf-method is-' + key + ' is-' + tone, 'data-method': key },
+          h('div', { className: 'pso-wf-methodhead' },
+            h('span', { className: 'pso-wf-methodmark', 'aria-hidden': 'true' }, letter),
+            h('div', { className: 'pso-wf-methodcopy' },
+              h('div', { className: 'pso-wf-methodname' }, h('strong', null, name), h('span', null, full)),
+              h('p', null, desc)),
+            h('span', { className: 'pso-wf-methodstate is-' + tone }, status)),
+          h('div', { className: 'pso-wf-methodbody' }, body));
+      };
+      const invocationLine = function (method, skill) {
+        const count = method.invocations.length + (method.slash ? 1 : 0);
+        if (!count) return null;
+        const names = method.invocations.map(function (item) { return 'skill:' + item.name + ' @ ' + formatClock(item.at); });
+        if (method.slash) names.unshift('/' + (method.slashName || skill) + ' @ ' + t('wfMethodSlash'));
+        return h('div', { className: 'pso-wf-methodcalls' }, h('span', null, fmt(t('wfMethodInvocations'), { n: count })), names.map(function (name, i) { return h('code', { key: i }, name); }));
+      };
+
+      const test = portfolio.test;
+      const testSummary = test.observed ? [test.counts.ok ? test.counts.ok + ' ✓' : '', test.counts.running ? test.counts.running + ' ◌' : '', test.counts.failed ? test.counts.failed + ' ✗' : ''].filter(Boolean).join(' · ') : t('wfMethodStatusIdle');
+      const testBody = test.observed
+        ? h('div', { className: 'pso-wf-evidences' }, test.candidates.map(function (cand) { return wfEvidenceCard(cand, t, owner); }))
+        : h('div', { className: 'pso-wf-methodnote' }, t('wfMethodIdleTest'));
+      const testCard = methodArticle('test', 'T', 'Test', t('wfMethodTestTitle'), t('wfMethodTestDesc'), testSummary, test.observed ? test.tone : 'idle', test.observed, testBody);
+
+      const inter = portfolio.interrogate;
+      const interReports = inter.reports && inter.reports.length ? inter.reports : (inter.report ? [inter.report] : []);
+      const interTone = inter.observed ? inter.tone : 'idle';
+      const interParts = [];
+      if (!inter.observed) interParts.push(h('div', { key: 'idle', className: 'pso-wf-methodnote' }, t('wfMethodIdleInterrogate')));
+      else {
+        interParts.push(invocationLine(inter, 'interrogate'));
+        if (!interReports.length) interParts.push(h('div', { key: 'pending', className: 'pso-wf-methodnote' }, t('wfMethodPendingInterrogate')));
+        let hasStructured = false;
+        interReports.forEach(function (report, index) {
+          if (!report) return;
+          const parts = [];
+          if (report.structured) {
+            hasStructured = true;
+            if (report.intent) parts.push(h('div', { key: 'intent', className: 'pso-wf-reportblock' }, h('div', { className: 'pso-wf-reportlabel' }, t('wfInterrogateIntent')), h('p', null, report.intent)));
+            if (Array.isArray(report.findings)) parts.push(h('div', { key: 'findings', className: 'pso-wf-reportblock' }, h('div', { className: 'pso-wf-reportlabel' }, t('wfInterrogateFindings')), report.findings.length ? h('ul', { className: 'pso-wf-reportlist' }, report.findings.map(function (item, i) { return h('li', { key: i }, item); })) : h('p', { className: 'pso-wf-nofindings' }, t('wfInterrogateNoFindings'))));
+            if (Array.isArray(report.dropped)) parts.push(h('div', { key: 'dropped', className: 'pso-wf-reportblock' }, h('div', { className: 'pso-wf-reportlabel' }, t('wfInterrogateDropped')), report.dropped.length ? h('ul', { className: 'pso-wf-reportlist is-dropped' }, report.dropped.map(function (item, i) { return h('li', { key: i }, item); })) : h('p', null, t('wfInterrogateDroppedNone'))));
+            if (!report.complete) parts.push(h('p', { key: 'incomplete', className: 'pso-wf-methodhint' }, t('wfInterrogateUnparsed')));
+          } else {
+            parts.push(h('div', { key: 'unparsed', className: 'pso-wf-methodnote' }, t('wfMethodPendingInterrogate')));
+          }
+          if (report.raw) parts.push(h('div', { key: 'raw', className: 'pso-wf-reportraw-wrap' }, reportDetails(report.raw)));
+          interParts.push(h('div', { key: 'report-' + index, className: 'pso-wf-report' }, parts));
+        });
+        if (hasStructured) interParts.push(h('p', { key: 'hint', className: 'pso-wf-methodhint' }, t('wfMethodStructuredNote')));
+      }
+      const interCard = methodArticle('interrogate', 'I', 'Interrogate', t('wfMethodInterrogateTitle'), t('wfMethodInterrogateDesc'), wfInterrogateSummary(inter, t), interTone, inter.observed, interParts.filter(Boolean));
+
+      const measure = portfolio.measure;
+      const measureReports = measure.reports && measure.reports.length ? measure.reports : (measure.report ? [measure.report] : []);
+      const measureTone = measure.observed ? measure.tone : 'idle';
+      const measureParts = [];
+      const fieldOrder = ['metric', 'result', 'unit', 'runs', 'range', 'limiter', 'errors', 'work'];
+      const fieldLabels = { metric: 'wfMeasureMetric', result: 'wfMeasureResult', unit: 'wfMeasureUnit', runs: 'wfMeasureRuns', range: 'wfMeasureRange', limiter: 'wfMeasureLimiter', errors: 'wfMeasureErrors', work: 'wfMeasureWork' };
+      if (!measure.observed) measureParts.push(h('div', { key: 'idle', className: 'pso-wf-methodnote' }, t('wfMethodIdleMeasure')));
+      else {
+        measureParts.push(invocationLine(measure, 'benchmark-checklist'));
+        if (!measureReports.length) measureParts.push(h('div', { key: 'pending', className: 'pso-wf-methodnote' }, t('wfMethodPendingMeasure')));
+        let hasStructured = false;
+        measureReports.forEach(function (report, index) {
+          if (!report) return;
+          const parts = [];
+          if (report.structured) {
+            hasStructured = true;
+            parts.push(h('div', { key: 'verdict', className: 'pso-wf-measureverdict is-' + (report.verdict === 'inconclusive' ? 'inconclusive' : 'concluded') },
+              h('span', null, t('wfMeasureVerdict')),
+              h('strong', null, wfVerdictLabel(report.verdict, t))));
+            const fields = report.fields || {};
+            const present = fieldOrder.filter(function (key) { return fields[key]; });
+            if (present.length) parts.push(h('dl', { key: 'fields', className: 'pso-wf-measurefields' }, present.map(function (key) { return h('div', { key: key, className: 'pso-wf-measurefield' }, h('dt', null, t(fieldLabels[key])), h('dd', null, fields[key])); })));
+            else parts.push(h('p', { key: 'missing', className: 'pso-wf-methodhint' }, t('wfMeasureFieldsMissing')));
+          } else {
+            parts.push(h('div', { key: 'pending', className: 'pso-wf-methodnote' }, t('wfMethodPendingMeasure')));
+          }
+          if (report.raw) parts.push(h('div', { key: 'raw', className: 'pso-wf-reportraw-wrap' }, reportDetails(report.raw)));
+          measureParts.push(h('div', { key: 'report-' + index, className: 'pso-wf-report' }, parts));
+        });
+        if (hasStructured) measureParts.push(h('p', { key: 'hint', className: 'pso-wf-methodhint' }, t('wfMethodStructuredNote')));
+      }
+      const measureCard = methodArticle('measure', 'M', 'Measure', t('wfMethodMeasureTitle'), t('wfMethodMeasureDesc'), wfMeasureSummary(measure, t), measureTone, measure.observed, measureParts.filter(Boolean));
+
+      const tiles = [
+        { key: 'test', letter: 'T', name: 'Test', tone: test.observed ? test.tone : 'idle', summary: testSummary },
+        { key: 'interrogate', letter: 'I', name: 'Interrogate', tone: interTone, summary: wfInterrogateShort(inter, t) },
+        { key: 'measure', letter: 'M', name: 'Measure', tone: measureTone, summary: wfMeasureShort(measure, t) },
+      ];
+      return h('section', { className: 'pso-wf-section pso-wf-portfolio', 'data-portfolio': 'methods' },
+        h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfPortfolioTitle')), h('p', null, t('wfPortfolioSub'))), h('span', { className: 'pso-wf-seccount' + (portfolio.tone === 'active' ? ' is-active' : '') }, fmt(t('wfPortfolioObserved'), { n: portfolio.observedCount }))),
+        h('div', { className: 'pso-wf-methodoverview' }, tiles.map(function (tile) {
+          return h('div', { key: tile.key, className: 'pso-wf-methodtile is-' + tile.key + ' is-' + tile.tone, 'data-method-tile': tile.key },
+            h('span', { className: 'name' }, h('i', { 'aria-hidden': 'true' }, tile.letter), tile.name),
+            h('strong', null, tile.summary));
+        })),
+        h('div', { className: 'pso-wf-methods' }, [testCard, interCard, measureCard]),
+        h('div', { className: 'pso-wf-evnote' }, t('wfEvidenceNote')));
+    }
+
     function WorkflowDrawer(props) {
       const t = props.t; const node = props.node; const model = props.model;
       const closeRef = useRef(null);
@@ -4886,27 +5544,7 @@ window.__ModuleLoader__.load({
         })) : null,
         h('div', { className: 'pso-wf-body' },
           node.kind === 'route' ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
-          showEvidence ? h('section', { className: 'pso-wf-section' },
-            h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfEvidenceTitle')), h('p', null, t('wfEvidenceSub'))), h('span', { className: 'pso-wf-seccount' + (candidates.some(function (c) { return c.tone === 'active'; }) ? ' is-active' : '') }, candidates.length ? formatNumber(candidates.length) + ' ' + t('wfStatEvidence') : t('wfNoCandidates'))),
-            candidates.length ? h('div', { className: 'pso-wf-evidences' }, candidates.map(function (cand) {
-              const mark = cand.tone === 'active' ? '◌' : (cand.tone === 'error' ? '✗' : '✓');
-              const ev = cand.event;
-              const output = text(ev && ev.output);
-              const rawLines = output ? output.split(/\r?\n/).filter(function (line) { return line.trim().length > 0; }).length : 0;
-              const taken = ev && (ev.durationMs || ev.at) ? formatDuration(num(ev.durationMs)) : '';
-              return h('article', { key: cand.id, className: 'pso-wf-ev is-' + cand.tone, 'data-evidence': 'EV-0' + cand.index, 'data-evidence-kind': cand.kind },
-                h('div', { className: 'pso-wf-ev-head' }, h('span', { className: 'pso-wf-ev-mark' }, mark), h('span', { className: 'pso-wf-ev-id' }, 'EV-0' + cand.index), h('span', { className: 'pso-wf-ev-kind' }, cand.kindLabel), h('span', { className: 'pso-wf-ev-title', title: cand.title }, cand.title), h('span', { className: 'pso-wf-ev-badge' }, cand.outcome)),
-                h('div', { className: 'pso-wf-cmd' }, h('span', { className: 'prompt' }, '$'), h('code', { title: cand.command }, cand.command), h('span', { className: 'out' }, cand.outcome)),
-                h('div', { className: 'pso-wf-evmeta' }, h('span', null, t('wfVerifier') + ' ', h('b', null, text(ev && ev.name) + (tone ? ' · ' + node.owner : ''))), h('span', null, formatClock(cand.at)), taken ? h('span', null, taken) : null),
-                h('div', { className: 'pso-wf-ev-explain' },
-                  h('div', { className: 'pso-wf-ev-note is-purpose' }, h('span', { className: 'lbl' }, t('wfEvidenceWhyLabel')), h('p', null, cand.purpose)),
-                  h('div', { className: 'pso-wf-ev-note is-read' }, h('span', { className: 'lbl' }, t('wfEvidenceReadLabel')), h('p', null, cand.readNote)),
-                  h('div', { className: 'pso-wf-ev-note is-artifact' }, h('span', { className: 'lbl' }, t('wfEvidenceArtifactLabel')), h('p', null, cand.artifactNote))),
-                output ? h('details', { className: 'pso-wf-evraw' },
-                  h('summary', null, h('span', null, t('wfEvidenceRawLabel')), h('small', null, fmt(t('wfEvidenceRawLines'), { n: rawLines }) + ' · ' + formatClock(ev && ev.at))),
-                  h('div', { className: 'pso-wf-term' }, h('pre', null, output))) : null);
-            })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoEvidenceDetail')),
-            h('div', { className: 'pso-wf-evnote' }, t('wfEvidenceNote'))) : null,
+          showEvidence ? h(WorkflowPortfolioEvidence, { t: t, portfolio: node.portfolio, owner: node.owner }) : null,
           keyToolNode ? h(WorkflowKeyActions, { t: t, node: node }) : (
                       showTools ? h('section', { className: 'pso-wf-section' },
             h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfToolsTitle')), h('p', null, t('wfToolsSub'))), h('span', { className: 'pso-wf-seccount' }, events.length + ' ' + t('wfStatTools'))),
@@ -5117,10 +5755,7 @@ window.__ModuleLoader__.load({
       }
       const selected = selectedId ? model.nodeById[selectedId] : null;
       const L = model.layout;
-      const summary = model.joinCounts;
-      const overall = summary.ok || summary.running || summary.failed
-        ? [summary.ok ? fmt(t('wfJoinOkRow'), { n: formatNumber(summary.ok) }) : '', summary.running ? fmt(t('wfJoinRunRow'), { n: formatNumber(summary.running) }) : '', summary.failed ? fmt(t('wfJoinErrRow'), { n: formatNumber(summary.failed) }) : ''].filter(Boolean).join(' · ')
-        : t('wfJoinNone');
+      const overall = wfPortfolioOverview(model.portfolio, t);
       const anyChild = model.branches.some(function (b) { return !!b.child; });
       const activeGate = model.nodes.find(function (n) { return n.kind === 'gate' && n.tone === 'active'; });
       const topLiveTone = model.running ? ' is-amber' : '';
