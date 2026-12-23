@@ -298,6 +298,28 @@ window.__ModuleLoader__.load({
         wfRequestsSub: 'Clarifying questions join the next action; inquiry-only threads stay discussions, not work requests',
         wfRequestsCount: '{n} needs / groups',
         wfRequestShort: 'Need #{n}',
+        wfRequirementInputsMerged: '{n} inputs merged',
+        wfRequirementInputsSingle: '1 input',
+        wfWhyRequirementMerged: 'This requirement merges {n} related inputs from {turns} into one workflow: earlier questions remain clarifications, and the final action request drives execution.',
+        wfWhyRequirementSingle: 'Only one user input was observed for this requirement.',
+        wfRequirementTitle: 'Requirement synthesis',
+        wfRequirementSub: 'Related inputs for the same need are shown in order, in the user’s own words. Nothing is paraphrased or guessed.',
+        wfRequirementCountMerged: '{n} inputs merged',
+        wfRequirementCountSingle: '1 input',
+        wfRequirementClarifyTag: 'Clarification',
+        wfRequirementClarifyCount: '{n} related input(s) before the action',
+        wfRequirementQuestionBadge: 'question / clarification',
+        wfRequirementPrimaryTag: 'Final action request',
+        wfRequirementSignalChip: 'observed: {signal}',
+        wfRequirementDirectiveChip: 'explicit action wording',
+        wfRequirementBasisTitle: 'Why these inputs belong together',
+        wfRequirementBasisMerged: 'The {n} earlier question(s) did not independently trigger delivery, so they stay as context for this single requirement. The last input is the action request, backed by an explicit directive or observable work signals. Only visible inputs are grouped; hidden intent is not inferred.',
+        wfRequirementBasisSingle: 'Only one related input was observed, so no other turns were merged into this requirement.',
+        wfSignalArtifact: 'file changes',
+        wfSignalDelivery: 'git delivery',
+        wfSignalDispatch: 'delegated work',
+        wfSignalVerify: 'verification actions',
+        wfSignalConfig: 'configuration changes',
         wfRequestClarifyTag: '+{n} Qs',
         wfRequestContextTitle: '{n} clarifying question(s) in {turns} precede this work',
         wfRequestContextShort: '{n} clarifying question(s)',
@@ -346,7 +368,7 @@ window.__ModuleLoader__.load({
         wfKickerStart: 'Start',
         wfSelected: 'Selected',
         wfNowAt: 'Current position',
-        wfStartTitle: 'User request',
+        wfStartTitle: 'User requirement',
         wfEnterMode: 'enters poteto-mode',
         wfEnterWork: 'current request enters workflow',
         wfMainOwner: 'main session',
@@ -875,6 +897,28 @@ window.__ModuleLoader__.load({
         wfRequestsSub: '连续追问合并到下一个动作需求；纯咨询单独成组，不生成工作流',
         wfRequestsCount: '{n} 项需求与讨论',
         wfRequestShort: '需求 #{n}',
+        wfRequirementInputsMerged: '归并 {n} 条输入',
+        wfRequirementInputsSingle: '1 条输入',
+        wfWhyRequirementMerged: '该需求将 {turns} 共 {n} 条相关输入归并为一个工作流：前面的提问作为澄清，最后的动作要求驱动执行。',
+        wfWhyRequirementSingle: '当前需求只观察到一条用户输入。',
+        wfRequirementTitle: '需求整理',
+        wfRequirementSub: '把同一个需求的相关输入按时间列在一起。下面都是用户原话，不改写，也不猜测隐藏意图。',
+        wfRequirementCountMerged: '{n} 条输入归并为一个需求',
+        wfRequirementCountSingle: '1 条输入',
+        wfRequirementClarifyTag: '前置澄清',
+        wfRequirementClarifyCount: '动作前的 {n} 条相关输入',
+        wfRequirementQuestionBadge: '提问 / 澄清',
+        wfRequirementPrimaryTag: '最终动作要求',
+        wfRequirementSignalChip: '观察到{signal}',
+        wfRequirementDirectiveChip: '明确动作指令',
+        wfRequirementBasisTitle: '归并依据',
+        wfRequirementBasisMerged: '动作前的 {n} 条提问没有独立触发交付，因此作为同一个需求的前置澄清保留；最后一条是动作要求，依据是明确指令或可观察的工作信号。这里只整理可见输入，不推断隐藏意图。',
+        wfRequirementBasisSingle: '当前只观察到一条相关输入，没有并入其他回合。',
+        wfSignalArtifact: '文件改动',
+        wfSignalDelivery: '提交或交付',
+        wfSignalDispatch: '任务派发',
+        wfSignalVerify: '验证动作',
+        wfSignalConfig: '配置变更',
         wfRequestClarifyTag: '+{n} 问',
         wfRequestContextTitle: '{turns} 的 {n} 条前置提问属于同一需求',
         wfRequestContextShort: '{n} 条前置提问',
@@ -923,7 +967,7 @@ window.__ModuleLoader__.load({
         wfKickerStart: '起点',
         wfSelected: '已选中',
         wfNowAt: '当前停留',
-        wfStartTitle: '用户请求',
+        wfStartTitle: '用户需求',
         wfEnterMode: '进入 poteto-mode',
         wfEnterWork: '当前请求进入工作流',
         wfMainOwner: '主会话',
@@ -2242,6 +2286,26 @@ window.__ModuleLoader__.load({
 .pso-wf-qa-answer { margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .22); }
 .pso-wf-qa-answer summary { cursor: pointer; font-size: 9.2px; line-height: 1.5; font-weight: 600; color: var(--wb-cyan); }
 .pso-wf-qa-answer p { margin: 6px 0 0; font-size: 10.2px; line-height: 1.66; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-wf-seccount.is-context { border-color: rgba(var(--wb-violet-rgb), .3); background: rgba(var(--wb-violet-rgb), .07); color: rgb(var(--wb-violet-rgb)); }
+.pso-wf-requirement .pso-wf-req-flow { margin-top: 6px; }
+.pso-wf-req-flow { display: flex; flex-direction: column; gap: 6px; }
+.pso-wf-req-context { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; border: 1px solid rgba(var(--wb-violet-rgb), .23); border-radius: 8px; background: rgba(var(--wb-violet-rgb), .04); }
+.pso-wf-req-grouphead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 2px; font: 8.6px/1.5 var(--wb-mono); color: var(--wb-ink-3); }
+.pso-wf-req-grouphead b { color: var(--wb-ink-2); font-weight: 600; }
+.pso-wf-req-grouphead small { color: var(--wb-ink-3); font-size: 8.3px; }
+.pso-wf-req-tag { flex: none; padding: 1px 6px; border-radius: 999px; font: 700 8.3px/1.5 var(--wb-sans); letter-spacing: .01em; }
+.pso-wf-req-tag.is-clarify { border: 1px solid rgba(var(--wb-violet-rgb), .34); background: rgba(var(--wb-violet-rgb), .1); color: rgb(var(--wb-violet-rgb)); }
+.pso-wf-req-tag.is-primary { border: 1px solid rgba(var(--wb-cyan-rgb), .34); background: rgba(var(--wb-cyan-rgb), .09); color: var(--wb-cyan); }
+.pso-wf-req-item { padding: 5px 7px; border-left: 2px solid rgba(var(--wb-violet-rgb), .48); border-radius: 0 5px 5px 0; background: rgba(var(--wb-deep-rgb), .32); }
+.pso-wf-req-itemhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pso-wf-req-itemhead span { font-size: 8.2px; color: var(--wb-ink-3); }
+.pso-wf-req-item p { margin: 3px 0 0; font-size: 10px; line-height: 1.64; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-wf-req-primary { padding: 8px 9px; border: 1px solid rgba(var(--wb-cyan-rgb), .3); border-left: 3px solid var(--wb-cyan); border-radius: 6px 8px 8px 6px; background: linear-gradient(100deg, rgba(var(--wb-accent-deep-rgb), .35), rgba(var(--wb-surface-rgb), .46)); }
+.pso-wf-req-primary p { margin: 4px 0 0; font-size: 11.2px; line-height: 1.66; font-weight: 560; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-wf-req-basis-signal { padding: 1px 5px; border: 1px solid rgba(var(--wb-green-rgb), .23); border-radius: 4px; background: rgba(var(--wb-green-rgb), .06); color: var(--wb-green); font: 600 8px/1.45 var(--wb-mono); }
+.pso-wf-req-basis { margin-top: 7px; padding: 7px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .24); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .24); }
+.pso-wf-req-basis strong { display: block; margin-bottom: 2px; font-size: 8.8px; color: var(--wb-ink-2); }
+.pso-wf-req-basis p { margin: 0; font-size: 9px; line-height: 1.6; color: var(--wb-ink-2); }
 .pso-wf-evidences { display: flex; flex-direction: column; gap: 6px; }
 .pso-wf-ev { border: 1px solid rgba(var(--wb-green-rgb), .24); border-radius: 7px; padding: 7px 8px; background: linear-gradient(90deg, rgba(var(--wb-done-bg-rgb), .58), rgba(var(--wb-deep-rgb), .5)); }
 .pso-wf-ev.is-active { border-color: rgba(var(--wb-amber-rgb), .44); background: linear-gradient(180deg, rgba(55,42,20,.53), rgba(var(--wb-deep-rgb), .58)); } .pso-wf-ev.is-error { border-color: rgba(var(--wb-red-rgb), .42); background: linear-gradient(180deg, rgba(69,34,44,.5), rgba(var(--wb-deep-rgb), .58)); } .pso-wf-ev.is-waiting { border-style: dashed; border-color: rgba(var(--wb-edge-rgb), .38); background: rgba(var(--wb-surface-rgb), .48); }
@@ -4896,12 +4960,17 @@ window.__ModuleLoader__.load({
         });
       }
       const units = []; let pending = [];
+      const buildMember = function (item, role) {
+        return { turn: item.turn, at: item.at, text: item.text, role: role, signal: item.signal || '' };
+      };
       const pushAction = function (action) {
-        const turns = pending.map(function (item) { return item.turn; }).concat(action.turn);
+        const members = pending.concat([action]);
+        const turns = members.map(function (item) { return item.turn; });
         units.push({
           id: 'request-' + action.turn, turn: action.turn, at: pending.length ? pending[0].at : action.at,
           endedAt: action.endedAt, text: action.text, title: action.text, kind: 'action', signal: action.signal,
           turns: turns, inquiryTurns: pending.map(function (item) { return item.turn; }), contextCount: pending.length,
+          inputs: members.map(function (item) { return buildMember(item, item.kind === 'action' ? 'primary' : 'clarify'); }),
           running: action.running, user: action.user, turnItem: action.turnItem,
         });
         pending = [];
@@ -4919,6 +4988,7 @@ window.__ModuleLoader__.load({
           turns: pending.map(function (item) { return item.turn; }), inquiryTurns: pending.map(function (item) { return item.turn; }), contextCount: pending.length,
           running: pending.some(function (item) { return item.running; }), user: anchor.user, turnItem: anchor.turnItem,
           questions: pending.map(function (item) { return { turn: item.turn, at: item.at, text: item.text }; }),
+          inputs: pending.map(function (item) { return buildMember(item, 'inquiry'); }),
         });
       }
       return units;
@@ -5001,12 +5071,23 @@ window.__ModuleLoader__.load({
       const hitNames = hitResult.hits.map(function (hit) { return hit.id; });
       const ownerMain = t('wfMainOwner');
 
+      const requirementInputs = activeUnit && activeUnit.inputs && activeUnit.inputs.length
+        ? activeUnit.inputs.map(function (item) { return { turn: item.turn, at: item.at, text: item.text, role: item.role, signal: text(item.signal) }; })
+        : [{ turn: turn, at: requestAt, text: requestText, role: 'primary', signal: activeUnit ? text(activeUnit.signal) : '' }];
+      const primaryInput = requirementInputs.filter(function (item) { return item.role === 'primary'; }).slice(-1)[0] || requirementInputs[requirementInputs.length - 1];
+      const clarificationInputs = requirementInputs.filter(function (item) { return item.role === 'clarify'; });
+      const requirement = {
+        inputs: requirementInputs, primary: primaryInput, clarifications: clarificationInputs,
+        merged: requirementInputs.length > 1, count: requirementInputs.length,
+        turns: requirementInputs.map(function (item) { return item.turn; }),
+        signal: primaryInput ? primaryInput.signal : '',
+      };
       const startNode = {
         id: 'start', kind: 'start', tone: 'done', accent: '',
         title: t('wfStartTitle'), kickerLabel: '', kickerState: '● ' + t('wfKickerStart'), stateTone: 'done', custom: 'start',
-        meta: t('wfEnterMode') + ' · ' + formatClock(requestAt), startedAt: requestAt, endedAt: requestAt, durationMs: 0,
-        owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], stats: [], chips: [],
-        rationale: [{ title: t('wfStartTitle'), text: t('wfWhyStart'), tag: t('wfObservedTag'), sources: 'user/message · ' + formatClock(requestAt) }],
+        meta: (requirement.merged ? fmt(t('wfRequirementInputsMerged'), { n: requirementInputs.length }) : t('wfRequirementInputsSingle')) + ' · ' + formatClock(requestAt), startedAt: requestAt, endedAt: requestAt, durationMs: 0,
+        owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], stats: [], chips: [], requirement: requirement,
+        rationale: [{ title: t('wfStartTitle'), text: requirement.merged ? fmt(t('wfWhyRequirementMerged'), { n: requirementInputs.length, turns: requirementInputs.map(function (item) { return '#' + item.turn; }).join('、') }) : t('wfWhyRequirementSingle'), tag: t('wfObservedTag'), sources: requirementInputs.map(function (item) { return 'user/message · #' + item.turn + ' @ ' + formatClock(item.at); }).join(', ') }],
         upstream: [], downstream: [],
       };
 
@@ -5304,7 +5385,7 @@ window.__ModuleLoader__.load({
         requestAt: requestAt, requestText: requestText, elapsedMs: elapsedMs,
         branches: branches, nodes: nodes, nodeById: nodeById, layout: layout,
         joinCounts: totalCounts, evidenceTotal: allCandidates.length, portfolio: mergedPortfolio,
-        playbookHits: hitNames, presetInfo: presetInfoNode,
+        playbookHits: hitNames, presetInfo: presetInfoNode, requirement: requirement,
         contextTurns: activeUnit ? asArray(activeUnit.inquiryTurns) : [], unitKind: 'action',
         generatedAt: generatedAt,
       };
@@ -5657,6 +5738,41 @@ window.__ModuleLoader__.load({
         h('div', { className: 'pso-wf-evnote' }, t('wfEvidenceNote')));
     }
 
+    function WorkflowRequirement(props) {
+      const t = props.t; const req = props.requirement;
+      const signalLabel = function (signal) {
+        if (signal === 'artifact') return t('wfSignalArtifact');
+        if (signal === 'delivery') return t('wfSignalDelivery');
+        if (signal === 'dispatch') return t('wfSignalDispatch');
+        if (signal === 'verify') return t('wfSignalVerify');
+        if (signal === 'config') return t('wfSignalConfig');
+        return '';
+      };
+      const primarySignal = signalLabel(req.signal);
+      const stamp = function (item) { return '#' + String(item.turn).padStart(2, '0') + ' · ' + formatClock(item.at); };
+      return h('section', { className: 'pso-wf-section pso-wf-requirement', 'data-requirement': req.merged ? 'merged' : 'single' },
+        h('div', { className: 'pso-wf-sechead' },
+          h('div', null, h('h3', null, t('wfRequirementTitle')), h('p', null, t('wfRequirementSub'))),
+          h('span', { className: 'pso-wf-seccount' + (req.merged ? ' is-context' : '') }, req.merged ? fmt(t('wfRequirementCountMerged'), { n: req.count }) : t('wfRequirementCountSingle'))),
+        h('div', { className: 'pso-wf-req-flow' },
+          req.clarifications.length ? h('div', { className: 'pso-wf-req-context', 'data-requirement-role': 'clarification' },
+            h('div', { className: 'pso-wf-req-grouphead' }, h('span', { className: 'pso-wf-req-tag is-clarify' }, t('wfRequirementClarifyTag')), h('small', null, fmt(t('wfRequirementClarifyCount'), { n: req.clarifications.length }))),
+            req.clarifications.map(function (item) {
+              return h('article', { key: item.turn, className: 'pso-wf-req-item is-clarify', 'data-requirement-input': item.turn, 'data-role': 'clarify' },
+                h('div', { className: 'pso-wf-req-itemhead' }, h('b', null, stamp(item)), h('span', null, t('wfRequirementQuestionBadge'))),
+                h('p', null, item.text));
+            })) : null,
+          h('div', { className: 'pso-wf-req-primary', 'data-requirement-role': 'primary', 'data-requirement-input': req.primary.turn },
+            h('div', { className: 'pso-wf-req-grouphead' },
+              h('span', { className: 'pso-wf-req-tag is-primary' }, t('wfRequirementPrimaryTag')),
+              h('b', null, stamp(req.primary)),
+              h('span', { className: 'pso-wf-req-basis-signal' }, primarySignal ? fmt(t('wfRequirementSignalChip'), { signal: primarySignal }) : t('wfRequirementDirectiveChip'))),
+            h('p', null, req.primary.text))),
+        h('div', { className: 'pso-wf-req-basis' },
+          h('strong', null, t('wfRequirementBasisTitle')),
+          h('p', null, req.merged ? fmt(t('wfRequirementBasisMerged'), { n: req.clarifications.length }) : t('wfRequirementBasisSingle'))));
+    }
+
     function WorkflowDrawer(props) {
       const t = props.t; const node = props.node; const model = props.model;
       const closeRef = useRef(null);
@@ -5700,6 +5816,7 @@ window.__ModuleLoader__.load({
             h('span', { className: 'pso-wf-stat-copy' }, h('strong', null, stat.label), stat.note ? h('small', null, stat.note) : null));
         })) : null,
         h('div', { className: 'pso-wf-body' },
+          node.kind === 'start' && node.requirement ? h(WorkflowRequirement, { t: t, requirement: node.requirement }) : null,
           node.kind === 'route' ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
           showEvidence ? h(WorkflowPortfolioEvidence, { t: t, portfolio: node.portfolio, owner: node.owner }) : null,
           keyToolNode ? h(WorkflowKeyActions, { t: t, node: node }) : (

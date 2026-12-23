@@ -168,6 +168,29 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
+## Requirement synthesis at the start node
+
+The start node and drawer were still presenting `用户请求` backed only by the first visible message. They now expose the grouped requirement unit.
+
+### Implementation
+
+- Action units store all member inputs in original order: earlier inquiries with role `clarify`, final action with role `primary`, plus turn/time/text and observed work signal. Start node title is `用户需求`, meta is `归并 N 条输入` or `1 条输入`, and its rationale cites all member turns with timestamps.
+- Start drawer renders `需求整理` before rationale: `N 条输入归并为一个需求`; violet `前置澄清` group lists each question with turn, time, role badge `提问 / 澄清`, and exact original text; cyan `最终动作要求` card highlights the primary action input and labels whether it was an explicit directive or backed by observed file changes, delegation, verification, delivery, or configuration change; `归并依据` explains the grouping and states hidden intent is not inferred. Single-input units omit clarification group and show a single-input note.
+- No semantic model paraphrases or invents the requirement. Ordering, role labels, and basis signals are deterministic; the displayed requirement content remains the user's own words.
+
+### Verification
+
+- **Multi-input fixture passes 7/7**. Original conversation plus questions #24 pstack verification concepts (one documentation read), #25 how to show it in the flowchart, and action #26 `按这个实现` with an `apply_patch` artifact event.
+  - rail has one action unit `turns="24,25,26"`, `contextCount=2`, text includes `按这个实现` and `+2 问`; no standalone discussion;
+  - start node reads `● 起点 / 用户需求 / 归并 3 条输入`, not `用户请求`;
+  - drawer title `用户需求`, status includes `起点`, section `需求整理`, count `3 条输入归并为一个需求`, subtitle states original words are not rewritten and hidden intent is not guessed;
+  - clarification group has exactly two entries in order: #24 original `我记得，pstack 的审查与核实好像有几种，interrogate，Test，Measure` and #25 `那在我这个流程图里怎么体现出来？`, each with its own timestamp and `提问 / 澄清` badge;
+  - primary card is #26 original `按这个实现`, labelled `最终动作要求`, with chip `观察到文件改动`;
+  - basis states the two earlier questions did not independently trigger delivery and serve as clarification for one requirement, and explicitly says no hidden intent inference; start rationale states `#24、#25、#26 共 3 条相关输入归并为一个工作流` with three `user/message` source entries and timestamps;
+  - drawer stays inside viewport, no runtime errors. `docs/assets/workflow-requirement-preview.png` is the actual capture of this fixture.
+- **Single-input fixture passes 3/3**: ordinary action #23 shows `用户需求 / 1 条输入`; drawer kind single, count `1 条输入`, no clarification group, primary #23 text `好，那就按这个做` with observed verification signal, basis says only one related input was observed and no other turns merged. No runtime errors.
+- Final regression on original fixture after this change: core **14/14**, request navigation **9/9**. Static audit passes with 596 English and 596 Chinese keys, all 26 buttons explicitly typed. Host tests remain 37/37.
+
 ## Requirement units, inquiry-only discussions, and route removal
 
 Two late product findings were implemented: the main-session mode/route node always showed the same `standard` preset and added no decision to every graph; and treating every DSH user turn as a work request misrepresented questions and split one need across several clarification turns.
