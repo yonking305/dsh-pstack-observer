@@ -224,6 +224,23 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test.mjs
 
 测试全部使用合成会话夹具，不把真实用户会话写入仓库。当前套件覆盖多帧 zstd 与残缺尾帧、事件投影、技能四类来源、根与多级子代理归属、跨项目聚合、增量缓存只读重解、HTTP 错误与 `pstack_observe` 工具边界。
 
+## 打包与本地分发
+
+VS Code 的「运行和调试」提供两个启动项，配置在 `.vscode/launch.json`，均在仓库根目录执行：
+
+1. **打包：生成 TGZ** → `npm run package:tgz`，运行真正的 `npm pack`，按 `package.json` 的 `files` 白名单生成 `dist/dsh-pstack-observer-<version>.tgz`。
+2. **打包：生成 TXT（TGZ + 74 78 74 0A）** → `npm run package:txt`，先在系统临时目录执行同一个 `npm pack` 得到真实 TGZ，再生成 `dist/dsh-pstack-observer-<version>.txt`：文件前四字节是 `74 78 74 0A`（ASCII `txt\n`），后面紧接完整 tgz 字节。临时 TGZ 自动清理；与脚本 1 的 TGZ 逐字节相同。
+
+`dist/`、`*.tgz` 和本项目生成的 `.txt` 已在 `.gitignore` 中排除。阅读或安装 TXT 交接包时必须先剥离前四字节；剥离后的内容才是标准 gzip/tar 数据。详细格式：
+
+```sh
+npm run package:tgz
+npm run package:txt
+# 产物
+dist/dsh-pstack-observer-0.2.0.tgz
+dist/dsh-pstack-observer-0.2.0.txt
+```
+
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。

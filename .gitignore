@@ -3,3 +3,7 @@ node_modules/
 *.log
 __pycache__/
 *.pyc
+
+dist/
+*.tgz
+dsh-pstack-observer-*.txt

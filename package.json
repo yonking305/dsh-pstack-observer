@@ -15,7 +15,9 @@
     "test": "node --test test.mjs",
     "guide:build": "python3 guide/build.py",
     "guide:check": "python3 guide/check-markdown.py && python3 guide/check-html.py",
-    "guide:check:browser": "node guide/check-browser.mjs"
+    "guide:check:browser": "node guide/check-browser.mjs",
+    "package:tgz": "node scripts/package-tgz.mjs",
+    "package:txt": "node scripts/package-txt.mjs"
   },
   "exports": {
     ".": "./index.js",
