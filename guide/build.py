@@ -204,7 +204,13 @@ template = r"""<!doctype html>
   <script>
     (() => {
       try {
-        const requested = new URLSearchParams(location.search).get("theme");
+        const params = new URLSearchParams(location.search);
+        const requested = params.get("theme");
+        const requestedSkin = params.get("skin");
+        if (["blueprint", "jade", "dusk"].includes(requestedSkin)) {
+          document.documentElement.dataset.skin = requestedSkin;
+          if (!requested) document.documentElement.dataset.theme = "dark";
+        }
         const saved = localStorage.getItem("pstack-guide-theme");
         if ([requested, saved].includes("dark")) document.documentElement.dataset.theme = "dark";
       } catch (_) {}
@@ -266,6 +272,9 @@ __TOC__
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
             <span class="btn-label">打印</span>
           </button>
+          <a class="pill-btn browser-open" href="?mode=browser" target="_blank" rel="noopener noreferrer" aria-label="在浏览器中打开使用指南" title="在浏览器中打开使用指南">
+            <span class="chrome-logo" aria-hidden="true"></span><span class="btn-label">浏览器</span>
+          </a>
         </div>
       </header>
 

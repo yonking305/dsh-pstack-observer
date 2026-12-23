@@ -37,6 +37,34 @@
     });
   }
 
+  // Browser hand-off --------------------------------------------------------
+  // Inside the observatory panel, a relative query would resolve against the
+  // host application URL. Point the Chrome button at the packaged guide route
+  // and carry the current workbench skin into the standalone browser tab.
+  const browserOpen = document.querySelector(".browser-open");
+  if (browserOpen && root.dataset.skin) {
+    const skin = encodeURIComponent(root.dataset.skin);
+    browserOpen.setAttribute(
+      "href",
+      root.dataset.embedded === "true"
+        ? `/api/pstack-observer/guide?mode=browser&skin=${skin}`
+        : `?mode=browser&skin=${skin}`
+    );
+  }
+
+  // When focus sits inside the embedded guide, forward an otherwise
+  // unhandled Escape to the observatory panel so the shortcut still closes it.
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (body.classList.contains("search-open") || body.classList.contains("nav-open")) return;
+    if (root.dataset.embedded !== "true" || window.parent === window) return;
+    try {
+      window.parent.postMessage({ type: "pstack-guide-escape" }, "*");
+    } catch (_) {
+      // Cross-origin parents simply keep native iframe behavior.
+    }
+  });
+
   // Mobile navigation -------------------------------------------------------
   const menuButton = document.querySelector(".menu-button");
   const sidebar = byId("sidebar");

@@ -95,27 +95,47 @@ Skills for the same turn: the old aggregate could show many run-wide read-only s
 
 Research child branch `research-skills` in request `#1` is the stress case: 117 tool calls and 60 distinct skill documents read. Its drawer shows only two key cards (`write ×1 · apply_patch ×1` produced `skills.md`; one real stale-revision error), folds 115 supporting calls, shows `0 实际调用技能`, explicitly says docs read are not invocations, and keeps all 60 names behind a collapsed disclosure. Opening raw evidence still reveals real input/output labels. These behaviors match the principle that the drawer should expose important evidence and outcomes, not a chronological activity log.
 
-## Embedded user guide
+## Workbench skins and embedded user guide
 
-The guide icon and right-side panel are implemented without changing the guide source. The Host serves the packaged file; the Client loads that text once and renders it in an iframe `srcDoc`.
+The workbench now has three complete skins defined in `client.js`: Deep Blueprint (default), Pine Jade, and Terracotta Dusk. The 32-test Host suite still passes; the guide route continues serving the packaged self-contained HTML with the same headers.
 
-Host checks now pass 32/32. The plugin registers four effects, three GET routes (`overview`, `session`, `guide`), and the `pstack_observe` tool. The new endpoint test reads the real packaged guide through the handler and verifies status 200, `text/html; charset=utf-8`, `cache-control: no-store`, `x-content-type-options: nosniff`, doctype/title/theme, more than 200 KB of UTF-8 HTML, and no external HTTP stylesheet, script, or image dependency.
+### Skin and browser-action verification
 
-Browser verification of the final Client passed 11/11 checks with React 19 and the real guide HTML:
+The final Client passed 12/12 Chrome checks with React 19 against the real-data workflow fixture:
 
-- the hero top-right control is a 32×32 icon-only native `button` with accessible name and tooltip `打开使用指南`, an inline book SVG, `aria-expanded="false"`, and `aria-controls="wf-guide-panel"`;
-- clicking opens a labelled modal `dialog` at the workbench's right edge: measured 1040×956 at x=377 in the 1440×1000 viewport, 12 px inset from the workbench. The delayed fetch shows the loading message, the close button receives focus, and exactly one guide request is made;
-- once loaded, the iframe title is `pstack 使用指南 · 从原则到验证的现场手册`, language `zh-CN`, heading and 12 chapter TOC entries are present, the guide's desktop sidebar renders at 282 px wide and the main column at 756 px, with no horizontal overflow inside the iframe. The serialized `srcDoc` is about 227 KB of packaged HTML;
-- the guide's own inline JavaScript runs inside the panel: clicking its theme toggle changes `data-theme` from `light` to `dark`, updates the label to `日间`, and sets `aria-pressed="true"`;
-- Escape closes the panel and returns focus to the guide icon; a scrim click also closes and restores focus;
-- reopening uses cached component state, renders the iframe again, and still has only one guide fetch;
-- a forced HTTP 500 shows `使用指南加载失败。 · HTTP 500 · 重试`; switching the fixture back to healthy and clicking retry loads the real guide in the same panel;
-- at 900 px viewport the panel shrinks to 852 px inside the workbench without document horizontal overflow;
+- default mount has `data-skin="blueprint"`, the existing navy/cyan palette, a 32×32 palette button at x=1326 and the guide book button at x=1364 in the hero's top-right corner. The palette button has `aria-label` / tooltip `切换工作台皮肤`, `aria-expanded="false"`, `aria-controls="wf-skin-menu"` and an inline SVG;
+- clicking the palette opens a 312px labelled group menu fully inside the workbench, focused on the currently selected option. It lists `深海蓝图 / 深海军蓝 · 冷青霓虹`, `松石墨玉 / 墨绿底色 · 松石高光`, `赤陶暮光 / 暖炭底色 · 珊瑚光泽`, each with its gradient swatch and a check for the current skin;
+- choosing Pine Jade closes the menu, restores focus, stores `pstack-observer-skin=jade`, and resolves `--wb-cyan` to `#64ead3`, surface RGB to `8,38,32`, hero background to the jade gradient, active branch border to amber, SVG wire cyan to `#5fe6d0`, and guide background token to `#071610`;
+- choosing Terracotta Dusk stores `dusk` and resolves `--wb-cyan` to `#ffab85`, surface RGB to `37,23,29`, hero background to warm charcoal, and guide background token to `#170f0d`;
+- Escape closes the skin menu and returns focus to the palette button. After a full page reload the persisted dusk choice is restored with the same computed palette;
+- at 420px viewport the menu stays within the workbench without document overflow and still exposes all three options;
 - no browser runtime errors.
 
-`docs/assets/workflow-guide-preview.png` is the actual rendered panel with the guide open over a real-data workflow view.
+### Guide follows workbench
 
-Regression after adding the guide: core workflow/inspector 14/14, request switching 9/9, and evidence-focused drawer 4/4 still pass. Final static audit reports 428 English and 428 Chinese keys, all 22 `button` occurrences explicitly typed, and no missing CSS classes.
+The same run verifies that embedded guide skin is driven by the workbench:
+
+- after selecting Pine Jade, the reopened iframe has root attributes `data-skin="jade"`, `data-theme="dark"`, `data-embedded="true"` and `data-guide-skin="jade"`. The guide resolves `--paper` to `#061711`, accent to `#64ead3`, body background to `rgb(6,23,17)`, sidebar gradient to pine surfaces, reading-progress bar to the jade-to-gold gradient, and its standalone theme toggle is hidden;
+- after switching to Terracotta Dusk and reopening, the guide root switches to `data-skin="dusk"` with `--paper` `#170f0d`, accent `#ffab85`, body background `rgb(23,15,13)`, warm sidebar gradient, and the orange stack card computes to `rgb(255,157,126)`;
+- the focused iframe forwards unhandled Escape to the parent and closes the observatory panel. Search still handles its own Escape/close flow;
+- no browser runtime errors.
+
+The updated 11-check guide-panel suite passes as well. Default embedded guide is now the dark blueprint palette (`--paper #071a30`, accent `#55d8ff`, body `rgb(7,26,48)`) with its theme toggle hidden; opening search inside the iframe still works from the inline script. Loading, one-time fetch caching, error/retry, focus restoration, scrim/Escape close and 900px panel containment all continue to pass.
+
+### Chrome icon in the guide
+
+The generated guide keeps its single-file form: Markdown verification passes 17/17, HTML validation 20/20, and the existing standalone guide Chrome regression passes 25/25. The default standalone file still opens in its original light palette with its own light/dark toggle when no workbench skin is present.
+
+The new colored Chrome mark is a real anchor in the guide top bar, after Search, Print and (when standalone) Theme:
+
+- at the right edge of the embedded top bar it renders a colored conic-gradient Chrome mark plus label `浏览器`, with accessible name and tooltip `在浏览器中打开使用指南`;
+- inside the panel the link is `/api/pstack-observer/guide?mode=browser&skin=jade` (or `dusk` after switching), `target="_blank"`, `rel="noopener noreferrer"`. Clicking it therefore requests the same packaged HTML route in a new browser tab rather than navigating the iframe;
+- a standalone guide opened with `?mode=browser&skin=jade` starts with `data-skin="jade"`, dark blueprint-derived palette `#061711 / #64ead3`, hides the conflicting theme toggle, and its Chrome link carries `?mode=browser&skin=jade` forward for subsequent browser tabs;
+- the generated self-contained guide remains about 235 KB and passes all existing content and browser checks.
+
+`docs/assets/workflow-skin-menu.png`, `docs/assets/workflow-skin-jade-guide.png`, `docs/assets/workflow-skin-dusk-guide.png`, and the refreshed `docs/assets/workflow-guide-preview.png` are actual captures from this implementation.
+
+Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 438 English and 438 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 32/32.
 
 ## Multiple requests in one conversation
 
@@ -141,7 +161,7 @@ Seven-check real-data attribution run against the untouched fresh observer snaps
 - returning to `#23` restores the latest workflow;
 - no browser runtime errors.
 
-The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 428 English and 428 Chinese dictionary keys and all 22 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
+The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 438 English and 438 Chinese dictionary keys and all 25 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
 
