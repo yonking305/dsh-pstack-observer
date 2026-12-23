@@ -227,6 +227,46 @@
     window.requestAnimationFrame(updateReadingState);
   }
 
+  function scrollToGuideTarget(id, behavior) {
+    const target = byId(id);
+    if (!target) return false;
+    const scrollPadding =
+      Number.parseFloat(window.getComputedStyle(root).scrollPaddingTop) || 0;
+    const top = Math.max(
+      0,
+      target.getBoundingClientRect().top + window.scrollY - scrollPadding
+    );
+    window.scrollTo({
+      top,
+      behavior: behavior || (reduceMotion.matches ? "auto" : "smooth"),
+    });
+    return true;
+  }
+
+  // Embedded guides live in a srcdoc iframe. A native fragment navigation
+  // there resolves against the host page and replaces the guide with the DSH
+  // shell. Keep embedded navigation entirely inside the iframe document.
+  if (root.dataset.embedded === "true") {
+    document.addEventListener("click", (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const link = event.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute("href").slice(1);
+      event.preventDefault();
+      if (!id) return;
+      scrollToGuideTarget(id);
+    });
+  }
+
   window.addEventListener("scroll", requestReadingUpdate, { passive: true });
   window.addEventListener("resize", requestReadingUpdate);
   updateReadingState();
@@ -486,7 +526,11 @@
         event.preventDefault();
         const target = hits[selectedHit].item.id;
         closeSearch(false);
-        window.location.hash = target;
+        if (root.dataset.embedded === "true") {
+          scrollToGuideTarget(target);
+        } else {
+          window.location.hash = target;
+        }
       }
     });
 

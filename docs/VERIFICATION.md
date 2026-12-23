@@ -122,6 +122,22 @@ The same run verifies that embedded guide skin is driven by the workbench:
 
 The updated 11-check guide-panel suite passes as well. Default embedded guide is now the dark blueprint palette (`--paper #071a30`, accent `#55d8ff`, body `rgb(7,26,48)`) with its theme toggle hidden; opening search inside the iframe still works from the inline script. Loading, one-time fetch caching, error/retry, focus restoration, scrim/Escape close and 900px panel containment all continue to pass.
 
+### Embedded directory navigation
+
+A real bug was reproduced from the user report: inside the srcdoc iframe, native `<a href="#ch-5">` navigation resolved against the parent DSH page URL, replacing the guide body with the host application's `HARNESS / Loading plugins...` shell. The guide now intercepts fragment links only in embedded mode and scrolls internally.
+
+Seven Chrome checks pass on the rebuilt guide:
+
+- initial embedded guide has title `pstack 使用指南 · 从原则到验证的现场手册`, iframe URL `about:srcdoc`, a live document marker, guide content present, no host loading text, scrollY 0;
+- a trusted mouse click on the left TOC `05 24 条原则` link leaves the iframe URL at `about:srcdoc`, the marker alive, the panel open, and scrolls chapter heading `#ch-5` to y=92 (the guide scroll padding) at scrollY 24417. Active chapter becomes `#ch-5`. No host loading shell appears;
+- clicking nested `5.1` scrolls `#sec-5-1` to y=92 and marks it current while staying in the same iframe document;
+- clicking the sidebar brand returns scrollY to 0 without leaving srcdoc;
+- choosing the first full-text search result for `playbook` closes the search dialog, scrolls to `#ch-3` and marks it active while the original document marker stays alive;
+- pressing Enter on the first search hit for `验证` uses internal scrolling to `#sec-5-3` instead of assigning iframe `location.hash`, leaving the guide alive and dialog closed;
+- no browser runtime errors.
+
+`impl-guide-toc-chapter5.png` from this run shows chapter 5 rendered inside the observatory panel rather than the host loading screen. Standalone guide behavior remains covered by the 25-check guide browser suite, which still passes.
+
 ### Chrome browser action and hidden print
 
 The generated guide keeps its single-file form: Markdown verification passes 17/17, HTML validation 20/20, and the existing standalone guide Chrome regression passes 25/25. The default standalone file still opens in its original light palette with its own light/dark toggle when no workbench skin is present.
@@ -134,7 +150,7 @@ The earlier anchor-only browser action depended on navigating to a Host API URL 
 - the click handler prevents route navigation and uses only Web APIs (`Blob`, `URL.createObjectURL`, `window.open`) to open a self-contained snapshot of the current guide in a new browser tab. It removes `data-embedded` and transient modal state while retaining `data-skin`, so the new tab has the same workbench skin and full guide. A user-gesture anchor click is the fallback when `window.open` is blocked. No macOS `open`, Windows `start`, PowerShell, or other OS-specific command is used;
 - a new six-check Chrome test performs a trusted mouse click on the icon at its actual screen coordinates. It observes a new browser page target with a `blob:` URL whose title is `pstack 使用指南 · 从原则到验证的现场手册`; the new tab has `data-skin="jade"`, no `data-embedded`, `--paper #061711`, accent `#64ead3`, body background `rgb(6, 23, 17)`, 12 chapter TOC entries, working search trigger, no print button or `打印` text, no standalone theme toggle, and a visible Chrome action. Clicking the Chrome icon again inside that already browser-opened guide creates another blob tab successfully;
 - a standalone guide explicitly opened with `?skin=jade` still reads the query for presentation. A normal standalone page opens its own `location.href` on Chrome-icon click; a non-blob standalone page does not need the snapshot clone;
-- the generated self-contained guide is about 237 KB and passes all content and browser checks.
+- the generated self-contained guide is about 238 KB and passes all content and browser checks.
 
 Windows-specific execution was not available in this macOS environment; the implementation contains no OS branch and uses browser APIs supported by Chrome and Edge on both macOS and Windows. The macOS Chrome trusted-click result is measured above.
 
