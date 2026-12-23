@@ -12,6 +12,7 @@ import {
   PstackObserver,
   OVERVIEW_ROUTE,
   SESSION_ROUTE,
+  GUIDE_ROUTE,
 } from '../index.js';
 import {
   cleanupRoot,
@@ -38,11 +39,12 @@ async function jsonBody(response) {
   return JSON.parse(await response.text());
 }
 
-test('plugin metadata and apply register two GET routes and the tool', async () => {
+test('plugin metadata and apply register three GET routes and the tool', async () => {
   assert.equal(name, 'pstack-observer');
   assert.deepEqual(inject, ['connection', 'tools']);
   assert.equal(OVERVIEW_ROUTE, '/api/pstack-observer/overview');
   assert.equal(SESSION_ROUTE, '/api/pstack-observer/session');
+  assert.equal(GUIDE_ROUTE, '/api/pstack-observer/guide');
 
   const fixture = await makeTempSessionsRoot();
   await writeSession(fixture.sessionsRoot, 'ws-a', 'root-a', makeHeader({
@@ -79,11 +81,12 @@ test('plugin metadata and apply register two GET routes and the tool', async () 
       },
     };
     apply(ctx);
-    assert.equal(effects.length, 3);
-    assert.equal(routes.length, 2);
+    assert.equal(effects.length, 4);
+    assert.equal(routes.length, 3);
     assert.equal(tools.length, 1);
     assert.equal(routes[0].path, OVERVIEW_ROUTE);
     assert.equal(routes[1].path, SESSION_ROUTE);
+    assert.equal(routes[2].path, GUIDE_ROUTE);
     for (const route of routes) {
       assert.deepEqual(route.methods, ['GET']);
       assert.equal(route.requestBody, 'buffered');
@@ -105,6 +108,22 @@ test('plugin metadata and apply register two GET routes and the tool', async () 
     else process.env.DSH_HOME = previousHome;
     await cleanupRoot(fixture);
   }
+});
+
+test('guide route serves the packaged self-contained HTML read-only', async () => {
+  const handlers = createHandlers({});
+  const response = await handlers.guide(new Request('http://localhost/api/pstack-observer/guide'));
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /^text\/html; charset=utf-8/);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  const html = await response.text();
+  assert.match(html, /^<!doctype html>/i);
+  assert.match(html, /<title>[^<]*pstack 使用指南/);
+  assert.ok(html.includes('data-theme="light"'));
+  assert.ok(Buffer.byteLength(html, 'utf8') > 200000);
+  // The guide is self-contained: no network stylesheet, script, or image is needed.
+  assert.equal(/<(?:script|img|link)\b[^>]*\b(?:src|href)="https?:/i.test(html), false);
 });
 
 test('overview route returns the frozen shape and only re-stats with refresh=1', async () => {

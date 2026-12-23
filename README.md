@@ -51,6 +51,17 @@
 
 当前阶段没有新增结构化验收日志协议，因此界面只展示真实观察到的验证动作与输出，不会伪造 AC 判据或自动给出 PASS 结论。`pstack_observe` 只读工具仍可用于查询完整的会话、技能、工具和受限时间线。
 
+## 内嵌使用指南
+
+工作台顶部标题栏右上角有一个打开的书本图标，提示文字与无障碍名称为「打开使用指南」。点击后从右侧滑出宽 1040 px 的面板，直接加载并展示插件自带的单文件 `guide/pstack-使用指南.html`。在 1440 px 宽的工作台里，左侧仍保留当前流程图作为背景。
+
+![点击右上角图标打开内嵌使用指南](docs/assets/workflow-guide-preview.png)
+
+- 指南页面本身完整可用：章节侧栏、目录跳转、搜索、阅读进度、日间/夜间切换、打印样式都由原 HTML 的内联脚本和样式提供，不是截图或简化副本。
+- 面板打开期间有独立的加载状态。页面读取后会缓存，关闭再打开不会重复请求；加载失败时显示错误原因和「重试」按钮。
+- 点击面板关闭按钮、点击外部遮罩或按 `Esc` 可以关闭指南，键盘焦点回到右上角图标。窄屏时面板缩到工作台内部宽度，不造成页面横向溢出。
+- 图标是普通带 `aria-expanded` / `aria-controls` 的 `button`；面板是带标签的 `dialog`，内嵌页面使用隔离的 iframe。
+
 ## 当前会话作用域
 
 工作台只展示当前对话自己的工作流，不提供跨会话切换：
@@ -124,6 +135,7 @@ $DSH_HOME/sessions/<workspace-key>/<session-id>/session.v4.jsonl.zstd
 | `GET /api/pstack-observer/overview` | `{ok:true,value:SessionOverview}`，首次构建索引，之后用缓存 |
 | `GET /api/pstack-observer/overview?refresh=1` | 强制增量 stat 扫描，只解码变化文件 |
 | `GET /api/pstack-observer/session?id=<id>` | root 或后代代理的 `AgentInsight`；未知 id 为 404，缺失 id 为 400 |
+| `GET /api/pstack-observer/guide` | 读取包内 `guide/pstack-使用指南.html`，返回 `text/html; charset=utf-8`，不接收任何路径参数 |
 
 ## 已知边界
 
@@ -135,7 +147,7 @@ $DSH_HOME/sessions/<workspace-key>/<session-id>/session.v4.jsonl.zstd
 
 ## 使用指南
 
-指南已迁入本项目的 `guide/`：
+指南已迁入本项目的 `guide/`。在工作台内点击右上角的书本图标即可在右侧打开它；直接查看源文件：
 
 - [pstack 使用指南（HTML 单文件）](guide/pstack-使用指南.html)
 - [pstack 使用指南（Markdown）](guide/pstack-使用指南.md)

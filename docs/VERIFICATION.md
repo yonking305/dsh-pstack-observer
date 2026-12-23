@@ -95,6 +95,28 @@ Skills for the same turn: the old aggregate could show many run-wide read-only s
 
 Research child branch `research-skills` in request `#1` is the stress case: 117 tool calls and 60 distinct skill documents read. Its drawer shows only two key cards (`write ×1 · apply_patch ×1` produced `skills.md`; one real stale-revision error), folds 115 supporting calls, shows `0 实际调用技能`, explicitly says docs read are not invocations, and keeps all 60 names behind a collapsed disclosure. Opening raw evidence still reveals real input/output labels. These behaviors match the principle that the drawer should expose important evidence and outcomes, not a chronological activity log.
 
+## Embedded user guide
+
+The guide icon and right-side panel are implemented without changing the guide source. The Host serves the packaged file; the Client loads that text once and renders it in an iframe `srcDoc`.
+
+Host checks now pass 32/32. The plugin registers four effects, three GET routes (`overview`, `session`, `guide`), and the `pstack_observe` tool. The new endpoint test reads the real packaged guide through the handler and verifies status 200, `text/html; charset=utf-8`, `cache-control: no-store`, `x-content-type-options: nosniff`, doctype/title/theme, more than 200 KB of UTF-8 HTML, and no external HTTP stylesheet, script, or image dependency.
+
+Browser verification of the final Client passed 11/11 checks with React 19 and the real guide HTML:
+
+- the hero top-right control is a 32×32 icon-only native `button` with accessible name and tooltip `打开使用指南`, an inline book SVG, `aria-expanded="false"`, and `aria-controls="wf-guide-panel"`;
+- clicking opens a labelled modal `dialog` at the workbench's right edge: measured 1040×956 at x=377 in the 1440×1000 viewport, 12 px inset from the workbench. The delayed fetch shows the loading message, the close button receives focus, and exactly one guide request is made;
+- once loaded, the iframe title is `pstack 使用指南 · 从原则到验证的现场手册`, language `zh-CN`, heading and 12 chapter TOC entries are present, the guide's desktop sidebar renders at 282 px wide and the main column at 756 px, with no horizontal overflow inside the iframe. The serialized `srcDoc` is about 227 KB of packaged HTML;
+- the guide's own inline JavaScript runs inside the panel: clicking its theme toggle changes `data-theme` from `light` to `dark`, updates the label to `日间`, and sets `aria-pressed="true"`;
+- Escape closes the panel and returns focus to the guide icon; a scrim click also closes and restores focus;
+- reopening uses cached component state, renders the iframe again, and still has only one guide fetch;
+- a forced HTTP 500 shows `使用指南加载失败。 · HTTP 500 · 重试`; switching the fixture back to healthy and clicking retry loads the real guide in the same panel;
+- at 900 px viewport the panel shrinks to 852 px inside the workbench without document horizontal overflow;
+- no browser runtime errors.
+
+`docs/assets/workflow-guide-preview.png` is the actual rendered panel with the guide open over a real-data workflow view.
+
+Regression after adding the guide: core workflow/inspector 14/14, request switching 9/9, and evidence-focused drawer 4/4 still pass. Final static audit reports 428 English and 428 Chinese keys, all 22 `button` occurrences explicitly typed, and no missing CSS classes.
+
 ## Multiple requests in one conversation
 
 The request rail is verified on both the branch fixture and the unmodified fresh real snapshot.
@@ -119,7 +141,7 @@ Seven-check real-data attribution run against the untouched fresh observer snaps
 - returning to `#23` restores the latest workflow;
 - no browser runtime errors.
 
-The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 421 English and 421 Chinese dictionary keys and all 18 buttons explicitly typed `button`; the Host suite remains 31/31. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
+The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 428 English and 428 Chinese dictionary keys and all 22 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
 

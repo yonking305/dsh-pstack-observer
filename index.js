@@ -6,6 +6,8 @@
  */
 import { PstackObserver } from './lib/observer.js';
 import { createPstackObserveTool } from './lib/tool.js';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 export const name = 'pstack-observer';
 export const inject = ['connection', 'tools'];
@@ -40,6 +42,9 @@ export {
 
 export const OVERVIEW_ROUTE = '/api/pstack-observer/overview';
 export const SESSION_ROUTE = '/api/pstack-observer/session';
+export const GUIDE_ROUTE = '/api/pstack-observer/guide';
+
+const GUIDE_FILE = fileURLToPath(new URL('./guide/pstack-使用指南.html', import.meta.url));
 
 function jsonResponse(status, payload) {
   return new Response(JSON.stringify(payload), {
@@ -61,8 +66,9 @@ function errorResponse(status, code, message) {
 }
 
 /**
- * Build the two HTTP handlers over one observer. Requests never carry a
+ * Build the HTTP handlers over one observer. Requests never carry a
  * filesystem path; the session id is only a lookup key in the index.
+ * The guide route always serves the one packaged, self-contained HTML file.
  */
 export function createHandlers(observer) {
   return {
@@ -94,6 +100,27 @@ export function createHandlers(observer) {
         return errorResponse(500, 'pstack-observer/failed', errorMessage(error));
       }
     },
+    async guide() {
+      try {
+        const html = await readFile(GUIDE_FILE, 'utf8');
+        return new Response(html, {
+          status: 200,
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'cache-control': 'no-store',
+            'x-content-type-options': 'nosniff',
+          },
+        });
+      } catch (error) {
+        return new Response(`Guide unavailable: ${errorMessage(error)}`, {
+          status: 500,
+          headers: {
+            'content-type': 'text/plain; charset=utf-8',
+            'cache-control': 'no-store',
+          },
+        });
+      }
+    },
   };
 }
 
@@ -112,5 +139,11 @@ export function apply(ctx) {
     requestBody: 'buffered',
     fetch: handlers.session,
   }), 'pstack-observer: session route');
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: GUIDE_ROUTE,
+    methods: ['GET'],
+    requestBody: 'buffered',
+    fetch: handlers.guide,
+  }), 'pstack-observer: guide route');
   ctx.effect(() => ctx.tools.register(createPstackObserveTool(observer)), 'pstack-observer: tool');
 }

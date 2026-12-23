@@ -11,6 +11,7 @@ window.__ModuleLoader__.load({
     const TIMELINE_PAGE = 240;
     const OVERVIEW_URL = '/api/pstack-observer/overview';
     const SESSION_URL = '/api/pstack-observer/session';
+    const GUIDE_URL = '/api/pstack-observer/guide';
 
     // ---------------------------------------------------------------------
     // Copy: every user-facing string lives here, in both languages.
@@ -266,6 +267,13 @@ window.__ModuleLoader__.load({
         wfRequestNow: 'Latest request',
         wfRequestRunning: 'running',
         wfRequestEnded: 'ended',
+        wfGuideButton: 'Open user guide',
+        wfGuideTitle: 'User guide',
+        wfGuideSubtitle: 'pstack field manual · embedded page',
+        wfGuideLoading: 'Loading the user guide…',
+        wfGuideError: 'The user guide could not be loaded.',
+        wfGuideRetry: 'Retry',
+        wfGuideClose: 'Close user guide',
         wfTitle: 'Workflow overview',
         wfSubtitle: 'See the full path first, then open node details',
         wfFromTo: 'From request to finish',
@@ -690,6 +698,13 @@ window.__ModuleLoader__.load({
         wfRequestNow: '最新请求',
         wfRequestRunning: '进行中',
         wfRequestEnded: '已结束',
+        wfGuideButton: '打开使用指南',
+        wfGuideTitle: '使用指南',
+        wfGuideSubtitle: 'pstack 使用指南 · 内嵌页面',
+        wfGuideLoading: '正在加载使用指南…',
+        wfGuideError: '使用指南加载失败。',
+        wfGuideRetry: '重试',
+        wfGuideClose: '关闭使用指南',
         wfTitle: '工作流纵览',
         wfSubtitle: '先看全路径，再按需展开节点细节',
         wfFromTo: '从请求到收尾',
@@ -1791,6 +1806,30 @@ window.__ModuleLoader__.load({
 .pso-wf-skilldocs summary small { margin-left: 0; flex-basis: 100%; padding-left: 21px; }
 .pso-wf-skilldocs[open] summary { border-bottom: 1px solid rgba(87,132,186,.2); }
 .pso-wf-skilldocs .pso-wf-skillwrap { padding: 7px 0 8px; }
+.pso-wf > .pso-wf-hero { position: relative; padding-right: 58px; }
+.pso-wf-guidebtn { position: absolute; z-index: 2; top: 12px; right: 13px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(85,216,255,.4); border-radius: 8px; background: linear-gradient(180deg, rgba(22,79,126,.85), rgba(10,44,79,.9)); color: #c9f3ff; cursor: pointer; box-shadow: inset 0 1px 0 rgba(195,235,255,.12), 0 5px 14px rgba(0,8,20,.25); transition: transform .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease; }
+.pso-wf-guidebtn svg { width: 19px; height: 19px; display: block; }
+.pso-wf-guidebtn:hover { color: #fff; border-color: rgba(85,216,255,.82); transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(85,216,255,.1), 0 6px 16px rgba(0,8,20,.32); }
+.pso-wf-guidebtn[aria-expanded="true"] { color: #ffe1a6; border-color: rgba(255,183,77,.65); background: rgba(86,59,22,.72); }
+.pso-wf-guidebtn:focus-visible { outline: 2px solid var(--wb-cyan); outline-offset: 2px; }
+.pso-wf-guide-scrim { position: absolute; inset: 0; z-index: 30; padding: 0; border: 0; background: radial-gradient(ellipse at 18% 42%, rgba(2,9,20,.16), rgba(2,9,20,.52)); cursor: default; }
+.pso-wf-guide { position: absolute; z-index: 35; top: 12px; right: 12px; bottom: 12px; width: min(1040px, calc(100% - 24px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #3e84d4; border-radius: 15px; background: #071a33; color: var(--wb-ink); font-family: var(--wb-sans); box-shadow: -24px 0 70px rgba(0,6,17,.72), inset 0 1px 0 rgba(188,226,255,.14); animation: pso-wf-guide-in .2s ease-out; }
+@keyframes pso-wf-guide-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.pso-wf-guidehead { flex: none; display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 11px 8px 14px; border-bottom: 1px solid rgba(88,145,215,.32); background: radial-gradient(420px 100px at 12% 0%, rgba(55,137,224,.2), transparent 75%), linear-gradient(90deg, #0c2c52, #081f3d); }
+.pso-wf-guidehead-icon { flex: none; width: 29px; height: 29px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(85,216,255,.34); border-radius: 8px; color: var(--wb-cyan); background: rgba(25,92,138,.22); }
+.pso-wf-guidehead-icon svg { width: 17px; height: 17px; }
+.pso-wf-guidehead-copy { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.pso-wf-guidehead-copy strong { flex: none; font-size: 13px; line-height: 1.4; font-weight: 720; letter-spacing: .03em; color: #f2faff; }
+.pso-wf-guidehead-copy small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; color: var(--wb-ink-3); }
+.pso-wf-guideclose { flex: none; width: 27px; height: 27px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(105,154,213,.34); border-radius: 7px; background: rgba(8,31,57,.6); color: var(--wb-ink-2); font: 400 17px/1 var(--wb-sans); cursor: pointer; }
+.pso-wf-guideclose:hover { color: #fff; border-color: rgba(85,216,255,.6); }
+.pso-wf-guideclose:focus-visible { outline: 2px solid var(--wb-cyan); outline-offset: 2px; }
+.pso-wf-guidebody { position: relative; flex: 1 1 auto; min-height: 0; display: flex; background: #fcf7ec; }
+.pso-wf-guideframe { flex: 1 1 auto; display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: #fcf7ec; }
+.pso-wf-guidemsg { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 28px; text-align: center; font-size: 12px; line-height: 1.6; color: var(--wb-ink-2); background: radial-gradient(460px 260px at 25% 0%, rgba(55,137,224,.18), transparent 72%), linear-gradient(180deg, #0a2446, #06152a); }
+.pso-wf-guidemsg.is-error { color: #ffd9d9; }
+.pso-wf-guidemsg button { padding: 5px 13px; border: 1px solid rgba(85,216,255,.42); border-radius: 6px; background: rgba(25,92,138,.24); color: var(--wb-cyan); font: inherit; cursor: pointer; }
+.pso-wf-guidemsg button:hover { border-color: var(--wb-cyan); color: #fff; }
 .pso-wf-drawerfoot { margin-top: 7px; padding-top: 7px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px dashed rgba(88,145,215,.25); font-size: 8.8px; color: var(--wb-ink-3); }
 @media (min-width: 1620px) {
   .pso-wf.is-detail-open > .pso-wf-flow .pso-wf-canvas { transform: translateX(-60px) scale(.96); transform-origin: left center; }
@@ -1809,9 +1848,13 @@ window.__ModuleLoader__.load({
   .pso-wf-foot { align-items: flex-start; flex-direction: column; gap: 6px; }
   .pso-wf-tip { white-space: normal; }
   .pso-wf-drawer { width: auto; left: 8px; right: 8px; top: 8px; bottom: 8px; max-width: none; padding: 13px 13px 10px; }
+  .pso-wf-guide { width: calc(100% - 16px); left: 8px; right: 8px; top: 8px; bottom: 8px; border-radius: 11px; }
+  .pso-wf-guidehead-copy small { display: none; }
+  .pso-wf > .pso-wf-hero { padding-right: 52px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pso-wf-guide { animation: none !important; }
   .pso-wb-status-dot, .pso-wb-vdot { animation: none !important; }
   .pso-wb-refresh { transition: none; }
 }
@@ -4421,11 +4464,60 @@ window.__ModuleLoader__.load({
       }
       const model = useMemo(function () { return wfBuildModel(props, t, activeTurn); }, [props.summary, props.rootDetail, props.details, props.generatedAt, t, activeTurn]);
       const [selectedId, setSelectedId] = useState(null);
+      const [guideOpen, setGuideOpen] = useState(false);
+      const [guide, setGuide] = useState({ status: 'idle', html: '', error: '' });
       const railRef = useRef(null);
+      const guideButtonRef = useRef(null);
+      const guideCloseRef = useRef(null);
+      const guideWasOpen = useRef(false);
+      const guideTicketRef = useRef(0);
+      const guideAbortRef = useRef(null);
+      const loadGuide = useCallback(function () {
+        const ticket = ++guideTicketRef.current;
+        if (guideAbortRef.current) { try { guideAbortRef.current.abort(); } catch (err) { /* ignore stale abort */ } }
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        guideAbortRef.current = controller;
+        setGuide(function (prev) { return { status: 'loading', html: prev.html || '', error: '' }; });
+        fetch(GUIDE_URL, { cache: 'no-store', signal: controller ? controller.signal : undefined })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.text();
+          })
+          .then(function (html) {
+            if (ticket !== guideTicketRef.current) return;
+            setGuide({ status: 'ready', html: html, error: '' });
+          })
+          .catch(function (error) {
+            if (ticket !== guideTicketRef.current) return;
+            if (error && error.name === 'AbortError') return;
+            setGuide({ status: 'error', html: '', error: text(error && error.message) || 'unknown error' });
+          });
+      }, []);
+      const openGuide = useCallback(function () {
+        setSelectedId(null);
+        setGuideOpen(true);
+        if (guide.status === 'idle' || guide.status === 'error') loadGuide();
+      }, [guide.status, loadGuide]);
+      const closeGuide = useCallback(function () { setGuideOpen(false); }, []);
       useEffect(function () {
         setSelectedTurn(null);
         setSelectedId(null);
       }, [props.summary && props.summary.id, props.conversationId]);
+      useEffect(function () {
+        return function () {
+          guideTicketRef.current += 1;
+          if (guideAbortRef.current) { try { guideAbortRef.current.abort(); } catch (err) { /* ignore abort on unmount */ } }
+        };
+      }, []);
+      useEffect(function () {
+        if (guideOpen) {
+          guideWasOpen.current = true;
+          if (guideCloseRef.current) guideCloseRef.current.focus();
+        } else if (guideWasOpen.current) {
+          guideWasOpen.current = false;
+          if (guideButtonRef.current) guideButtonRef.current.focus();
+        }
+      }, [guideOpen, guide.status]);
       useEffect(function () {
         const rail = railRef.current;
         if (!rail) return;
@@ -4440,11 +4532,15 @@ window.__ModuleLoader__.load({
         if (selectedId && (!model || !model.nodeById[selectedId])) setSelectedId(null);
       }, [model, selectedId]);
       useEffect(function () {
-        if (!selectedId) return undefined;
-        const onKeyDown = function (event) { if (event.key === 'Escape') setSelectedId(null); };
+        if (!selectedId && !guideOpen) return undefined;
+        const onKeyDown = function (event) {
+          if (event.key !== 'Escape') return;
+          if (guideOpen) setGuideOpen(false);
+          else setSelectedId(null);
+        };
         document.addEventListener('keydown', onKeyDown);
         return function () { document.removeEventListener('keydown', onKeyDown); };
-      }, [selectedId]);
+      }, [selectedId, guideOpen]);
       const waiting = !!props.scopedMissing || !!props.noRuns;
       if (waiting) {
         const scoped = !!props.scopedMissing;
@@ -4483,7 +4579,17 @@ window.__ModuleLoader__.load({
           h('div', { className: 'pso-wf-hero-status' },
             h('div', { className: 'pso-wf-live' + topLiveTone }, h('span', { className: 'pso-wf-pulse', 'aria-hidden': 'true' }), (model.running ? t('wfWorking') : t('wfEndedTop')) + ' · ' + formatDuration(model.elapsedMs)),
             h('div', { className: 'pso-wf-statusline' }, h('b', null, fmt(t('updatedAt'), { time: formatClock(model.generatedAt) }) + ' · ' + t('autoHint'))),
-            h('div', { className: 'pso-wf-statusline' }, t('wfPresetLabel') + ' ' + model.preset + ' · ' + (model.modeActive ? t('wfModeActiveText') : t('wfModeInactiveText'))))),
+            h('div', { className: 'pso-wf-statusline' }, t('wfPresetLabel') + ' ' + model.preset + ' · ' + (model.modeActive ? t('wfModeActiveText') : t('wfModeInactiveText')))),
+        h('button', {
+          ref: guideButtonRef, type: 'button', className: 'pso-wf-guidebtn', title: t('wfGuideButton'),
+          'aria-label': t('wfGuideButton'), 'aria-haspopup': 'dialog', 'aria-expanded': guideOpen, 'aria-controls': 'wf-guide-panel',
+          onClick: openGuide,
+        }, h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', focusable: 'false' },
+          h('path', { d: 'M12 6.6C9.6 5 6.4 4.7 3.4 5.5v13c3-.8 6.2-.5 8.6 1.1 2.4-1.6 5.6-1.9 8.6-1.1v-13c-3-.8-6.2-.5-8.6 1.1z' }),
+          h('path', { d: 'M12 6.6v13' }),
+          h('path', { d: 'M6.4 9.3c1.2.05 2.3.28 3.2.72M6.4 12.2c1.2.05 2.3.28 3.2.72M17.6 9.3c-1.2.05-2.3.28-3.2.72M17.6 12.2c-1.2.05-2.3.28-3.2.72' })),
+        )),
+
         requests.length > 1 ? h('nav', { className: 'pso-wf-requests', 'aria-label': t('wfRequestsLabel') },
           h('div', { className: 'pso-wf-requests-label' }, h('strong', null, t('wfRequestsLabel'), h('b', null, fmt(t('wfRequestsCount'), { n: formatNumber(requests.length) }))), h('small', null, t('wfRequestsSub'))),
           h('div', { className: 'pso-wf-reqrail', role: 'tablist', 'aria-label': t('wfRequestsLabel'), ref: railRef },
@@ -4531,7 +4637,19 @@ window.__ModuleLoader__.load({
               h('span', null, h('i', { className: 'pso-wf-lgline is-dash' }), t('wfLegendDashed'))),
             h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfTipBold')), t('wfTipRest')))),
         selected ? h('button', { key: 'scrim', type: 'button', className: 'pso-wf-scrim', 'aria-label': t('wfClose'), tabIndex: -1, onClick: function () { setSelectedId(null); } }) : null,
-        selected ? h(WorkflowDrawer, { t: t, node: selected, model: model, onClose: function () { setSelectedId(null); } }) : null);
+        selected ? h(WorkflowDrawer, { t: t, node: selected, model: model, onClose: function () { setSelectedId(null); } }) : null,
+        guideOpen ? h('button', { key: 'guide-scrim', type: 'button', className: 'pso-wf-guide-scrim', 'aria-label': t('wfGuideClose'), tabIndex: -1, onClick: closeGuide }) : null,
+        guideOpen ? h('section', { key: 'guide-panel', id: 'wf-guide-panel', className: 'pso-wf-guide', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('wfGuideTitle') },
+          h('header', { className: 'pso-wf-guidehead' },
+            h('span', { className: 'pso-wf-guidehead-icon', 'aria-hidden': 'true' }, h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' }, h('path', { d: 'M12 6.6C9.6 5 6.4 4.7 3.4 5.5v13c3-.8 6.2-.5 8.6 1.1 2.4-1.6 5.6-1.9 8.6-1.1v-13c-3-.8-6.2-.5-8.6 1.1z' }), h('path', { d: 'M12 6.6v13' }))),
+            h('div', { className: 'pso-wf-guidehead-copy' }, h('strong', null, t('wfGuideTitle')), h('small', null, t('wfGuideSubtitle'))),
+            h('button', { ref: guideCloseRef, type: 'button', className: 'pso-wf-guideclose', title: t('wfGuideClose'), 'aria-label': t('wfGuideClose'), onClick: closeGuide }, '×')),
+          h('div', { className: 'pso-wf-guidebody' },
+            guide.status === 'error'
+              ? h('div', { className: 'pso-wf-guidemsg is-error', role: 'alert' }, h('span', null, t('wfGuideError')), guide.error ? h('small', null, guide.error) : null, h('button', { type: 'button', onClick: loadGuide }, t('wfGuideRetry')))
+              : guide.html
+                ? h('iframe', { className: 'pso-wf-guideframe', title: t('wfGuideTitle'), srcDoc: guide.html, 'data-guide-frame': '1' })
+                : h('div', { className: 'pso-wf-guidemsg', role: 'status' }, h('span', null, t('wfGuideLoading'))))) : null);
     }
 
     function Workbench(props) {
