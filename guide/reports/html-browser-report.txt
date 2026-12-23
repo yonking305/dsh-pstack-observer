@@ -1,26 +1,26 @@
 [PASS] desktop title and language: pstack 使用指南 · 从原则到验证的现场手册 / zh-CN
-[PASS] complete guide structure: {"title":"pstack 使用指南 · 从原则到验证的现场手册","lang":"zh-CN","theme":"light","chapters":12,"sections":55,"tables":22,"codeBlocks":24,"copyButtons":24,"taskItems":8,"tocChapters":12,"tocSubs":55,"externalLinks":9,"menuDisplay":"none","sidebarVisible":true,"overflow":0,"externalAssets":0}
+[PASS] complete guide structure: {"title":"pstack 使用指南 · 从原则到验证的现场手册","lang":"zh-CN","theme":"light","chapters":12,"sections":56,"tables":24,"codeBlocks":24,"copyButtons":24,"taskItems":8,"tocChapters":12,"tocSubs":56,"externalLinks":9,"menuDisplay":"none","sidebarVisible":true,"overflow":0,"externalAssets":0}
 [PASS] desktop sidebar visible and menu hidden: sidebar=true, menu=none
 [PASS] no horizontal page overflow on desktop: 0px
 [PASS] single-file HTML loads no external assets: 0
 [PASS] theme button switches to dark: {"theme":"dark","label":"日间","pressed":"true"}
 [PASS] dark theme persists after reload: dark
 [PASS] theme button returns to light: light
-[PASS] TOC and topbar follow chapter 3: {"active":"3","current":"03 / 核心用法，22 个 playbook 加 1 个兜底入口","progress":"scaleX(0.183379)"}
+[PASS] TOC and topbar follow chapter 3: {"active":"3","current":"03 / 核心用法，22 个 playbook 加 1 个兜底入口","progress":"scaleX(0.210904)"}
 [PASS] playbook table is wrapped, labelled, and scrollable if needed: {"cols":"table-shell cols-5 indexed","rows":23,"scrollWidth":934,"clientWidth":934,"aria":"3.1 速查表 数据表","focusable":0}
 [PASS] active subsection and back-to-top update on scroll: {"active":"9","sub":"#sec-9-4","backVisible":true,"backTab":0}
 [PASS] copy button reports success: {"label":"已复制","copied":true,"aria":"代码已复制"}
 [PASS] copy button resets its label: 复制
 [PASS] back-to-top returns to the cover: 0px
 [PASS] search dialog opens with focus and suggestions: {"hidden":false,"focus":"search-input","chips":5,"body":true}
-[PASS] full-text search returns highlighted ranked sections: {"count":12,"titles":["Arena、Swarm、Interrogate 的区别","五个组成部分","DeepSeek Harness","Codex、Gemini CLI、OpenCode 与其他 agent"],"selected":1,"marks":17,"summary":"找到 12 个相关章节 · 按相关度排序","firstHref":"#sec-7-2","secondHref":"#sec-1-1"}
+[PASS] full-text search returns highlighted ranked sections: {"count":12,"titles":["Arena、Swarm、Interrogate 的区别","五个组成部分","DeepSeek Harness","Codex、Gemini CLI、OpenCode 与其他 agent"],"selected":1,"marks":18,"summary":"找到 12 个相关章节 · 按相关度排序","firstHref":"#sec-7-2","secondHref":"#sec-1-1"}
 [PASS] ArrowDown moves the selected result: #sec-1-1
-[PASS] Enter opens the selected search result: {"hidden":true,"hash":"#sec-7-2","body":false,"top":187.53125}
+[PASS] Enter opens the selected search result: {"hidden":true,"hash":"#sec-7-2","body":false,"top":188.484375}
 [PASS] Ctrl/Cmd+K opens search: open
 [PASS] Escape closes search: closed
 [PASS] mobile layout has no horizontal overflow and shows menu: {"width":390,"theme":"light","overflow":0,"menuDisplay":"flex","brandDisplay":"flex","sidebarLeft":-357,"heroWordSize":95.55,"cols":"352.25px"}
 [PASS] mobile menu opens the off-canvas index: {"open":true,"left":0,"width":343,"expanded":"true"}
-[PASS] mobile chapter link closes drawer and reaches chapter 3: {"open":false,"hash":"#ch-3","scrollY":15661,"active":"3","overflow":0}
+[PASS] mobile chapter link closes drawer and reaches chapter 3: {"open":false,"hash":"#ch-3","scrollY":18801,"active":"3","overflow":0}
 [PASS] wide table scrolls inside its own container on mobile: {"client":352,"scroll":770,"pageOverflow":0}
 [PASS] no browser console or runtime errors: none
 

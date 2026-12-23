@@ -145,7 +145,7 @@ while index < len(lines):
         index += 1
     if len(set(counts)) != 1:
         bad_tables.append((start, counts))
-check("tables exist", table_count == 22, table_count)
+check("tables exist", table_count == 24, table_count)
 check("table column counts consistent", not bad_tables, bad_tables or "all consistent")
 check("code fences balanced", sum(line.startswith("```") for line in lines) % 2 == 0, sum(line.startswith("```") for line in lines))
 print(f"guide size: {len(lines)} lines, {len(text)} characters")

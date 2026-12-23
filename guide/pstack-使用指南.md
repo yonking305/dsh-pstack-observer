@@ -198,6 +198,48 @@ dsh plugin --profile web add dsh-pstack
 - 用一个真实但小的任务试运行。比如让 `/poteto-mode` 解释一个函数并说明限制。预期看到 todolist 的第一批条目来自匹配的 playbook，委派走当前 harness 的子代理机制，最终回复带证据。若直接开始写代码，没有步骤表，或调用 Cursor 专属工具，回到安装和适配检查。
 - 升级后重做冒烟。DSH 版本配对看 `dsh-pstack` README 的兼容表，本机是 `0.6.0` 对 `0.15.51`。升级可能改变默认值，旧的角色固定值不会自动跟着变，重跑 `/setup-pstack` 或检查角色模型。DSH 旧会话若报 `poteto/mode` 事件相关错误，可用包文档给出的修复入口：在配置弹窗打开「修复」，选择「扫描并修复」，按提示处理后重启。
 
+### 2.6 DSH 的会话预设与 pstack 的模型角色不是一回事
+
+DSH 里有两层经常都被叫作「角色」的东西，选择入口和用途不同。
+
+第一层是 **DSH 会话预设 `agentPreset`**。它写在会话头里，决定这个会话挂载哪套人格、工具和权限组合。工作流观察器写「主会话角色为 `standard`」时，读到的就是这个字段；准确说法应是「主会话预设为 `standard`」。它不是 pstack 的岗位名，也不是 `models.json` 里的模型路由角色。
+
+**DSH 自带预设。** 本机 Desktop `2.0.29-next` 的 Web 组合随包提供五个：
+
+| 预设 ID | 定位 | 工具与用途 |
+|---|---|---|
+| `standard` | 默认完整编码代理 | 文件读写、Shell、搜索、技能、计划、目标、todo、网页、子代理等工具齐全，适合作为主会话 |
+| `chat` | 纯聊天模式 | 只开放网页搜索与抓取，不提供文件与 Shell 工具 |
+| `ptc` | Programmatic Tool Calling 模式 | 保留完整任务能力，但工具通过程序化调用入口使用，而不是逐个直接调用 |
+| `minimal` | 极简模式 | 只保留文件系统与持久 Shell 等最小能力，没有网页、子代理等完整工具面 |
+| `cordis` | DSH 与 Cordis 插件开发模式 | 在完整编码工具之外增加 Cordis、插件管理与技能文件系统等工具，主要面向 DSH 插件开发 |
+
+**pstack 增加的预设。** `dsh-pstack 0.6.0` 另外注册三个会话预设，用于 pstack 自己的委派：
+
+| 预设 ID | 显示名称 | 定位 | 工具与边界 |
+|---|---|---|---|
+| `poteto-agent` | Implementation agent | 遵循 poteto-mode 纪律完成单个任务的实现代理 | 可写，具备 Shell、文件、搜索、todo、jobs、网页等工具，可在限制深度内继续派发 |
+| `comment-sicko` | Comment review | 审查代码注释，报告应删除的注释和需要通过重构消除解释需求的符号 | 文件写与编辑工具关闭，以报告为主。它主要靠人格与工具配置保持只读，不是强制只读沙箱 |
+| `readonly` | Read-only research | 只读取证与研究的代理 | 文件写与编辑被关闭，Shell 写入也会被策略拒绝，适合研究、取证与裁判 |
+
+**`general` 不是第八份全局预设。** 它是 `pstack_subagent` 的默认选项，表示子代理加入父代理当前的预设并继承工具。`pstack_subagent` 实际可选的是 `poteto-agent`、`general`、`readonly`、`comment-sicko` 四种；`standard`、`chat`、`ptc`、`minimal`、`cordis` 是 DSH 会话层的预设。本机把 Web 自带的五个与 pstack 增加的三个放在一起，能在会话预设里看到八个 id。其他已安装插件也可能增加预设，最终以当前 DSH 界面里的列表为准。`chat` 与 `minimal` 工具面太窄，不适合运行完整 pstack 工作流。
+
+第二层是 **pstack 模型路由角色**。它只回答「这类任务用哪个提供方、模型和推理强度」，不决定会话挂载什么工具。`pstack_roles` 返回九个配置项：
+
+- `feature, refactoring`（共用同一项实现类配置）
+- `bug-fix`
+- `perf-issue`
+- `hillclimb`
+- `judgment and prose`
+- `arena runners`
+- `arena cross-judge pool`
+- `swarm workers`
+- `interrogate reviewers`
+
+前五项按单路由使用，后四项是列表角色。它们在 `$DSH_HOME/pstack/models.json` 的 `roles` 里配置，用 `pstack_roles` 回读，不写进 DSH 的 `agentPreset`。本机核对时它们都指向 `deepseek-official / deepseek-flash / high`，这只是当前模型配置快照，不是固定角色定义。
+
+因此，「主会话是 `standard`」和「这次修复按 `bug-fix` 选择模型」可以同时成立：前者决定会话工具，后者决定委派任务的模型路由。核对依据是安装目录里的 `@deepseek-ai/dsh-web-app/presets/*.patch.yml` 与 `dsh-pstack/cordis.patch.yml`，预设名单按本机 Desktop `2.0.29-next` 在 2026-12-23 复核。
+
 ---
 
 ## 三、核心用法，22 个 playbook 加 1 个兜底入口
@@ -487,7 +529,7 @@ pstack 的并行不是为了多开几个窗口看起来快。它先要求一个 
 
 收到 `/poteto-mode` 的主聊天运行 playbook。它拥有 todolist、每次派生子代理的决定、最终审查与对用户的回复。`poteto-agent` 是被派出去写代码或做辅助工作的代表，不是模式的运行者。不要用它来充当主流程。
 
-DSH 的 `pstack_subagent` 有四种可选预设。
+DSH 的 `pstack_subagent` 有四种可选预设。这里只列子代理入口接受的值；主会话在 DSH 里可选的完整会话预设，以及它们与 pstack 九个模型路由配置项的区别，见 [2.6](#sec-2-6)。
 
 | `agent_preset` | 定位 | 工具与边界 | 典型用法 |
 |---|---|---|---|
@@ -867,6 +909,7 @@ DSH 路径提醒：适配文档把项目技能放在 `.dsh/skills/` 或 `.agents
 ### 12.1 本指南核对的版本
 
 - 本机 `dsh-pstack 0.6.0`，安装在 DSH Desktop 的 `desktop` profile，包内上游 pstack 版本 `0.15.51`。
+- 本机 DSH Desktop 为 `dsh-desktop-next 2.0.29-next`。会话预设名单在 2026-12-23 从该版本随包的 `@deepseek-ai/dsh-web-app/presets/*.patch.yml` 与 profile 内 `dsh-pstack/cordis.patch.yml` 核对；模型路由角色快照来自 `pstack_roles`。预设可由其他已安装插件扩充，以当前 DSH 界面为准。
 - 上游 `cursor/plugins` 的 `pstack/plugin.json` 在核对日为 `0.15.51`，作者 Lauren Tan，MIT。`dsh-pstack` 作者 leiwang，MIT，社区移植。
 - 上游 `pstack/docs/harness/` 在核对日只有 `claude-code.md`。DSH 适配文档来自社区包。Codex、Gemini CLI、OpenCode 的目录说明来自各自公开文档，且可能随版本变化。
 
@@ -887,7 +930,7 @@ find "$PKG/skills" -mindepth 1 -maxdepth 1 -type d | wc -l                      
 - [pstack 官方指南](https://github.com/cursor/plugins/tree/main/pstack/docs/guide)
 - [Claude Code 适配表](https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md)
 - [dsh-pstack 社区仓库](https://github.com/l246804/dsh-pstack)
-- 本机随包路径 `~/.dsh/profiles/desktop/node_modules/dsh-pstack/dist/pstack/`，包括 `README.md`、`docs/guide/`、`docs/harness/dsh.md`、`skills/`。DSH 安装与角色部分同时核对了该包的 `README.zh.md`、`package.json`、上游清单 `dist/pstack/plugin.json`、`cordis.patch.yml` 与 `$DSH_HOME/pstack/models.json`。
+- 本机随包路径 `~/.dsh/profiles/desktop/node_modules/dsh-pstack/dist/pstack/`，包括 `README.md`、`docs/guide/`、`docs/harness/dsh.md`、`skills/`。DSH 安装与角色部分同时核对了该包的 `README.zh.md`、`package.json`、上游清单 `dist/pstack/plugin.json`、`cordis.patch.yml` 与 `$DSH_HOME/pstack/models.json`。DSH 会话预设另核对了本机应用包内 `@deepseek-ai/dsh-web-app/presets/` 的五个声明，以及 `dsh-pstack/cordis.patch.yml` 注册的三个 pstack 预设。
 - 其他 agent 的 skills 目录：[Codex skills](https://developers.openai.com/codex/skills)、[Gemini CLI skills](https://geminicli.com/docs/cli/skills/)、[OpenCode skills](https://opencode.ai/docs/skills/)。这些是目标工具自身的文档，不是 pstack 官方适配。
 
 规则与版本会更新。安装目录里的 `SKILL.md`、playbook 与 `plugin.json` 是最终依据。读指南发现某条命令或数量不符时，先核对版本，再查对应源文件。

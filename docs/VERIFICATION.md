@@ -138,6 +138,8 @@ Seven Chrome checks pass on the rebuilt guide:
 
 `impl-guide-toc-chapter5.png` from this run shows chapter 5 rendered inside the observatory panel rather than the host loading screen. Standalone guide behavior remains covered by the 25-check guide browser suite, which still passes.
 
+Guide content update: section **2.6 DSH 的会话预设与 pstack 的模型角色不是一回事** was added to the Markdown source and rebuilt into the single-file HTML. It distinguishes the five shipped DSH session presets (`standard`, `chat`, `ptc`, `minimal`, `cordis`) from the three pstack-added presets (`poteto-agent`, `comment-sicko`, `readonly`), explains `general` as an inheritance option rather than a global preset, and separates those eight session presets from the nine model-routing configuration entries returned by `pstack_roles`. The checked Desktop version and package sources are recorded in the guide's version section. Guide validators were updated for the new structure from 55 to 56 subsections and 22 to 24 tables; Markdown passes 17/17, HTML 20/20, browser guide 25/25, and embedded navigation including the new `#sec-2-6` anchor passes 7/7 with the iframe document marker intact.
+
 ### Chrome browser action and hidden print
 
 The generated guide keeps its single-file form: Markdown verification passes 17/17, HTML validation 20/20, and the existing standalone guide Chrome regression passes 25/25. The default standalone file still opens in its original light palette with its own light/dark toggle when no workbench skin is present.

@@ -231,7 +231,7 @@ try {
   check("desktop title and language", desktop.title.includes("pstack 使用指南") && desktop.lang === "zh-CN", `${desktop.title} / ${desktop.lang}`);
   check(
     "complete guide structure",
-    desktop.chapters === 12 && desktop.sections === 55 && desktop.tables === 22 && desktop.codeBlocks === 24 && desktop.copyButtons === 24 && desktop.taskItems === 8 && desktop.tocChapters === 12 && desktop.tocSubs === 55 && desktop.externalLinks === 9,
+    desktop.chapters === 12 && desktop.sections === 56 && desktop.tables === 24 && desktop.codeBlocks === 24 && desktop.copyButtons === 24 && desktop.taskItems === 8 && desktop.tocChapters === 12 && desktop.tocSubs === 56 && desktop.externalLinks === 9,
     JSON.stringify(desktop),
   );
   check("desktop sidebar visible and menu hidden", desktop.sidebarVisible && desktop.menuDisplay === "none", `sidebar=${desktop.sidebarVisible}, menu=${desktop.menuDisplay}`);

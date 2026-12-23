@@ -38,7 +38,7 @@ h2s = article.xpath("./h2")
 h3s = article.xpath("./h3")
 all_ids = doc.xpath("//*[@id]/@id")
 check("twelve chapter headings", len(h2s) == 12 and [h.get("id") for h in h2s] == [f"ch-{i}" for i in range(1, 13)], len(h2s))
-check("fifty-five numbered subsections", len(h3s) == 55 and all(re.fullmatch(r"sec-\d+-\d+", h.get("id", "")) for h in h3s), len(h3s))
+check("fifty-six numbered subsections", len(h3s) == 56 and all(re.fullmatch(r"sec-\d+-\d+", h.get("id", "")) for h in h3s), len(h3s))
 check("all ids unique", len(all_ids) == len(set(all_ids)), f"{len(all_ids)} ids")
 
 toc_ids = [link.get("href")[1:] for link in doc.xpath("//aside//a[starts-with(@href, '#')]") if link.get("href") != "#cover"]
@@ -97,7 +97,7 @@ html_tables = {
     "th": len(article.xpath(".//table//th")),
     "td": len(article.xpath(".//table//td")),
 }
-check("all twenty-two tables and every row and cell preserved", tokens_tables == html_tables and len(wrappers) == 22, f"markdown={tokens_tables}, html={html_tables}")
+check("all twenty-four tables and every row and cell preserved", tokens_tables == html_tables and len(wrappers) == 24, f"markdown={tokens_tables}, html={html_tables}")
 check("every table wrapped and keyboard-scrollable", all(t.getparent().get("role") == "region" and t.getparent().get("tabindex") == "0" and "数据表" in t.getparent().get("aria-label", "") for t in tables), f"{len(wrappers)} wrappers")
 
 task_items = article.xpath(".//li[contains(@class,'task-item')]")
