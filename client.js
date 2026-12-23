@@ -477,6 +477,37 @@ window.__ModuleLoader__.load({
         wfStatErrors: 'Tool errors',
         wfEvidenceTitle: 'Verification actions and evidence',
         wfEvidenceSub: 'Real commands, status, duration, and output summary observed in this node',
+        wfEvidenceWhyLabel: 'Why run it',
+        wfEvidenceReadLabel: 'How to read the result',
+        wfEvidenceArtifactLabel: 'Output and side effects',
+        wfEvidenceRawLabel: 'Raw output excerpt',
+        wfEvidenceRawLines: '{n} recorded lines',
+        wfKindSyntax: 'Syntax check',
+        wfKindTest: 'Automated tests',
+        wfKindLint: 'Static analysis',
+        wfKindBuild: 'Build or type check',
+        wfKindCheck: 'Verification command',
+        wfWhySyntaxCheck: 'Check first that the relevant source files are accepted by the parser, so syntax errors do not leak into later verification.',
+        wfWhyRunTests: 'Run the test suite to check that this change preserves existing behavior and that the target scenario really passes.',
+        wfWhyLint: 'Run static analysis to find style, type, or potential defect problems before delivery.',
+        wfWhyBuild: 'Build or type-check the project to confirm the change produces usable output and remains consistent with its types and dependencies.',
+        wfWhyVerifyCheck: 'Run a check script or verification command to confirm the target behavior matches expectations.',
+        wfReadRunning: 'The command is still running. Only process output has been recorded so far, so it cannot count as passed yet.',
+        wfReadTestsFail: 'Ran {total} test(s): {pass} passed and {fail} failed. At least one assertion failed, so this verification round does not hold and needs a fix and rerun.',
+        wfReadFailedNames: 'Failed items: {names}.',
+        wfReadErrorGeneric: 'The tool reported failure or the output contains failure markers: {message}. Fix and rerun before treating this as evidence.',
+        wfReadTestsAll: 'Ran {total} test(s): {pass} passed and 0 failed. Every recorded test in this suite passed.',
+        wfReadSyntaxPass: 'Syntax check passed. No parse errors were found.',
+        wfReadSyntaxPassWarn: 'Syntax check passed. The output contains {n} warning(s); they are informational notices, not a failure of this check.',
+        wfReadOkWarn: 'The command finished successfully with {n} warning(s) and no failure marker. It shows this step completed, not by itself how many requirements passed.',
+        wfReadBuildOk: 'Build or type check finished successfully with no error marker.',
+        wfReadOkGeneric: 'The command finished successfully with no failure marker. It shows this step completed; judge the business meaning from its output.',
+        wfArtifactRunning: 'The command has not finished, so final artifacts are not known yet.',
+        wfArtifactModified: 'The command includes a scripted edit, file write, or output redirection, so it may have changed workspace or temporary files. Besides the check result, inspect the generated files and workspace diff.',
+        wfArtifactTest: 'No deliverable files are produced. The verification artifacts are the test result, pass/fail counts, and failed item names.',
+        wfArtifactSyntax: 'No build output is generated. The artifact is the syntax-check result and any parser warnings.',
+        wfArtifactBuild: 'Build directories or type-check reports may be generated. Inspect the raw output and workspace changes for exact files.',
+        wfArtifactCheck: 'This usually leaves project files unchanged. The artifact is the script exit result and its logged output.',
         wfEvidenceNote: 'These are observed verification actions, not an automatic business acceptance verdict.',
         wfOutcomeLabel: 'Outcome',
         wfVerifier: 'Observed in',
@@ -945,6 +976,37 @@ window.__ModuleLoader__.load({
         wfStatErrors: '工具错误',
         wfEvidenceTitle: '验证动作与证据',
         wfEvidenceSub: '实际执行的命令、状态、耗时与输出摘要',
+        wfEvidenceWhyLabel: '为什么执行',
+        wfEvidenceReadLabel: '结果怎么读',
+        wfEvidenceArtifactLabel: '产出与影响',
+        wfEvidenceRawLabel: '原始输出摘要',
+        wfEvidenceRawLines: '记录 {n} 行',
+        wfKindSyntax: '语法检查',
+        wfKindTest: '自动化测试',
+        wfKindLint: '静态检查',
+        wfKindBuild: '构建或类型检查',
+        wfKindCheck: '验证命令',
+        wfWhySyntaxCheck: '先检查相关源码能否被解析器正常接受，避免把语法错误带入后续验证。',
+        wfWhyRunTests: '运行测试套件，检查本轮改动是否保持既有行为，并确认目标场景真的通过。',
+        wfWhyLint: '运行静态检查，找出风格、类型或潜在缺陷问题，再决定是否交付。',
+        wfWhyBuild: '执行构建或类型检查，确认改动能够生成可用结果，并且类型与依赖保持一致。',
+        wfWhyVerifyCheck: '运行检查脚本或验证命令，确认目标行为符合预期。',
+        wfReadRunning: '命令仍在执行，目前只记录到过程输出，还不能算作通过证据。',
+        wfReadTestsFail: '共运行 {total} 项测试，通过 {pass} 项，失败 {fail} 项。至少有一项断言未通过，因此这一轮验证不成立，需要修复后重跑。',
+        wfReadFailedNames: '失败项：{names}。',
+        wfReadErrorGeneric: '命令报告失败或输出含失败标记：{message}。需要修复并重跑，才能作为通过证据。',
+        wfReadTestsAll: '共运行 {total} 项测试，通过 {pass} 项，失败 0 项。本次测试套件记录到的测试全部通过。',
+        wfReadSyntaxPass: '语法检查通过，没有发现解析错误。',
+        wfReadSyntaxPassWarn: '语法检查通过，没有发现解析错误。输出中有 {n} 条警告，它们只是提示信息，不是本次检查的失败原因。',
+        wfReadOkWarn: '命令成功结束，输出含 {n} 条警告但没有失败标记。它表明这一步执行完成，不代表业务验收自动通过。',
+        wfReadBuildOk: '构建或类型检查成功结束，没有检测到错误标记。',
+        wfReadOkGeneric: '命令成功结束，没有检测到失败标记。它表明这一步执行完成，具体业务含义仍需结合输出判断。',
+        wfArtifactRunning: '命令尚未结束，最终产物还无法确定。',
+        wfArtifactModified: '命令包含脚本修改、文件写入或输出重定向，可能改写了工作区或临时文件；除检查结果外，还应查看实际 diff 与生成文件。',
+        wfArtifactTest: '不生成交付文件；验收产物是测试结果、通过数量与失败项名称。',
+        wfArtifactSyntax: '不生成构建产物；产出是语法检查是否通过以及相应的解析器警告。',
+        wfArtifactBuild: '可能生成构建目录或类型检查报告；具体文件以原始输出与工作区变更为准。',
+        wfArtifactCheck: '通常不修改项目文件；产出是检查脚本的退出结果与日志输出。',
         wfEvidenceNote: '这些是观察到的验证动作，不等同于自动判定的业务验收结论。',
         wfOutcomeLabel: '结果',
         wfVerifier: '观察位置',
@@ -1945,6 +2007,31 @@ window.__ModuleLoader__.load({
 .pso-wf-cmd .prompt { color: var(--wb-cyan); } .pso-wf-cmd code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--wb-cyan-soft); } .pso-wf-cmd .out { flex: none; color: var(--wb-green); font-weight: 600; white-space: nowrap; }
 .pso-wf-ev.is-active .pso-wf-cmd .out { color: var(--wb-amber); } .pso-wf-ev.is-error .pso-wf-cmd .out { color: var(--wb-red); } .pso-wf-ev.is-waiting .pso-wf-cmd .out { color: var(--wb-ink-3); }
 .pso-wf-evmeta { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 7px; margin-top: 4px; font-size: 8.6px; line-height: 1.45; color: var(--wb-ink-3); } .pso-wf-evmeta b { color: var(--wb-ink-2); font-weight: 500; }
+.pso-wf-ev-head { align-items: flex-start; }
+.pso-wf-ev-mark { margin-top: 1px; }
+.pso-wf-ev-title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.45; }
+.pso-wf-ev-kind { flex: none; padding: 1px 5px; border: 1px solid rgba(var(--wb-cyan-rgb), .24); border-radius: 4px; color: var(--wb-cyan-soft); background: rgba(var(--wb-accent-deep-rgb), .25); font: 600 8.2px/1.5 var(--wb-sans); white-space: nowrap; }
+.pso-wf-ev.is-active .pso-wf-ev-kind { color: #ffe0a3; border-color: rgba(var(--wb-amber-rgb), .32); background: rgba(112,75,21,.2); }
+.pso-wf-ev.is-error .pso-wf-ev-kind { color: #ffd9d9; border-color: rgba(var(--wb-red-rgb), .3); background: rgba(110,40,52,.2); }
+.pso-wf-ev.is-waiting .pso-wf-ev-kind { color: var(--wb-ink-2); border-color: rgba(var(--wb-edge-rgb), .28); background: rgba(var(--wb-surface-rgb), .45); }
+.pso-wf-ev-explain { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; padding: 7px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 6px; background: rgba(var(--wb-surface-rgb), .42); }
+.pso-wf-ev-note { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 6px; align-items: start; }
+.pso-wf-ev-note .lbl { padding-top: 1px; font-size: 8.6px; line-height: 1.55; font-weight: 680; color: var(--wb-cyan-soft); white-space: normal; overflow-wrap: anywhere; }
+.pso-wf-ev-note.is-read .lbl { color: var(--wb-green); }
+.pso-wf-ev.is-error .pso-wf-ev-note.is-read .lbl { color: var(--wb-red); }
+.pso-wf-ev.is-active .pso-wf-ev-note.is-read .lbl { color: var(--wb-amber); }
+.pso-wf-ev-note.is-artifact .lbl { color: var(--wb-amber); }
+.pso-wf-ev-note p { margin: 0; font-size: 9.4px; line-height: 1.6; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-wf-ev-note.is-artifact p { color: var(--wb-ink-2); }
+.pso-wf-evraw { margin-top: 6px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 6px; background: rgba(var(--wb-surface-rgb), .46); overflow: hidden; }
+.pso-wf-evraw summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; cursor: pointer; color: var(--wb-ink-2); font-size: 9px; line-height: 1.5; font-weight: 600; }
+.pso-wf-evraw summary::-webkit-details-marker { display: none; }
+.pso-wf-evraw summary > span::before { content: "▸ "; color: var(--wb-cyan); }
+.pso-wf-evraw[open] summary > span::before { content: "▾ "; }
+.pso-wf-evraw summary:hover { color: var(--wb-cyan-soft); }
+.pso-wf-evraw summary small { font: 8.3px/1.5 var(--wb-mono); font-weight: 400; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-wf-evraw[open] summary { border-bottom: 1px solid rgba(var(--wb-edge-rgb), .2); }
+.pso-wf-evraw .pso-wf-term { margin-top: 0; border: 0; border-radius: 0; background: transparent; }
 .pso-wf-term { margin-top: 5px; border: 1px solid rgba(var(--wb-edge-rgb), .25); border-radius: 5px; overflow: hidden; background: var(--wb-surface-deep); }
 .pso-wf-termhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 7px; border-bottom: 1px solid rgba(var(--wb-edge-rgb), .18); background: rgba(var(--wb-surface-rgb), .58); color: var(--wb-ink-3); font: 8.6px/1.5 var(--wb-mono); }
 .pso-wf-term pre { margin: 0; padding: 5px 7px 6px; max-height: 92px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 8.8px/1.55 var(--wb-mono); color: var(--wb-ink-2); }
@@ -3761,10 +3848,17 @@ window.__ModuleLoader__.load({
 
     function wfParseOutcome(output) {
       const textValue = text(output);
+      const totalMatch = /(?:#|ℹ)\s*tests\s+(\d+)/i.exec(textValue);
       const taps = /(?:#|ℹ)\s*pass\s+(\d+)[\s\S]{0,140}?(?:#|ℹ)\s*fail\s+(\d+)/i.exec(textValue);
-      if (taps) return { pass: Number(taps[1]), fail: Number(taps[2]) };
+      if (taps) {
+        const pass = Number(taps[1]); const fail = Number(taps[2]);
+        return { pass: pass, fail: fail, total: totalMatch ? Number(totalMatch[1]) : pass + fail };
+      }
       const generic = /(\d+)\s+passed(?:[\s\S]{0,40}?(\d+)\s+failed)?/i.exec(textValue);
-      if (generic) return { pass: Number(generic[1]), fail: generic[2] !== undefined ? Number(generic[2]) : 0 };
+      if (generic) {
+        const pass = Number(generic[1]); const fail = generic[2] !== undefined ? Number(generic[2]) : 0;
+        return { pass: pass, fail: fail, total: pass + fail };
+      }
       return null;
     }
 
@@ -3787,6 +3881,100 @@ window.__ModuleLoader__.load({
       if (parsed) return parsed.pass + ' ✓' + (parsed.fail > 0 || /failed/i.test(text(event.output)) ? ' · ' + parsed.fail + ' ✗' : '');
       if (wfEvidenceTone(event) === 'error') return t('wfOutcomeError');
       return t('wfOutcomeOk');
+    }
+
+    function wfVerificationKind(event) {
+      const args = parseToolInput(event && event.input);
+      const command = text(args.command || args.cmd || '');
+      const description = text(args.description || event && event.summary || '');
+      const haystack = command + ' ' + description;
+      if (/node\s+--check\b|py_compile|--noEmit|syntax[- ]check/i.test(haystack)) return 'syntax';
+      if (/(?:^|[\s;&|])(?:node\s+--test|npm\s+(?:run\s+)?test|pnpm\s+(?:run\s+)?test|yarn\s+(?:run\s+)?test|bun\s+test|pytest|jest|vitest|mocha|go\s+test|cargo\s+test|dotnet\s+test)\b|--test\b|\b(?:run|rerun)\b[^.\n]{0,40}\btests?\b/i.test(haystack)) return 'test';
+      if (/\b(?:eslint|ruff|mypy|shellcheck|pylint|stylelint|lint)\b/i.test(haystack)) return 'lint';
+      if (/\b(?:tsc|tsc\s+--noEmit|build|compile|webpack|vite\s+build|rollup)\b/i.test(haystack)) return 'build';
+      return 'check';
+    }
+
+    function wfVerificationKindLabel(kind, t) {
+      if (kind === 'syntax') return t('wfKindSyntax');
+      if (kind === 'test') return t('wfKindTest');
+      if (kind === 'lint') return t('wfKindLint');
+      if (kind === 'build') return t('wfKindBuild');
+      return t('wfKindCheck');
+    }
+
+    function wfVerificationPurpose(kind, t) {
+      if (kind === 'syntax') return t('wfWhySyntaxCheck');
+      if (kind === 'test') return t('wfWhyRunTests');
+      if (kind === 'lint') return t('wfWhyLint');
+      if (kind === 'build') return t('wfWhyBuild');
+      return t('wfWhyVerifyCheck');
+    }
+
+    function wfFailedTestNames(output) {
+      const names = [];
+      const lines = text(output).replace(/\u001b\[[0-9;]*m/g, '').split(/\r?\n/);
+      for (let i = 0; i < lines.length; i += 1) {
+        let match = /^\s*not ok\s+\d+\s*[-–—]?\s*(.+?)\s*$/.exec(lines[i]);
+        if (!match) match = /^\s*✖\s+(.+?)(?:\s+\(\d+(?:\.\d+)?\s*(?:ms|s)\))?\s*$/.exec(lines[i]);
+        if (!match) match = /^\s*FAILED\s+(.+?)(?:\s+-\s+.*)?\s*$/.exec(lines[i]);
+        if (!match) continue;
+        const name = match[1].trim();
+        if (name && names.indexOf(name) === -1) names.push(name);
+      }
+      return names.slice(0, 3);
+    }
+
+    function wfVerificationExplanation(event, tone, kind, t) {
+      const output = text(event && event.output).replace(/\u001b\[[0-9;]*m/g, '');
+      const args = parseToolInput(event && event.input);
+      const command = text(args.command || args.cmd || '');
+      const parsed = wfParseOutcome(output);
+      const warnings = (output.match(/Warning:/g) || []).length;
+      let read = '';
+      if (tone === 'active' || event.status === 'running') {
+        read = t('wfReadRunning');
+      } else if (tone === 'error') {
+        if (parsed && parsed.fail > 0) {
+          read = fmt(t('wfReadTestsFail'), { total: parsed.total, pass: parsed.pass, fail: parsed.fail });
+          const names = wfFailedTestNames(output);
+          if (names.length) read += ' ' + fmt(t('wfReadFailedNames'), { names: names.join('；') });
+        } else {
+          const lines = output.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+          let failure = '';
+          for (let i = 0; i < lines.length; i += 1) {
+            if (/(?:^|\s)(?:✖|✗|not ok\b|FAILED\b)|AssertionError|ERR_ASSERTION|\btest at .*:\d+:\d+/i.test(lines[i])) { failure = lines[i]; break; }
+          }
+          const rawMessage = failure || wfOutputGist(event, 150) || t('wfOutcomeError');
+          const gist = rawMessage.length > 150 ? rawMessage.slice(0, 149) + '…' : rawMessage;
+          read = fmt(t('wfReadErrorGeneric'), { message: gist });
+        }
+      } else if (parsed) {
+        if (parsed.fail > 0) {
+          read = fmt(t('wfReadTestsFail'), { total: parsed.total, pass: parsed.pass, fail: parsed.fail });
+          const names = wfFailedTestNames(output);
+          if (names.length) read += ' ' + fmt(t('wfReadFailedNames'), { names: names.join('；') });
+        } else {
+          read = fmt(t('wfReadTestsAll'), { total: parsed.total, pass: parsed.pass });
+        }
+      } else if (kind === 'syntax') {
+        read = warnings > 0 ? fmt(t('wfReadSyntaxPassWarn'), { n: warnings }) : t('wfReadSyntaxPass');
+      } else if (kind === 'build') {
+        read = warnings > 0 ? fmt(t('wfReadOkWarn'), { n: warnings }) : t('wfReadBuildOk');
+      } else if (warnings > 0) {
+        read = fmt(t('wfReadOkWarn'), { n: warnings });
+      } else {
+        read = t('wfReadOkGeneric');
+      }
+      const writesFiles = /\b(?:write_text|writeFileSync|writeFile\s*\(|sed\s+-i|tee\s+|mkdir\s+|mv\s+|cp\s+|rm\s+)\b|>\s*[^&\s]+/.test(command);
+      let artifact = '';
+      if (tone === 'active' || event.status === 'running') artifact = t('wfArtifactRunning');
+      else if (writesFiles) artifact = t('wfArtifactModified');
+      else if (kind === 'test') artifact = t('wfArtifactTest');
+      else if (kind === 'syntax') artifact = t('wfArtifactSyntax');
+      else if (kind === 'build') artifact = t('wfArtifactBuild');
+      else artifact = t('wfArtifactCheck');
+      return { read: read, artifact: artifact, warnings: warnings, parsed: parsed };
     }
 
     function wfBaseName(value) {
@@ -4087,11 +4275,18 @@ window.__ModuleLoader__.load({
         const ev = events[i];
         if (!wfIsVerification(ev)) continue;
         const tone = wfEvidenceTone(ev);
+        const kind = wfVerificationKind(ev);
+        const explanation = wfVerificationExplanation(ev, tone, kind, t);
         list.push({
           id: ev.callId || ('ev-' + i),
           index: list.length + 1,
           event: ev,
           tone: tone,
+          kind: kind,
+          kindLabel: wfVerificationKindLabel(kind, t),
+          purpose: wfVerificationPurpose(kind, t),
+          readNote: explanation.read,
+          artifactNote: explanation.artifact,
           title: wfToolLabel(ev),
           command: wfToolCommand(ev) || wfToolLabel(ev),
           outcome: wfVerificationOutcome(ev, t),
@@ -4697,12 +4892,19 @@ window.__ModuleLoader__.load({
               const mark = cand.tone === 'active' ? '◌' : (cand.tone === 'error' ? '✗' : '✓');
               const ev = cand.event;
               const output = text(ev && ev.output);
+              const rawLines = output ? output.split(/\r?\n/).filter(function (line) { return line.trim().length > 0; }).length : 0;
               const taken = ev && (ev.durationMs || ev.at) ? formatDuration(num(ev.durationMs)) : '';
-              return h('article', { key: cand.id, className: 'pso-wf-ev is-' + cand.tone },
-                h('div', { className: 'pso-wf-ev-head' }, h('span', { className: 'pso-wf-ev-mark' }, mark), h('span', { className: 'pso-wf-ev-id' }, 'EV-0' + cand.index), h('span', { className: 'pso-wf-ev-title', title: cand.title }, cand.title), h('span', { className: 'pso-wf-ev-badge' }, cand.outcome)),
+              return h('article', { key: cand.id, className: 'pso-wf-ev is-' + cand.tone, 'data-evidence': 'EV-0' + cand.index, 'data-evidence-kind': cand.kind },
+                h('div', { className: 'pso-wf-ev-head' }, h('span', { className: 'pso-wf-ev-mark' }, mark), h('span', { className: 'pso-wf-ev-id' }, 'EV-0' + cand.index), h('span', { className: 'pso-wf-ev-kind' }, cand.kindLabel), h('span', { className: 'pso-wf-ev-title', title: cand.title }, cand.title), h('span', { className: 'pso-wf-ev-badge' }, cand.outcome)),
                 h('div', { className: 'pso-wf-cmd' }, h('span', { className: 'prompt' }, '$'), h('code', { title: cand.command }, cand.command), h('span', { className: 'out' }, cand.outcome)),
                 h('div', { className: 'pso-wf-evmeta' }, h('span', null, t('wfVerifier') + ' ', h('b', null, text(ev && ev.name) + (tone ? ' · ' + node.owner : ''))), h('span', null, formatClock(cand.at)), taken ? h('span', null, taken) : null),
-                output ? h('div', { className: 'pso-wf-term' }, h('div', { className: 'pso-wf-termhead' }, h('span', null, t('wfOutputLabel')), h('span', null, t('wfUpdatedLabel') + ' ' + formatClock(ev && ev.at))), h('pre', null, output)) : null);
+                h('div', { className: 'pso-wf-ev-explain' },
+                  h('div', { className: 'pso-wf-ev-note is-purpose' }, h('span', { className: 'lbl' }, t('wfEvidenceWhyLabel')), h('p', null, cand.purpose)),
+                  h('div', { className: 'pso-wf-ev-note is-read' }, h('span', { className: 'lbl' }, t('wfEvidenceReadLabel')), h('p', null, cand.readNote)),
+                  h('div', { className: 'pso-wf-ev-note is-artifact' }, h('span', { className: 'lbl' }, t('wfEvidenceArtifactLabel')), h('p', null, cand.artifactNote))),
+                output ? h('details', { className: 'pso-wf-evraw' },
+                  h('summary', null, h('span', null, t('wfEvidenceRawLabel')), h('small', null, fmt(t('wfEvidenceRawLines'), { n: rawLines }) + ' · ' + formatClock(ev && ev.at))),
+                  h('div', { className: 'pso-wf-term' }, h('pre', null, output))) : null);
             })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoEvidenceDetail')),
             h('div', { className: 'pso-wf-evnote' }, t('wfEvidenceNote'))) : null,
           keyToolNode ? h(WorkflowKeyActions, { t: t, node: node }) : (

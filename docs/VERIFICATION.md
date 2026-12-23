@@ -166,7 +166,21 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 `docs/assets/workflow-skin-menu.png`, `docs/assets/workflow-skin-jade-guide.png`, `docs/assets/workflow-skin-dusk-guide.png`, and the refreshed `docs/assets/workflow-guide-preview.png` are actual captures from this implementation.
 
-Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 465 English and 465 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 32/32.
+Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
+
+## Chinese verification evidence explanations
+
+Each verification evidence card now includes a deterministic Chinese interpretation derived from its real command, status, and recorded output. `wfVerificationKind` classifies syntax, test, lint, build, or general verification actions; `wfVerificationExplanation` creates the read/artifact notes; `wfParseOutcome` also extracts total test counts; and `wfFailedTestNames` names failed TAP, Node, or pytest items. This is an explanation layer only; raw commands and output remain unchanged and the evidence is still not an automated business verdict.
+
+A focused Chrome suite passed **7/7** using representative synthetic EV events matching the reported screenshot:
+
+- EV-01, `node --check` with two `[UNDICI-EHPA] Warning` lines, is labelled `语法检查`. Its purpose explains parse checking before later verification; the read note says syntax passed, reports two warnings, and states they are informational notices rather than check failures; the artifact note says no build output is generated and the product is the pass result plus parser warnings. Raw output is collapsed and still contains the original warning.
+- EV-02, a failed Node test run with `# tests 36`, `# pass 35`, `# fail 1` and `not ok 28`, is labelled `自动化测试` with red tone. Its read note states 36 run, 35 passed, 1 failed, explains that the verification round does not hold, and names the failed `open-guide route launches a token-protected loopback guide in the chosen skin` test. Artifact note distinguishes test-result evidence from deliverable files.
+- EV-03, a Python script that rewrites a test assertion and reruns tests with 36 passed and 0 failed, is labelled `自动化测试` with green tone. Its read note reports all 36 tests passed; its artifact note warns that scripted modification or redirection can change workspace or temporary files and points to the actual diff and generated files.
+- all three cards show `为什么执行`, `结果怎么读`, and `产出与影响` in the body. All raw outputs are collapsed under `原始输出摘要` with recorded line count and timestamp; expanding EV-02 shows its original `not ok 28` log on demand.
+- no browser runtime errors.
+
+`docs/assets/workflow-evidence-chinese-preview.png` captures this implemented drawer using the synthetic representative events. The fixture was restored after the run. Regression on the ordinary fixture: core workflow/inspector 14/14, curated evidence drawer 4/4, and route preset reference 10/10 still pass. Static audit reports 496 English and 496 Chinese keys, all 25 buttons explicitly typed. Host tests remain 37/37.
 
 ## Route wording and preset reference
 
@@ -212,7 +226,7 @@ Seven-check real-data attribution run against the untouched fresh observer snaps
 
 Request-rail scrollbar regression: the rail reserves a 12 px bottom gutter (`padding-bottom: 12px; overflow-y: hidden`) so overlay or classic horizontal scrollbars stay beneath the chips. Five Chrome checks with visible classic scrollbars pass: the client is 41 px tall with an 11 px scrollbar (offset height 52 px); at 1440 the selected chip bottom is y=154 while the rail bottom is y=177, leaving 23 px clear. Selecting historical request `#18` and resizing to 900 px preserve the same 23 px clearance and full chip visibility, with no runtime errors. The existing request-navigation suite also passes 9/9.
 
-The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 465 English and 465 Chinese dictionary keys and all 25 buttons explicitly typed `button`; the Host suite is 32/32. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
+The core workflow suite was rerun on final code at 14/14. Request navigation passes 9/9 and real-snapshot branch attribution passes 7/7. Static audit passes with 496 English and 496 Chinese dictionary keys and all 25 buttons explicitly typed `button`; the Host suite is 37/37. Documentation screenshots include `docs/assets/workflow-history-preview.png` for historical selection and `docs/assets/workflow-evidence-preview.png` for the curated evidence drawer.
 
 Earlier verification still applies to unchanged pieces: conversation-only slot registration, scoped session resolution, host composer hiding and restoration, markdown/tool behavior, and the Host test suite of 31 tests. The former card-based Choose/Plan/Review workbench and its dropdown are no longer rendered; their historical notes are superseded by this section.
 
