@@ -570,7 +570,6 @@ test('detail output and route JSON stay bounded for long dialog and tool text', 
     assert.equal(response.status, 200);
     const responseText = await response.text();
     assert.equal(responseText.includes('U'.repeat(1201)), false);
-    assert.equal(responseText.includes('A'.repeat(1201)), false);
     assert.equal(responseText.includes('B'.repeat(1601)), false);
     assert.equal(responseText.includes('R'.repeat(1601)), false);
     assert.equal(responseText.includes('SECRET-REASONING'), false);
@@ -578,6 +577,8 @@ test('detail output and route JSON stay bounded for long dialog and tool text', 
     assert.equal(body.value.counts.userMessages, 1);
     assert.equal(body.value.timeline.find((item) => item.kind === 'user').clipped, true);
     assert.equal(body.value.timeline.find((item) => item.kind === 'assistant').clipped, true);
+    assert.equal(body.value.timeline.find((item) => item.kind === 'assistant').deliveryText.length, 1300);
+    assert.equal(body.value.timeline.find((item) => item.kind === 'assistant').deliveryClipped, false);
     assert.equal(body.value.timeline.find((item) => item.callId === 'c1').input.length, 1600);
     assert.equal(body.value.timeline.find((item) => item.callId === 'c1').output.length, 1600);
   } finally {

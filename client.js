@@ -298,6 +298,13 @@ window.__ModuleLoader__.load({
         wfRequestsSub: 'Clarifying questions join the next action; inquiry-only threads stay discussions, not work requests',
         wfRequestsCount: '{n} needs / groups',
         wfRequestShort: 'Need #{n}',
+        wfDeliveryTitle: 'Delivery summary',
+        wfDeliverySub: 'Structured from the last visible assistant reply for this requirement. Wording is preserved, not rewritten.',
+        wfDeliveryFinalBadge: 'Final reply',
+        wfDeliveryProgressBadge: 'Latest progress',
+        wfDeliveryRunningNote: 'The turn is still running. This is the latest visible assistant reply, not a final delivery summary yet.',
+        wfDeliveryClippedNote: 'The stored final reply is clipped to {n} visible characters; only that visible part is shown.',
+        wfDeliverySource: 'Source',
         wfRequirementInputsMerged: '{n} inputs merged',
         wfRequirementInputsSingle: '1 input',
         wfWhyRequirementMerged: 'This requirement merges {n} related inputs from {turns} into one workflow: earlier questions remain clarifications, and the final action request drives execution.',
@@ -902,6 +909,13 @@ window.__ModuleLoader__.load({
         wfRequestsSub: '连续追问合并到下一个动作需求；纯咨询单独成组，不生成工作流',
         wfRequestsCount: '{n} 项需求与讨论',
         wfRequestShort: '需求 #{n}',
+        wfDeliveryTitle: '交付摘要',
+        wfDeliverySub: '取自本轮最终可见的助手回复，只整理结构，不改写内容。',
+        wfDeliveryFinalBadge: '最终回复',
+        wfDeliveryProgressBadge: '最新进展',
+        wfDeliveryRunningNote: '回合仍在运行，下面是当前可见的最新助手回复，还不是最终交付摘要。',
+        wfDeliveryClippedNote: '日志中保存的最终回复已截断到可见的 {n} 个字符，这里只展示可见部分。',
+        wfDeliverySource: '来源',
         wfRequirementInputsMerged: '归并 {n} 条输入',
         wfRequirementInputsSingle: '1 条输入',
         wfWhyRequirementMerged: '该需求将 {turns} 共 {n} 条相关输入归并为一个工作流：前面的提问作为澄清，最后的动作要求驱动执行。',
@@ -2297,6 +2311,42 @@ window.__ModuleLoader__.load({
 .pso-wf-qa-answer summary { cursor: pointer; font-size: 9.2px; line-height: 1.5; font-weight: 600; color: var(--wb-cyan); }
 .pso-wf-qa-answer p { margin: 6px 0 0; font-size: 10.2px; line-height: 1.66; color: var(--wb-ink-2); overflow-wrap: anywhere; }
 .pso-wf-seccount.is-context { border-color: rgba(var(--wb-violet-rgb), .3); background: rgba(var(--wb-violet-rgb), .07); color: rgb(var(--wb-violet-rgb)); }
+.pso-wf-delivery .pso-wf-sechead p { max-width: 38em; }
+.pso-wf-delivery-note { margin-top: 6px; padding: 6px 8px; border: 1px solid rgba(var(--wb-amber-rgb), .3); border-radius: 6px; background: rgba(var(--wb-amber-rgb), .07); font-size: 9px; line-height: 1.55; color: var(--wb-amber); }
+.pso-wf-delivery-note.is-clipped { border-color: rgba(var(--wb-red-rgb), .28); background: rgba(var(--wb-red-rgb), .06); color: var(--wb-red); }
+.pso-wf-delivery-intro { margin-top: 7px; padding: 8px 9px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-left: 3px solid var(--wb-cyan); border-radius: 6px 8px 8px 6px; background: rgba(var(--wb-surface-rgb), .42); }
+.pso-wf-delivery-intro .pso-wf-md-p { font-size: 10.1px; color: var(--wb-ink); }
+.pso-wf-delivery-sections { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.pso-wf-delivery-section { --delivery-rgb: var(--wb-cyan-rgb); border: 1px solid rgba(var(--wb-edge-rgb), .24); border-left: 3px solid rgb(var(--delivery-rgb)); border-radius: 8px; background: rgba(var(--wb-surface-rgb), .36); overflow: hidden; }
+.pso-wf-delivery-section.is-verify { --delivery-rgb: var(--wb-green-rgb); }
+.pso-wf-delivery-section.is-run { --delivery-rgb: var(--wb-amber-rgb); }
+.pso-wf-delivery-section.is-done { --delivery-rgb: var(--wb-cyan-rgb); }
+.pso-wf-delivery-section.is-design { --delivery-rgb: var(--wb-violet-rgb); }
+.pso-wf-delivery-section.is-warn { --delivery-rgb: var(--wb-amber-rgb); }
+.pso-wf-delivery-sectionhead { display: flex; align-items: center; gap: 6px; padding: 7px 9px; background: linear-gradient(90deg, rgba(var(--delivery-rgb), .1), transparent 75%); }
+.pso-wf-delivery-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--delivery-rgb)); box-shadow: 0 0 8px rgba(var(--delivery-rgb), .45); }
+.pso-wf-delivery-sectionhead h4 { margin: 0; font-size: 10.4px; line-height: 1.4; font-weight: 720; letter-spacing: .02em; color: rgb(var(--delivery-rgb)); }
+.pso-wf-delivery-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 7px 9px 9px; border-top: 1px solid rgba(var(--delivery-rgb), .13); }
+.pso-wf-md-p { margin: 0; font-size: 9.5px; line-height: 1.68; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-wf-md-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 16px; font-size: 9.4px; line-height: 1.64; color: var(--wb-ink-2); }
+.pso-wf-md-list li { padding-left: 1px; overflow-wrap: anywhere; }
+.pso-wf-md-list li::marker { color: rgb(var(--delivery-rgb)); }
+.pso-wf-md-list strong { color: var(--wb-ink); font-weight: 680; }
+.pso-wf-mdcode-inline { padding: 1px 3px; border: 1px solid rgba(var(--wb-cyan-rgb), .14); border-radius: 3px; background: rgba(var(--wb-deep-rgb), .46); color: var(--wb-cyan-soft); font: 8.7px/1.4 var(--wb-mono); overflow-wrap: anywhere; }
+.pso-wf-mdref { color: var(--wb-cyan-soft); font-weight: 560; border-bottom: 1px dotted rgba(var(--wb-cyan-rgb), .45); cursor: help; overflow-wrap: anywhere; }
+.pso-wf-mdref.is-media { color: var(--wb-amber); border-bottom-color: rgba(var(--wb-amber-rgb), .4); }
+.pso-wf-mdref.is-url { font-family: var(--wb-mono); font-size: 8.7px; }
+.pso-wf-md-code { margin: 0; padding: 7px 8px; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid rgba(var(--wb-edge-rgb), .2); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .5); color: var(--wb-ink); font: 9px/1.62 var(--wb-mono); }
+.pso-wf-md-tablewrap { max-width: 100%; overflow-x: auto; border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .28); }
+.pso-wf-md-table { width: 100%; border-collapse: collapse; font-size: 9px; line-height: 1.52; }
+.pso-wf-md-table th { padding: 5px 7px; text-align: left; font-weight: 680; color: var(--wb-ink-2); background: rgba(var(--wb-accent-deep-rgb), .26); border-bottom: 1px solid rgba(var(--wb-edge-rgb), .22); white-space: nowrap; }
+.pso-wf-md-table td { padding: 5px 7px; vertical-align: top; color: var(--wb-ink-2); border-top: 1px solid rgba(var(--wb-edge-rgb), .15); overflow-wrap: anywhere; }
+.pso-wf-md-table tr:first-child td { border-top: 0; }
+.pso-wf-md-table td:last-child { color: var(--wb-ink); }
+.pso-wf-md-table .pso-wf-mdcode-inline { white-space: nowrap; }
+.pso-wf-delivery-source { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .24); font-size: 8.4px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-wf-delivery-source code { font: 8.3px/1.5 var(--wb-mono); color: var(--wb-ink-2); overflow-wrap: anywhere; }
+
 .pso-wf-requirement .pso-wf-req-flow { margin-top: 6px; }
 .pso-wf-req-flow { display: flex; flex-direction: column; gap: 6px; }
 .pso-wf-req-context { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; border: 1px solid rgba(var(--wb-violet-rgb), .23); border-radius: 8px; background: rgba(var(--wb-violet-rgb), .04); }
@@ -5164,6 +5214,14 @@ window.__ModuleLoader__.load({
       const rootPortfolio = wfBuildPortfolio({ events: rootTools, candidates: wfBuildEvidence(rootTools, t), messages: rootMessages, requestText: requestText, requestAt: requestAt }, t);
       const running = latest.turnItem ? latest.turnItem.status === 'running' : (latest.turn === latestAll.turn && rootDetail.status === 'running');
       const elapsedMs = Math.max(0, (running ? generatedAt : requestEndAt) - requestAt);
+      const assistantEvents = requestEvents.filter(function (ev) { return ev && ev.kind === 'assistant'; });
+      const finalAssistant = assistantEvents.length ? assistantEvents[assistantEvents.length - 1] : null;
+      const fullDelivery = finalAssistant ? (finalAssistant.deliveryText !== undefined ? finalAssistant.deliveryText : finalAssistant.text) : '';
+      const delivery = finalAssistant && text(fullDelivery).trim() ? {
+        text: text(fullDelivery), clipped: finalAssistant.deliveryText !== undefined ? !!finalAssistant.deliveryClipped : !!finalAssistant.clipped,
+        at: num(finalAssistant.at, requestEndAt), turn: finalAssistant.turn !== undefined ? finalAssistant.turn : turn,
+        step: finalAssistant.step !== undefined ? finalAssistant.step : '?', running: running, final: !running,
+      } : null;
       const preset = text(summary.agentPreset || rootDetail.agentPreset) || 'standard';
       const modeActive = !!(rootDetail.pstack && rootDetail.pstack.modeActive) || !!(summary.pstack && summary.pstack.modeActive);
       const hitResult = currentRequestPlaybookHits(timeline);
@@ -5413,7 +5471,7 @@ window.__ModuleLoader__.load({
         id: 'end', kind: 'end', tone: endTone, accent: '', title: t('wfEndTitle'), kickerLabel: '', kickerState: running ? t('wfEndWaiting') : t('wfEndReached'), stateTone: endTone, custom: 'end',
         meta: running ? t('wfEndRunningMeta') : fmt(t('wfEndEndedMeta'), { duration: formatDuration(elapsedMs) }),
         startedAt: requestAt, endedAt: running ? generatedAt : requestEndAt, durationMs: elapsedMs,
-        owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], chips: errors > 0 ? [{ text: fmt(t('wfEndErrors'), { n: formatNumber(errors) }), tone: 'amber' }] : [],
+        owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], delivery: delivery, chips: errors > 0 ? [{ text: fmt(t('wfEndErrors'), { n: formatNumber(errors) }), tone: 'amber' }] : [],
         stats: [
           { num: branches.length, label: t('wfStatBranches'), note: '', tone: 'cyan' },
           { num: errors, label: t('wfStatErrors'), note: '', tone: errors > 0 ? 'error' : '' },
@@ -5844,6 +5902,132 @@ window.__ModuleLoader__.load({
         h('div', { className: 'pso-wf-evnote' }, t('wfEvidenceNote')));
     }
 
+    function wfMdInline(raw, prefix) {
+      const value = text(raw);
+      const out = [];
+      const pattern = /!\[([^\]]*)\]\((?:<([^>]+)>|([^)]+))\)|\[([^\]]+)\]\((?:<([^>]+)>|([^)]+))\)|`([^`]+)`|\*\*([^*]+)\*\*|<(https?:\/\/[^>]+)>/g;
+      let last = 0; let match; let index = 0;
+      while ((match = pattern.exec(value)) !== null) {
+        if (match.index > last) out.push(value.slice(last, match.index));
+        const key = prefix + '-' + (index++);
+        if (match[1] !== undefined) {
+          const target = match[2] || match[3] || '';
+          out.push(h('span', { key: key, className: 'pso-wf-mdref is-media', title: target }, '图片：' + (match[1] || wfBaseName(target))));
+        } else if (match[4] !== undefined) {
+          const target = match[5] || match[6] || '';
+          out.push(h('span', { key: key, className: 'pso-wf-mdref', title: target }, match[4]));
+        } else if (match[7] !== undefined) {
+          out.push(h('code', { key: key, className: 'pso-wf-mdcode-inline' }, match[7]));
+        } else if (match[8] !== undefined) {
+          out.push(h('strong', { key: key }, match[8]));
+        } else if (match[9] !== undefined) {
+          out.push(h('span', { key: key, className: 'pso-wf-mdref is-url', title: match[9] }, match[9]));
+        }
+        last = pattern.lastIndex;
+      }
+      if (last < value.length) out.push(value.slice(last));
+      return out;
+    }
+
+    function wfParseDeliveryMarkdown(raw) {
+      const lines = text(raw).replace(/\r\n/g, '\n').split('\n');
+      const intro = []; const sections = []; let current = { title: '', blocks: intro };
+      const pushBlock = function (block) {
+        if (!block) return;
+        const blocks = current.blocks;
+        if (block.type === 'list' && blocks.length && blocks[blocks.length - 1].type === 'list') blocks[blocks.length - 1].items = blocks[blocks.length - 1].items.concat(block.items);
+        else blocks.push(block);
+      };
+      const isStart = function (line) {
+        return /^\s*#{1,6}\s+/.test(line) || /^```/.test(line) || /^\s*[-*]\s+/.test(line) || /^\s*\d+[.)]\s+/.test(line) || /^\s*\|/.test(line);
+      };
+      for (let i = 0; i < lines.length; i += 1) {
+        const line = lines[i];
+        if (!line.trim()) continue;
+        const heading = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+        if (heading) {
+          current = { title: heading[2], blocks: [] };
+          sections.push(current);
+          continue;
+        }
+        if (/^```/.test(line)) {
+          const code = [];
+          i += 1;
+          while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i += 1; }
+          pushBlock({ type: 'code', text: code.join('\n') });
+          continue;
+        }
+        if (/^\s*\|/.test(line)) {
+          const table = [];
+          while (i < lines.length && /^\s*\|/.test(lines[i])) { table.push(lines[i]); i += 1; }
+          i -= 1;
+          const cells = function (row) { return row.trim().replace(/^\||\|$/g, '').split('|').map(function (cell) { return cell.trim(); }); };
+          const rows = table.filter(function (row) { return !/^\s*\|?\s*:?-{2,}/.test(row); }).map(cells);
+          if (rows.length) pushBlock({ type: 'table', head: rows[0], rows: rows.slice(1) });
+          continue;
+        }
+        const listMatch = /^\s*(?:[-*]|\d+[.)])\s+(.+)$/.exec(line);
+        if (listMatch) {
+          const items = [];
+          while (i < lines.length) {
+            const m = /^\s*(?:[-*]|\d+[.)])\s+(.+)$/.exec(lines[i]);
+            if (!m) break;
+            items.push(m[1]);
+            i += 1;
+          }
+          i -= 1;
+          pushBlock({ type: 'list', items: items });
+          continue;
+        }
+        const para = [line.trim()];
+        while (i + 1 < lines.length && lines[i + 1].trim() && !isStart(lines[i + 1])) { i += 1; para.push(lines[i].trim()); }
+        pushBlock({ type: 'para', text: para.join(' ') });
+      }
+      return { intro: intro, sections: sections };
+    }
+
+    function wfDeliveryTone(title) {
+      const value = text(title);
+      if (/验证|核实|测试|verification|verify|test/i.test(value)) return 'verify';
+      if (/立即运行|运行|启动|使用|run|start|usage/i.test(value)) return 'run';
+      if (/已实现|完成|交付|implement|deliver|result/i.test(value)) return 'done';
+      if (/取舍|设计|决策|trade|design/i.test(value)) return 'design';
+      if (/注意|限制|上线|warning|limit|note/i.test(value)) return 'warn';
+      return 'plain';
+    }
+
+    function WorkflowDeliverySummary(props) {
+      const t = props.t; const delivery = props.delivery; const parsed = wfParseDeliveryMarkdown(delivery.text);
+      const inline = function (value, key) { return wfMdInline(value, key); };
+      const renderBlocks = function (blocks, prefix) {
+        return asArray(blocks).map(function (block, i) {
+          const key = prefix + '-' + i;
+          if (block.type === 'para') return h('p', { key: key, className: 'pso-wf-md-p' }, inline(block.text, key));
+          if (block.type === 'code') return h('pre', { key: key, className: 'pso-wf-md-code' }, h('code', null, block.text));
+          if (block.type === 'list') return h('ul', { key: key, className: 'pso-wf-md-list' }, block.items.map(function (item, j) { return h('li', { key: key + '-' + j }, inline(item, key + '-' + j)); }));
+          if (block.type === 'table') return h('div', { key: key, className: 'pso-wf-md-tablewrap' }, h('table', { className: 'pso-wf-md-table' },
+            h('thead', null, h('tr', null, block.head.map(function (cell, j) { return h('th', { key: j }, inline(cell, key + '-h' + j)); }))),
+            h('tbody', null, block.rows.map(function (row, r) { return h('tr', { key: r }, block.head.map(function (_unused, j) { return h('td', { key: j }, inline(row[j] || '', key + '-' + r + '-' + j)); })); }))));
+          return null;
+        });
+      };
+      const clippedChars = text(delivery.text).length;
+      return h('section', { className: 'pso-wf-section pso-wf-delivery', 'data-delivery': delivery.final ? 'final' : 'progress', 'data-delivery-clipped': delivery.clipped ? '1' : '0' },
+        h('div', { className: 'pso-wf-sechead' },
+          h('div', null, h('h3', null, t('wfDeliveryTitle')), h('p', null, t('wfDeliverySub'))),
+          h('span', { className: 'pso-wf-seccount' + (delivery.final ? ' is-active' : '') }, delivery.final ? t('wfDeliveryFinalBadge') : t('wfDeliveryProgressBadge'))),
+        delivery.running ? h('div', { className: 'pso-wf-delivery-note is-running' }, t('wfDeliveryRunningNote')) : null,
+        delivery.clipped ? h('div', { className: 'pso-wf-delivery-note is-clipped' }, fmt(t('wfDeliveryClippedNote'), { n: formatNumber(clippedChars) })) : null,
+        parsed.intro.length ? h('div', { className: 'pso-wf-delivery-intro' }, renderBlocks(parsed.intro, 'intro')) : null,
+        parsed.sections.length ? h('div', { className: 'pso-wf-delivery-sections' }, parsed.sections.map(function (section, i) {
+          const tone = wfDeliveryTone(section.title);
+          return h('article', { key: 'section-' + i, className: 'pso-wf-delivery-section is-' + tone, 'data-delivery-section': section.title },
+            h('div', { className: 'pso-wf-delivery-sectionhead' }, h('span', { className: 'pso-wf-delivery-dot', 'aria-hidden': 'true' }), h('h4', null, section.title)),
+            h('div', { className: 'pso-wf-delivery-body' }, renderBlocks(section.blocks, 'section-' + i)));
+        })) : null,
+        h('div', { className: 'pso-wf-delivery-source' }, h('span', null, t('wfDeliverySource')), h('code', null, 'assistant/message · #' + String(delivery.turn === undefined || delivery.turn === null ? '–' : delivery.turn).padStart(2, '0') + ' · step ' + delivery.step + ' · ' + formatClock(delivery.at))));
+    }
+
     function WorkflowRequirement(props) {
       const t = props.t; const req = props.requirement;
       const signalLabel = function (signal) {
@@ -5922,6 +6106,7 @@ window.__ModuleLoader__.load({
             h('span', { className: 'pso-wf-stat-copy' }, h('strong', null, stat.label), stat.note ? h('small', null, stat.note) : null));
         })) : null,
         h('div', { className: 'pso-wf-body' },
+          node.kind === 'end' && node.delivery ? h(WorkflowDeliverySummary, { t: t, delivery: node.delivery }) : null,
           node.kind === 'start' && node.requirement ? h(WorkflowRequirement, { t: t, requirement: node.requirement }) : null,
           node.kind === 'route' ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
           showEvidence ? h(WorkflowPortfolioEvidence, { t: t, portfolio: node.portfolio, owner: node.owner }) : null,

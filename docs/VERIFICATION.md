@@ -168,6 +168,32 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
+## Delivery summary at workflow end
+
+The workflow ending drawer previously contained only ended status, branch/error counts, and the turn-ended rationale. A real mall delivery showed that DSH's final assistant reply contains the concrete hand-off: run commands, delivered features, verification table, design tradeoffs, and pre-launch warnings. The observer now carries and structures that reply at the end node.
+
+### Backend and frontend
+
+- `INSIGHT_LIMITS.deliveryText = 24000`; only the last visible assistant message per turn receives bounded `deliveryText` and `deliveryClipped`, while normal assistant previews remain 1,200 chars. Reasoning blocks are still excluded. Host tests updated to assert the field and remain 41/41.
+- End-node model attaches `delivery` from the final visible assistant event. `WorkflowDeliverySummary` deterministically parses Markdown headings, paragraphs, lists, fenced code, pipe tables, bold, inline code, links, and image references without rewriting text. Sections get semantic accents: run amber, implemented cyan, verification green, design violet, warning amber. Running turns show `最新进展`; stored clipping shows explicit visible-character notice; ended shows `最终回复`. Source is labeled `assistant/message · #turn · step · time`.
+
+### Real-session verification
+
+Regenerated a fresh read-only snapshot of the local `创建小型商城项目` mall session. Final assistant preview is 1,200 chars with `clipped=true`; new `deliveryText` is the full 2,152 chars with `deliveryClipped=false`, covering all five headings. Chrome suite passed **8/8**:
+
+- end drawer title `工作流收尾`, ended status, stats `2 并行分支 / 10 工具错误`, retained turn-ended rationale; new delivery section title `交付摘要`, badge `最终回复`, `data-delivery=final`, not clipped, source `assistant/message · #01 · step 131`;
+- intro contains project `山禾选物 SHANHE SELECT`, path name `shanhe-mall`, no cart/order/payment/user-system scope, and image reference label `山禾选物官网首页`;
+- sections in original order: `立即运行`(run), `已实现`(done), `验证结果`(verify), `设计取舍`(design), `上线前注意`(warn);
+- run card preserves real `cd`/`npm install`/`npm run dev` code block, five bullets including official site URL, `/admin`, demo password `shanhe2026`, production `npm run build && npm start` URL, README reference, plus first-run seed paragraph;
+- implemented card has three bold-labeled deliverables covering official site, admin, data/security; no raw `**` or code-fence markers remain in rendered text;
+- verification card renders a real two-column/four-row table: `npm run typecheck` through; `npm test` 24/24 API behavior tests; `npm run test:e2e` 8/8 real Chrome E2E on production build; `npm run dev` smoke passed; coverage paragraph references `e2e/mall.spec.ts`;
+- design card has five original tradeoff bullets (Foundational Thinking / Model the Domain, Laziness Protocol / Experience First, Test Behavior / Prove It Works / Build the Lever, Sequence Work into Verifiable Units, unslop / technical-writing) with inline code preserved; warning card preserves fictional demo data, Unsplash replacement, `.env.example`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `COOKIE_SECURE=true`, SQLite single instance, and no online deploy;
+- long summary scrolls vertically inside drawer with zero horizontal overflow; rationale still says turn end does not prove every acceptance criterion; no browser runtime errors.
+
+Captures `docs/assets/workflow-delivery-summary-preview.png` and `docs/assets/workflow-delivery-summary-details-preview.png` use this actual local session snapshot. Static audit passes with 608 English and 608 Chinese keys, all 26 buttons explicitly typed; Host tests 41/41.
+
+Boundary: `deliveryText` is a bounded copy of visible final assistant prose only. If a very long reply exceeds 24,000 chars the UI explicitly marks clipping; local images and commands are displayed, never executed. This is a structured hand-off view, not independent verification of the claims in the final reply.
+
 ## Pstack principle docs: successful reads vs failed path attempts
 
 A real mall-builder session (`创建小型商城项目`, builder child, 203 tools at capture) showed highlighted ENOENT errors reading `skills/poteto-mode/principle-prove-it-works/SKILL.md`, `principle-foundational-thinking/SKILL.md`, and `principle-boundary-discipline/SKILL.md`. Inspecting real logs and installed files showed the principles live flat under `skills/<name>/SKILL.md`; the nested reads failed, then builder successfully re-read prove-it-works, boundary-discipline, and experience-first from the flat paths. These are file reads, not explicit `skill` or slash invocations.

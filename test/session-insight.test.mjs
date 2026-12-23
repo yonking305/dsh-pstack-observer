@@ -99,6 +99,8 @@ test('projects turns, dialog, tool pairs, errors, running calls and todos', () =
     clipped: false,
     turn: 1,
     step: 1,
+    deliveryText: 'Visible answer\nsecond block',
+    deliveryClipped: false,
   });
 
   const [bash, read, subagent] = insight.timeline.slice(3);
@@ -310,6 +312,9 @@ test('clips dialog and tool text at fixed character boundaries', () => {
   assert.equal(assistants[0].clipped, true);
   assert.equal(assistants[1].text.length, 1200);
   assert.equal(assistants[1].clipped, false);
+  assert.equal(assistants[0].deliveryText, undefined);
+  assert.equal(assistants[1].deliveryText, 'b'.repeat(1200));
+  assert.equal(assistants[1].deliveryClipped, false);
   assert.equal(insight.timeline.some((item) => item.kind === 'assistant' && item.text === 'only reasoning'), false);
 
   const bashItem = insight.timeline.find((item) => item.callId === 'c1');
@@ -326,6 +331,7 @@ test('clips dialog and tool text at fixed character boundaries', () => {
   assert.deepEqual(clipText('abcd', 3), { text: 'abc', clipped: true });
   assert.deepEqual(clipText('', 3), { text: '', clipped: false });
   assert.equal(INSIGHT_LIMITS.userText, 1200);
+  assert.equal(INSIGHT_LIMITS.deliveryText, 24000);
   assert.equal(INSIGHT_LIMITS.toolInput, 1600);
   assert.equal(INSIGHT_LIMITS.toolOutput, 1600);
   assert.equal(INSIGHT_LIMITS.summary, 180);
