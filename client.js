@@ -662,6 +662,54 @@ window.__ModuleLoader__.load({
         wfWhyEndEnded: 'The root conversation ended. This means the session wrapped up; it does not by itself prove every acceptance criterion passed.',
         wfWhyTurnEnded: 'This user request has finished. The turn wrapped up, but that alone does not prove every acceptance criterion passed.',
         wfEmptyNoNarrative: 'No additional narrative was recorded for this node.',
+        wfTplViewTemplate: 'Template flow',
+        wfTplViewObserved: 'Observed run',
+        wfTplTemplateOwner: 'Template',
+        wfTplObservedStatus: 'Observed',
+        wfTplRunningStatus: 'Running',
+        wfTplErrorStatus: 'Has errors',
+        wfTplNotObserved: 'Not observed',
+        wfTplRelatedCalls: 'related calls',
+        wfTplTemplateTag: 'Template requirement',
+        wfTplThisStep: 'What this step requires',
+        wfTplThisStepSub: 'Playbook guidance, not a claim about this run',
+        wfTplObservedTitle: 'Observed related actions',
+        wfTplObservedNote: 'Mapped by tool type, skill name and time proximity. It locates evidence; it is not a compliance verdict.',
+        wfTplNoObservedEvidence: 'No tool action in this request maps directly to this phase. Absence here does not prove the step did not happen or failed.',
+        wfTplObservedMore: '{total} related actions in total; showing the latest {shown}.',
+        wfTplPortfolioToggle: 'Expand method evidence summary',
+        wfTplExpectedEvidence: 'Expected evidence shape',
+        wfTplExpectedTag: 'template example · not observed',
+        wfTplMethodsTitle: 'Methods and skills',
+        wfTplMethodsSub: 'Template methods with what this run actually invoked or read',
+        wfTplSkillInvoked: 'invoked',
+        wfTplSkillRead: 'doc read only',
+        wfTplSkillFailed: 'read failed',
+        wfTplSkillNone: 'not observed',
+        wfTplSkillConditional: 'condition not met',
+        wfTplPrinciplesTitle: 'Principle checkpoints',
+        wfTplPrinciplesSub: 'Separates template requirements from actual reads, visible statements and node evidence; not an automatic compliance certificate.',
+        wfTplStateEvidence: 'With evidence',
+        wfTplStateStated: 'Stated',
+        wfTplStateRead: 'Read',
+        wfTplStateRequired: 'Required',
+        wfTplActualPrefix: 'Observed: ',
+        wfTplExpectedPrefix: 'Template expectation: ',
+        wfTplProofEvidence: '{n} related action(s) mapped to this node and the visible response names this principle.',
+        wfTplProofStated: 'The visible response names this principle; specific compliance is not automatically judged.',
+        wfTplProofRead: 'Read or invoked {name}; no visible response was found naming its use.',
+        wfTplProofRequired: 'No read, statement or directly related evidence observed in this request.',
+        wfTplOutsideTitle: 'Other observed activity',
+        wfTplOutsideSub: 'Observed tool calls and skills not mapped to template phases, kept for audit.',
+        wfTplSourcePlaybook: 'Playbook template',
+        wfTplSourceFallback: 'Fallback workflow',
+        wfTplSourceStandalone: 'Standalone skill',
+        wfTplRailActualTag: 'Observed in this run',
+        wfTplRailNone: 'Not observed',
+        wfTplRailCount: '{n} related action(s)',
+        wfTplRailVerdictReady: 'Before/after activity observed',
+        wfTplRailVerdictWait: 'Awaiting before/after evidence',
+        wfTplTip: 'Template phases describe what the playbook expects; node status uses observed tool and skill evidence. Unmatched does not mean unexecuted.',
       },
       zh: {
         title: 'pstack 观察器',
@@ -1273,6 +1321,54 @@ window.__ModuleLoader__.load({
         wfWhyEndEnded: '根会话已经结束，代表会话收尾；这本身不证明每一条验收判据都已通过。',
         wfWhyTurnEnded: '当前用户请求的回合已经结束，代表这一请求收尾；这本身不证明每一条验收判据都已通过。',
         wfEmptyNoNarrative: '该节点没有更多记录到的说明。',
+        wfTplViewTemplate: '流程模板',
+        wfTplViewObserved: '实际观测',
+        wfTplTemplateOwner: '流程模板',
+        wfTplObservedStatus: '已观察',
+        wfTplRunningStatus: '进行中',
+        wfTplErrorStatus: '有错误',
+        wfTplNotObserved: '未观察到',
+        wfTplRelatedCalls: '相关动作',
+        wfTplTemplateTag: '模板要求',
+        wfTplThisStep: '这一步要求做什么',
+        wfTplThisStepSub: '来自 Playbook 模板，不是对本次运行的结论',
+        wfTplObservedTitle: '本次观测到的相关动作',
+        wfTplObservedNote: '按工具类型、技能名与时间接近度归类，只用于定位证据，不是流程合规判定。',
+        wfTplNoObservedEvidence: '当前请求没有工具动作直接归到这一阶段。未匹配不代表没有执行或失败，只表示这里没有可归类的直接证据。',
+        wfTplObservedMore: '共 {total} 条相关动作，这里显示最近 {shown} 条。',
+        wfTplPortfolioToggle: '展开方法与证据汇总',
+        wfTplExpectedEvidence: '期望留下的证据形态',
+        wfTplExpectedTag: '模板示例 · 非本次观测',
+        wfTplMethodsTitle: '方法与技能',
+        wfTplMethodsSub: '模板要求的方法，以及本次实际调用或读取的情况',
+        wfTplSkillInvoked: '已调用',
+        wfTplSkillRead: '仅查阅文档',
+        wfTplSkillFailed: '读取失败',
+        wfTplSkillNone: '未观察到',
+        wfTplSkillConditional: '条件未触发',
+        wfTplPrinciplesTitle: '原则作用点',
+        wfTplPrinciplesSub: '区分模板要求、实际读取、可见回复说明和节点证据；不自动认证全部遵守。',
+        wfTplStateEvidence: '有证据',
+        wfTplStateStated: '已说明',
+        wfTplStateRead: '已读取',
+        wfTplStateRequired: '流程要求',
+        wfTplActualPrefix: '本次观测：',
+        wfTplExpectedPrefix: '模板期望：',
+        wfTplProofEvidence: '本节点有 {n} 条相关动作，且可见回复提到该原则。',
+        wfTplProofStated: '可见回复提到该原则；未自动判定具体遵守。',
+        wfTplProofRead: '读取或调用了 {name}；未见可见回复明确说明应用。',
+        wfTplProofRequired: '本次请求未观察到读取、说明或直接相关证据。',
+        wfTplOutsideTitle: '流程外实际活动',
+        wfTplOutsideSub: '未归入模板阶段的工具调用与技能，保留供核对。',
+        wfTplSourcePlaybook: 'Playbook 模板',
+        wfTplSourceFallback: '兜底工作流',
+        wfTplSourceStandalone: '独立技能',
+        wfTplRailActualTag: '本次记录',
+        wfTplRailNone: '未观察到',
+        wfTplRailCount: '{n} 条相关动作',
+        wfTplRailVerdictReady: '已记录前后相关动作',
+        wfTplRailVerdictWait: '等待前后证据',
+        wfTplTip: '模板阶段说明 playbook 要求，节点状态依据本回合可见工具与技能证据；未匹配不等于未执行。',
       },
     };
 
@@ -2602,6 +2698,79 @@ window.__ModuleLoader__.load({
   .pso-wb-status-dot, .pso-wb-vdot { animation: none !important; }
   .pso-wb-refresh { transition: none; }
 }
+.pso-wf-viewtoggle { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(var(--wb-edge-rgb), .32); border-radius: 7px; background: rgba(var(--wb-deep-rgb), .58); }
+.pso-wf-viewbtn { height: 22px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--wb-ink-3); font: 600 9.5px/1 var(--wb-sans); cursor: pointer; white-space: nowrap; }
+.pso-wf-viewbtn:hover { color: var(--wb-ink); }
+.pso-wf-viewbtn.is-selected { background: rgba(var(--wb-accent-deep-rgb), .66); color: var(--wb-cyan); box-shadow: inset 0 0 0 1px rgba(var(--wb-cyan-rgb), .24); }
+.pso-tpl-canvas .pso-wf-node { padding: 11px 12px 10px; }
+.pso-tpl-canvas .pso-wf-node.is-active { border-color: rgba(var(--wb-amber-rgb), .74); }
+.pso-tpl-loop-label { position: absolute; z-index: 4; transform: translateX(-50%); padding: 3px 10px; border: 1px solid rgba(var(--wb-amber-rgb), .38); border-radius: 999px; background: rgba(36, 29, 19, .97); color: #ffe0a6; font-size: 9px; line-height: 1.45; white-space: nowrap; box-shadow: 0 4px 15px rgba(var(--wb-deep-rgb), .4); }
+.pso-tpl-rail { position: absolute; left: 12px; right: 12px; z-index: 3; display: flex; flex-direction: column; gap: 7px; padding: 10px 12px 11px; border: 1px solid rgba(var(--wb-edge-rgb), .32); border-radius: 10px; background: linear-gradient(180deg, rgba(var(--wb-surface-rgb), .72), rgba(var(--wb-deep-rgb), .65)); box-shadow: inset 0 1px 0 rgba(var(--wb-highlight-rgb), .055), 0 10px 24px rgba(var(--wb-deep-rgb), .2); }
+.pso-tpl-railhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.pso-tpl-railtitle { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 10.5px; line-height: 1.35; font-weight: 720; letter-spacing: .02em; color: var(--wb-ink-bright); }
+.pso-tpl-railtitle::before { content: ""; flex: none; width: 14px; height: 1px; background: currentColor; opacity: .65; }
+.pso-tpl-railtag { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--tone-rgb, var(--wb-cyan-rgb)), .34); border-radius: 999px; background: rgba(var(--tone-rgb, var(--wb-cyan-rgb)), .07); color: rgb(var(--tone-rgb, var(--wb-cyan-rgb))); font: 600 8.2px/1.5 var(--wb-sans); white-space: nowrap; }
+.pso-tpl-tone.is-violet { --tone-rgb: var(--wb-violet-rgb); } .pso-tpl-tone.is-green { --tone-rgb: var(--wb-green-rgb); } .pso-tpl-tone.is-amber { --tone-rgb: var(--wb-amber-rgb); } .pso-tpl-tone.is-red { --tone-rgb: var(--wb-red-rgb); } .pso-tpl-tone.is-cyan { --tone-rgb: var(--wb-cyan-rgb); } .pso-tpl-tone.is-neutral { --tone-rgb: var(--wb-edge-rgb); }
+.pso-tpl-cmp { display: grid; grid-template-columns: minmax(0, 1fr) 238px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.pso-tpl-evcard { --tone-rgb: var(--wb-cyan-rgb); display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 8px 11px 8px 12px; border: 1px solid rgba(var(--tone-rgb), .26); border-left: 3px solid rgb(var(--tone-rgb)); border-radius: 7px; background: linear-gradient(90deg, rgba(var(--tone-rgb), .085), rgba(var(--wb-surface-rgb), .28) 72%); }
+.pso-tpl-evlabel { font-size: 8.9px; line-height: 1.45; font-weight: 620; color: rgb(var(--tone-rgb)); }
+.pso-tpl-evvalue { margin-top: 2px; font-family: var(--wb-display); font-size: 19px; line-height: 1.22; font-weight: 780; color: var(--wb-ink-bright); overflow-wrap: anywhere; }
+.pso-tpl-evmeta { margin-top: 3px; font-size: 8.8px; line-height: 1.48; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-tpl-bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; padding: 3px 5px; text-align: center; }
+.pso-tpl-bridgearrow { color: var(--wb-amber); font: 700 17px/1 var(--wb-mono); letter-spacing: -.06em; }
+.pso-tpl-bridge strong { font-size: 10.2px; line-height: 1.45; font-weight: 680; color: var(--wb-ink-bright); }
+.pso-tpl-bridge small { max-width: 218px; font-size: 8.6px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-tpl-verdict { --tone-rgb: var(--wb-green-rgb); display: inline-flex; align-items: center; margin-top: 2px; padding: 2px 8px; border: 1px solid rgba(var(--tone-rgb), .34); border-radius: 999px; background: rgba(var(--tone-rgb), .09); color: rgb(var(--tone-rgb)); font: 700 9px/1.5 var(--wb-mono); white-space: nowrap; }
+.pso-tpl-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.pso-tpl-branchcard { padding: 8px 10px 9px; border: 1px dashed rgba(var(--tone-rgb), .42); border-radius: 8px; background: linear-gradient(110deg, rgba(var(--tone-rgb), .085), rgba(var(--wb-surface-rgb), .3)); }
+.pso-tpl-cardhead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; }
+.pso-tpl-badge { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--tone-rgb), .4); border-radius: 4px; background: rgba(var(--tone-rgb), .09); color: rgb(var(--tone-rgb)); font: 650 8.2px/1.5 var(--wb-mono); }
+.pso-tpl-cardtitle { font-size: 10.7px; line-height: 1.4; font-weight: 700; color: var(--wb-ink-bright); }
+.pso-tpl-cardbody { margin-top: 4px; font-size: 9.2px; line-height: 1.58; color: var(--wb-ink-2); }
+.pso-tpl-cardchips { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.pso-tpl-cardchips span { padding: 1px 5px; border: 1px solid rgba(var(--tone-rgb), .22); border-radius: 3px; background: rgba(var(--wb-deep-rgb), .4); color: var(--wb-ink-2); font: 600 8px/1.5 var(--wb-mono); }
+.pso-tpl-cardnote { margin-top: 4px; font-size: 8.6px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-tpl-detail { min-width: 0; }
+.pso-tpl-source { margin-top: 9px; padding: 6px 8px; border: 1px dashed rgba(var(--wb-cyan-rgb), .32); border-radius: 6px; background: rgba(var(--wb-accent-deep-rgb), .18); color: var(--wb-cyan-soft); font-size: 8.9px; line-height: 1.55; }
+.pso-tpl-summary { padding: 8px 9px; border: 1px solid rgba(var(--wb-edge-rgb), .23); border-left: 3px solid var(--wb-cyan); border-radius: 6px 8px 8px 6px; background: rgba(var(--wb-surface-rgb), .42); color: var(--wb-ink); font-size: 10.2px; line-height: 1.66; }
+.pso-tpl-actions { display: flex; flex-direction: column; gap: 4px; margin: 7px 0 0; padding-left: 17px; color: var(--wb-ink-2); font-size: 9.4px; line-height: 1.62; }
+.pso-tpl-actions li::marker { color: var(--wb-cyan); }
+.pso-tpl-obswrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pso-tpl-more { margin-bottom: 2px; color: var(--wb-ink-3); font-size: 8.7px; line-height: 1.5; }
+.pso-tpl-portfoliowrap { margin-top: 8px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 7px; background: rgba(var(--wb-deep-rgb), .26); }
+.pso-tpl-portfoliowrap > summary { padding: 7px 9px; cursor: pointer; color: var(--wb-cyan-soft); font-size: 9.5px; font-weight: 650; }
+.pso-tpl-portfoliowrap[open] > summary { border-bottom: 1px solid rgba(var(--wb-edge-rgb), .22); }
+.pso-tpl-guidewrap { margin-top: 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .26); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .24); }
+.pso-tpl-guidewrap summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; cursor: pointer; color: var(--wb-ink-2); font-size: 9.2px; list-style: none; }
+.pso-tpl-guidewrap summary::-webkit-details-marker { display: none; }
+.pso-tpl-guidewrap summary strong { font-weight: 650; color: var(--wb-ink); }
+.pso-tpl-guidewrap summary span { color: var(--wb-amber); font-size: 8.4px; }
+.pso-tpl-guide { display: flex; flex-direction: column; gap: 5px; padding: 0 8px 8px; }
+.pso-tpl-guideitem { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px 8px; padding: 5px 6px; border-left: 2px solid rgba(var(--wb-edge-rgb), .55); background: rgba(var(--wb-surface-rgb), .24); }
+.pso-tpl-guideitem span { color: var(--wb-ink-3); font-size: 8.6px; line-height: 1.5; }
+.pso-tpl-guideitem strong { color: var(--wb-ink-2); font-size: 9px; font-weight: 620; line-height: 1.5; overflow-wrap: anywhere; }
+.pso-tpl-guideitem small { grid-column: 2; color: var(--wb-ink-3); font-size: 8.3px; line-height: 1.45; overflow-wrap: anywhere; }
+.pso-tpl-skills { display: flex; flex-direction: column; gap: 5px; }
+.pso-tpl-skill { display: grid; grid-template-columns: minmax(0, auto) auto; align-items: center; justify-content: space-between; gap: 3px 8px; padding: 6px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 6px; background: rgba(var(--wb-surface-rgb), .36); }
+.pso-tpl-skill code { justify-self: start; padding: 1px 5px; border: 1px solid rgba(var(--wb-cyan-rgb), .22); border-radius: 4px; background: rgba(var(--wb-accent-deep-rgb), .22); color: var(--wb-cyan-soft); font: 600 9px/1.55 var(--wb-mono); overflow-wrap: anywhere; }
+.pso-tpl-skill .role { padding: 1px 6px; border: 1px solid rgba(var(--wb-violet-rgb), .28); border-radius: 999px; background: rgba(var(--wb-violet-rgb), .07); color: rgb(var(--wb-violet-rgb)); font: 600 8.1px/1.5 var(--wb-sans); white-space: nowrap; }
+.pso-tpl-skill p { grid-column: 1 / -1; color: var(--wb-ink-2); font-size: 8.9px; line-height: 1.58; }
+.pso-tpl-skill[data-skill-state="invoked"] .role { border-color: rgba(var(--wb-green-rgb), .3); background: rgba(var(--wb-green-rgb), .08); color: var(--wb-green); }
+.pso-tpl-skill[data-skill-state="failed"] .role { border-color: rgba(var(--wb-red-rgb), .3); background: rgba(var(--wb-red-rgb), .08); color: var(--wb-red); }
+.pso-tpl-principles { display: flex; flex-direction: column; gap: 6px; }
+.pso-tpl-principle { padding: 8px 9px; border: 1px solid rgba(var(--wb-violet-rgb), .24); border-left: 3px solid rgb(var(--wb-violet-rgb)); border-radius: 6px 8px 8px 6px; background: linear-gradient(90deg, rgba(var(--wb-violet-rgb), .065), rgba(var(--wb-surface-rgb), .3)); }
+.pso-tpl-phead { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; }
+.pso-tpl-pname { color: rgb(var(--wb-violet-rgb)); font: 700 10.2px/1.45 var(--wb-mono); }
+.pso-tpl-pzh { color: var(--wb-ink-3); font-size: 8.8px; line-height: 1.45; }
+.pso-tpl-pstate { margin-left: auto; padding: 1px 6px; border: 1px solid transparent; border-radius: 999px; font: 600 8.1px/1.5 var(--wb-sans); white-space: nowrap; }
+.pso-tpl-pstate.is-evidence { border-color: rgba(var(--wb-green-rgb), .3); background: rgba(var(--wb-green-rgb), .08); color: var(--wb-green); }
+.pso-tpl-pstate.is-stated { border-color: rgba(var(--wb-cyan-rgb), .3); background: rgba(var(--wb-cyan-rgb), .08); color: var(--wb-cyan); }
+.pso-tpl-pstate.is-read { border-color: rgba(var(--wb-violet-rgb), .3); background: rgba(var(--wb-violet-rgb), .08); color: rgb(var(--wb-violet-rgb)); }
+.pso-tpl-pstate.is-required { border-color: rgba(var(--wb-amber-rgb), .3); background: rgba(var(--wb-amber-rgb), .08); color: var(--wb-amber); }
+.pso-tpl-pclaim { margin-top: 4px; color: var(--wb-ink); font-size: 9.6px; line-height: 1.62; }
+.pso-tpl-pproof, .pso-tpl-pexpect { margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .22); color: var(--wb-ink-2); font-size: 8.8px; line-height: 1.55; }
+.pso-tpl-pproof b { margin-right: 4px; color: var(--wb-green); font-weight: 620; }
+.pso-tpl-pexpect b { margin-right: 4px; color: var(--wb-amber); font-weight: 620; }
 `;
 
     // ---------------------------------------------------------------------
@@ -5196,6 +5365,546 @@ window.__ModuleLoader__.load({
       return t('wfGateNone');
     }
 
+    const FLOW_TEMPLATES_URL = '/api/pstack-observer/flow-templates';
+
+    function wfTemplateSkillAliases(rawName) {
+      return text(rawName).split(/\s*\/\s*/).map(function (item) { return item.trim(); }).filter(Boolean);
+    }
+
+    function wfTemplateSkillMatches(expected, actual) {
+      const want = text(expected).toLowerCase();
+      const got = text(actual).toLowerCase();
+      if (!want || !got) return false;
+      if (want === got) return true;
+      if (want.indexOf('<app>') !== -1) {
+        const prefix = want.split('<app>')[0];
+        return prefix.length > 1 && got.indexOf(prefix) === 0;
+      }
+      return false;
+    }
+
+    function wfTemplateExpectedSkills(node) {
+      const out = [];
+      const rows = asArray(node && node.proto && node.proto.skills);
+      for (let i = 0; i < rows.length; i += 1) {
+        const aliases = wfTemplateSkillAliases(rows[i].name);
+        for (let j = 0; j < aliases.length; j += 1) if (out.indexOf(aliases[j]) === -1) out.push(aliases[j]);
+      }
+      return out;
+    }
+
+    function wfTemplateSkillState(expectedName, observedSkills) {
+      if (!observedSkills) return { kind: 'none', count: 0 };
+      const match = function (row) { return wfTemplateSkillMatches(expectedName, row.name); };
+      const invoked = observedSkills.invoked.find(match);
+      if (invoked) return { kind: 'invoked', count: invoked.count, name: invoked.name };
+      const read = observedSkills.readOnly.find(match);
+      if (read) return { kind: 'read', count: read.count, name: read.name };
+      const failed = observedSkills.failedReads.find(match);
+      if (failed) return { kind: 'failed', count: failed.count, name: failed.name };
+      return { kind: 'none', count: 0 };
+    }
+
+    function wfTemplatePrincipleId(name) {
+      const raw = text(name);
+      if (raw === 'Sequence Work into Verifiable Units') return 'principle-sequence-verifiable-units';
+      return 'principle-' + raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function wfTemplateEventInfo(entry) {
+      const ev = entry.ev;
+      const args = parseToolInput(ev.input);
+      const name = text(ev.name).toLowerCase();
+      const argsPath = text(args.file_path || args.path || '').replace(/\\/g, '/');
+      const doc = name === 'read' ? wfSkillDocPath(argsPath || ev.summary) : null;
+      const skillName = name === 'skill' ? text(args.name || args.skill || ev.summary).trim() : '';
+      const classified = wfClassifyEvent(ev);
+      let kind = classified;
+      if (name === 'skill') kind = 'skill';
+      else if (name === 'todo_write') kind = 'plan';
+      else if (name === 'read_image' || /screenshot|snapshot|image.?diff|pixelmatch|playwright|control-ui/i.test(name + ' ' + text(args.description || ''))) kind = 'visual';
+      else if (/^pstack_subagent$|^connector_subagent$|^subagent$|^task$/.test(name)) kind = 'dispatch';
+      else if (/^send_message$/.test(name)) kind = 'dispatch';
+      else if (/control-ui|control-cli|playwright/i.test(name)) kind = 'visual';
+      const metaRead = !!doc || PLAYBOOK_PATH_RE.test(argsPath) || FALLBACK_PATH_RE.test(argsPath);
+      const hay = [name, ev.summary, ev.input, ev.output, args.command, args.description, args.pattern, args.query].filter(Boolean).join(' ').toLowerCase();
+      return { entry: entry, ev: ev, name: name, kind: kind, skillName: skillName, doc: doc, metaRead: metaRead, hay: hay };
+    }
+
+    function wfTemplateEventScore(template, rawNode, nodeIndex, info, context) {
+      const icon = text(rawNode.icon);
+      const title = text(rawNode.title);
+      const kind = info.kind;
+      let score = 0;
+      if ((template.id === 'feature' || template.id === 'prototype') && icon === 'search' && kind === 'research' && info.at > context.firstActionAt) return 0;
+      if (info.skillName) {
+        const aliases = wfTemplateExpectedSkills(rawNode);
+        for (let i = 0; i < aliases.length; i += 1) {
+          if (wfTemplateSkillMatches(aliases[i], info.skillName)) { score += 12; break; }
+        }
+        if (template.id === 'skill-interrogate' && info.skillName.toLowerCase() === 'interrogate' && nodeIndex === 0) score += 7;
+        if (/^(?:why|how)$/i.test(info.skillName) && (icon === 'search' || info.skillName.toLowerCase() === 'why' && title.indexOf('动机') !== -1)) score += 5;
+        if (/^architect$/i.test(info.skillName) && (icon === 'structure' || icon === 'fix')) score += 3;
+        if (/^benchmark-checklist$/i.test(info.skillName) && (icon === 'measure' || icon === 'compare')) score += 7;
+        if (/^show-me-your-work$/i.test(info.skillName) && /决策|日志|轨迹/.test(title)) score += 8;
+        if (/^interrogate$/i.test(info.skillName) && /审查|评审/.test(title)) score += 6;
+        if (/^opening-a-pr$/i.test(info.skillName) && icon === 'deliver') score += 8;
+        if (/^(?:deslop|no-comments)$/i.test(info.skillName) && (icon === 'fix' || icon === 'deliver')) score += 4;
+        if (/^(?:control-ui|control-cli)$/i.test(info.skillName) && (icon === 'verify' || icon === 'measure' || icon === 'compare')) score += 5;
+        if (/^(?:arena|swarm)$/i.test(info.skillName) && (icon === 'split' || icon === 'verify' || /并行|候选|验证/.test(title))) score += 5;
+        if (/^tdd$/i.test(info.skillName) && (icon === 'verify' || icon === 'bug' || icon === 'commit' || icon === 'fix')) score += 3;
+      }
+      const implementationNode = /实现|构建|修复|迁移|实验|owner/.test(title) && (icon === 'split' || icon === 'fix' || icon === 'migrate');
+      if (!info.entry.root && kind === 'research' && implementationNode) score += 4;
+      if (kind === 'artifact' && implementationNode) score += 5;
+      if (kind === 'research') {
+        if (icon === 'search') score += 3;
+        if (icon === 'structure' && /追踪|定位|源码|整理|重建|加载|设计/.test(title)) score += 2;
+        if (icon === 'route' && /参考|找|选择|决定/.test(title)) score += 1;
+        if (template.id === 'worktree-cleanup' && /df\s+-h|git\s+worktree|worktree|审计/i.test(info.hay) && icon === 'measure') score += 5;
+        if (template.id === 'trace-forensics' && icon === 'migrate' && /sqlite|query|parse|profile|trace|heap/i.test(info.hay)) score += 4;
+        if (template.id === 'runtime-forensics' && icon === 'search' && /profile|heap|trace|cdp|spawn|process|pid/i.test(info.hay)) score += 4;
+        if (template.id === 'session-pickup' && /git\s+(log|diff|status|branch|worktree)/i.test(info.hay) && icon === 'structure') score += 5;
+        if (template.id === 'worktree-cleanup' && icon === 'search' && /pinned|active|chat|verify-recent|transcript/i.test(info.hay)) score += 4;
+      } else if (kind === 'artifact') {
+        if (icon === 'fix' || icon === 'subtract' || icon === 'migrate') score += 4;
+        else if (icon === 'structure' || icon === 'commit') score += 2;
+        else if (icon === 'bug') score += 1;
+        if (template.id === 'authoring-a-skill' && icon === 'fix' && /SKILL\.md|skill/i.test(info.hay)) score += 4;
+        if (template.id === 'opening-a-pr' && icon === 'structure' && /git\s+worktree|git\s+rebase|git\s+checkout|git\s+commit/i.test(info.hay)) score += 4;
+        if (template.id === 'opening-a-pr' && /deslop|clean.?up/i.test(info.hay) && icon === 'fix') score += 5;
+        if (template.id === 'prototype' && /\/tmp\/|scratch/i.test(info.hay) && icon === 'fix') score += 4;
+        if (template.id === 'visual-parity' && icon === 'migrate') score += 5;
+        if (template.id === 'worktree-cleanup' && icon === 'commit' && /rm\s+-rf|git\s+worktree\s+remove|git\s+worktree\s+prune/i.test(info.hay)) score += 13;
+      } else if (kind === 'dispatch') {
+        if (icon === 'split') score += 7;
+        if (/并行|owner|对抗者|分派|委派|候选/.test(title)) score += 4;
+        if (template.id === 'eval' && icon === 'split') score += 4;
+      } else if (kind === 'verify') {
+        if (icon === 'verify') score += 5;
+        if (icon === 'measure' || icon === 'compare') score += 4;
+        if (icon === 'pin' || icon === 'bug' || icon === 'commit') score += 3;
+        if (/实验|修复|探针|验证|复验|复核/.test(title) && icon === 'fix') score += 3;
+        if (template.id === 'hillclimb' && (icon === 'measure' || icon === 'compare' || icon === 'fix')) score += 1;
+        if (template.id === 'autopilot-full' && icon === 'review' && /审计|门禁/.test(title)) score += 1;
+      } else if (kind === 'delivery') {
+        if (icon === 'deliver') score += 7;
+        if (icon === 'commit') score += 4;
+        if (icon === 'migrate' || icon === 'pin') score += 3;
+        if (template.id === 'autopilot-full' && icon === 'review' && /审计|回执|门禁/.test(title)) score += 1;
+      } else if (kind === 'plan') {
+        if (icon === 'plan') score += 6;
+        if (icon === 'pin' || icon === 'structure') score += 2;
+        if (template.id === 'multi-phase-plan' && icon === 'compare') score += 5;
+        if (template.id === 'feature' && icon === 'plan') score += 3;
+      } else if (kind === 'visual') {
+        if (icon === 'verify') score += 5;
+        if (icon === 'pin' || icon === 'measure' || icon === 'compare') score += 3;
+        if (icon === 'fix' && template.id === 'prototype') score += 1;
+      }
+      if (info.name === 'read' && /\.(?:png|jpg|jpeg|webp)$/i.test(text(parseToolInput(info.ev.input).file_path || ''))) {
+        if (icon === 'verify' || icon === 'pin') score += 2;
+      }
+      if (info.metaRead) {
+        let matchedDoc = false;
+        if (info.doc) {
+          const aliases = wfTemplateExpectedSkills(rawNode);
+          for (let di = 0; di < aliases.length; di += 1) {
+            if (wfTemplateSkillMatches(aliases[di], info.doc.name)) { matchedDoc = true; break; }
+          }
+        }
+        score = matchedDoc ? Math.max(score, 8) : 0;
+      }
+      if (template.id === 'opening-a-pr' && kind === 'artifact' && icon === 'fix' && !/deslop|clean.?up/i.test(info.hay)) score = 0;
+      if (template.id === 'skill-interrogate' && kind === 'verify' && icon === 'verify') score += 2;
+      if (template.id === 'skill-interrogate' && kind === 'delivery' && icon === 'deliver') score += 2;
+      return Math.max(0, score);
+    }
+
+    function wfBuildTemplateProjection(params) {
+      const t = params.t;
+      const catalog = asArray(params.catalog);
+      if (!catalog.length) return null;
+      const hitResult = params.hitResult;
+      const rootSkills = params.rootSkillEvidence;
+      const byId = new Map();
+      for (let i = 0; i < catalog.length; i += 1) if (catalog[i] && catalog[i].id) byId.set(catalog[i].id, catalog[i]);
+      let def = null; let source = null;
+      const hits = asArray(hitResult && hitResult.hits);
+      for (let i = 0; i < hits.length && !def; i += 1) if (byId.has(hits[i].id)) { def = byId.get(hits[i].id); source = { kind: hits[i].kind, id: hits[i].id, at: hits[i].at, via: hits[i].via }; }
+      if (!def && rootSkills) {
+        const invoked = asArray(rootSkills.invoked);
+        for (let i = 0; i < invoked.length && !def; i += 1) {
+          const name = text(invoked[i].name).toLowerCase();
+          if (!name || name === 'poteto-mode' || name.indexOf('principle-') === 0) continue;
+          const candidate = 'skill-' + name.replace(/_/g, '-');
+          if (byId.has(candidate)) { def = byId.get(candidate); source = { kind: 'standalone-skill', id: candidate, at: invoked[i].events && invoked[i].events[0] ? invoked[i].events[0].at : params.requestAt, via: invoked[i].via, skillName: invoked[i].name }; }
+        }
+      }
+      if (!def) return null;
+
+      const pool = [];
+      for (let i = 0; i < params.rootTools.length; i += 1) pool.push({ ev: params.rootTools[i], owner: params.ownerMain, root: true, childId: '' });
+      for (let ci = 0; ci < params.childInsights.length; ci += 1) {
+        const child = params.childInsights[ci];
+        const owner = text(child.name) || text(child.label) || child.id;
+        const childEvents = asArray(child.timeline).filter(function (ev) { return ev && ev.kind === 'tool'; });
+        for (let ei = 0; ei < childEvents.length; ei += 1) pool.push({ ev: childEvents[ei], owner: owner, root: false, childId: child.id });
+      }
+      pool.sort(function (a, b) { return num(a.ev.at) - num(b.ev.at); });
+      const infos = [];
+      for (let i = 0; i < pool.length; i += 1) {
+        const info = wfTemplateEventInfo(pool[i]);
+        infos.push(info);
+      }
+      const times = infos.map(function (info) { return num(info.ev.at, params.requestAt); });
+      const firstAt = times.length ? Math.min.apply(null, times) : params.requestAt;
+      const lastAt = times.length ? Math.max.apply(null, times) : params.requestEndAt;
+      const span = Math.max(1, lastAt - firstAt);
+      let firstActionAt = Infinity;
+      for (let ai = 0; ai < infos.length; ai += 1) {
+        if (infos[ai].kind === 'artifact' || infos[ai].kind === 'dispatch' || infos[ai].kind === 'delivery') firstActionAt = Math.min(firstActionAt, num(infos[ai].ev.at, params.requestAt));
+      }
+      const scoreContext = Object.assign({}, params, { firstActionAt: firstActionAt });
+      const matches = def.nodes.map(function () { return []; });
+      const matchedEntries = def.nodes.map(function () { return []; });
+      const assigned = new Set();
+      const count = def.nodes.length;
+      for (let ii = 0; ii < infos.length; ii += 1) {
+        const info = infos[ii];
+        const at = num(info.ev.at, params.requestAt);
+        info.at = at;
+        const progress = Math.max(0, Math.min(1, (at - firstAt) / span));
+        let bestScore = 0; const best = [];
+        for (let ni = 0; ni < count; ni += 1) {
+          const score = wfTemplateEventScore(def, def.nodes[ni], ni, info, scoreContext);
+          if (score > bestScore) { bestScore = score; best.length = 0; best.push(ni); }
+          else if (score > 0 && score === bestScore) best.push(ni);
+        }
+        if (!bestScore || !best.length) continue;
+        let chosen = best[0];
+        if (best.length > 1) {
+          let bestDist = Infinity;
+          for (let bi = 0; bi < best.length; bi += 1) {
+            const pos = count > 1 ? best[bi] / (count - 1) : 0;
+            const dist = Math.abs(pos - progress);
+            if (dist < bestDist) { bestDist = dist; chosen = best[bi]; }
+          }
+        }
+        matches[chosen].push(info);
+        matchedEntries[chosen].push(info.entry);
+        assigned.add(info);
+      }
+      const outsideEvents = infos.filter(function (info) { return !assigned.has(info) && !info.metaRead; }).map(function (info) { return info.ev; });
+
+      const skillEvidence = params.skillEvidence;
+      const assistantText = params.assistantText.toLowerCase();
+      const expectedAll = [];
+      for (let ni = 0; ni < def.nodes.length; ni += 1) {
+        const aliases = wfTemplateExpectedSkills(def.nodes[ni]);
+        for (let ai = 0; ai < aliases.length; ai += 1) if (expectedAll.indexOf(aliases[ai].toLowerCase()) === -1) expectedAll.push(aliases[ai].toLowerCase());
+      }
+      if (def.id === 'skill-interrogate') expectedAll.push('interrogate');
+      const outsideSkills = [];
+      if (skillEvidence) {
+        for (let i = 0; i < skillEvidence.invoked.length; i += 1) {
+          const row = skillEvidence.invoked[i];
+          const nm = text(row.name);
+          if (!nm || nm === 'poteto-mode' || nm.indexOf('principle-') === 0) continue;
+          let expected = false;
+          for (let ai = 0; ai < expectedAll.length; ai += 1) if (wfTemplateSkillMatches(expectedAll[ai], nm)) { expected = true; break; }
+          if (!expected) outsideSkills.push({ name: nm, kind: 'invoked', count: row.count });
+        }
+        for (let i = 0; i < skillEvidence.readOnly.length; i += 1) {
+          const row = skillEvidence.readOnly[i];
+          const nm = text(row.name);
+          if (!nm || nm === 'poteto-mode' || nm.indexOf('principle-') === 0) continue;
+          let expected = false;
+          for (let ai = 0; ai < expectedAll.length; ai += 1) if (wfTemplateSkillMatches(expectedAll[ai], nm)) { expected = true; break; }
+          if (!expected) outsideSkills.push({ name: nm, kind: 'read', count: row.count });
+        }
+        for (let i = 0; i < skillEvidence.failedReads.length; i += 1) {
+          const row = skillEvidence.failedReads[i];
+          const nm = text(row.name);
+          if (!nm || nm.indexOf('principle-') === 0) continue;
+          let expected = false;
+          for (let ai = 0; ai < expectedAll.length; ai += 1) if (wfTemplateSkillMatches(expectedAll[ai], nm)) { expected = true; break; }
+          if (!expected) outsideSkills.push({ name: nm, kind: 'failed', count: row.count });
+        }
+      }
+
+      const dedupedOutside = [];
+      const outsideRank = { invoked: 3, read: 2, failed: 1 };
+      for (let i = 0; i < outsideSkills.length; i += 1) {
+        const row = outsideSkills[i];
+        const same = dedupedOutside.find(function (x) { return x.name.toLowerCase() === row.name.toLowerCase(); });
+        if (!same) dedupedOutside.push({ name: row.name, kind: row.kind, count: row.count });
+        else if ((outsideRank[row.kind] || 0) > (outsideRank[same.kind] || 0)) { same.kind = row.kind; same.count = row.count; }
+        else if (same.kind === row.kind) same.count += row.count;
+      }
+      const columns = count === 6 ? { xs: [12, 234, 456, 678, 900, 1122], width: 192 }
+        : (function () {
+          const gap = 34;
+          const width = Math.min(232, Math.floor((1320 - 24 - gap * (count - 1)) / count));
+          const total = count * width + (count - 1) * gap;
+          const start = Math.round((1320 - total) / 2);
+          const xs = [];
+          for (let i = 0; i < count; i += 1) xs.push(start + i * (width + gap));
+          return { xs: xs, width: width };
+        })();
+      const observedPrivilege = {
+        invoked: skillEvidence ? skillEvidence.invoked : [],
+        readOnly: skillEvidence ? skillEvidence.readOnly : [],
+        failedReads: skillEvidence ? skillEvidence.failedReads : [],
+      };
+      const nodes = def.nodes.map(function (raw, i) {
+        const list = matches[i];
+        const allEntries = matchedEntries[i];
+        const displayList = list.slice(-8);
+        const events = displayList.map(function (info) { return info.ev; }).filter(Boolean);
+        const owners = [];
+        for (let li = 0; li < list.length; li += 1) if (list[li].entry.owner && owners.indexOf(list[li].entry.owner) === -1) owners.push(list[li].entry.owner);
+        const runningMatch = list.some(function (info) { return info.ev.status === 'running'; });
+        const errorMatch = list.some(function (info) { return info.ev.status === 'error'; });
+        const okMatch = list.some(function (info) { return info.ev.status === 'ok'; });
+        let tone = 'waiting'; let state = t('wfTplNotObserved');
+        if (list.length) {
+          if (runningMatch) { tone = 'active'; state = t('wfTplRunningStatus'); }
+          else if (errorMatch && !okMatch) { tone = 'error'; state = t('wfTplErrorStatus'); }
+          else { tone = 'done'; state = t('wfTplObservedStatus'); }
+        }
+        const skillStates = asArray(raw.proto && raw.proto.skills).map(function (row) {
+          const aliases = wfTemplateSkillAliases(row.name);
+          let best = { kind: 'none', count: 0 };
+          for (let ai = 0; ai < aliases.length; ai += 1) {
+            const st = wfTemplateSkillState(aliases[ai], observedPrivilege);
+            if (st.kind !== 'none') { best = st; break; }
+          }
+          return { raw: row, state: best, conditional: /条件|可选|按需/.test(text(row.role)) };
+        });
+        const principles = asArray(raw.proto && raw.proto.principles).map(function (row) {
+          const id = wfTemplatePrincipleId(row.name);
+          const invoked = observedPrivilege.invoked.some(function (x) { return text(x.name).toLowerCase() === id; });
+          const read = observedPrivilege.readOnly.some(function (x) { return text(x.name).toLowerCase() === id; });
+          const stated = assistantText.indexOf(text(row.name).toLowerCase()) !== -1 || assistantText.indexOf(id) !== -1;
+          let stateName = 'required';
+          if (stated && list.length > 0) stateName = 'evidence';
+          else if (stated) stateName = 'stated';
+          else if (invoked || read) stateName = 'read';
+          return { raw: row, state: stateName, id: id, seenEvidence: invoked || read, stated: stated, matched: list.length };
+        });
+        const evidenceCount = new Set();
+        for (let li = 0; li < list.length; li += 1) evidenceCount.add(list[li].ev.callId || li);
+        return {
+          id: 'tpl-' + def.id + '-' + (i + 1), kind: 'template', tone: tone, accent: '', icon: raw.icon || 'work',
+          title: raw.title, kickerLabel: owners.length ? owners.slice(0, 2).join(' + ') : t('wfTplTemplateOwner'), kickerState: state, stateTone: tone,
+          meta: raw.meta || '', chips: raw.chips || [], startedAt: list.length ? num(list[0].ev.at) : 0, endedAt: list.length ? num(list[list.length - 1].ev.at) : 0, durationMs: 0,
+          owner: owners.length ? owners.slice(0, 2).join(' + ') : t('wfTplTemplateOwner'), preset: def.id, events: [], candidates: [], skills: [], stats: [], rationale: [],
+          upstream: i === 0 ? [] : [def.nodes[i - 1].title], downstream: i === count - 1 ? [] : [def.nodes[i + 1].title],
+          template: {
+            def: def, raw: raw, guide: raw.proto || {}, observedEvents: events, observedInfos: displayList, observedTotal: list.length, owners: owners, status: tone,
+            skillStates: skillStates, principles: principles, outsideEvents: i === count - 1 ? outsideEvents : [], outsideSkills: i === count - 1 ? dedupedOutside : [],
+            portfolio: (iconIn(raw.icon, ['verify', 'measure', 'compare']) && params.portfolio && params.portfolio.observedCount) ? params.portfolio : null,
+            delivery: i === count - 1 ? params.delivery : null,
+          },
+          rect: { x: columns.xs[i], y: 128, w: columns.width, h: 132 },
+        };
+      });
+      const nodeById = {};
+      for (let i = 0; i < nodes.length; i += 1) nodeById[nodes[i].id] = nodes[i];
+      const rail = wfBuildTemplateRail(def, nodes, t);
+      return {
+        def: def, source: source, nodes: nodes, nodeById: nodeById,
+        layout: {
+          width: 1320, height: 474, nodeY: 128, nodeH: 132, railY: 316, centers: columns.xs.map(function (x) { return x + columns.width / 2; }),
+          stages: def.stages.map(function (label, i) { return { number: String(i + 1).padStart(2, '0'), label: label, left: columns.xs[i] }; }),
+          loop: def.loop || null, railLinks: def.railLinks || [], rail: rail,
+        },
+        outsideEvents: outsideEvents, outsideSkills: dedupedOutside,
+        totalNodes: nodes.length, observedNodes: nodes.filter(function (n) { return n.template.observedEvents.length > 0; }).length,
+      };
+    }
+
+    function iconIn(icon, list) { return list.indexOf(icon) !== -1; }
+
+    function wfBuildTemplateRail(def, nodes, t) {
+      const source = def.rail;
+      if (!source) return null;
+      if (source.kind !== 'compare') return source;
+      const beforeIndex = def.id === 'bug-fix' ? 0 : (def.id === 'perf-issue' ? 0 : 0);
+      const afterIndex = def.id === 'bug-fix' || def.id === 'perf-issue' ? 3 : Math.max(0, nodes.length - 1);
+      const beforeNode = nodes[Math.min(beforeIndex, nodes.length - 1)];
+      const afterNode = nodes[Math.min(afterIndex, nodes.length - 1)];
+      const totalFor = function (node) { return node && node.template ? num(node.template.observedTotal) : 0; };
+      const metaFor = function (node) {
+        const list = node && node.template ? node.template.observedEvents : [];
+        if (!totalFor(node)) return t('wfTplNotObserved');
+        const owners = node.template.owners.length ? node.template.owners.join(' / ') : t('wfTplTemplateOwner');
+        return owners + ' · ' + formatClock(num(list[0] && list[0].at));
+      };
+      const statusTone = function (node) {
+        if (!node || !node.template || !totalFor(node)) return 'neutral';
+        return node.template.status === 'done' ? 'green' : (node.template.status === 'active' ? 'amber' : (node.template.status === 'error' ? 'red' : 'neutral'));
+      };
+      const before = { tone: statusTone(beforeNode), label: source.before.label, value: totalFor(beforeNode) ? fmt(t('wfTplRailCount'), { n: totalFor(beforeNode) }) : t('wfTplRailNone'), meta: metaFor(beforeNode) };
+      const after = { tone: statusTone(afterNode), label: source.after.label, value: totalFor(afterNode) ? fmt(t('wfTplRailCount'), { n: totalFor(afterNode) }) : t('wfTplRailNone'), meta: metaFor(afterNode) };
+      const both = totalFor(beforeNode) > 0 && totalFor(afterNode) > 0;
+      return {
+        kind: 'compare', title: source.title, tag: t('wfTplRailActualTag'), tagTone: both ? 'green' : 'amber', tone: both ? 'green' : 'amber',
+        before: before, after: after,
+        bridge: { label: source.bridge.label, meta: source.bridge.meta, verdict: both ? t('wfTplRailVerdictReady') : t('wfTplRailVerdictWait'), verdictTone: both ? 'green' : 'amber' },
+      };
+    }
+
+    function wfBuildTemplateUnionEvidence(rootMessages, rootTools, childInsights, t, requestText, rootDetail) {
+      const allEvents = rootTools.slice();
+      const allMessages = asArray(rootMessages).slice();
+      for (let ci = 0; ci < childInsights.length; ci += 1) {
+        const child = childInsights[ci];
+        const evs = asArray(child.timeline);
+        for (let ei = 0; ei < evs.length; ei += 1) {
+          if (!evs[ei]) continue;
+          if (evs[ei].kind === 'tool') allEvents.push(evs[ei]);
+          else if (evs[ei].kind === 'assistant') allMessages.push(evs[ei]);
+        }
+      }
+      const skillEvidence = wfDeriveRootSkillEvidence(allEvents, t, requestText, rootDetail);
+      let assistantText = '';
+      for (let i = 0; i < allMessages.length; i += 1) assistantText += '\n' + text(allMessages[i].deliveryText !== undefined ? allMessages[i].deliveryText : allMessages[i].text);
+      return { skillEvidence: skillEvidence, assistantText: assistantText };
+    }
+
+    function WorkflowTemplateGlyph(props) {
+      const kind = props.kind;
+      const common = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' };
+      if (kind === 'bug') return h('svg', common, h('path', { d: 'M9 8h6v8a3 3 0 01-6 0z' }), h('path', { d: 'M9 11H5m4 4H6m9-4h4m-4 4h3M9 8L7 6m8 2l2-2' }));
+      if (kind === 'search') return h('svg', common, h('circle', { cx: 10.5, cy: 10.5, r: 6.5 }), h('path', { d: 'M15.5 15.5L21 21' }));
+      if (kind === 'fix') return h('svg', common, h('path', { d: 'M14.7 6.3a4 4 0 01-5 5L5 16l3 3 4.7-4.7a4 4 0 015-5L15 12l-3-3z' }));
+      if (kind === 'commit') return h('svg', common, h('circle', { cx: 7, cy: 6, r: 2 }), h('path', { d: 'M7 8v10M7 12h5a4 4 0 000-8h-1' }));
+      if (kind === 'deliver') return h('svg', common, h('path', { d: 'M5 15v4h14v-4M12 16V3M8 7l4-4 4 4' }));
+      if (kind === 'structure') return h('svg', common, h('rect', { x: 4, y: 4, width: 6, height: 6, rx: 1 }), h('rect', { x: 14, y: 14, width: 6, height: 6, rx: 1 }), h('path', { d: 'M10 7h4v10' }));
+      if (kind === 'split') return h('svg', common, h('path', { d: 'M12 5v5M6 19v-3a1 1 0 011-1h10a1 1 0 011 1v3M12 10L6 15M12 10l6 5' }));
+      if (kind === 'pin') return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }), h('circle', { cx: 12, cy: 12, r: 3 }), h('path', { d: 'M12 2v3M12 19v3M2 12h3M19 12h3' }));
+      if (kind === 'subtract') return h('svg', common, h('rect', { x: 4, y: 4, width: 16, height: 16, rx: 3 }), h('path', { d: 'M8 12h8' }));
+      if (kind === 'migrate') return h('svg', common, h('path', { d: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4' }));
+      if (kind === 'measure') return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }), h('path', { d: 'M12 7v5l3 2M8 3h8' }));
+      if (kind === 'compare') return h('svg', common, h('path', { d: 'M5 19V9M10 19V5M15 19v-7M20 19V8' }));
+      return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }), h('circle', { cx: 12, cy: 12, r: 3 }));
+    }
+
+    function WorkflowTemplateWires(props) {
+      const model = props.model;
+      const L = model.layout;
+      const colors = { cyan: 'var(--wb-wire-cyan)', green: 'var(--wb-wire-green)', amber: 'var(--wb-wire-amber)', violet: 'var(--wb-wire-violet)', red: 'var(--wb-wire-red)', dim: 'var(--wb-wire-dim)' };
+      const paths = [];
+      const add = function (key, d, color, dash, width, marker) {
+        paths.push(h('path', { key: key, d: d, fill: 'none', stroke: colors[color], strokeWidth: width || 2, strokeDasharray: dash ? '4 5' : undefined, markerEnd: marker === false ? undefined : 'url(#tpl-arrow-' + color + ')' }));
+      };
+      const cy = L.nodeY + L.nodeH / 2;
+      for (let i = 0; i < model.nodes.length - 1; i += 1) {
+        const from = model.nodes[i]; const to = model.nodes[i + 1];
+        let color = 'dim';
+        if (from.template && from.template.status === 'done') color = 'cyan';
+        if (to.template && to.template.status === 'done') color = 'green';
+        else if (to.template && to.template.status === 'active') color = 'amber';
+        else if (to.template && to.template.status === 'error') color = 'red';
+        add('main-' + i, 'M' + (from.rect.x + from.rect.w) + ' ' + cy + ' H' + (to.rect.x - 7), color, false, 2);
+      }
+      if (L.loop) {
+        const fromX = L.centers[L.loop.from]; const toX = L.centers[L.loop.to]; const bottom = L.nodeY + L.nodeH; const y = bottom + 24;
+        if (L.loop.from === L.loop.to) {
+          add('loop', 'M' + (fromX + 42) + ' ' + bottom + ' V' + (y - 8) + ' Q' + (fromX + 42) + ' ' + y + ' ' + (fromX + 34) + ' ' + y + ' H' + (fromX - 34) + ' Q' + (fromX - 42) + ' ' + y + ' ' + (fromX - 42) + ' ' + (y - 8) + ' V' + (bottom + 6), 'amber', true, 1.8);
+        } else {
+          add('loop', 'M' + fromX + ' ' + bottom + ' V' + (y - 8) + ' Q' + fromX + ' ' + y + ' ' + (fromX - 8) + ' ' + y + ' H' + (toX + 8) + ' Q' + toX + ' ' + y + ' ' + toX + ' ' + (y - 8) + ' V' + (bottom + 6), 'amber', true, 1.8);
+        }
+      }
+      for (let i = 0; i < (L.railLinks || []).length; i += 1) {
+        const link = L.railLinks[i]; const bottom = L.nodeY + L.nodeH;
+        add('rail-link-' + i, 'M' + link.x + ' ' + bottom + ' V' + L.railY, 'violet', true, 1.4, false);
+      }
+      return h('svg', { className: 'pso-wf-wires', viewBox: '0 0 ' + L.width + ' ' + L.height, style: { height: L.height + 'px', width: L.width + 'px' }, 'aria-hidden': 'true', focusable: 'false' },
+        h('defs', null, Object.keys(colors).map(function (name) {
+          return h('marker', { key: name, id: 'tpl-arrow-' + name, viewBox: '0 0 10 10', refX: 8.6, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
+            h('path', { d: 'M1 1L9 5L1 9', fill: 'none', stroke: colors[name], strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+        })), paths);
+    }
+
+    function WorkflowTemplateRail(props) {
+      const rail = props.rail;
+      if (!rail) return null;
+      if (rail.kind === 'compare') {
+        return h('div', { className: 'pso-tpl-rail pso-tpl-tone is-' + (rail.tone || 'amber'), 'data-template-rail': 'compare', style: { top: 316 + 'px' } },
+          h('div', { className: 'pso-tpl-railhead' }, h('span', { className: 'pso-tpl-railtitle' }, rail.title), h('span', { className: 'pso-tpl-railtag pso-tpl-tone is-' + (rail.tagTone || 'green') }, rail.tag)),
+          h('div', { className: 'pso-tpl-cmp' },
+            h('div', { className: 'pso-tpl-evcard pso-tpl-tone is-' + rail.before.tone }, h('span', { className: 'pso-tpl-evlabel' }, rail.before.label), h('strong', { className: 'pso-tpl-evvalue' }, rail.before.value), h('span', { className: 'pso-tpl-evmeta' }, rail.before.meta)),
+            h('div', { className: 'pso-tpl-bridge' }, h('span', { className: 'pso-tpl-bridgearrow', 'aria-hidden': 'true' }, '────▶'), h('strong', null, rail.bridge.label), h('small', null, rail.bridge.meta), rail.bridge.verdict ? h('span', { className: 'pso-tpl-verdict pso-tpl-tone is-' + (rail.bridge.verdictTone || 'green') }, rail.bridge.verdict) : null),
+            h('div', { className: 'pso-tpl-evcard pso-tpl-tone is-' + rail.after.tone }, h('span', { className: 'pso-tpl-evlabel' }, rail.after.label), h('strong', { className: 'pso-tpl-evvalue' }, rail.after.value), h('span', { className: 'pso-tpl-evmeta' }, rail.after.meta))));
+      }
+      return h('div', { className: 'pso-tpl-rail', 'data-template-rail': 'cards', style: { top: 316 + 'px' } },
+        h('div', { className: 'pso-tpl-railhead' }, h('span', { className: 'pso-tpl-railtitle' }, rail.title), h('span', { className: 'pso-tpl-railtag pso-tpl-tone is-' + (rail.tagTone || 'violet') }, rail.tag)),
+        h('div', { className: 'pso-tpl-cards' }, asArray(rail.items).map(function (item, i) {
+          return h('div', { key: i, className: 'pso-tpl-branchcard pso-tpl-tone is-' + (item.tone || 'violet') },
+            h('div', { className: 'pso-tpl-cardhead' }, h('span', { className: 'pso-tpl-badge' }, item.badge), h('strong', { className: 'pso-tpl-cardtitle' }, item.title)),
+            h('p', { className: 'pso-tpl-cardbody' }, item.body),
+            asArray(item.chips).length ? h('div', { className: 'pso-tpl-cardchips' }, item.chips.map(function (chip) { return h('span', { key: chip }, chip); })) : null,
+            item.note ? h('p', { className: 'pso-tpl-cardnote' }, item.note) : null);
+        })));
+    }
+
+    function WorkflowTemplateDetails(props) {
+      const t = props.t; const node = props.node; const tpl = node.template; const guide = tpl.guide;
+      const stateLabel = { evidence: t('wfTplStateEvidence'), stated: t('wfTplStateStated'), read: t('wfTplStateRead'), required: t('wfTplStateRequired') };
+      const skillLabel = { invoked: t('wfTplSkillInvoked'), read: t('wfTplSkillRead'), failed: t('wfTplSkillFailed'), none: t('wfTplSkillNone') };
+      const proofText = function (row) {
+        if (row.state === 'evidence') return fmt(t('wfTplProofEvidence'), { n: row.matched });
+        if (row.state === 'stated') return t('wfTplProofStated');
+        if (row.state === 'read') return fmt(t('wfTplProofRead'), { name: row.id });
+        return t('wfTplProofRequired');
+      };
+      const observed = tpl.observedInfos;
+      return h('div', { className: 'pso-tpl-detail', 'data-template-id': tpl.def.id },
+        h('div', { className: 'pso-tpl-source' }, tpl.source && tpl.source.kind === 'standalone-skill' ? t('wfTplSourceStandalone') + ' · ' + tpl.def.id : (tpl.def.kindLabel === '兜底技能' ? t('wfTplSourceFallback') : t('wfTplSourcePlaybook')) + ' · ' + tpl.def.id),
+        h('section', { className: 'pso-wf-section', 'data-template-section': 'requirement' },
+          h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfTplThisStep')), h('p', null, t('wfTplThisStepSub'))), h('span', { className: 'pso-wf-seccount' }, t('wfTplTemplateTag'))),
+          h('div', { className: 'pso-tpl-summary' }, guide.summary),
+          asArray(guide.actions).length ? h('ul', { className: 'pso-tpl-actions' }, guide.actions.map(function (item, i) { return h('li', { key: i }, item); })) : null),
+        h('section', { className: 'pso-wf-section', 'data-template-section': 'observed' },
+          h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfTplObservedTitle')), h('p', null, t('wfTplObservedNote'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(tpl.observedTotal) + ' ' + t('wfTplRelatedCalls'))),
+          tpl.observedTotal > observed.length ? h('div', { className: 'pso-tpl-more' }, fmt(t('wfTplObservedMore'), { total: formatNumber(tpl.observedTotal), shown: formatNumber(observed.length) })) : null,
+          observed.length ? h('div', { className: 'pso-tpl-obswrap' }, observed.map(function (info, i) { return h(WorkflowToolRow, { key: info.ev.callId || i, t: t, event: info.ev, index: i }); }))
+            : h('div', { className: 'pso-wf-noitem' }, t('wfTplNoObservedEvidence')),
+          tpl.portfolio ? h('details', { className: 'pso-tpl-portfoliowrap' }, h('summary', null, t('wfTplPortfolioToggle')), h(WorkflowPortfolioEvidence, { t: t, portfolio: tpl.portfolio, owner: node.kickerLabel })) : null),
+        asArray(guide.evidence).length ? h('details', { className: 'pso-tpl-guidewrap' },
+          h('summary', null, h('strong', null, t('wfTplExpectedEvidence')), h('span', null, t('wfTplExpectedTag'))),
+          h('div', { className: 'pso-tpl-guide' }, guide.evidence.map(function (item, i) {
+            return h('div', { key: i, className: 'pso-tpl-guideitem' }, h('span', null, item.label), h('strong', null, item.value), item.note ? h('small', null, item.note) : null);
+          }))) : null,
+        asArray(guide.skills).length ? h('section', { className: 'pso-wf-section', 'data-template-section': 'skills' },
+          h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfTplMethodsTitle')), h('p', null, t('wfTplMethodsSub'))), h('span', { className: 'pso-wf-seccount' }, guide.skills.length + ' 项')),
+          h('div', { className: 'pso-tpl-skills' }, tpl.skillStates.map(function (row, i) {
+            const st = row.state;
+            const display = st.kind === 'none' && row.conditional ? t('wfTplSkillConditional') : skillLabel[st.kind] || t('wfTplSkillNone');
+            return h('div', { key: i, className: 'pso-tpl-skill', 'data-skill-state': st.kind },
+              h('code', null, row.raw.name), h('span', { className: 'role' }, row.raw.role + ' · ' + display + (st.count ? ' ×' + st.count : '')), h('p', null, row.raw.note));
+          }))) : null,
+        asArray(guide.principles).length ? h('section', { className: 'pso-wf-section', 'data-template-section': 'principles' },
+          h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfTplPrinciplesTitle')), h('p', null, t('wfTplPrinciplesSub'))), h('span', { className: 'pso-wf-seccount' }, guide.principles.length + ' 条')),
+          h('div', { className: 'pso-tpl-principles' }, tpl.principles.map(function (row, i) {
+            return h('article', { key: i, className: 'pso-tpl-principle', 'data-principle-state': row.state },
+              h('div', { className: 'pso-tpl-phead' }, h('span', { className: 'pso-tpl-pname' }, row.raw.name), h('span', { className: 'pso-tpl-pzh' }, row.raw.zh), h('span', { className: 'pso-tpl-pstate is-' + row.state }, stateLabel[row.state] || row.state)),
+              h('p', { className: 'pso-tpl-pclaim' }, row.raw.claim),
+              h('div', { className: 'pso-tpl-pproof' }, h('b', null, t('wfTplActualPrefix')), proofText(row)),
+              h('div', { className: 'pso-tpl-pexpect' }, h('b', null, t('wfTplExpectedPrefix')), row.raw.proof));
+          }))) : null,
+        tpl.outsideEvents.length || tpl.outsideSkills.length ? h('section', { className: 'pso-wf-section', 'data-template-section': 'outside' },
+          h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfTplOutsideTitle')), h('p', null, t('wfTplOutsideSub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(tpl.outsideEvents.length + tpl.outsideSkills.length))),
+          tpl.outsideSkills.length ? h('div', { className: 'pso-tpl-skills' }, tpl.outsideSkills.map(function (row, i) {
+            return h('div', { key: 's-' + i, className: 'pso-tpl-skill', 'data-skill-state': row.kind }, h('code', null, row.name), h('span', { className: 'role' }, skillLabel[row.kind] + ' ×' + row.count));
+          })) : null,
+          tpl.outsideEvents.length ? h('div', { className: 'pso-tpl-obswrap' }, tpl.outsideEvents.slice(-20).map(function (ev, i) { return h(WorkflowToolRow, { key: ev.callId || i, t: t, event: ev, index: i }); })) : null) : null,
+        tpl.delivery ? h(WorkflowDeliverySummary, { t: t, delivery: tpl.delivery }) : null);
+    }
+
     function wfBuildModel(props, t, turnOverride, activeUnit) {
       const rootDetail = props.rootDetail || null;
       if (!rootDetail) return null;
@@ -5535,6 +6244,18 @@ window.__ModuleLoader__.load({
       joinNode.rect = layout.join;
       endNode.rect = layout.end;
 
+      let templateModel = null;
+      if (asArray(props.flowTemplates).length) {
+        const union = wfBuildTemplateUnionEvidence(rootMessages, rootTools, childInsights, t, requestText, rootDetail);
+        templateModel = wfBuildTemplateProjection({
+          t: t, catalog: props.flowTemplates, hitResult: hitResult, rootSkillEvidence: union.skillEvidence,
+          assistantText: union.assistantText, skillEvidence: union.skillEvidence,
+          rootTools: rootTools, childInsights: childInsights, requestText: requestText,
+          requestAt: requestAt, requestEndAt: requestEndAt, running: running, delivery: delivery,
+          portfolio: mergedPortfolio, ownerMain: ownerMain,
+        });
+      }
+
       return {
         id: rootDetail.id, title: text(summary.title) || text(rootDetail.title) || rootDetail.id,
         project: summary.project ? (text(summary.project.name) || text(summary.project.path) || '') : '',
@@ -5544,12 +6265,15 @@ window.__ModuleLoader__.load({
         joinCounts: totalCounts, evidenceTotal: allCandidates.length, portfolio: mergedPortfolio,
         playbookHits: hitNames, presetInfo: presetInfoNode, requirement: requirement,
         contextTurns: activeUnit ? asArray(activeUnit.inquiryTurns) : [], unitKind: 'action',
-        generatedAt: generatedAt,
+        generatedAt: generatedAt, template: templateModel,
       };
     }
 
     function WorkflowGlyph(props) {
       const kind = props.kind;
+      if (['bug', 'search', 'fix', 'commit', 'deliver', 'structure', 'split', 'pin', 'subtract', 'migrate', 'measure', 'compare'].indexOf(kind) !== -1) {
+        return h(WorkflowTemplateGlyph, { kind: kind });
+      }
       const common = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' };
       if (kind === 'start') return h('svg', common, h('path', { d: 'M12 3v16M7 9l5-5 5 5' }), h('path', { d: 'M5 20h14' }));
       if (kind === 'route') return h('svg', common, h('path', { d: 'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z' }), h('path', { d: 'M5 17a3 3 0 013-3h11' }));
@@ -5776,13 +6500,13 @@ window.__ModuleLoader__.load({
           h('p', { className: 'is-model' }, h('strong', null, t('wfPresetModelTitle')), ' ', t('wfPresetModelText'))));
     }
 
-    function wfEvidenceCard(cand, t, owner) {
+    function wfEvidenceCard(cand, t, owner, listIndex) {
       const mark = cand.tone === 'active' ? '◌' : (cand.tone === 'error' ? '✗' : '✓');
       const ev = cand.event;
       const output = text(ev && ev.output);
       const rawLines = output ? output.split(/\r?\n/).filter(function (line) { return line.trim().length > 0; }).length : 0;
       const taken = ev && (ev.durationMs || ev.at) ? formatDuration(num(ev.durationMs)) : '';
-      return h('article', { key: cand.id, className: 'pso-wf-ev is-' + cand.tone, 'data-evidence': 'EV-0' + cand.index, 'data-evidence-kind': cand.kind },
+      return h('article', { key: (cand.id || 'ev') + '-' + String(listIndex === undefined ? cand.index : listIndex), className: 'pso-wf-ev is-' + cand.tone, 'data-evidence': 'EV-0' + cand.index, 'data-evidence-kind': cand.kind },
         h('div', { className: 'pso-wf-ev-head' }, h('span', { className: 'pso-wf-ev-mark' }, mark), h('span', { className: 'pso-wf-ev-id' }, 'EV-0' + cand.index), h('span', { className: 'pso-wf-ev-kind' }, cand.kindLabel), h('span', { className: 'pso-wf-ev-title', title: cand.title }, cand.title), h('span', { className: 'pso-wf-ev-badge' }, cand.outcome)),
         h('div', { className: 'pso-wf-cmd' }, h('span', { className: 'prompt' }, '$'), h('code', { title: cand.command }, cand.command), h('span', { className: 'out' }, cand.outcome)),
         h('div', { className: 'pso-wf-evmeta' }, h('span', null, t('wfVerifier') + ' ', h('b', null, text(ev && ev.name) + (owner ? ' · ' + owner : ''))), h('span', null, formatClock(cand.at)), taken ? h('span', null, taken) : null),
@@ -5815,13 +6539,13 @@ window.__ModuleLoader__.load({
         if (!count) return null;
         const names = method.invocations.map(function (item) { return 'skill:' + item.name + ' @ ' + formatClock(item.at); });
         if (method.slash) names.unshift('/' + (method.slashName || skill) + ' @ ' + t('wfMethodSlash'));
-        return h('div', { className: 'pso-wf-methodcalls' }, h('span', null, fmt(t('wfMethodInvocations'), { n: count })), names.map(function (name, i) { return h('code', { key: i }, name); }));
+        return h('div', { key: 'invocations', className: 'pso-wf-methodcalls' }, h('span', null, fmt(t('wfMethodInvocations'), { n: count })), names.map(function (name, i) { return h('code', { key: i }, name); }));
       };
 
       const test = portfolio.test;
       const testSummary = test.observed ? [test.counts.ok ? test.counts.ok + ' ✓' : '', test.counts.running ? test.counts.running + ' ◌' : '', test.counts.failed ? test.counts.failed + ' ✗' : ''].filter(Boolean).join(' · ') : t('wfMethodStatusIdle');
       const testBody = test.observed
-        ? h('div', { className: 'pso-wf-evidences' }, test.candidates.map(function (cand) { return wfEvidenceCard(cand, t, owner); }))
+        ? h('div', { className: 'pso-wf-evidences' }, test.candidates.map(function (cand, index) { return wfEvidenceCard(cand, t, owner, index); }))
         : h('div', { className: 'pso-wf-methodnote' }, t('wfMethodIdleTest'));
       const testCard = methodArticle('test', 'T', 'Test', t('wfMethodTestTitle'), t('wfMethodTestDesc'), testSummary, test.observed ? test.tone : 'idle', test.observed, testBody);
 
@@ -6072,11 +6796,11 @@ window.__ModuleLoader__.load({
       const candidates = asArray(node.candidates);
       const events = asArray(node.events);
       const skills = asArray(node.skills);
-      const showEvidence = node.kind === 'gate' || node.kind === 'join';
+      const showEvidence = !node.template && (node.kind === 'gate' || node.kind === 'join');
       const keyToolNode = node.kind === 'work' && Array.isArray(node.keyActions);
       const keySkillNode = node.kind === 'work' && !!node.skillEvidence;
-      const showTools = !showEvidence && (node.kind === 'work' || node.kind === 'plan' || events.length > 0);
-      const showSkills = keySkillNode || node.kind === 'plan' || node.kind === 'route';
+      const showTools = !node.template && !showEvidence && (node.kind === 'work' || node.kind === 'plan' || events.length > 0);
+      const showSkills = !node.template && (keySkillNode || node.kind === 'plan' || node.kind === 'route');
       const upstream = typeof node.upstream === 'string' ? [node.upstream] : asArray(node.upstream);
       const downstream = typeof node.downstream === 'string' ? [node.downstream] : asArray(node.downstream);
       const subtitleParts = [node.owner, node.preset].filter(Boolean);
@@ -6086,15 +6810,15 @@ window.__ModuleLoader__.load({
           h('div', { className: 'pso-wf-crumb' }, h('b', null, t('wfCrumbOverview')), h('span', { className: 'sep' }, '›'), h('span', null, node.title), h('span', { className: 'sep' }, '›'), h('span', null, t('wfCrumbNode'))),
           h('button', { ref: closeRef, type: 'button', className: 'pso-wf-close', 'aria-label': t('wfClose'), title: t('wfClose'), onClick: props.onClose }, '×')),
         h('div', { className: 'pso-wf-drawer-head' },
-          h('span', { className: 'pso-wf-drawer-icon is-' + tone, 'aria-hidden': 'true' }, h(WorkflowGlyph, { kind: node.kind })),
+          h('span', { className: 'pso-wf-drawer-icon is-' + tone, 'aria-hidden': 'true' }, h(WorkflowGlyph, { kind: node.icon || node.kind })),
           h('div', { className: 'pso-wf-drawer-copy' },
             h('h2', null, node.title),
-            h('p', { className: 'pso-wf-drawer-sub' }, t('wfOwnerLabel') + ' ', h('b', null, subtitleParts.join(' · '))))),
+            h('p', { className: 'pso-wf-drawer-sub' }, (node.template ? t('wfTplTemplateOwner') + ' ' : t('wfOwnerLabel') + ' '), h('b', null, subtitleParts.join(' · '))))),
         h('div', { className: 'pso-wf-drawer-status' },
           h('span', { className: 'pso-wf-statuspill is-' + tone }, node.kickerState),
           node.startedAt ? h('span', { className: 'pso-wf-infopill' }, t('wfStartedLabel') + ' ', h('b', null, formatClock(node.startedAt))) : null,
           node.durationMs ? h('span', { className: 'pso-wf-infopill' }, t('wfDurationLabel') + ' ', h('b', null, formatDuration(node.durationMs))) : null,
-          node.preset ? h('span', { className: 'pso-wf-infopill' }, t('wfPresetLabel') + ' ', h('b', null, node.preset)) : null),
+          node.preset ? h('span', { className: 'pso-wf-infopill' }, (node.template ? t('wfTplViewTemplate') + ' ' : t('wfPresetLabel') + ' '), h('b', null, node.preset)) : null),
         h('div', { className: 'pso-wf-path' },
           upstream.length ? h('span', null, t('wfUpstreamLabel') + ' ', h('b', null, upstream.join('、'))) : null,
           upstream.length && downstream.length ? h('span', { className: 'arrow' }, '→') : null,
@@ -6109,6 +6833,7 @@ window.__ModuleLoader__.load({
           node.kind === 'end' && node.delivery ? h(WorkflowDeliverySummary, { t: t, delivery: node.delivery }) : null,
           node.kind === 'start' && node.requirement ? h(WorkflowRequirement, { t: t, requirement: node.requirement }) : null,
           node.kind === 'route' ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
+          node.template ? h(WorkflowTemplateDetails, { t: t, node: node }) : null,
           showEvidence ? h(WorkflowPortfolioEvidence, { t: t, portfolio: node.portfolio, owner: node.owner }) : null,
           keyToolNode ? h(WorkflowKeyActions, { t: t, node: node }) : (
                       showTools ? h('section', { className: 'pso-wf-section' },
@@ -6139,14 +6864,14 @@ window.__ModuleLoader__.load({
                 const onlyFile = asArray(skill.via).length === 1 && skill.via[0] === 'file-read';
                 return h('span', { key: skill.name, className: 'pso-wf-skill' + (onlyFile ? ' is-file' : '') }, h('b', null, skill.name), ' ×' + formatNumber(skill.count), skill.via ? ' · ' + wfViaText(t, skill.via) : '');
               })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoSkills'))) : null),
-          h('section', { className: 'pso-wf-section' },
+          node.template ? null : h('section', { className: 'pso-wf-section' },
             h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfWhyTitle')), h('p', null, t('wfWhySub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(asArray(node.rationale).length) + ' ' + t('wfPriorEvidence'))),
             asArray(node.rationale).map(function (why, i) {
               return h('div', { key: i, className: 'pso-wf-why' },
                 h('span', { className: 'pso-wf-whyq', 'aria-hidden': 'true' }, '?'),
                 h('div', null, h('strong', null, why.title), h('p', null, why.text), why.sources ? h('div', { className: 'pso-wf-whysrc' }, h('span', { className: 'tagx' + (why.tag === t('wfInferredTag') ? ' is-amber' : '') }, why.tag), h('code', null, why.sources)) : null));
             }))),
-        h('div', { className: 'pso-wf-drawerfoot' }, h('span', null, t('wfReadOnly')), h('span', { className: 'mono' }, node.kind === 'gate' || node.kind === 'join' ? t('wfEvidenceNote') : '')));
+        h('div', { className: 'pso-wf-drawerfoot' }, h('span', null, node.template ? t('wfTplTip') : t('wfReadOnly')), h('span', { className: 'mono' }, node.kind === 'gate' || node.kind === 'join' ? t('wfEvidenceNote') : '')));
     }
 
     function WorkflowBoard(props) {
@@ -6160,8 +6885,9 @@ window.__ModuleLoader__.load({
       }
       let activeRequest = requests.length ? requests[requests.length - 1] : null;
       for (let i = 0; i < requests.length; i += 1) if (requests[i].turn === activeTurn) { activeRequest = requests[i]; break; }
-      const model = useMemo(function () { return wfBuildModel(props, t, activeTurn, activeRequest); }, [props.summary, props.rootDetail, props.details, props.generatedAt, t, activeTurn]);
+      const model = useMemo(function () { return wfBuildModel(props, t, activeTurn, activeRequest); }, [props.summary, props.rootDetail, props.details, props.generatedAt, props.flowTemplates, t, activeTurn]);
       const [selectedId, setSelectedId] = useState(null);
+      const [viewMode, setViewMode] = useState('template');
       const [guideOpen, setGuideOpen] = useState(false);
       const [guide, setGuide] = useState({ status: 'idle', html: '', error: '' });
       const [skin, setSkin] = useState(wfReadStoredSkin);
@@ -6243,7 +6969,11 @@ window.__ModuleLoader__.load({
       useEffect(function () {
         setSelectedTurn(null);
         setSelectedId(null);
+        setViewMode('template');
       }, [props.summary && props.summary.id, props.conversationId]);
+      useEffect(function () {
+        setViewMode('template');
+      }, [activeTurn]);
       useEffect(function () {
         return function () {
           guideTicketRef.current += 1;
@@ -6293,8 +7023,14 @@ window.__ModuleLoader__.load({
         else if (tr.left < rr.left + 6) rail.scrollLeft -= rr.left + 6 - tr.left;
       }, [activeTurn, requests.length]);
       useEffect(function () {
-        if (selectedId && (!model || !model.nodeById[selectedId])) setSelectedId(null);
-      }, [model, selectedId]);
+        if (!selectedId) return;
+        if (selectedId === 'preset-info') {
+          if (!model || !model.nodeById[selectedId]) setSelectedId(null);
+          return;
+        }
+        const lookup = model && model.template && viewMode !== 'observed' && !model.discussion ? model.template.nodeById : (model && model.nodeById);
+        if (!lookup || !lookup[selectedId]) setSelectedId(null);
+      }, [model, selectedId, viewMode]);
       useEffect(function () {
         if (!selectedId && !guideOpen && !skinOpen) return undefined;
         const onKeyDown = function (event) {
@@ -6320,12 +7056,24 @@ window.__ModuleLoader__.load({
         return h('section', { className: 'pso-wb pso-wb-cut pso-wf', 'data-skin': skin, 'aria-label': t('wbRegionLabel') },
           h('div', { className: 'pso-wf-loading', role: 'status' }, h('strong', null, props.detailError ? t('wbDetailError') : t('wbDetailWaiting')), h('span', null, t('wfSubtitle'))));
       }
-      const selected = selectedId ? model.nodeById[selectedId] : null;
-      const L = model.layout;
+      const templateActive = !!(model.template && viewMode !== 'observed' && !model.discussion);
+      const tplModel = model.template || null;
+      const selected = selectedId ? (selectedId === 'preset-info' ? model.nodeById[selectedId] : (templateActive ? tplModel.nodeById[selectedId] : model.nodeById[selectedId])) : null;
+      const L = templateActive ? tplModel.layout : model.layout;
       const overall = model.discussion ? t('wfDiscussionNoWork') : wfPortfolioOverview(model.portfolio, t);
       const anyChild = model.branches.some(function (b) { return !!b.child; });
       const activeGate = asArray(model.nodes).find(function (n) { return n.kind === 'gate' && n.tone === 'active'; });
       const topLiveTone = model.running ? ' is-amber' : '';
+      const templateKind = tplModel ? (tplModel.def.kindLabel || 'Playbook') : '';
+      const viewToggle = tplModel ? h('div', { className: 'pso-wf-viewtoggle', role: 'group', 'aria-label': t('wfTplViewTemplate') + ' / ' + t('wfTplViewObserved') },
+        h('button', { type: 'button', className: 'pso-wf-viewbtn' + (templateActive ? ' is-selected' : ''), 'aria-pressed': templateActive, 'data-view-mode': 'template', onClick: function () { setViewMode('template'); setSelectedId(null); } }, t('wfTplViewTemplate')),
+        h('button', { type: 'button', className: 'pso-wf-viewbtn' + (!templateActive ? ' is-selected' : ''), 'aria-pressed': !templateActive, 'data-view-mode': 'observed', onClick: function () { setViewMode('observed'); setSelectedId(null); } }, t('wfTplViewObserved'))) : null;
+      const templateCanvas = templateActive ? h('div', { className: 'pso-wf-canvas pso-tpl-canvas', style: { height: L.height + 'px' }, 'data-template-canvas': tplModel.def.id },
+        h(WorkflowTemplateWires, { model: tplModel }),
+        asArray(L.stages).map(function (stage) { return h('div', { key: 'stage-' + stage.number, className: 'pso-wf-stage-label', style: { left: stage.left + 'px' } }, h('b', null, stage.number), stage.label); }),
+        tplModel.nodes.map(function (node) { return h(WorkflowNode, { key: node.id, t: t, node: node, selected: selectedId === node.id, onSelect: function (id) { setSelectedId(id); } }); }),
+        tplModel.def.loop ? h('span', { className: 'pso-tpl-loop-label', style: { left: ((L.centers[tplModel.def.loop.from] + L.centers[tplModel.def.loop.to]) / 2) + 'px', top: (128 + 132 + 13) + 'px' } }, tplModel.def.loop.label) : null,
+        h(WorkflowTemplateRail, { rail: L.rail })) : null;
       return h('section', { className: 'pso-wb pso-wb-cut pso-wf' + (selected ? ' is-detail-open' : ''), 'data-skin': skin, 'aria-label': t('wbRegionLabel') },
         h('header', { className: 'pso-wf-hero pso-wb-cut' },
           h('div', { className: 'pso-wf-hero-brand' },
@@ -6393,8 +7141,8 @@ window.__ModuleLoader__.load({
           : null,
         h('div', { className: 'pso-wf-flow' },
           h('div', { className: 'pso-wf-head' },
-            h('div', null, h('h2', null, model.discussion ? t('wfDiscussionHeading') : t('wfFromTo')), h('p', null, model.discussion ? t('wfDiscussionHeadingSub') : t('wfFromToSub'))),
-            h('div', { className: 'pso-wf-tools' }, h('span', { className: 'pso-wf-overall' + (model.discussion ? ' is-discussion' : '') }, overall), h('span', { className: 'pso-wf-modebadge' }, model.discussion ? t('wfDiscussionTag') : t('wfOverviewBadge')))),
+            h('div', null, h('h2', null, templateActive ? tplModel.def.heading : (model.discussion ? t('wfDiscussionHeading') : t('wfFromTo'))), h('p', null, templateActive ? tplModel.def.subtitle : (model.discussion ? t('wfDiscussionHeadingSub') : t('wfFromToSub')))),
+            h('div', { className: 'pso-wf-tools' }, templateActive ? h('span', { className: 'pso-wf-overall' }, tplModel.def.gateBadge) : h('span', { className: 'pso-wf-overall' + (model.discussion ? ' is-discussion' : '') }, overall), h('span', { className: 'pso-wf-modebadge' }, templateActive ? templateKind + ' · ' + tplModel.def.id : (model.discussion ? t('wfDiscussionTag') : t('wfOverviewBadge'))), viewToggle)),
           h('div', { className: 'pso-wf-scroll' },
             model.discussion ? h('div', { className: 'pso-wf-discussion', 'data-discussion': '1' },
               h('div', { className: 'pso-wf-discussion-head' },
@@ -6408,7 +7156,7 @@ window.__ModuleLoader__.load({
                   h('div', { className: 'pso-wf-qa-head' }, h('span', { className: 'who' }, t('wfQaQuestion')), h('b', null, '#' + String(item.turn).padStart(2, '0')), h('time', null, formatClock(item.at))),
                   h('p', { className: 'pso-wf-qa-question' }, item.question),
                   item.answer ? h('details', { className: 'pso-wf-qa-answer' }, h('summary', null, t('wfQaAnswer')), h('p', null, item.answer)) : null);
-              }))) : h('div', { className: 'pso-wf-canvas', style: { height: L.height + 'px' } },
+              }))) : templateActive ? templateCanvas : h('div', { className: 'pso-wf-canvas', style: { height: L.height + 'px' } },
               h(WorkflowWires, { model: model }),
               asArray(L.stages).map(function (stage) { return h('div', { key: 'stage-' + stage.number, className: 'pso-wf-stage-label', style: { left: stage.left + 'px' } }, h('b', null, stage.number), stage.label); }),
               asArray(L.dividers).map(function (x, i) { return h('span', { key: 'divider-' + i, className: 'pso-wf-vline', style: { left: x + 'px' } }); }),
@@ -6425,7 +7173,7 @@ window.__ModuleLoader__.load({
               h('span', null, h('i', { className: 'pso-wf-lgdot is-error' }), t('wfLegendFailed')),
               h('span', null, h('i', { className: 'pso-wf-lgline' }), t('wfLegendSolid')),
               h('span', null, h('i', { className: 'pso-wf-lgline is-dash' }), t('wfLegendDashed'))),
-            h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfTipBold')), t('wfTipRest')))),
+            h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfTipBold')), templateActive ? t('wfTplTip') : t('wfTipRest')))),
         selected ? h('button', { key: 'scrim', type: 'button', className: 'pso-wf-scrim', 'aria-label': t('wfClose'), tabIndex: -1, onClick: function () { setSelectedId(null); } }) : null,
         selected ? h(WorkflowDrawer, { t: t, node: selected, model: model, onClose: function () { setSelectedId(null); } }) : null,
         skinOpen ? h('div', { id: 'wf-skin-menu', ref: skinMenuRef, className: 'pso-wf-skinmenu', role: 'group', 'aria-label': t('wfSkinMenuLabel') },
@@ -6522,6 +7270,7 @@ window.__ModuleLoader__.load({
       const bootRoot = bootRef.current.rootId;
 
       const [overview, setOverview] = useState(function () { return { data: null, loading: true, error: null }; });
+      const [flowTemplates, setFlowTemplates] = useState(EMPTY);
       const [details, setDetails] = useState(function () { return {}; });
       const [selectedRootId, setSelectedRootId] = useState(bootRoot);
       const [activeAgentId, setActiveAgentId] = useState(bootRoot);
@@ -6571,6 +7320,22 @@ window.__ModuleLoader__.load({
           .then(function () {
             if (overviewCtrlRef.current === controller) overviewCtrlRef.current = null;
           });
+      }, []);
+
+      useEffect(function () {
+        let active = true;
+        const controller = new AbortController();
+        fetch(FLOW_TEMPLATES_URL, { cache: 'no-store', signal: controller.signal, headers: { accept: 'application/json' } })
+          .then(readEnvelope)
+          .then(function (value) {
+            if (!active) return;
+            setFlowTemplates(asArray(value && value.templates));
+          })
+          .catch(function (error) {
+            if (error && error.name === 'AbortError') return;
+            if (active) setFlowTemplates(EMPTY);
+          });
+        return function () { active = false; controller.abort(); };
       }, []);
 
       const loadDetail = useCallback(function (agentId) {
@@ -6888,6 +7653,7 @@ window.__ModuleLoader__.load({
           summary: selectedSummary,
           rootDetail: rootDetail,
           details: details,
+          flowTemplates: flowTemplates,
           detailError: rootDetailError,
           conversationId: conversationId,
           scopedMissing: scopedMissing,

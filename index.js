@@ -7,6 +7,7 @@
 import { PstackObserver } from './lib/observer.js';
 import { createPstackObserveTool } from './lib/tool.js';
 import { createGuideBrowser } from './lib/guide-browser.js';
+import { FLOW_TEMPLATES } from './lib/flow-templates.js';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -49,11 +50,13 @@ export {
   normalizeGuideSkin,
   openInDefaultBrowser,
 } from './lib/guide-browser.js';
+export { FLOW_TEMPLATES, findFlowTemplate } from './lib/flow-templates.js';
 
 export const OVERVIEW_ROUTE = '/api/pstack-observer/overview';
 export const SESSION_ROUTE = '/api/pstack-observer/session';
 export const GUIDE_ROUTE = '/api/pstack-observer/guide';
 export const OPEN_GUIDE_ROUTE = '/api/pstack-observer/guide/open';
+export const FLOW_TEMPLATES_ROUTE = '/api/pstack-observer/flow-templates';
 
 const GUIDE_FILE = fileURLToPath(new URL('./guide/pstack-使用指南.html', import.meta.url));
 
@@ -133,6 +136,9 @@ export function createHandlers(observer, options = {}) {
         });
       }
     },
+    async flowTemplates() {
+      return jsonResponse(200, { ok: true, value: { templates: FLOW_TEMPLATES } });
+    },
     async openGuide(request) {
       try {
         let requestedSkin = 'blueprint';
@@ -179,6 +185,12 @@ export function apply(ctx) {
     requestBody: 'buffered',
     fetch: handlers.openGuide,
   }), 'pstack-observer: open guide in browser route');
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: FLOW_TEMPLATES_ROUTE,
+    methods: ['GET'],
+    requestBody: 'buffered',
+    fetch: handlers.flowTemplates,
+  }), 'pstack-observer: flow template catalog route');
   ctx.effect(() => () => guideBrowser.close(), 'pstack-observer: guide browser cleanup');
   ctx.effect(() => ctx.tools.register(createPstackObserveTool(observer)), 'pstack-observer: tool');
 }

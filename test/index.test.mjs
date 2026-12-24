@@ -15,6 +15,8 @@ import {
   SESSION_ROUTE,
   GUIDE_ROUTE,
   OPEN_GUIDE_ROUTE,
+  FLOW_TEMPLATES_ROUTE,
+  FLOW_TEMPLATES,
   browserGuideHtml,
   createGuideBrowser,
   guideLaunchCommand,
@@ -45,13 +47,14 @@ async function jsonBody(response) {
   return JSON.parse(await response.text());
 }
 
-test('plugin metadata and apply register four routes and the tool', async () => {
+test('plugin metadata and apply register five routes and the tool', async () => {
   assert.equal(name, 'pstack-observer');
   assert.deepEqual(inject, ['connection', 'tools']);
   assert.equal(OVERVIEW_ROUTE, '/api/pstack-observer/overview');
   assert.equal(SESSION_ROUTE, '/api/pstack-observer/session');
   assert.equal(GUIDE_ROUTE, '/api/pstack-observer/guide');
   assert.equal(OPEN_GUIDE_ROUTE, '/api/pstack-observer/guide/open');
+  assert.equal(FLOW_TEMPLATES_ROUTE, '/api/pstack-observer/flow-templates');
 
   const fixture = await makeTempSessionsRoot();
   await writeSession(fixture.sessionsRoot, 'ws-a', 'root-a', makeHeader({
@@ -88,13 +91,14 @@ test('plugin metadata and apply register four routes and the tool', async () => 
       },
     };
     apply(ctx);
-    assert.equal(effects.length, 6);
-    assert.equal(routes.length, 4);
+    assert.equal(effects.length, 7);
+    assert.equal(routes.length, 5);
     assert.equal(tools.length, 1);
     assert.equal(routes[0].path, OVERVIEW_ROUTE);
     assert.equal(routes[1].path, SESSION_ROUTE);
     assert.equal(routes[2].path, GUIDE_ROUTE);
     assert.equal(routes[3].path, OPEN_GUIDE_ROUTE);
+    assert.equal(routes[4].path, FLOW_TEMPLATES_ROUTE);
     for (const route of routes) {
       assert.deepEqual(route.methods, route === routes[3] ? ['POST'] : ['GET']);
       assert.equal(route.requestBody, 'buffered');
@@ -111,6 +115,16 @@ test('plugin metadata and apply register four routes and the tool', async () => 
     assert.equal(body.ok, true);
     assert.equal(body.value.totals.runs, 1);
     assert.equal(body.value.sessions[0].id, 'session-root-a');
+
+    const templateResponse = await routes[4].fetch(new Request('http://localhost/api/pstack-observer/flow-templates'));
+    assert.equal(templateResponse.status, 200);
+    assert.equal(templateResponse.headers.get('cache-control'), 'no-store');
+    const templateBody = await jsonBody(templateResponse);
+    assert.equal(templateBody.ok, true);
+    assert.equal(templateBody.value.templates.length, 24);
+    assert.equal(templateBody.value.templates.reduce((total, template) => total + template.nodes.length, 0), 127);
+    assert.equal(FLOW_TEMPLATES.filter((template) => template.kindLabel === '兜底技能').length, 1);
+    assert.equal(FLOW_TEMPLATES.filter((template) => template.kindLabel === '独立技能').length, 1);
   } finally {
     if (previousHome === undefined) delete process.env.DSH_HOME;
     else process.env.DSH_HOME = previousHome;
