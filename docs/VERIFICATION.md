@@ -465,3 +465,13 @@ Verification:
 - A variant of that real session with the playbook-reading shell command removed opens the five-node `figure-it-out` template by default. Its badge is `兜底技能 · figure-it-out`, no legacy `end` node renders, and the drawer source reads `未命中 Playbook，使用兜底工作流 · figure-it-out`.
 - Routing browser checks pass **17/17**, including the fallback assertion and explicit observed-toggle check. The existing real mall feature regression passes **24/24**; the full 24-template audit still opens **127 nodes and 127 drawers** with zero layout issues and zero browser errors; catalog-failure fallback passes **3/3**.
 - Host tests cover shell path detection for `cat`, `sed`, `cd`, output redirection, variables, and the session playbook summary. Full Host suite passes **50/50** under PATH Node `v22.22.3` and DSH Node `v24.22.3`.
+
+## Template selection follows the selected request unit
+
+`currentRequestPlaybookHits` previously always inspected the latest user turn, even when the selected requirement chip was an earlier turn. Every chip therefore kept the latest request's playbook and template. It now accepts the active requirement turn, and `wfBuildModel` passes the selected turn; callers without a selection still use the latest turn.
+
+Verification used the real four-request mall session (`session-f75bae42-03b1-49b7-be5d-0e5b35f84291`) in the browser harness:
+
+- The chips select `#01 feature`, `#02 refactoring`, `#03 feature`, and `#04 visual-parity` in order. Each selection updated the template canvas, heading, `Playbook · <id>` badge, preset summary, and drawer source while marking only the clicked chip selected. Switching back to `#02` restored `refactoring`.
+- The switching suite passes **18/18** with zero browser runtime errors.
+- Existing checks still pass: shell-read feature and fallback routing **17/17**, real mall feature regression **24/24**, 24-template audit **127 nodes and 127 drawers** with zero issues, catalog-failure fallback **3/3**, and Host tests **50/50** under PATH Node `v22.22.3` and DSH Node `v24.22.3`.

@@ -3319,19 +3319,32 @@ window.__ModuleLoader__.load({
       return paths;
     }
 
-    // Only successful, direct evidence from the latest user turn counts:
+    // Only successful, direct evidence from the selected requirement turn counts:
     // a successful read of playbooks/<id>.md through the read tool or a shell
     // reader, or use of the figure-it-out fallback. Whole-run playbook counts
     // include other turns and subagents.
-    function currentRequestPlaybookHits(timeline) {
+    function currentRequestPlaybookHits(timeline, selectedTurn) {
       const list = asArray(timeline);
+      let turn = typeof selectedTurn === 'number' ? selectedTurn : null;
       let userEvent = null;
-      for (let i = 0; i < list.length; i += 1) {
-        const event = list[i];
-        if (event && event.kind === 'user' && typeof event.turn === 'number') userEvent = event;
+      if (turn === null) {
+        for (let i = 0; i < list.length; i += 1) {
+          const event = list[i];
+          if (event && event.kind === 'user' && typeof event.turn === 'number') {
+            turn = event.turn;
+            userEvent = event;
+          }
+        }
+      } else {
+        for (let i = 0; i < list.length; i += 1) {
+          const event = list[i];
+          if (event && event.kind === 'user' && event.turn === turn) {
+            userEvent = event;
+            break;
+          }
+        }
       }
-      if (!userEvent) return { turn: null, hits: [] };
-      const turn = userEvent.turn;
+      if (turn === null) return { turn: null, hits: [] };
       const hits = [];
       const seen = new Set();
       const add = function (id, kind, event, via) {
@@ -3339,7 +3352,7 @@ window.__ModuleLoader__.load({
         seen.add(id);
         hits.push({ id: id, kind: kind, fallback: kind === 'fallback', at: num(event.at), via: via });
       };
-      if (/^\/figure-it-out(?:\s|$)/i.test(text(userEvent.text).trim())) {
+      if (userEvent && /^\/figure-it-out(?:\s|$)/i.test(text(userEvent.text).trim())) {
         add(FALLBACK_ENTRY, 'fallback', userEvent, 'invocation');
       }
       for (let i = 0; i < list.length; i += 1) {
@@ -6309,7 +6322,7 @@ window.__ModuleLoader__.load({
       } : null;
       const preset = text(summary.agentPreset || rootDetail.agentPreset) || 'standard';
       const modeActive = !!(rootDetail.pstack && rootDetail.pstack.modeActive) || !!(summary.pstack && summary.pstack.modeActive);
-      const hitResult = currentRequestPlaybookHits(timeline);
+      const hitResult = currentRequestPlaybookHits(timeline, turn);
       const hitNames = hitResult.hits.map(function (hit) { return hit.id; });
       const ownerMain = t('wfMainOwner');
 
