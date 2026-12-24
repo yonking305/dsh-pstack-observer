@@ -166,6 +166,20 @@ The actual macOS `/usr/bin/open` call was not executed by automated tests becaus
 
 `docs/assets/workflow-skin-menu.png`, `docs/assets/workflow-skin-jade-guide.png`, `docs/assets/workflow-skin-dusk-guide.png`, and the refreshed `docs/assets/workflow-guide-preview.png` are actual captures from this implementation.
 
+### Daylight Paper light skin
+
+The skin registry now carries a `theme` per skin, and `daylight` (晨光素纸) is the light entry. The workbench token block switches `color-scheme: light`; `--wb-deep-rgb` names the light paper fill, so shadows moved to `--wb-shadow-rgb` (equal to each dark skin's previous deep RGB). Daylight-scoped override rules remove the remaining dark literals in module fills, selected/active tints, status pills, evidence and action cards, drawer icons, guide buttons, skin menu, and template overlays. The built guide maps skin ids to themes, honors server-tagged guide roots, and lets a skin own its theme over a saved standalone dark preference.
+
+Verification on the final tree:
+
+- `node --test test.mjs`: 48 passed, 0 failed. New Host tests cover `browserGuideHtml` writing `data-theme="light"` for `daylight` while `blueprint/jade/dusk` stay dark, the `daylight` loopback open route serving the light-tagged guide, and the packaged guide containing the mapping and palette block.
+- `python3 guide/build.py` twice produced byte-identical HTML; `npm run guide:check` passed 20/20; `npm run guide:check:browser` passed 25/25 in real Chrome.
+- Real client React 19 harness against the real-data workflow fixture passed 14/14 checks in headless Chrome: the four-option menu lists `晨光素纸 / 暖纸底色 · 墨青强调`; choosing it persists `daylight`, resolves `--wb-cyan` to `#0b6880`, surface RGB to `251,246,234`, deep RGB to `236,227,208`, and guide background to `#f7f1e3`; a DOM audit found zero opaque dark boxes across the overview, open skin menu, and all sampled node drawers; blueprints/jade/dusk keep their original computed cyan, surface RGB, guide background, and `color-scheme: dark`; the 420px menu stays inside the workbench; reload restores daylight; no runtime errors.
+- The embedded guide under daylight loads with `data-skin="daylight"`, `data-theme="light"`, `data-embedded="true"`, `--paper #f7f1e3`, `--accent #0e6f8a`, body background `rgb(247, 241, 227)`, hidden standalone toggle, and browser link `?mode=browser&skin=daylight`. Opening the standalone guide with `?mode=browser&skin=daylight` while `pstack-guide-theme=dark` was saved still renders light.
+- Template harness with persisted daylight skin: all 24 templates, 127 nodes, and 127 node drawers passed layout, selection, and drawer checks with zero issues; the feature template canvas and its drawer passed the no-opaque-dark-box audit with zero runtime errors.
+- `docs/assets/workflow-skin-daylight.png` (feature template workbench), `docs/assets/workflow-skin-daylight-guide.png` (workbench with embedded light guide), and the refreshed `docs/assets/workflow-skin-menu.png` (four-option menu) are actual captures from these runs.
+- Not covered by automation: real DSH NEXT Electron rendering was not captured; the client was exercised through the React harness that mounts the packaged client module against fixture data.
+
 Final regression after the skin work: core 14/14, request navigation 9/9, evidence drawer 4/4, guide panel 11/11, skins 12/12. Static audit reports 496 English and 496 Chinese keys with all 25 `button` occurrences explicitly typed and no missing CSS classes. Backend tests remain 37/37.
 
 ## Delivery summary at workflow end

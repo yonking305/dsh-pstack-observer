@@ -44,9 +44,11 @@ export {
 export {
   GUIDE_FILE,
   GUIDE_SKINS,
+  GUIDE_SKIN_THEMES,
   browserGuideHtml,
   createGuideBrowser,
   guideLaunchCommand,
+  guideSkinTheme,
   normalizeGuideSkin,
   openInDefaultBrowser,
 } from './lib/guide-browser.js';

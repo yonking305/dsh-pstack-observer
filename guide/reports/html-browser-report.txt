@@ -20,7 +20,7 @@
 [PASS] Escape closes search: closed
 [PASS] mobile layout has no horizontal overflow and shows menu: {"width":390,"theme":"light","overflow":0,"menuDisplay":"flex","brandDisplay":"flex","sidebarLeft":-357,"heroWordSize":95.55,"cols":"352.25px"}
 [PASS] mobile menu opens the off-canvas index: {"open":true,"left":0,"width":343,"expanded":"true"}
-[PASS] mobile chapter link closes drawer and reaches chapter 3: {"open":false,"hash":"#ch-3","scrollY":18801,"active":"3","overflow":0}
+[PASS] mobile chapter link closes drawer and reaches chapter 3: {"open":false,"hash":"#ch-3","scrollY":18718,"active":"3","overflow":0}
 [PASS] wide table scrolls inside its own container on mobile: {"client":352,"scroll":770,"pageOverflow":0}
 [PASS] no browser console or runtime errors: none
 

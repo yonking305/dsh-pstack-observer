@@ -11,15 +11,28 @@
   <script>
     (() => {
       try {
+        const root = document.documentElement;
+        const skinThemes = { blueprint: "dark", jade: "dark", dusk: "dark", daylight: "light" };
         const params = new URLSearchParams(location.search);
         const requested = params.get("theme");
+        const explicit = requested === "dark" || requested === "light" ? requested : "";
         const requestedSkin = params.get("skin");
-        if (["blueprint", "jade", "dusk"].includes(requestedSkin)) {
-          document.documentElement.dataset.skin = requestedSkin;
-          if (!requested) document.documentElement.dataset.theme = "dark";
+        let skin = "";
+        if (Object.prototype.hasOwnProperty.call(skinThemes, requestedSkin)) {
+          skin = requestedSkin;
+          root.dataset.skin = skin;
+        } else if (Object.prototype.hasOwnProperty.call(skinThemes, root.dataset.skin || "")) {
+          // Server-tagged hand-off (browserGuideHtml) already names the skin on <html>.
+          skin = root.dataset.skin;
         }
-        const saved = localStorage.getItem("pstack-guide-theme");
-        if ([requested, saved].includes("dark")) document.documentElement.dataset.theme = "dark";
+        if (skin) {
+          // The skin owns its theme, so a saved dark choice never flips a light skin to dark.
+          root.dataset.theme = explicit || skinThemes[skin];
+        } else {
+          const saved = localStorage.getItem("pstack-guide-theme");
+          if ([requested, saved].includes("dark")) root.dataset.theme = "dark";
+          else if (explicit) root.dataset.theme = explicit;
+        }
       } catch (_) {}
     })();
   </script>
@@ -1974,6 +1987,27 @@ main {
   --body-glow-1: rgba(255, 140, 102, 0.15); --body-glow-2: rgba(222, 135, 168, 0.08);
   --sidebar-glow: rgba(255, 171, 133, 0.16);
   --card-ink: #211411; --card-paper: #fff0e2; --card-orange: #ff9d7e; --card-citron: #ffd166;
+}
+/* Daylight Paper: the default light paper theme, shifted from orange to warm paper + ink teal. */
+:root[data-skin="daylight"] {
+  color-scheme: light;
+  --paper: #f7f1e3; --paper-deep: #ece3d0; --sheet: #fdf9ef;
+  --ink: #17261f; --ink-soft: #2d3d34; --muted: #5c6a5f;
+  --line: rgba(64, 52, 32, 0.16); --line-strong: rgba(64, 52, 32, 0.32);
+  --accent: #0e6f8a; --accent-ink: #0a566b; --accent-soft: #d9e9e5;
+  --highlight-bar: #ecd18b; --citron: #e3c56b; --focus: #0b6f8a;
+  --sidebar: #0d2c33; --sidebar-deep: #081c22; --sidebar-text: #f8efde; --sidebar-muted: #a6c8c4; --sidebar-line: rgba(248, 239, 222, 0.12);
+  --paper-glass: rgba(247, 241, 227, 0.96); --table-head: #12414c; --table-head-text: #fff5e4;
+  --inline-bg: #dcebe7; --inline-ink: #0a5568; --inline-border: rgba(10, 85, 104, 0.2);
+  --code-bg: #12313a; --code-bar: #1a4350; --code-text: #f4ecdc; --code-shadow: rgba(23, 38, 31, 0.18);
+  --mark: #ffd166; --hard-shadow: #17261f; --stack-shadow: #17261f; --hairline: rgba(23, 38, 31, 0.09);
+  --sidebar-warm: #efe6d2; --preface-text: #f7eedf; --preface-muted: #c3d8d3; --preface-chip: #c9f0e8;
+  --preface-bg: linear-gradient(135deg, #12414c 0%, #0d2f37 66%, #081e24 100%); --preface-bg-solid: #0d2f37;
+  --search-backdrop: rgba(8, 24, 26, 0.68); --sidebar-shadow: rgba(4, 18, 20, 0.38);
+  --body-glow-1: rgba(14, 111, 138, 0.08); --sidebar-glow: rgba(110, 215, 205, 0.18); --body-glow-2: rgba(192, 138, 46, 0.07);
+  --card-ink: #17261f; --card-paper: #fff9ee; --card-orange: #7ccbc4; --card-citron: #e3c56b;
+  --accent-2: #c08a2e; --accent-bright: #5fc7c0; --accent-badge: #9fe1d9; --accent-toc: #86d9d2; --accent-toc-hot: #b2f0e8;
+  --accent-warm: #a7e4da; --accent-deep: #2f9f9b; --accent-code: #8fe0d4; --accent-contrast: #fdf8ec;
 }
 
 @media (max-width: 1220px) {

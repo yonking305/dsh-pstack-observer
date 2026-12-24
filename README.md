@@ -4006,19 +4006,23 @@
 
 ## 工作台皮肤
 
-工作台标题栏右上角新增调色盘图标，位于使用指南书本图标左侧。点击后打开皮肤菜单，提供三套完整皮肤：
+工作台标题栏右上角新增调色盘图标，位于使用指南书本图标左侧。点击后打开皮肤菜单，提供四套完整皮肤：
 
 | 皮肤 | 气质 | 工作台主色 | 指南配色 |
 | --- | --- | --- | --- |
 | **深海蓝图**（默认） | 冷峻的工程蓝图 | 深海军蓝、冷青霓虹 | 深蓝纸面、青色强调与金色辅助 |
 | **松石墨玉** | 安静的墨绿研究手册 | 墨绿底色、松石高光 | 深松绿纸面、松石强调与暖金辅助 |
 | **赤陶暮光** | 温暖的夜间工作台 | 暖炭底色、珊瑚光泽 | 深褐纸面、珊瑚强调与暖金辅助 |
+| **晨光素纸** | 可读的暖纸日光工作台 | 暖纸底色、墨青强调 | 暖纸纸面、墨青强调与暖金辅助 |
 
-![工作台皮肤菜单：深海蓝图、松石墨玉、赤陶暮光](docs/assets/workflow-skin-menu.png)
+![工作台皮肤菜单：深海蓝图、松石墨玉、赤陶暮光、晨光素纸](docs/assets/workflow-skin-menu.png)
 
 - 选择立即生效，覆盖工作台背景、标题栏、请求轨道、流程节点、连线、验收证据、节点详情抽屉和提示框；完成、进行中、失败等状态颜色仍保持各自语义。
+- 前三套是深色皮肤；晨光素纸是唯一的浅色皮肤。它把模块底、节点、抽屉、状态胶囊和边框都换成暖纸面与深墨字，状态色改用可读的绿、琥珀、红、紫深色变体。
 - 皮肤保存到浏览器本地存储 `pstack-observer-skin`，刷新或重新打开当前页面后保持。未保存时默认「深海蓝图」。
 - 菜单是普通按钮组，显示色板、名称、说明与当前勾选。支持点击外部关闭、按 `Esc` 关闭并把焦点还给调色盘图标。窄屏下菜单限制在工作台宽度内。
+
+![晨光素纸：流程模板视图的浅色工作台](docs/assets/workflow-skin-daylight.png)
 
 ### 使用指南跟随工作台
 
@@ -4028,8 +4032,10 @@
 
 ![赤陶暮光：暖炭工作台与珊瑚色指南](docs/assets/workflow-skin-dusk-guide.png)
 
-- 工作台把当前皮肤写入内嵌指南页面的 `data-skin`、深色主题和嵌入标记，页面首帧就是对应皮肤。
-- 直接打开原始指南文件时仍保留原有的日间/夜间模式。通过 Chrome 图标进入系统默认浏览器时，会打开同一份自包含指南并沿用当前工作台皮肤。
+![晨光素纸：工作台与内嵌使用指南同步换浅色](docs/assets/workflow-skin-daylight-guide.png)
+
+- 工作台把当前皮肤写入内嵌指南页面的 `data-skin`、与皮肤相配的 `data-theme` 和嵌入标记，页面首帧就是对应皮肤：三套深色皮肤写 `dark`，晨光素纸写 `light`。
+- 嵌入或带 `?skin=` 打开的指南以皮肤自带的主题为准，本地保存过的深色偏好不会把晨光素纸翻成深色；显式 `?theme=` 仍可覆盖。直接打开原始指南文件时仍保留原有的日间/夜间模式。通过 Chrome 图标进入系统默认浏览器时，会打开同一份自包含指南并沿用当前工作台皮肤。
 - 左侧章节与子小节目录、封面返回、正文摘要链接、搜索结果点击和回车跳转在嵌入模式下都只滚动指南 iframe 内部，不修改 iframe 地址、不写 `location.hash`，因此不会把 DSH 页面加载进面板导致白屏。独立浏览器页面仍保留原生锚点与地址栏 hash 行为。
 - 焦点在嵌入指南内部时，未处理的 `Esc` 会转发给工作台关闭面板；搜索弹层、目录抽屉等仍优先处理自己的 `Esc`。
 
@@ -4122,7 +4128,7 @@ $DSH_HOME/sessions/<workspace-key>/<session-id>/session.v4.jsonl.zstd
 | `GET /api/pstack-observer/overview?refresh=1` | 强制增量 stat 扫描，只解码变化文件 |
 | `GET /api/pstack-observer/session?id=<id>` | root 或后代代理的 `AgentInsight`；未知 id 为 404，缺失 id 为 400 |
 | `GET /api/pstack-observer/guide` | 读取包内 `guide/pstack-使用指南.html`，返回 `text/html; charset=utf-8`，不接收任何路径参数；可选 `mode=browser&skin=<id>` 由页面内联脚本读取 |
-| `POST /api/pstack-observer/guide/open` | JSON `{ "skin": "blueprint" \| "jade" \| "dusk" }`；由 Host 启动仅回环的令牌保护指南服务并调用系统默认浏览器，返回 `{ok:true,value:{opened:true,skin}}`；启动失败返回 503 `pstack-observer/guide-open-failed` |
+| `POST /api/pstack-observer/guide/open` | JSON `{ "skin": "blueprint" \| "jade" \| "dusk" \| "daylight" }`；由 Host 启动仅回环的令牌保护指南服务并调用系统默认浏览器，返回 `{ok:true,value:{opened:true,skin}}`；未知皮肤归一为 `blueprint`；启动失败返回 503 `pstack-observer/guide-open-failed` |
 
 ## 已知边界
 

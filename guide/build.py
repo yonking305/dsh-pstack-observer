@@ -204,15 +204,28 @@ template = r"""<!doctype html>
   <script>
     (() => {
       try {
+        const root = document.documentElement;
+        const skinThemes = { blueprint: "dark", jade: "dark", dusk: "dark", daylight: "light" };
         const params = new URLSearchParams(location.search);
         const requested = params.get("theme");
+        const explicit = requested === "dark" || requested === "light" ? requested : "";
         const requestedSkin = params.get("skin");
-        if (["blueprint", "jade", "dusk"].includes(requestedSkin)) {
-          document.documentElement.dataset.skin = requestedSkin;
-          if (!requested) document.documentElement.dataset.theme = "dark";
+        let skin = "";
+        if (Object.prototype.hasOwnProperty.call(skinThemes, requestedSkin)) {
+          skin = requestedSkin;
+          root.dataset.skin = skin;
+        } else if (Object.prototype.hasOwnProperty.call(skinThemes, root.dataset.skin || "")) {
+          // Server-tagged hand-off (browserGuideHtml) already names the skin on <html>.
+          skin = root.dataset.skin;
         }
-        const saved = localStorage.getItem("pstack-guide-theme");
-        if ([requested, saved].includes("dark")) document.documentElement.dataset.theme = "dark";
+        if (skin) {
+          // The skin owns its theme, so a saved dark choice never flips a light skin to dark.
+          root.dataset.theme = explicit || skinThemes[skin];
+        } else {
+          const saved = localStorage.getItem("pstack-guide-theme");
+          if ([requested, saved].includes("dark")) root.dataset.theme = "dark";
+          else if (explicit) root.dataset.theme = explicit;
+        }
       } catch (_) {}
     })();
   </script>

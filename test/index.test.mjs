@@ -17,9 +17,12 @@ import {
   OPEN_GUIDE_ROUTE,
   FLOW_TEMPLATES_ROUTE,
   FLOW_TEMPLATES,
+  GUIDE_SKINS,
+  GUIDE_SKIN_THEMES,
   browserGuideHtml,
   createGuideBrowser,
   guideLaunchCommand,
+  guideSkinTheme,
   openInDefaultBrowser,
 } from '../index.js';
 import {
@@ -190,14 +193,38 @@ test('default-browser launcher detaches the child and reports non-zero exits', a
   );
 });
 
-test('browserGuideHtml applies only supported skins on a standalone root', () => {
+test('browserGuideHtml applies only supported skins, each with its own theme', () => {
   const light = '<!doctype html><html lang="zh-CN" data-theme="light"><head></head></html>';
   assert.equal(
     browserGuideHtml(light, 'jade'),
     '<!doctype html><html lang="zh-CN" data-theme="dark" data-skin="jade"><head></head></html>',
   );
+  assert.equal(
+    browserGuideHtml(light, 'dusk'),
+    '<!doctype html><html lang="zh-CN" data-theme="dark" data-skin="dusk"><head></head></html>',
+  );
+  assert.equal(
+    browserGuideHtml(light, 'daylight'),
+    '<!doctype html><html lang="zh-CN" data-theme="light" data-skin="daylight"><head></head></html>',
+  );
+  assert.deepEqual([...GUIDE_SKINS], ['blueprint', 'jade', 'dusk', 'daylight']);
+  assert.deepEqual({ ...GUIDE_SKIN_THEMES }, { blueprint: 'dark', jade: 'dark', dusk: 'dark', daylight: 'light' });
+  assert.equal(guideSkinTheme('daylight'), 'light');
+  assert.equal(guideSkinTheme('jade'), 'dark');
   assert.ok(browserGuideHtml(light, '"><script>').includes('data-skin="blueprint"'));
+  assert.ok(browserGuideHtml(light, 'evil').includes('data-theme="dark"'));
   assert.equal(browserGuideHtml(light, 'evil').includes('data-embedded'), false);
+});
+
+test('packaged guide carries the daylight skin mapping and palette', async () => {
+  const handlers = createHandlers({});
+  const response = await handlers.guide(new Request('http://localhost/api/pstack-observer/guide'));
+  const html = await response.text();
+  assert.ok(html.includes(':root[data-skin="daylight"]'));
+  assert.ok(html.includes('daylight: "light"'));
+  for (const skin of ['blueprint', 'jade', 'dusk']) assert.ok(html.includes(`${skin}: "dark"`));
+  // The standalone light theme stays the default until a skin asks for something else.
+  assert.ok(html.includes('<html lang="zh-CN" data-theme="light">'));
 });
 
 test('open-guide route launches a token-protected loopback guide in the chosen skin', async () => {
@@ -230,6 +257,16 @@ test('open-guide route launches a token-protected loopback guide in the chosen s
     const base = new URL(launched).origin;
     assert.equal((await fetch(`${base}/guide/wrong-token?skin=dusk`)).status, 404);
     assert.equal((await fetch(`${base}/?skin=dusk`)).status, 404);
+    // The light skin is a first-class choice on the same loopback route.
+    const daylight = await handlers.openGuide(new Request('http://localhost/api/pstack-observer/guide/open', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skin: 'daylight' }),
+    }));
+    assert.equal(daylight.status, 200);
+    assert.deepEqual(await daylight.json(), { ok: true, value: { opened: true, skin: 'daylight' } });
+    assert.match(launched, /\?skin=daylight$/);
+    const dayHtml = await (await fetch(launched)).text();
+    assert.ok(dayHtml.includes('<html lang="zh-CN" data-theme="light" data-skin="daylight">'));
+    assert.ok(dayHtml.includes(':root[data-skin="daylight"]'));
     // Unknown skins normalize to the default blueprint palette.
     const second = await handlers.openGuide(new Request('http://localhost/api/pstack-observer/guide/open', {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skin: '"><script>' }),
