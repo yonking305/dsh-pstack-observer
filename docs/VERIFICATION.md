@@ -452,3 +452,16 @@ The 24 verified prototypes (22 playbooks, `figure-it-out` fallback, standalone `
 - The `流程模板 / 实际观测` toggle switches back to the legacy observed graph. In the real feature session, observed mode retains the `end` node and the final delivery summary drawer. With the template route forced to fail, the legacy observed graph renders without a template toggle.
 - Synthetic template evidence is separated into a collapsed `模板示例·非本次观测` disclosure. `本次观测` lists only actual root/child tool events assigned by documented heuristics (tool type, expected skill call/doc read, time proximity), counts total matches and shows the latest eight with a clearly labeled “latest N” note. `流程外实际活动` lists unmapped calls and skills; absent mappings show `未观察到` rather than a failure. Principle states distinguish template requirement, read, visible statement, and statement plus mapped action, with the caveat that this is not automated compliance certification.
 - Full Host suite passes **45/45** under PATH Node `v22.22.3` and DSH Node `v24.22.3`, including new template-catalog invariant tests. README now includes two real-session screenshots (`workflow-template-runtime-preview.png`, `workflow-template-runtime-drawer-preview.png`) and the full 24-flow/127-node documentation is marked as implemented while clearly labeling the embedded prototype screenshots as synthetic examples.
+
+## Shell playbook detection and figure-it-out fallback
+
+The skin request `/poteto-mode dsh-pstack-observer 增加一个浅色皮肤` read `playbooks/feature.md` through a `bash` command (`cd .../poteto-mode && ... && cat playbooks/feature.md`) instead of the `read` tool. The observer previously recognized only `read`, so it showed the legacy observed graph. `readPathsFromShellCommand` now resolves common shell readers and preceding `cd` commands, and `currentRequestPlaybookHits` recognizes those successful reads as playbook evidence.
+
+When no playbook or standalone skill matches, action requests now select `figure-it-out` with source kind `fallback-default`; the old generic observed graph is no longer the fallback. The explicit `流程模板 / 实际观测` toggle still exposes raw evidence, and catalog request failure retains the same resilience path.
+
+Verification:
+
+- The real skin session now reports `playbooks: [{ name: "feature", count: 1 }]`. In the browser harness it opens the six-node `feature` template by default, shows `Playbook · feature`, names the `feature` hit in the preset line, lists `Playbook 模板 · feature` in the drawer, and reports no runtime errors.
+- A variant of that real session with the playbook-reading shell command removed opens the five-node `figure-it-out` template by default. Its badge is `兜底技能 · figure-it-out`, no legacy `end` node renders, and the drawer source reads `未命中 Playbook，使用兜底工作流 · figure-it-out`.
+- Routing browser checks pass **17/17**, including the fallback assertion and explicit observed-toggle check. The existing real mall feature regression passes **24/24**; the full 24-template audit still opens **127 nodes and 127 drawers** with zero layout issues and zero browser errors; catalog-failure fallback passes **3/3**.
+- Host tests cover shell path detection for `cat`, `sed`, `cd`, output redirection, variables, and the session playbook summary. Full Host suite passes **50/50** under PATH Node `v22.22.3` and DSH Node `v24.22.3`.

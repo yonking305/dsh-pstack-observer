@@ -6,6 +6,7 @@ import {
   extractCatalog,
   isPstackSkill,
   playbookFromPath,
+  readPathsFromShellCommand,
   skillFromSkillPath,
   summarizeToolCall,
   SKILL_VIA_ORDER,
@@ -198,6 +199,32 @@ test('pstack classification and path helpers cover known names and loaded paths'
   assert.equal(playbookFromPath('/x/poteto-mode/playbooks/feature.txt'), undefined);
   assert.equal(playbookFromPath('/x/other/playbooks/feature.md'), undefined);
   assert.deepEqual([...SKILL_VIA_ORDER], ['mode', 'invocation', 'skill-tool', 'file-read']);
+});
+
+test('shell read detection recognizes playbook reads through cat, sed and cd', () => {
+  assert.deepEqual(
+    readPathsFromShellCommand('cd "/Users/x/dsh-pstack/dist/pstack/skills/poteto-mode" && ls playbooks references && echo ---- && cat playbooks/feature.md'),
+    ['/Users/x/dsh-pstack/dist/pstack/skills/poteto-mode/playbooks/feature.md'],
+  );
+  assert.deepEqual(
+    readPathsFromShellCommand("sed -n '1,80p' '/x/poteto-mode/playbooks/prototype.md'"),
+    ['/x/poteto-mode/playbooks/prototype.md'],
+  );
+  assert.deepEqual(readPathsFromShellCommand('cat playbooks/feature.md 2>/dev/null'), ['playbooks/feature.md']);
+  assert.deepEqual(readPathsFromShellCommand('cat > playbooks/feature.md'), []);
+  assert.deepEqual(readPathsFromShellCommand('cat "$PLAYBOOK"'), []);
+  assert.deepEqual(readPathsFromShellCommand('printf playbooks/feature.md'), []);
+});
+
+test('bash commands that cat a playbook count as playbook reads', () => {
+  const header = makeHeader({ id: 'root-bash-playbook', createdAt: 0, cwd: '/work/project' });
+  const insight = analyzeSession(header, [
+    toolCall(20, 'pb-bash', 'bash', {
+      description: 'Read feature playbook',
+      command: 'cd "/Users/x/dsh-pstack/dist/pstack/skills/poteto-mode" && ls playbooks && cat playbooks/feature.md',
+    }, { turn: 1, step: 1 }),
+  ], { generatedAt: 100 });
+  assert.deepEqual(insight.playbooks, [{ name: 'feature', count: 1 }]);
 });
 
 test('running status, open turn duration, pending tools and error reasons', () => {

@@ -707,13 +707,14 @@ window.__ModuleLoader__.load({
         wfTplOutsideSub: 'Observed tool calls and skills not mapped to template phases, kept for audit.',
         wfTplSourcePlaybook: 'Playbook template',
         wfTplSourceFallback: 'Fallback workflow',
+        wfTplSourceFallbackDefault: 'Fallback workflow · no playbook matched',
         wfTplSourceStandalone: 'Standalone skill',
         wfTplRailActualTag: 'Observed in this run',
         wfTplRailNone: 'Not observed',
         wfTplRailCount: '{n} related action(s)',
         wfTplRailVerdictReady: 'Before/after activity observed',
         wfTplRailVerdictWait: 'Awaiting before/after evidence',
-        wfTplTip: 'Template phases describe what the playbook expects; node status uses observed tool and skill evidence. Unmatched does not mean unexecuted.',
+        wfTplTip: 'Template phases describe what the workflow expects; without a matching playbook, figure-it-out is the fallback. Node status uses observed tool and skill evidence. Unmatched does not mean unexecuted.',
       },
       zh: {
         title: 'pstack 观察器',
@@ -1368,13 +1369,14 @@ window.__ModuleLoader__.load({
         wfTplOutsideSub: '未归入模板阶段的工具调用与技能，保留供核对。',
         wfTplSourcePlaybook: 'Playbook 模板',
         wfTplSourceFallback: '兜底工作流',
+        wfTplSourceFallbackDefault: '未命中 Playbook，使用兜底工作流',
         wfTplSourceStandalone: '独立技能',
         wfTplRailActualTag: '本次记录',
         wfTplRailNone: '未观察到',
         wfTplRailCount: '{n} 条相关动作',
         wfTplRailVerdictReady: '已记录前后相关动作',
         wfTplRailVerdictWait: '等待前后证据',
-        wfTplTip: '模板阶段说明 playbook 要求，节点状态依据本回合可见工具与技能证据；未匹配不等于未执行。',
+        wfTplTip: '模板阶段说明流程要求；未命中 Playbook 时使用 figure-it-out 兜底。节点状态依据本回合可见工具与技能证据，未匹配不等于未执行。',
       },
     };
 
@@ -3164,9 +3166,163 @@ window.__ModuleLoader__.load({
       }
     }
 
+    const WF_SHELL_READ_COMMANDS = ['awk', 'bat', 'cat', 'head', 'less', 'more', 'nl', 'sed', 'tail'];
+
+    function wfShellSegments(command) {
+      const source = typeof command === 'string' ? command : '';
+      const segments = [];
+      let current = '';
+      let quote = '';
+      for (let i = 0; i < source.length; i += 1) {
+        const ch = source[i];
+        if (quote) {
+          current += ch;
+          if (ch === quote && source[i - 1] !== '\\') quote = '';
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          quote = ch;
+          current += ch;
+          continue;
+        }
+        if ((ch === '&' || ch === '|') && source[i + 1] === ch) {
+          segments.push(current);
+          current = '';
+          i += 1;
+          continue;
+        }
+        if (ch === ';' || ch === '\n' || ch === '|') {
+          segments.push(current);
+          current = '';
+          continue;
+        }
+        current += ch;
+      }
+      if (current.trim()) segments.push(current);
+      return segments;
+    }
+
+    function wfShellTokens(segment) {
+      const tokens = [];
+      let current = '';
+      let quote = '';
+      for (let i = 0; i < segment.length; i += 1) {
+        const ch = segment[i];
+        if (quote) {
+          if (ch === quote) quote = '';
+          else if (ch === '\\' && quote === '"' && i + 1 < segment.length) {
+            current += segment[i + 1];
+            i += 1;
+          } else current += ch;
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          quote = ch;
+          continue;
+        }
+        if (/\s/.test(ch)) {
+          if (current) {
+            tokens.push(current);
+            current = '';
+          }
+          continue;
+        }
+        if (ch === '\\' && i + 1 < segment.length) {
+          current += segment[i + 1];
+          i += 1;
+          continue;
+        }
+        if (ch === '>' || ch === '<') {
+          if (current) {
+            tokens.push(current);
+            current = '';
+          }
+          tokens.push(ch);
+          continue;
+        }
+        current += ch;
+      }
+      if (current) tokens.push(current);
+      return tokens;
+    }
+
+    function wfNormalizePosixPath(value) {
+      const parts = [];
+      const pieces = value.split('/');
+      for (let i = 0; i < pieces.length; i += 1) {
+        const part = pieces[i];
+        if (!part || part === '.') continue;
+        if (part === '..') parts.pop();
+        else parts.push(part);
+      }
+      return (value.charAt(0) === '/' ? '/' : '') + parts.join('/');
+    }
+
+    function wfShellReadPaths(command) {
+      const paths = [];
+      let cwd = '';
+      const segments = wfShellSegments(command);
+      for (let si = 0; si < segments.length; si += 1) {
+        const tokens = wfShellTokens(segments[si].trim());
+        if (!tokens.length) continue;
+        if (tokens[0] === 'cd' && tokens[1]) {
+          const target = tokens[1];
+          if (!/[$`*?]/.test(target)) {
+            const normalized = target.replace(/\\/g, '/');
+            cwd = normalized.charAt(0) === '/' ? wfNormalizePosixPath(normalized)
+              : (cwd ? wfNormalizePosixPath(cwd + '/' + normalized) : wfNormalizePosixPath(normalized));
+          }
+          continue;
+        }
+        let readerIndex = -1;
+        for (let ti = 0; ti < tokens.length; ti += 1) {
+          const base = tokens[ti].split('/').pop();
+          if (WF_SHELL_READ_COMMANDS.indexOf(base) !== -1) { readerIndex = ti; break; }
+        }
+        if (readerIndex === -1) continue;
+        const readerName = tokens[readerIndex].split('/').pop();
+        let outputTarget = false;
+        let skipOptionValue = false;
+        let skipScript = readerName === 'awk' || readerName === 'sed';
+        for (let i = readerIndex + 1; i < tokens.length; i += 1) {
+          const token = tokens[i];
+          if (skipOptionValue) {
+            skipOptionValue = false;
+            continue;
+          }
+          if (/^\d+$/.test(token) && (tokens[i + 1] === '>' || tokens[i + 1] === '>>')) continue;
+          if (token === '>' || token === '>>') {
+            outputTarget = true;
+            continue;
+          }
+          if (token === '<') {
+            outputTarget = false;
+            continue;
+          }
+          if (outputTarget || token.charAt(0) === '-' || /[$`*?]/.test(token)) {
+            if (readerName === 'sed' && (token === '-e' || token === '-f')) {
+              skipOptionValue = true;
+              skipScript = false;
+            }
+            continue;
+          }
+          if (skipScript) {
+            skipScript = false;
+            continue;
+          }
+          const normalized = token.replace(/\\/g, '/');
+          if (normalized.charAt(0) === '/') paths.push(wfNormalizePosixPath(normalized));
+          else if (cwd) paths.push(wfNormalizePosixPath(cwd + '/' + normalized));
+          else paths.push(wfNormalizePosixPath(normalized));
+        }
+      }
+      return paths;
+    }
+
     // Only successful, direct evidence from the latest user turn counts:
-    // a successful read of playbooks/<id>.md, or use of the figure-it-out
-    // fallback. Whole-run playbook counts include other turns and subagents.
+    // a successful read of playbooks/<id>.md through the read tool or a shell
+    // reader, or use of the figure-it-out fallback. Whole-run playbook counts
+    // include other turns and subagents.
     function currentRequestPlaybookHits(timeline) {
       const list = asArray(timeline);
       let userEvent = null;
@@ -3200,6 +3356,17 @@ window.__ModuleLoader__.load({
             continue;
           }
           if (FALLBACK_PATH_RE.test(filePath)) add(FALLBACK_ENTRY, 'fallback', event, 'read');
+        } else if (name === 'bash') {
+          const paths = wfShellReadPaths(text(args.command || args.cmd));
+          for (let pi = 0; pi < paths.length; pi += 1) {
+            const playbook = PLAYBOOK_PATH_RE.exec(paths[pi]);
+            if (playbook) {
+              const id = playbook[1].toLowerCase();
+              if (PLAYBOOK_NAMES.indexOf(id) !== -1) add(id, 'playbook', event, 'bash-read');
+              continue;
+            }
+            if (FALLBACK_PATH_RE.test(paths[pi])) add(FALLBACK_ENTRY, 'fallback', event, 'bash-read');
+          }
         } else if (name === 'skill') {
           const skillName = text(args.name || event.skill).trim().toLowerCase();
           if (skillName === FALLBACK_ENTRY) add(FALLBACK_ENTRY, 'fallback', event, 'skill');
@@ -5740,6 +5907,10 @@ window.__ModuleLoader__.load({
           if (byId.has(candidate)) { def = byId.get(candidate); source = { kind: 'standalone-skill', id: candidate, at: invoked[i].events && invoked[i].events[0] ? invoked[i].events[0].at : params.requestAt, via: invoked[i].via, skillName: invoked[i].name }; }
         }
       }
+      if (!def && byId.has(FALLBACK_ENTRY)) {
+        def = byId.get(FALLBACK_ENTRY);
+        source = { kind: 'fallback-default', id: FALLBACK_ENTRY, at: params.requestAt, via: 'default' };
+      }
       if (!def) return null;
 
       const pool = [];
@@ -5901,7 +6072,7 @@ window.__ModuleLoader__.load({
           owner: owners.length ? owners.slice(0, 2).join(' + ') : t('wfTplTemplateOwner'), preset: def.id, events: [], candidates: [], skills: [], stats: [], rationale: [],
           upstream: i === 0 ? [] : [def.nodes[i - 1].title], downstream: i === count - 1 ? [] : [def.nodes[i + 1].title],
           template: {
-            def: def, raw: raw, guide: raw.proto || {}, observedEvents: events, observedInfos: displayList, observedTotal: list.length, owners: owners, status: tone,
+            def: def, source: source, raw: raw, guide: raw.proto || {}, observedEvents: events, observedInfos: displayList, observedTotal: list.length, owners: owners, status: tone,
             skillStates: skillStates, principles: principles, outsideEvents: i === count - 1 ? outsideEvents : [], outsideSkills: i === count - 1 ? dedupedOutside : [],
             portfolio: (iconIn(raw.icon, ['verify', 'measure', 'compare']) && params.portfolio && params.portfolio.observedCount) ? params.portfolio : null,
             delivery: i === count - 1 ? params.delivery : null,
@@ -6061,8 +6232,14 @@ window.__ModuleLoader__.load({
         return t('wfTplProofRequired');
       };
       const observed = tpl.observedInfos;
+      const sourceKind = tpl.source ? tpl.source.kind : '';
+      const sourceText = sourceKind === 'fallback-default'
+        ? t('wfTplSourceFallbackDefault') + ' · ' + tpl.def.id
+        : sourceKind === 'standalone-skill'
+          ? t('wfTplSourceStandalone') + ' · ' + tpl.def.id
+          : (tpl.def.kindLabel === '兜底技能' ? t('wfTplSourceFallback') : t('wfTplSourcePlaybook')) + ' · ' + tpl.def.id;
       return h('div', { className: 'pso-tpl-detail', 'data-template-id': tpl.def.id },
-        h('div', { className: 'pso-tpl-source' }, tpl.source && tpl.source.kind === 'standalone-skill' ? t('wfTplSourceStandalone') + ' · ' + tpl.def.id : (tpl.def.kindLabel === '兜底技能' ? t('wfTplSourceFallback') : t('wfTplSourcePlaybook')) + ' · ' + tpl.def.id),
+        h('div', { className: 'pso-tpl-source', 'data-template-source': sourceKind || 'template' }, sourceText),
         h('section', { className: 'pso-wf-section', 'data-template-section': 'requirement' },
           h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfTplThisStep')), h('p', null, t('wfTplThisStepSub'))), h('span', { className: 'pso-wf-seccount' }, t('wfTplTemplateTag'))),
           h('div', { className: 'pso-tpl-summary' }, guide.summary),
