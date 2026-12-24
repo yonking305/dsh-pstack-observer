@@ -1,7 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { crc32, gzipSync, inflateRawSync } from 'node:zlib';
-import { ROOT, TXT_HEADER, createZip, packZip, packageBaseName, withTxtHeader } from '../scripts/package-lib.mjs';
+import {
+  ROOT, TXT_HEADER, createZip, packZip, packageBaseName, packageFilename, withTxtHeader, writeUniquePackage,
+} from '../scripts/package-lib.mjs';
 
 test('txt hand-off header is exactly 74 78 74 0A', () => {
   assert.deepEqual([...TXT_HEADER], [0x74, 0x78, 0x74, 0x0a]);
@@ -90,4 +95,31 @@ test('package base name is filesystem-safe for plain and scoped package names', 
   assert.equal(packageBaseName({ name: 'dsh-pstack-observer', version: '0.2.0' }), 'dsh-pstack-observer-0.2.0');
   assert.equal(packageBaseName({ name: '@scope/dsh-plugin', version: '1.2.3' }), 'scope-dsh-plugin-1.2.3');
   assert.throws(() => packageBaseName({ name: '', version: '1.0.0' }), /name/);
+});
+
+test('package filename appends a random six-digit suffix before the extension', () => {
+  assert.match(packageFilename('dsh-pstack-observer-0.2.0', 'txt'), /^dsh-pstack-observer-0\.2\.0-\d{6}\.txt$/);
+  assert.match(packageFilename('dsh-pstack-observer-0.2.0', 'tgz'), /^dsh-pstack-observer-0\.2\.0-\d{6}\.tgz$/);
+  assert.equal(packageFilename('dsh-pstack-observer-0.2.0', 'txt', '482917'), 'dsh-pstack-observer-0.2.0-482917.txt');
+});
+
+test('writeUniquePackage retries a suffix collision and preserves existing files', async () => {
+  const outputDir = await mkdtemp(path.join(tmpdir(), 'pso-package-'));
+  try {
+    const existing = path.join(outputDir, 'demo-1.0.0-111111.txt');
+    await writeFile(existing, 'older package');
+    const suffixes = ['111111', '222222'];
+    const output = await writeUniquePackage({
+      outputDir,
+      base: 'demo-1.0.0',
+      extension: 'txt',
+      suffix: () => suffixes.shift(),
+      write: (file) => writeFile(file, 'new package', { flag: 'wx' }),
+    });
+    assert.equal(path.basename(output), 'demo-1.0.0-222222.txt');
+    assert.equal(await readFile(existing, 'utf8'), 'older package');
+    assert.equal(await readFile(output, 'utf8'), 'new package');
+  } finally {
+    await rm(outputDir, { recursive: true, force: true });
+  }
 });

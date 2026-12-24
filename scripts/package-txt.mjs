@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /** Launch entry 2: zip every source file, then prepend into a .txt hand-off. */
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   DEFAULT_OUTPUT_DIR, ROOT, TXT_HEADER, packZip, packageBaseName, printPackageSummary, readPackage, withTxtHeader,
+  writeUniquePackage,
 } from './package-lib.mjs';
 
 export async function main(argv = process.argv.slice(2)) {
@@ -18,9 +19,9 @@ export async function main(argv = process.argv.slice(2)) {
   const result = withTxtHeader(zip.bytes);
   if (!result.subarray(0, TXT_HEADER.length).equals(TXT_HEADER)) throw new Error('TXT 头字节校验失败');
   if (!result.subarray(TXT_HEADER.length).equals(zip.bytes)) throw new Error('TXT 内层 ZIP 载荷不一致');
-  await mkdir(outputDir, { recursive: true });
-  const output = path.join(outputDir, `${base}.txt`);
-  await writeFile(output, result);
+  const output = await writeUniquePackage({
+    outputDir, base, extension: 'txt', write: (file) => writeFile(file, result, { flag: 'wx' }),
+  });
   const sha256 = createHash('sha256').update(result).digest('hex');
   printPackageSummary('TXT', path.relative(ROOT, output) || output, result, {
     payloadBytes: zip.bytes.length, payloadLabel: 'ZIP', sha256,

@@ -6,6 +6,7 @@
  * (ASCII "txt\n", with LF as the fourth byte).
  */
 import { execFile } from 'node:child_process';
+import { randomInt } from 'node:crypto';
 import { access, mkdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -29,6 +30,32 @@ export function packageBaseName(pkg) {
   if (!pkg || typeof pkg.name !== 'string' || !pkg.name.trim()) throw new Error('package.json 缺少有效的 name');
   if (typeof pkg.version !== 'string' || !pkg.version.trim()) throw new Error('package.json 缺少有效的 version');
   return `${pkg.name.replace(/^@/, '').replace(/\//g, '-')}-${pkg.version}`;
+}
+
+export function randomPackageSuffix() {
+  return String(randomInt(100000, 1000000));
+}
+
+export function packageFilename(base, extension, suffix = randomPackageSuffix()) {
+  return `${base}-${suffix}.${extension}`;
+}
+
+/**
+ * Write a package under a fresh random filename. The writer must create the
+ * destination exclusively, so a suffix collision retries instead of overwriting.
+ */
+export async function writeUniquePackage({ outputDir, base, extension, write, suffix = randomPackageSuffix, attempts = 20 }) {
+  await mkdir(outputDir, { recursive: true });
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const output = path.join(outputDir, packageFilename(base, extension, suffix()));
+    try {
+      await write(output);
+      return output;
+    } catch (error) {
+      if (error?.code !== 'EEXIST') throw error;
+    }
+  }
+  throw new Error(`无法为 ${base}.${extension} 生成唯一文件名，请清理已有产物后重试`);
 }
 
 /** Prefix complete ZIP bytes with the txt transport header. */

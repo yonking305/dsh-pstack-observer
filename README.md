@@ -4164,7 +4164,9 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test.mjs
 
 VS Code 的「运行和调试」提供两个启动项，配置在 `.vscode/launch.json`，均在仓库根目录执行：
 
-1. **打包：生成 TGZ** → `npm run package:tgz`，运行真正的 `npm pack`，按 `package.json` 的 `files` 白名单生成 `dist/dsh-pstack-observer-<version>.tgz`。
+1. **打包：生成 TGZ** → `npm run package:tgz`，运行真正的 `npm pack`，按 `package.json` 的 `files` 白名单生成 `dist/dsh-pstack-observer-<version>-<random>.tgz`。
+
+两种打包命令都会在文件名末尾追加 6 位随机数字，例如 `dsh-pstack-observer-0.2.0-482917.tgz`。每次重复打包生成独立文件，不覆盖已有产物。如果随机名恰好与已有文件重名，写入会换一个随机数重试。
 
 `dist/`、`*.tgz` 和本项目生成的 `.txt` 已在 `.gitignore` 中排除。阅读或解压 TXT 交接包时必须先剥离前四字节；剥离后的内容才是标准 ZIP，可直接用 `unzip` 或 ZIP 工具打开。详细格式：
 
@@ -4172,15 +4174,15 @@ VS Code 的「运行和调试」提供两个启动项，配置在 `.vscode/launc
 npm run package:tgz
 npm run package:txt
 # 产物
-dist/dsh-pstack-observer-0.2.0.tgz
-dist/dsh-pstack-observer-0.2.0.txt
+dist/dsh-pstack-observer-0.2.0-482917.tgz
+dist/dsh-pstack-observer-0.2.0-482917.txt
 ```
 
 验证 TXT 内层是真实 ZIP：
 
 ```sh
-tail -c +5 dist/dsh-pstack-observer-0.2.0.txt > /tmp/dsh-pstack-observer-0.2.0.zip
-unzip -t /tmp/dsh-pstack-observer-0.2.0.zip
+tail -c +5 dist/dsh-pstack-observer-0.2.0-482917.txt > /tmp/dsh-pstack-observer-0.2.0-482917.zip
+unzip -t /tmp/dsh-pstack-observer-0.2.0-482917.zip
 ```
 
 ## 许可证

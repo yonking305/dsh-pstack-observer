@@ -417,6 +417,17 @@ The independent TGZ launch entry remains available through `npm run package:tgz`
 
 The workflow-board browser run also used only the conversation view with root and real child session ids. Native Desktop screenshot control remained unavailable under the no-approval policy; the actual Client browser harness and live recomposition are the verification surfaces.
 
+## Unique filenames for repeat packaging
+
+`npm run package:tgz` and `npm run package:txt` both append a six-digit random number to the filename: `dsh-pstack-observer-<version>-<random>.tgz` or `.txt`. The shared `writeUniquePackage` helper creates files exclusively. TXT uses `wx`; TGZ packs into a temporary directory, copies with `COPYFILE_EXCL`, and removes the temporary directory. When a random suffix collides with an existing file, the write fails with `EEXIST` and the helper retries with another random suffix.
+
+Verification:
+
+- Running `node scripts/package-txt.mjs --output-dir=...` twice produced `dsh-pstack-observer-0.2.0-755585.txt` and `dsh-pstack-observer-0.2.0-287827.txt`. Both files remained present with the same SHA-256, valid `74 78 74 0A` header, and a 91-file inner ZIP.
+- Running `node scripts/package-tgz.mjs --output-dir=...` twice produced `dsh-pstack-observer-0.2.0-389088.tgz` and `dsh-pstack-observer-0.2.0-345709.tgz`. Both files remained present, passed `gzip -t`, and listed the package contents with `tar -tzf`.
+- `test/package.test.mjs` covers the six-digit filename pattern and a forced suffix collision, confirming the existing package stays untouched while the new write moves to the next suffix.
+- Full Host suite passes **47/47** under PATH Node `v22.22.3` and DSH Node `v24.22.3`.
+
 ## Real playbook flow templates in the workflow board
 
 The 24 verified prototypes (22 playbooks, `figure-it-out` fallback, standalone `/interrogate`) are now wired into the actual observer without using synthetic values as runtime evidence.
