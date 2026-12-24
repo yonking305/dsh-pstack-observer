@@ -401,4 +401,19 @@ Session scoping is unchanged by the workflow redesign and was previously verifie
 - auto-refresh keeps the same session and scope;
 - no browser runtime errors occurred.
 
+## Source ZIP inside the TXT hand-off
+
+`npm run package:txt` builds the TXT payload directly as a standard ZIP. It no longer calls `npm pack`, produces a TGZ intermediate, or reads `package.json`'s `files` allowlist. The archive contains every tracked or non-ignored project file, including `scripts/`, `.vscode/launch.json`, tests, documentation and assets; Git metadata, dependencies, `dist/`, `.DS_Store` and ignored outputs stay out.
+
+The real command was run and its output verified after stripping the first four bytes:
+
+- TXT begins with bytes `74 78 74 0A`, followed by the ZIP local-file signature `50 4B 03 04`; the payload is not gzip (`1F 8B`).
+- macOS `file` identifies the stripped payload as `Zip archive data, at least v2.0 to extract, compression method=deflate`.
+- `unzip -t` reports `No errors detected`; Python `zipfile.ZipFile.testzip()` returns `None`.
+- The archive has 60 unique entries, matching `git ls-files --cached --others --exclude-standard`. Every entry's bytes equal the corresponding working-tree file, including scripts, tests, configuration and screenshots. UTF-8 filenames, executable bits and path safety were checked, with no `.git/`, `dist/`, `node_modules/` or `.DS_Store` entries.
+- Packaging tests cover header wrapping, rejection of gzip and empty payloads, standard ZIP structure with deflated and stored entries, CRC integrity, UTF-8 names, permissions, and exclusion of generated directories.
+- Full Host suite passes **43/43** under PATH Node `v22.22.3` and DSH Node `v24.22.3`.
+
+The independent TGZ launch entry remains available through `npm run package:tgz` and was smoke-tested into a temporary output directory, confirming its gzip header and archive listing still work.
+
 The workflow-board browser run also used only the conversation view with root and real child session ids. Native Desktop screenshot control remained unavailable under the no-approval policy; the actual Client browser harness and live recomposition are the verification surfaces.

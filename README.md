@@ -238,9 +238,9 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test.mjs
 VS Code 的「运行和调试」提供两个启动项，配置在 `.vscode/launch.json`，均在仓库根目录执行：
 
 1. **打包：生成 TGZ** → `npm run package:tgz`，运行真正的 `npm pack`，按 `package.json` 的 `files` 白名单生成 `dist/dsh-pstack-observer-<version>.tgz`。
-2. **打包：生成 TXT（TGZ + 74 78 74 0A）** → `npm run package:txt`，先在系统临时目录执行同一个 `npm pack` 得到真实 TGZ，再生成 `dist/dsh-pstack-observer-<version>.txt`：文件前四字节是 `74 78 74 0A`（ASCII `txt\n`），后面紧接完整 tgz 字节。临时 TGZ 自动清理；与脚本 1 的 TGZ 逐字节相同。
+2. **打包：生成 TXT（ZIP + 74 78 74 0A）** → `npm run package:txt`，不再调用 `npm pack` 或生成 TGZ，而是把当前仓库所有已跟踪及未被 `.gitignore` 忽略的文件直接打包为标准 ZIP，再生成 `dist/dsh-pstack-observer-<version>.txt`：文件前四字节是 `74 78 74 0A`（ASCII `txt\n`），后面紧接完整 ZIP 字节。包含源码、`scripts/`、`.vscode/launch.json`、测试、文档和素材，排除 `.git/`、`dist/`、依赖目录与忽略文件。
 
-`dist/`、`*.tgz` 和本项目生成的 `.txt` 已在 `.gitignore` 中排除。阅读或安装 TXT 交接包时必须先剥离前四字节；剥离后的内容才是标准 gzip/tar 数据。详细格式：
+`dist/`、`*.tgz` 和本项目生成的 `.txt` 已在 `.gitignore` 中排除。阅读或解压 TXT 交接包时必须先剥离前四字节；剥离后的内容才是标准 ZIP，可直接用 `unzip` 或 ZIP 工具打开。详细格式：
 
 ```sh
 npm run package:tgz
@@ -248,6 +248,13 @@ npm run package:txt
 # 产物
 dist/dsh-pstack-observer-0.2.0.tgz
 dist/dsh-pstack-observer-0.2.0.txt
+```
+
+验证 TXT 内层是真实 ZIP：
+
+```sh
+tail -c +5 dist/dsh-pstack-observer-0.2.0.txt > /tmp/dsh-pstack-observer-0.2.0.zip
+unzip -t /tmp/dsh-pstack-observer-0.2.0.zip
 ```
 
 ## 许可证
