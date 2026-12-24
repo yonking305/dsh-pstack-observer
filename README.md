@@ -36,6 +36,29 @@
 
 ![核实方法总览：分支按方法显示 Test，汇合分别显示 Test、Interrogate 与 Measure](docs/assets/workflow-methods-overview-preview.png)
 
+## 流程样板提案（尚未实现）
+
+以下案例图使用当前工作台的主题、节点卡片和详情抽屉制作，用于确认不同 playbook 的流程差异。图中的会话、数字、日志和证据均为合成示例，当前插件尚未实现这些流程模板，仍只投影实际观察到的会话证据。
+
+- **Bug fix**：失败基线、运行时根因定位、最小修复、同表面复验，修复前后证据成对对照；未通过或不确证时回到根因与修复。
+- **Feature**：先追踪受影响系统并用 `architect` 定数据形状，再写并行检查点、分派实现、跑真实用户路径；`arena` 与 `interrogate` 作为按需触发的条件方法，不占主链。
+- **Refactoring**：改前先钉住行为契约，再指出目标形状、先减后加、小步等价迁移；等价复验同时检查行为不变与读者负担下降。
+- **性能优化（Perf issue）**：同一条真实负载和测量方法取修复前后 trace，只修测得原因；报告基线、后测、差值、离散范围、limiter 与 verdict。
+
+![bug-fix 流程样板：失败基线与修复后同表面通过证据成对展示](docs/assets/flow-templates/bug-fix.png)
+
+![feature 流程样板：先定数据形状，再分派实现并在真实路径验收](docs/assets/flow-templates/feature.png)
+
+![refactoring 流程样板：行为基线锁定，小步等价迁移并检查读者负担](docs/assets/flow-templates/refactoring.png)
+
+![性能优化流程样板：基线 trace 与修复后 trace 同条件对比并解释数字](docs/assets/flow-templates/perf-issue.png)
+
+点开节点后，详情抽屉把依据拆成节点证据、方法与技能、原则作用点。原则按“流程要求”“已说明”“有证据”区分，不把读过文档或自述当成已经遵守。
+
+![节点详情样板：证据、条件技能与原则作用点](docs/assets/flow-templates/bug-fix-drawer.png)
+
+其余 18 个 playbook、无合适模板时的 `figure-it-out` 兜底自定义流程，以及不经过 playbook 的独立技能样板（以 `/interrogate` 为例）都已放在[流程样板索引](docs/FLOW_TEMPLATES.md)。它们同样只是待确认的交互原型，不是当前插件已经具备的功能。
+
 ## 节点详情抽屉
 
 点击任意节点会选中并打开右侧详情抽屉。按 `Esc`、点击关闭按钮或点击遮罩可返回总览。
