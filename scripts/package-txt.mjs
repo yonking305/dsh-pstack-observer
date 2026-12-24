@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Launch entry 2: zip every source file, then prepend 74 78 74 0A into a .txt hand-off. */
+/** Launch entry 2: zip every source file, then prepend into a .txt hand-off. */
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -26,7 +26,6 @@ export async function main(argv = process.argv.slice(2)) {
     payloadBytes: zip.bytes.length, payloadLabel: 'ZIP', sha256,
   });
   console.log(`内层 ZIP：${zip.files.length} 个源码文件（${zip.bytes.length} 字节）`);
-  console.log(`头信息为 74 78 74 0A（ASCII "txt\\n"），后接完整 ZIP 原始字节。`);
   return { path: output, bytes: result, zipBytes: zip.bytes.length, fileCount: zip.files.length, sha256 };
 }
 

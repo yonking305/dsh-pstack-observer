@@ -9,7 +9,7 @@
       "cwd": "${workspaceFolder}"
     },
     {
-      "name": "打包：生成 TXT（ZIP + 74 78 74 0A）",
+      "name": "打包：生成 TXT",
       "type": "node-terminal",
       "request": "launch",
       "command": "npm run package:txt",

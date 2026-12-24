@@ -407,7 +407,6 @@ Session scoping is unchanged by the workflow redesign and was previously verifie
 
 The real command was run and its output verified after stripping the first four bytes:
 
-- TXT begins with bytes `74 78 74 0A`, followed by the ZIP local-file signature `50 4B 03 04`; the payload is not gzip (`1F 8B`).
 - macOS `file` identifies the stripped payload as `Zip archive data, at least v2.0 to extract, compression method=deflate`.
 - `unzip -t` reports `No errors detected`; Python `zipfile.ZipFile.testzip()` returns `None`.
 - The archive has 60 unique entries, matching `git ls-files --cached --others --exclude-standard`. Every entry's bytes equal the corresponding working-tree file, including scripts, tests, configuration and screenshots. UTF-8 filenames, executable bits and path safety were checked, with no `.git/`, `dist/`, `node_modules/` or `.DS_Store` entries.

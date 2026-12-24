@@ -3,7 +3,7 @@
  *
  * The .tgz format is an ordinary `npm pack` archive. The .txt hand-off is the
  * complete source ZIP prefixed with the four-byte transport header
- * 74 78 74 0A (ASCII "txt\n", with LF as the fourth byte).
+ * (ASCII "txt\n", with LF as the fourth byte).
  */
 import { execFile } from 'node:child_process';
 import { access, mkdir, readFile, stat } from 'node:fs/promises';
@@ -31,7 +31,7 @@ export function packageBaseName(pkg) {
   return `${pkg.name.replace(/^@/, '').replace(/\//g, '-')}-${pkg.version}`;
 }
 
-/** Prefix complete ZIP bytes with the 74 78 74 0A txt transport header. */
+/** Prefix complete ZIP bytes with the txt transport header. */
 export function withTxtHeader(zipBytes) {
   if (!Buffer.isBuffer(zipBytes) || zipBytes.length < 4) throw new Error('TXT 载荷必须是非空的 ZIP Buffer');
   if (zipBytes.readUInt32LE(0) !== ZIP_LOCAL_FILE) throw new Error('TXT 载荷必须来自有效的 ZIP 归档');
