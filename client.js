@@ -650,6 +650,136 @@ window.__ModuleLoader__.load({
         wfAccLegacyNote: 'Template requirements describe what should be done. The receipt above summarizes only what this request actually recorded.',
         wfAccHeaderConditions: '{proven} / {conditions} conditions evidenced',
         wfAccHeaderCases: '{passed} / {cases} cases passed',
+        wfAccProfileTitle: 'Verification system view',
+        wfAccProfileEyebrow: 'Evidence strength · blast-radius ladder',
+        wfAccProfileLayersTitle: 'Verification layers',
+        wfAccProfileMoreCases: '{n} more case(s)',
+        wfAccStrengthStep1: 'Stated',
+        wfAccStrengthStep2: 'Line cited',
+        wfAccStrengthStep3: 'Bad path ruled out',
+        wfAccStrengthStep4: 'Actually ran',
+        wfAccStrengthStep5: 'Running app',
+        wfAccStrengthStepFull1: 'Stated · a bare assertion carries almost no weight',
+        wfAccStrengthStepFull2: 'Line cited · point to a real file:line or library source',
+        wfAccStrengthStepFull3: 'Bad path ruled out · show step by step why the failure cannot reach',
+        wfAccStrengthStepFull4: 'Actually ran · a script or test calling real code passed and would fail when wrong',
+        wfAccStrengthStepFull5: 'Running app · the real user path reproduced in the running app',
+        wfAccStrengthNow: 'Current',
+        wfAccStrengthAppLabel: 'Level 5 · Running app',
+        wfAccStrengthTestLabel: 'Level 4 · Executable tests',
+        wfAccStrengthRunningLabel: 'In progress · no passing evidence yet',
+        wfAccStrengthFailedLabel: 'Ran, not passing yet',
+        wfAccStrengthStaticLabel: 'Below Level 4 · static checks only',
+        wfAccStrengthNoneLabel: 'No behavior evidence yet',
+        wfAccStrengthAppDetail: 'The user path in the real app or browser was actually reproduced and passed.',
+        wfAccStrengthTestDetail: 'An executable test or script passed.',
+        wfAccStrengthRunningDetail: 'Behavior tests started and are still running; there is no passing receipt yet.',
+        wfAccStrengthFailedDetail: 'Failed receipts exist and there is no passing behavioral evidence.',
+        wfAccStrengthStaticDetail: 'Typecheck, build, and lint only prove static constraints hold, not user behavior.',
+        wfAccStrengthNoneDetail: 'No executable test, real app run, or other behavior receipt was observed.',
+        wfAccStrengthAppNext: 'This is the highest run level the observer can prove; failures and uncovered scope still need their own check.',
+        wfAccStrengthTestNext: 'One step short of Level 5: run the user path in the real app.',
+        wfAccStrengthRunningNext: 'Wait for the verification to finish and produce a result.',
+        wfAccStrengthFailedNext: 'Fix the failures and rerun.',
+        wfAccStrengthStaticNext: 'Add an executable behavior test (Level 4) or real app verification (Level 5).',
+        wfAccStrengthNoneNext: 'Add at least one executable behavior check.',
+        wfAccStrengthFailedCaveat: 'Even with passing Level 4/5 evidence, failed receipts remain to be checked; this is not an all-clear.',
+        wfAccLayerBehaviorTitle: 'Behavior tests',
+        wfAccLayerAppTitle: 'Real app and user paths',
+        wfAccLayerNumbersTitle: 'Explaining the numbers',
+        wfAccLayerReviewTitle: 'Independent review',
+        wfAccLayerStatusRunning: 'Running',
+        wfAccLayerBehaviorSummary: 'Passed {passed}, failed {failed}, running {running} of {total} test case(s)',
+        wfAccLayerBehaviorNoneSummary: 'No automated tests observed',
+        wfAccLayerBehaviorDetail: 'Executable tests passed, which is at most Level 4; only a real app end-to-end run reaches Level 5.',
+        wfAccLayerBehaviorDetailFail: 'There are failing tests, which cannot count as passed; executable tests correspond to at most Level 4 unless end-to-end runs reach Level 5.',
+        wfAccLayerBehaviorDetailRunning: 'Tests are still running and cannot count as passed until they finish.',
+        wfAccLayerBehaviorNoneDetail: 'Typecheck, build, and lint are static checks and cannot replace behavior tests.',
+        wfAccLayerAppSummaryPassed: 'All {n} real app case(s) passed',
+        wfAccLayerAppSummaryFailed: '{failed}/{total} real app case(s) failed',
+        wfAccLayerAppSummaryRunning: 'Real app verification is still running',
+        wfAccLayerAppSummaryNone: 'No real app path receipt recognized',
+        wfAccLayerAppDetailPassed: 'The real app or user path actually ran and passed, reaching Level 5.',
+        wfAccLayerAppDetailFailed: 'The real app path has failure receipts and cannot count as passed.',
+        wfAccLayerAppDetailRunning: 'Real app verification is still running; wait for the final result.',
+        wfAccLayerAppDetailNoneTest: 'The highest level is 4, executable tests; no user path receipt in the real app has been recognized yet. A real path can be driven with verify-<app> or control-ui.',
+        wfAccLayerAppDetailNoneStatic: 'Only static checks are present; at least an executable test or a real app run is needed. A real path can be driven with verify-<app> or control-ui.',
+        wfAccLayerAppDetailNoneFailed: 'Behavior tests have failures and the real app path has not passed.',
+        wfAccLayerAppDetailNoneNone: 'No executable test or real app receipt was observed. A real path can be driven with verify-<app> or control-ui.',
+        wfAccLayerAppDetailNoneRunning: 'No real app user path receipt has been recognized yet; behavior tests are still running.',
+        wfAccLayerAppSkillsLabel: 'Observed verification skills',
+        wfAccLayerAppSkillsNote: 'An invoked skill is an observed fact, not proof that a user path passed.',
+        wfAccLayerAppSkillsNone: 'No verification skill invocation observed (for example control-ui or verify-<app>).',
+        wfAccLayerNumbersSummaryNone: 'No numeric verdict observed',
+        wfAccLayerNumbersDetailNone: 'When there is no numeric or performance claim, this item does not need filling.',
+        wfAccLayerNumbersSummaryNoVerdict: 'Measure calls were observed, but there is no clear verdict',
+        wfAccLayerNumbersSummaryMissing: '{verdict} · missing: {missing}',
+        wfAccLayerNumbersSummaryComplete: '{verdict} · {runs} runs · fully explained',
+        wfAccLayerNumbersDetailMissing: 'The numbers cannot be fully explained: missing {missing}. Fill these fields or rerun the experiment.',
+        wfAccLayerNumbersDetailInconclusive: 'The verdict is inconclusive; these numbers do not support the claim. Add evidence or rerun the experiment.',
+        wfAccLayerNumbersDetailNoVerdict: 'Only Measure calls were observed, with no parseable verdict or fields, so these numbers cannot be explained.',
+        wfAccLayerNumbersDetailComplete: 'The verdict, metric, result, runs, range, limiter, errors, and work count are all recorded; open the raw receipt to check the actual values.',
+        wfAccNumMissing: 'Missing from the report',
+        wfAccListSep: ', ',
+        wfAccLayerReviewSummaryPassed: 'Structured review report: 0 reproducible findings',
+        wfAccLayerReviewSummaryFailed: 'Review reproduced {n} finding(s)',
+        wfAccLayerReviewSummaryRunning: 'Review is still running; no final report yet',
+        wfAccLayerReviewSummaryGap: 'A call was observed, but the report is incomplete and cannot be judged',
+        wfAccLayerReviewSummaryNone: 'No independent review observed',
+        wfAccLayerReviewDetailPassed: 'The report is reviewable, but the observer cannot prove the reviewer is independent from the author; high-risk changes still need an independent verifier.',
+        wfAccLayerReviewDetailFailed: 'Each finding should be rerunnable and handled before re-verification.',
+        wfAccLayerReviewDetailRunning: 'Wait for the review to finish and produce a structured report.',
+        wfAccLayerReviewDetailGap: 'The report lacks parseable structured content; the observer cannot count it as passing.',
+        wfAccLayerReviewDetailNone: 'High-risk changes should add independent review; the observer cannot judge the risk level and does not count self-review by the author as independent approval.',
+        wfAccChecklistTitle: 'Pre-completion checklist',
+        wfAccChecklistNote: 'These items are inferred from visible receipts. The observer cannot prove anything marked “Your call”; confirm it yourself.',
+        wfAccCheckLabelObserved: 'Observed',
+        wfAccCheckLabelFailure: 'Issue found',
+        wfAccCheckLabelGap: 'Needs work',
+        wfAccCheckLabelNotObserved: 'Not observed',
+        wfAccCheckLabelManual: 'Your call',
+        wfAccCheckLabelNotApplicable: 'Not involved',
+        wfAccCheckLabelAttention: 'Attention',
+        wfAccCheckLabelRedGreenSeen: 'Failure seen first',
+        wfAccCheckLabelStillFailing: 'Still failing',
+        wfAccCheckLabelFormalNotNeeded: 'Decide by risk',
+        wfAccCheckGoalTitle: 'Goal and done criteria were written down',
+        wfAccCheckGoalDetail: 'The observer only reads tool receipts and cannot prove the completion standard was written before work started; confirm against the original request.',
+        wfAccCheckRedGreenTitle: 'Failure seen before the passing check',
+        wfAccCheckRedGreenNoneDetail: 'No failing attempt was observed, so there is no evidence these checks would catch a regression.',
+        wfAccCheckRedGreenSeenDetail: 'Failures appeared in earlier receipts and a passing receipt followed; the observer does not automatically treat them as covered, so review the failed cases above.',
+        wfAccCheckRedGreenStillFailingDetail: 'Only failure receipts were observed; there is no later passing receipt.',
+        wfAccCheckBehaviorTitle: 'Behavior has an executable check',
+        wfAccCheckBehaviorObservedDetail: 'Passed {passed}, failed {failed}, running {running} of {total} test cases.',
+        wfAccCheckBehaviorRunningDetail: 'Tests are still running and there is no passing receipt yet.',
+        wfAccCheckBehaviorFailedDetail: 'Test cases exist, but only failing receipts were observed and none passed.',
+        wfAccCheckBehaviorNoneDetail: 'Typecheck, build, and lint are static checks and cannot replace behavior tests.',
+        wfAccCheckRealAppTitle: 'The real user path was run',
+        wfAccCheckRealAppObservedDetail: '{n} real app case(s) passed.',
+        wfAccCheckRealAppFailedDetail: 'The real app path has failure receipts.',
+        wfAccCheckRealAppRunningDetail: 'Real app verification is still running; there is no passing receipt yet.',
+        wfAccCheckRealAppGapTestDetail: 'The highest level is 4, executable tests; Level 5 real app run evidence is still missing.',
+        wfAccCheckRealAppGapStaticDetail: 'Only static checks are present; verify in an executable test or the real running app.',
+        wfAccCheckRealAppGapFailedDetail: 'Behavior tests have failures and the real app has not been verified as passing.',
+        wfAccCheckRealAppGapNoneDetail: 'No executable test or real app receipt was observed.',
+        wfAccCheckRealAppGapRunningDetail: 'Behavior tests are still running, and no real app user path receipt has been recognized yet.',
+        wfAccCheckNumbersTitle: 'The numbers can be explained',
+        wfAccCheckNumbersNotApplicableDetail: 'No numeric or performance claim was observed, so this item does not apply.',
+        wfAccCheckNumbersObservedDetail: '{verdict}; metric, result, runs, range, limiter, errors, and work count are all recorded.',
+        wfAccCheckNumbersGapMissingDetail: 'Missing: {missing}. Fill these fields or rerun the experiment before trusting the numbers.',
+        wfAccCheckNumbersGapVerdictDetail: 'There is no clear verdict, or the verdict is inconclusive; the numbers cannot be fully explained yet.',
+        wfAccCheckReviewTitle: 'High-risk changes have independent review',
+        wfAccCheckReviewObservedDetail: 'A structured review report exists; the observer cannot prove the reviewer is independent from the author, and high-risk changes still need an independent verifier.',
+        wfAccCheckReviewFailedDetail: 'The review reproduced {n} finding(s); handle them before re-verification.',
+        wfAccCheckReviewGapDetail: 'A review call was observed, but the report is incomplete or still running and cannot be judged.',
+        wfAccCheckReviewNoneDetail: 'High-risk changes need independent review; low-risk changes match their risk. The observer cannot judge the risk level and does not count the author as an independent approver.',
+        wfAccCheckGapsTitle: 'Failures, uncovered scope, and open decisions are named',
+        wfAccCheckGapsFailedDetail: 'The receipt names {failed} failed case(s) and {pending} condition(s) without a conclusion; none are counted as passed.',
+        wfAccCheckGapsPendingDetail: 'The receipt names {pending} condition(s) without a conclusion; they are not counted as passed.',
+        wfAccCheckGapsNoneDetail: 'No failed cases or conditions without a conclusion were observed; checks that were not observed still need your confirmation.',
+        wfAccCheckFormalTitle: 'Formal verification (if applicable)',
+        wfAccCheckFormalObservedDetail: 'Formal verification observed: {names}. Coverage bounds and assumptions come from its report.',
+        wfAccCheckFormalNoneDetail: 'No formal verification was observed. It is only needed for high-risk concurrency, retry, state-machine, parser, or unsafe properties, and is not mandatory for ordinary changes.',
       },
       zh: {
         title: 'pstack 观察器',
@@ -1246,6 +1376,136 @@ window.__ModuleLoader__.load({
         wfAccLegacyNote: '模板要求说明应该做什么；上方回执只反映本次请求实际记录到的回执。',
         wfAccHeaderConditions: '{proven} / {conditions} 条件有证据',
         wfAccHeaderCases: '{passed} / {cases} 案例通过',
+        wfAccProfileTitle: '验证体系视角',
+        wfAccProfileEyebrow: '证据强度 · blast-radius 坐标',
+        wfAccProfileLayersTitle: '验证分层',
+        wfAccProfileMoreCases: '另有 {n} 个案例',
+        wfAccStrengthStep1: '说了',
+        wfAccStrengthStep2: '指到行',
+        wfAccStrengthStep3: '排除坏路径',
+        wfAccStrengthStep4: '实际运行',
+        wfAccStrengthStep5: '真实应用',
+        wfAccStrengthStepFull1: '你说了 · 单独一句断言几乎没有价值',
+        wfAccStrengthStepFull2: '你指到了那一行 · 给出真实 file:line 或库源码位置',
+        wfAccStrengthStepFull3: '你排除了坏路径 · 逐步说明坏情况为什么到不了',
+        wfAccStrengthStepFull4: '你实际运行了 · 调用真实代码的脚本或测试通过，出错时它会失败',
+        wfAccStrengthStepFull5: '你在运行中的应用里复现了 · 真实用户路径、界面或进程显示它成立',
+        wfAccStrengthNow: '当前',
+        wfAccStrengthAppLabel: '第5级 · 真实应用路径',
+        wfAccStrengthTestLabel: '第4级 · 可执行测试',
+        wfAccStrengthRunningLabel: '进行中 · 尚无通过证据',
+        wfAccStrengthFailedLabel: '运行过 · 尚未通过',
+        wfAccStrengthStaticLabel: '未达到第4级 · 只有静态检查',
+        wfAccStrengthNoneLabel: '暂无行为证据',
+        wfAccStrengthAppDetail: '真实应用或浏览器中的用户路径已被实际复现并通过。',
+        wfAccStrengthTestDetail: '可执行测试或脚本已通过。',
+        wfAccStrengthRunningDetail: '行为测试已开始但仍在运行，尚无通过回执。',
+        wfAccStrengthFailedDetail: '存在失败回执，且没有通过的行为证据。',
+        wfAccStrengthStaticDetail: '类型检查、构建、lint 只证明静态约束满足，不证明用户行为。',
+        wfAccStrengthNoneDetail: '没有观察到可执行测试、真实应用运行或其他行为回执。',
+        wfAccStrengthAppNext: '这是观察器能证明的最高运行级别；失败回执与未覆盖范围仍需单独核对。',
+        wfAccStrengthTestNext: '距第5级还差一步：在真实应用中运行用户路径。',
+        wfAccStrengthRunningNext: '等待验证结束并拿到结果。',
+        wfAccStrengthFailedNext: '修复失败项并重新运行。',
+        wfAccStrengthStaticNext: '补充可执行行为测试（第4级）或真实应用验证（第5级）。',
+        wfAccStrengthNoneNext: '至少补充一项可执行的行为检查。',
+        wfAccStrengthFailedCaveat: '即使已有第4/5级通过证据，仍存在失败回执待核对，这不代表全部验收通过。',
+        wfAccLayerBehaviorTitle: '行为测试',
+        wfAccLayerAppTitle: '真实应用与用户路径',
+        wfAccLayerNumbersTitle: '数字怎么解释',
+        wfAccLayerReviewTitle: '独立审查',
+        wfAccLayerStatusRunning: '运行中',
+        wfAccLayerBehaviorSummary: '通过 {passed}、失败 {failed}、运行中 {running}，共 {total} 个测试案例',
+        wfAccLayerBehaviorNoneSummary: '未观察到自动化测试',
+        wfAccLayerBehaviorDetail: '可执行测试已通过，最多对应第4级；只有真实应用的端到端运行才达到第5级。',
+        wfAccLayerBehaviorDetailFail: '存在失败测试，不能计为通过；可执行测试最多对应第4级，除非端到端运行达到第5级。',
+        wfAccLayerBehaviorDetailRunning: '测试仍在运行，结束前不能算作通过。',
+        wfAccLayerBehaviorNoneDetail: '类型检查、构建、lint 属于静态检查，不能替代行为测试。',
+        wfAccLayerAppSummaryPassed: '{n} 个真实应用案例全部通过',
+        wfAccLayerAppSummaryFailed: '{failed}/{total} 个真实应用案例失败',
+        wfAccLayerAppSummaryRunning: '真实应用验证仍在运行',
+        wfAccLayerAppSummaryNone: '未识别到真实应用路径回执',
+        wfAccLayerAppDetailPassed: '实际运行了真实应用或用户路径，达到第5级。',
+        wfAccLayerAppDetailFailed: '真实应用路径存在失败回执，不能算作通过。',
+        wfAccLayerAppDetailRunning: '真实应用验证仍在运行，等待最终结果。',
+        wfAccLayerAppDetailNoneTest: '最高停在第4级可执行测试；还没有识别到真实应用中的用户路径回执。真实路径可用 verify-<app> 或 control-ui 驱动。',
+        wfAccLayerAppDetailNoneStatic: '目前只有静态检查，至少需要可执行测试或真实应用运行。真实路径可用 verify-<app> 或 control-ui 驱动。',
+        wfAccLayerAppDetailNoneFailed: '行为测试有失败，真实应用路径尚未通过。',
+        wfAccLayerAppDetailNoneNone: '没有观察到可执行测试或真实应用回执。真实路径可用 verify-<app> 或 control-ui 驱动。',
+        wfAccLayerAppDetailNoneRunning: '还没有识别到真实应用中的用户路径回执；行为测试仍在运行。',
+        wfAccLayerAppSkillsLabel: '观察到的验证技能',
+        wfAccLayerAppSkillsNote: '只表示观察到技能调用，不等于证明用户路径通过。',
+        wfAccLayerAppSkillsNone: '未观察到验证技能调用（例如 control-ui、verify-<app>）。',
+        wfAccLayerNumbersSummaryNone: '未观察到数字结论',
+        wfAccLayerNumbersDetailNone: '没有数字/性能声明时无需补这项。',
+        wfAccLayerNumbersSummaryNoVerdict: '观察到 Measure 调用，但没有明确结论',
+        wfAccLayerNumbersSummaryMissing: '{verdict} · 缺少：{missing}',
+        wfAccLayerNumbersSummaryComplete: '{verdict} · 运行 {runs} 次 · 解释完整',
+        wfAccLayerNumbersDetailMissing: '数字还不能完整解释：缺少 {missing}。补齐这些字段，或重跑实验。',
+        wfAccLayerNumbersDetailInconclusive: '结论为证据不足，这些数字不支持该声明；补齐证据或重跑实验。',
+        wfAccLayerNumbersDetailNoVerdict: '只观察到 Measure 调用，没有可解析的 verdict 或字段，无法解释这些数字。',
+        wfAccLayerNumbersDetailComplete: '结论、指标、结果、运行次数、范围、限制因素、错误计数与工作计数均已记录；具体数值请展开原始回执核对。',
+        wfAccNumMissing: '报告中缺失',
+        wfAccListSep: '、',
+        wfAccLayerReviewSummaryPassed: '结构化审查报告：0 项可复现问题',
+        wfAccLayerReviewSummaryFailed: '审查复现 {n} 项问题',
+        wfAccLayerReviewSummaryRunning: '审查仍在运行，尚无最终报告',
+        wfAccLayerReviewSummaryGap: '观察到调用，但报告不完整，无法判定',
+        wfAccLayerReviewSummaryNone: '未观察到独立审查',
+        wfAccLayerReviewDetailPassed: '报告可以复查，但观察器无法证明审查者与作者相互独立；高风险改动仍需独立验证者。',
+        wfAccLayerReviewDetailFailed: '每一项发现都应能重跑，并在重新验证前处理。',
+        wfAccLayerReviewDetailRunning: '等待审查结束并产出结构化报告。',
+        wfAccLayerReviewDetailGap: '报告缺少可解析的结构化内容，观察器不能把它当作通过。',
+        wfAccLayerReviewDetailNone: '高风险改动应增加独立审查；观察器无法判断风险级别，也不把作者自查当作独立批准。',
+        wfAccChecklistTitle: '完成前检查清单',
+        wfAccChecklistNote: '以下条目由可见回执推断；标为“需你确认”的项观察器无法证明，请自行核对。',
+        wfAccCheckLabelObserved: '有回执',
+        wfAccCheckLabelFailure: '有问题',
+        wfAccCheckLabelGap: '需补充',
+        wfAccCheckLabelNotObserved: '未观察到',
+        wfAccCheckLabelManual: '需你确认',
+        wfAccCheckLabelNotApplicable: '未涉及',
+        wfAccCheckLabelAttention: '需关注',
+        wfAccCheckLabelRedGreenSeen: '有失败先例',
+        wfAccCheckLabelStillFailing: '仍失败',
+        wfAccCheckLabelFormalNotNeeded: '按风险决定',
+        wfAccCheckGoalTitle: '目标和完成标准写清了',
+        wfAccCheckGoalDetail: '观察器只读取工具回执，无法证明完成标准在开工前就已写清；请对照原始需求确认。',
+        wfAccCheckRedGreenTitle: '先见过失败，再通过验证',
+        wfAccCheckRedGreenNoneDetail: '未观察到失败尝试，无法确认这些检查能抓住回归。',
+        wfAccCheckRedGreenSeenDetail: '失败出现在更早的回执里，之后有通过回执；但观察器不会自动认定失败已被覆盖，请核对上面列出的失败案例。',
+        wfAccCheckRedGreenStillFailingDetail: '只有失败回执，没有更新的通过回执。',
+        wfAccCheckBehaviorTitle: '行为有可执行的检查',
+        wfAccCheckBehaviorObservedDetail: '通过 {passed}、失败 {failed}、运行中 {running}，共 {total} 个测试案例。',
+        wfAccCheckBehaviorRunningDetail: '测试仍在运行，尚无通过回执。',
+        wfAccCheckBehaviorFailedDetail: '存在测试案例，但只有失败回执，没有通过。',
+        wfAccCheckBehaviorNoneDetail: '类型检查、构建、lint 属于静态检查，不能替代行为测试。',
+        wfAccCheckRealAppTitle: '真实用户路径被运行',
+        wfAccCheckRealAppObservedDetail: '{n} 个真实应用案例通过。',
+        wfAccCheckRealAppFailedDetail: '真实应用路径存在失败回执。',
+        wfAccCheckRealAppRunningDetail: '真实应用验证仍在运行，尚无通过回执。',
+        wfAccCheckRealAppGapTestDetail: '最高停在第4级可执行测试，还缺第5级真实应用运行证据。',
+        wfAccCheckRealAppGapStaticDetail: '只有静态检查，需要在可执行测试或真实应用中实际验证。',
+        wfAccCheckRealAppGapFailedDetail: '行为测试有失败，尚未通过真实应用验证。',
+        wfAccCheckRealAppGapNoneDetail: '没有观察到可执行测试或真实应用回执。',
+        wfAccCheckRealAppGapRunningDetail: '行为测试仍在运行，还没有识别到真实应用中的用户路径回执。',
+        wfAccCheckNumbersTitle: '数字能解释清楚',
+        wfAccCheckNumbersNotApplicableDetail: '未观察到数字或性能声明，无需补这项。',
+        wfAccCheckNumbersObservedDetail: '{verdict}；指标、结果、运行次数、范围、限制因素、错误计数与工作计数均已记录。',
+        wfAccCheckNumbersGapMissingDetail: '缺少：{missing}。补齐这些字段或重跑实验后，才能解释这些数字。',
+        wfAccCheckNumbersGapVerdictDetail: '没有明确结论或结论为证据不足，数字还不能解释清楚。',
+        wfAccCheckReviewTitle: '高风险改动有独立审查',
+        wfAccCheckReviewObservedDetail: '存在结构化审查报告；观察器无法证明审查者独立于作者，高风险改动仍需独立验证者。',
+        wfAccCheckReviewFailedDetail: '审查复现了 {n} 项问题，需要在重新验证前处理。',
+        wfAccCheckReviewGapDetail: '观察到审查调用，但报告不完整或仍在运行，无法判定。',
+        wfAccCheckReviewNoneDetail: '高风险改动需要独立审查；低风险改动按风险匹配。观察器无法判断风险级别，也不把作者自查当作独立批准。',
+        wfAccCheckGapsTitle: '未通过、未覆盖与待决定项已点名',
+        wfAccCheckGapsFailedDetail: '回执已点名 {failed} 个失败案例、{pending} 项缺少结论；它们没有被当成通过。',
+        wfAccCheckGapsPendingDetail: '回执已点名 {pending} 项条件缺少结论；它们没有被当成通过。',
+        wfAccCheckGapsNoneDetail: '未发现失败案例或缺少结论的条件；未观察到的检查仍需你确认。',
+        wfAccCheckFormalTitle: '形式化验证（如适用）',
+        wfAccCheckFormalObservedDetail: '观察到形式化验证：{names}。覆盖边界与假设以该报告为准。',
+        wfAccCheckFormalNoneDetail: '未观察到形式化验证；只有高风险并发、重试、状态机、解析器或不安全属性才需要，普通改动并非必须。',
       },
     };
 
@@ -2743,6 +3003,65 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-acc-scopecopy { min-width: 0; }
 .pso-acc-scopecopy strong { display: block; font-size: 8.8px; line-height: 1.45; font-weight: 680; color: var(--wb-cyan-soft); }
 .pso-acc-scopecopy p { margin-top: 2px; font-size: 9.2px; line-height: 1.62; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-acc-profile { display: flex; flex-direction: column; gap: 7px; min-width: 0; margin-top: 2px; overflow-wrap: anywhere; }
+.pso-acc-profile h3 { margin: 0; font-family: var(--wb-display); font-size: 12.4px; line-height: 1.3; font-weight: 760; letter-spacing: .01em; color: var(--wb-ink-bright); overflow-wrap: anywhere; }
+.pso-acc-profilename { font: 650 8px/1.5 var(--wb-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-acc-profilegroup { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pso-acc-strength, .pso-acc-layer, .pso-acc-checkitem { --acc-item: var(--wb-ink-2); --acc-item-rgb: var(--wb-edge-rgb); min-width: 0; overflow-wrap: anywhere; }
+.pso-acc-strength.is-green, .pso-acc-layer.is-green, .pso-acc-checkitem.is-green { --acc-item: var(--wb-green); --acc-item-rgb: var(--wb-green-rgb); }
+.pso-acc-strength.is-red, .pso-acc-layer.is-red, .pso-acc-checkitem.is-red { --acc-item: var(--wb-red); --acc-item-rgb: var(--wb-red-rgb); }
+.pso-acc-strength.is-amber, .pso-acc-layer.is-amber, .pso-acc-checkitem.is-amber { --acc-item: var(--wb-amber); --acc-item-rgb: var(--wb-amber-rgb); }
+.pso-acc-strength.is-neutral, .pso-acc-layer.is-neutral, .pso-acc-checkitem.is-neutral { --acc-item: var(--wb-ink-2); --acc-item-rgb: var(--wb-edge-rgb); }
+.pso-acc-strength { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px 11px; border: 1px solid rgba(var(--acc-item-rgb), .34); border-left: 3px solid var(--acc-item); border-radius: 8px 10px 10px 8px; background: radial-gradient(240px 120px at 0% 0%, rgba(var(--acc-item-rgb), .14), transparent 72%), linear-gradient(150deg, rgba(var(--wb-surface-rgb), .72), rgba(var(--wb-surface-rgb), .38)); box-shadow: inset 0 1px 0 rgba(var(--wb-highlight-rgb), .08); }
+.pso-acc-strengthhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; min-width: 0; }
+.pso-acc-strengthcopy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pso-acc-strength .pso-acc-eyebrow { color: rgb(var(--acc-item-rgb)); }
+.pso-acc-strengthlabel { display: block; font-family: var(--wb-display); font-size: 16px; line-height: 1.22; font-weight: 800; letter-spacing: .01em; color: var(--acc-item); overflow-wrap: anywhere; }
+.pso-acc-strengthdetail { font-size: 9.6px; line-height: 1.62; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-acc-strengthmark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: 1px; border: 1px solid rgba(var(--acc-item-rgb), .42); border-radius: 50%; background: rgba(var(--acc-item-rgb), .12); color: var(--acc-item); }
+.pso-acc-ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.pso-acc-ladderstep { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 5px 2px 4px; border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .22); color: var(--wb-ink-3); text-align: center; }
+.pso-acc-ladderstep.is-reached { border-color: rgba(var(--acc-item-rgb), .42); background: rgba(var(--acc-item-rgb), .1); color: var(--wb-ink); }
+.pso-acc-ladderstep.is-current { border-color: var(--acc-item); background: rgba(var(--acc-item-rgb), .18); box-shadow: inset 0 0 0 1px rgba(var(--acc-item-rgb), .28); color: var(--wb-ink-bright); }
+.pso-acc-laddernum { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid rgba(var(--wb-edge-rgb), .42); border-radius: 50%; font: 700 8.4px/1 var(--wb-mono); color: var(--wb-ink-3); }
+.pso-acc-ladderstep.is-reached .pso-acc-laddernum { border-color: rgba(var(--acc-item-rgb), .68); background: rgba(var(--acc-item-rgb), .18); color: var(--acc-item); }
+.pso-acc-ladderstep.is-current .pso-acc-laddernum { border-color: var(--acc-item); background: rgba(var(--acc-item-rgb), .28); box-shadow: 0 0 0 2px rgba(var(--acc-item-rgb), .16); color: var(--acc-item); }
+.pso-acc-ladderlabel { display: block; max-width: 100%; font-size: 8.2px; line-height: 1.38; font-weight: 600; overflow-wrap: anywhere; }
+.pso-acc-laddernow { display: block; max-width: 100%; font-size: 7.2px; line-height: 1.4; font-weight: 650; letter-spacing: .04em; color: var(--acc-item); overflow-wrap: anywhere; }
+.pso-acc-strengthhint { display: flex; align-items: flex-start; gap: 5px; min-width: 0; padding: 5px 7px; border: 1px dashed rgba(var(--acc-item-rgb), .36); border-radius: 6px; background: rgba(var(--wb-surface-rgb), .34); }
+.pso-acc-strengthhinticon { flex: none; display: inline-flex; margin-top: 1px; color: var(--wb-cyan); }
+.pso-acc-strengthhint p { min-width: 0; font-size: 8.9px; line-height: 1.58; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-acc-prefs { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.pso-acc-profilemore { padding: 1px 5px; border: 1px dashed rgba(var(--wb-edge-rgb), .36); border-radius: 5px; color: var(--wb-ink-3); font: 600 8px/1.5 var(--wb-mono); white-space: nowrap; }
+.pso-acc-layers { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pso-acc-layer { display: flex; flex-direction: column; gap: 3px; padding: 7px 9px 8px; border: 1px solid rgba(var(--acc-item-rgb), .28); border-left: 3px solid var(--acc-item); border-radius: 6px 8px 8px 6px; background: linear-gradient(94deg, rgba(var(--acc-item-rgb), .085), rgba(var(--wb-surface-rgb), .36) 70%); }
+.pso-acc-layerhead { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; min-width: 0; }
+.pso-acc-layerdot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--acc-item); box-shadow: 0 0 5px rgba(var(--acc-item-rgb), .5); }
+.pso-acc-layertitle { flex: 1 1 auto; min-width: 0; margin: 0; font-family: var(--wb-display); font-size: 10.6px; line-height: 1.4; font-weight: 740; letter-spacing: .01em; color: var(--wb-ink-bright); overflow-wrap: anywhere; }
+.pso-acc-layerpill { flex: none; margin-left: auto; padding: 1px 6px; border: 1px solid rgba(var(--acc-item-rgb), .34); border-radius: 999px; background: rgba(var(--acc-item-rgb), .09); color: var(--acc-item); font: 620 8px/1.55 var(--wb-sans); white-space: nowrap; }
+.pso-acc-layersummary { font-size: 9.4px; line-height: 1.55; font-weight: 650; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-acc-layerdetail { font-size: 9px; line-height: 1.62; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-acc-layerskills { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; min-width: 0; padding-top: 2px; }
+.pso-acc-layerskillslabel { flex: none; font-size: 7.8px; line-height: 1.5; font-weight: 650; letter-spacing: .03em; color: var(--wb-ink-3); }
+.pso-acc-skillchip { max-width: 100%; padding: 1px 6px; border: 1px solid rgba(var(--wb-violet-rgb), .38); border-radius: 4px; background: rgba(var(--wb-violet-rgb), .1); color: var(--wb-ink); font: 650 8.3px/1.5 var(--wb-mono); overflow-wrap: anywhere; word-break: break-word; }
+.pso-acc-layerskillsnote, .pso-acc-layerskillsnone { flex: 1 1 100%; min-width: 0; font-size: 8px; line-height: 1.55; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-acc-numfields { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 4px; min-width: 0; padding-top: 2px; }
+.pso-acc-numfield { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 4px 6px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .26); }
+.pso-acc-numlabel { display: block; min-width: 0; font-size: 7.5px; line-height: 1.45; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-acc-numvalue { display: block; min-width: 0; font: 620 8.8px/1.45 var(--wb-mono); color: var(--wb-ink); overflow-wrap: anywhere; word-break: break-word; }
+.pso-acc-numfield.is-missing { border-color: rgba(var(--wb-amber-rgb), .58); background: rgba(var(--wb-amber-rgb), .12); }
+.pso-acc-numfield.is-missing .pso-acc-numlabel, .pso-acc-numfield.is-missing .pso-acc-numvalue { color: var(--wb-amber); }
+.pso-acc-layercases { min-width: 0; padding-top: 1px; }
+.pso-acc-checklistwrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-top: 1px; }
+.pso-acc-checklistnote { font-size: 8.2px; line-height: 1.58; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-acc-checklist { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pso-acc-checkitem { display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 6px 9px; border: 1px solid rgba(var(--acc-item-rgb), .22); border-left: 3px solid var(--acc-item); border-radius: 5px 7px 7px 5px; background: linear-gradient(94deg, rgba(var(--acc-item-rgb), .06), rgba(var(--wb-surface-rgb), .3) 72%); }
+.pso-acc-checkitem.is-neutral { background: rgba(var(--wb-surface-rgb), .3); }
+.pso-acc-checkhead { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; min-width: 0; }
+.pso-acc-checkdot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--acc-item); }
+.pso-acc-checktitle { flex: 1 1 auto; min-width: 0; font-size: 9.5px; line-height: 1.45; font-weight: 680; color: var(--wb-ink-bright); overflow-wrap: anywhere; }
+.pso-acc-checklabel { flex: none; margin-left: auto; padding: 0 5px; border: 1px solid rgba(var(--acc-item-rgb), .34); border-radius: 999px; background: rgba(var(--acc-item-rgb), .09); color: var(--acc-item); font: 620 7.8px/1.6 var(--wb-sans); white-space: nowrap; }
+.pso-acc-checkdetail { font-size: 8.5px; line-height: 1.6; color: var(--wb-ink-2); overflow-wrap: anywhere; }
 .pso-acc-section { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pso-acc-sechead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
 .pso-acc-sechead h3 { font-family: var(--wb-display); font-size: 12.4px; line-height: 1.3; font-weight: 760; letter-spacing: .01em; color: var(--wb-ink-bright); overflow-wrap: anywhere; }
@@ -2966,6 +3285,8 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wb[data-skin="daylight"] .pso-acc-terminal pre { color: #e8f6f1; }
 .pso-wb[data-skin="daylight"] .pso-acc-rawempty { color: #b7ded8; }
 .pso-wb[data-skin="daylight"] .pso-acc-headcount { color: var(--wb-ink-3); border-color: rgba(var(--wb-edge-rgb), .26); background: rgba(var(--wb-deep-rgb), .48); }
+.pso-wb[data-skin="daylight"] .pso-acc-strength, .pso-wb[data-skin="daylight"] .pso-acc-layer, .pso-wb[data-skin="daylight"] .pso-acc-checkitem { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55); }
+.pso-wb[data-skin="daylight"] .pso-acc-numfield { background: rgba(var(--wb-surface-rgb), .58); }
 `;
 
     // ---------------------------------------------------------------------
@@ -5311,9 +5632,10 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
     }
 
     function wfAcceptanceScriptPathAction(token, kind) {
-      return kind === 'test'
-        ? wfAcceptanceAction('test', 'TestScript', wfBaseName(token))
-        : wfAcceptanceAction('check', 'CheckScript', wfBaseName(token));
+      const base = wfBaseName(token);
+      if (kind !== 'test') return wfAcceptanceAction('check', 'CheckScript', base);
+      if (/^e2e/i.test(base)) return wfAcceptanceAction('test', 'E2E', base);
+      return wfAcceptanceAction('test', 'TestScript', base);
     }
 
     function wfAcceptanceSegmentAction(segment) {
@@ -5402,7 +5724,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
     function wfAcceptanceActionText(action, t) {
       if (!action) return '';
       if (action.key === 'Tests') return t('wfAccActionTests');
-      if (action.key === 'E2E') return t('wfAccActionE2E');
+      if (action.key === 'E2E') return action.name ? fmt(t('wfAccActionTestScript'), { name: action.name }) : t('wfAccActionE2E');
       if (action.key === 'Typecheck') return t('wfAccActionTypecheck');
       if (action.key === 'Build') return t('wfAccActionBuild');
       if (action.key === 'Lint') return t('wfAccActionLint');
@@ -5412,8 +5734,11 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return '';
     }
 
-    function wfAcceptanceActionLabels(ev, kind, t) {
-      const labels = [];
+    // Recognized verification actions with their stable keys. The labels are
+    // derived from the same list so the ledger can classify behavior evidence
+    // (Tests, TestScript, E2E) without re-parsing the command.
+    function wfAcceptanceActions(ev, kind, t) {
+      const actions = [];
       if (ev && ev.kind === 'tool' && wfAcceptanceShellEvent(ev)) {
         const args = parseToolInput(ev.input);
         const command = text(args.command || args.cmd || '');
@@ -5422,15 +5747,22 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           const visible = cut === -1 ? command : command.slice(0, cut);
           const segments = wfShellSegments(visible);
           for (let i = 0; i < segments.length; i += 1) {
-            const label = wfAcceptanceActionText(wfAcceptanceSegmentAction(segments[i]), t);
-            if (label && labels.indexOf(label) === -1) labels.push(label);
+            const action = wfAcceptanceSegmentAction(segments[i]);
+            if (!action) continue;
+            const label = wfAcceptanceActionText(action, t);
+            if (!label) continue;
+            let seen = false;
+            for (let ai = 0; ai < actions.length; ai += 1) {
+              if (actions[ai].key === action.key && actions[ai].name === action.name) { seen = true; break; }
+            }
+            if (!seen) actions.push({ kind: action.kind, key: action.key, name: action.name || '', label: label });
           }
         }
-        if (labels.length) return labels;
-        return [wfVerificationKindLabel(kind, t)];
+        if (actions.length) return actions;
+        return [{ kind: kind, key: '', name: '', label: wfVerificationKindLabel(kind, t) }];
       }
       const toolName = text(ev && ev.name) || 'tool';
-      return [fmt(t('wfAccActionTool'), { name: toolName })];
+      return [{ kind: kind, key: '', name: toolName, label: fmt(t('wfAccActionTool'), { name: toolName }) }];
     }
 
     function wfAcceptanceCommandKind(ev) {
@@ -5518,11 +5850,19 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         }
         let originalTitle = wfToolLabel(ev).replace(/\s+/g, ' ').trim();
         if (originalTitle.length > 160) originalTitle = originalTitle.slice(0, 159) + '…';
-        const title = wfAcceptanceActionLabels(ev, kind, t).join(' → ') || wfVerificationKindLabel(kind, t);
+        const actions = wfAcceptanceActions(ev, kind, t);
+        const actionTitles = [];
+        const actionKeys = [];
+        for (let ai = 0; ai < actions.length; ai += 1) {
+          if (actions[ai].label && actionTitles.indexOf(actions[ai].label) === -1) actionTitles.push(actions[ai].label);
+          if (actions[ai].key && actionKeys.indexOf(actions[ai].key) === -1) actionKeys.push(actions[ai].key);
+        }
+        const title = actionTitles.join(' → ') || wfVerificationKindLabel(kind, t);
         const item = {
           id: '', sourceKind: kind === 'test' ? 'test' : 'check',
           group: wfVerificationKindLabel(kind, t),
           title: title,
+          actionKeys: actionKeys,
           originalTitle: originalTitle,
           method: text(ev.name) || 'tool',
           methodLabel: wfAcceptanceShellEvent(ev) ? t('wfAccMethodShell') : t('wfAccMethodTool'),
@@ -5581,6 +5921,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         const title = t('wfAccGroupInterrogate');
         const item = {
           id: '', sourceKind: 'interrogate', group: title, title: title,
+          actionKeys: [], findingsCount: findings, structuredReports: structuredCount,
           originalTitle: '',
           method: 'Interrogate', methodLabel: t('wfAccMethodInterrogate'), owner: poolSkillOwners(['interrogate']),
           command: inter.slash ? '/interrogate' : 'skill · interrogate',
@@ -5637,6 +5978,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         const title = t('wfAccGroupMeasure');
         const item = {
           id: '', sourceKind: 'measure', group: title, title: title,
+          actionKeys: [], measureVerdict: verdict, measureFields: picked && picked.fields ? picked.fields : null,
           originalTitle: '',
           method: 'Measure', methodLabel: t('wfAccMethodMeasure'), owner: poolSkillOwners(['benchmark-checklist', 'explain-the-number']),
           command: (measure.slash || measure.slashName) ? '/measure' : 'skill · benchmark-checklist',
@@ -5777,10 +6119,414 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         label = t('wfAccVerdictInsufficientLabel');
         sub = fmt(t('wfAccVerdictSubInsufficient'), { proven: proven, pending: pending });
       }
+      const profile = wfBuildVerificationProfile({
+        cases: cases, criteria: criteria, counts: counts, state: state,
+        pool: pool, skillEvidence: input && input.skillEvidence, t: t,
+      });
       return {
         state: state, tone: tone,
         verdict: { label: label, badge: badge, sub: sub, scope: t('wfAccScope') },
-        counts: counts, criteria: criteria, evidence: evidence, cases: cases,
+        counts: counts, criteria: criteria, evidence: evidence, cases: cases, profile: profile,
+      };
+    }
+
+    // Observed skill and tool names: real skill invocations from the shared
+    // skill evidence, `skill` tool events in the visible receipt pool, and
+    // direct tool event names that name a verification skill themselves.
+    function wfAcceptanceObservedNames(skillEvidence, pool) {
+      const names = [];
+      const push = function (value) {
+        const name = text(value).trim();
+        if (!name) return;
+        const key = name.toLowerCase();
+        for (let i = 0; i < names.length; i += 1) if (names[i].toLowerCase() === key) return;
+        names.push(name);
+      };
+      const invoked = asArray(skillEvidence && skillEvidence.invoked);
+      for (let i = 0; i < invoked.length; i += 1) push(invoked[i] && invoked[i].name);
+      const list = asArray(pool);
+      for (let i = 0; i < list.length; i += 1) {
+        const ev = list[i] && list[i].ev;
+        if (!ev || ev.kind !== 'tool') continue;
+        push(ev.name);
+        if (text(ev.name).toLowerCase() !== 'skill') continue;
+        const args = parseToolInput(ev.input);
+        push(args.name || args.skill || ev.summary);
+      }
+      return names;
+    }
+
+    function wfIsVerificationSkillName(name) {
+      const value = text(name).trim().toLowerCase();
+      if (!value) return false;
+      if (value === 'control-ui' || value === 'control-cli') return true;
+      if (value === 'create-verification-skill' || value === 'maintain-verification-skill') return true;
+      return /^verify[-_][a-z0-9]/.test(value);
+    }
+
+    // Word-level matching so ordinary names such as "clean" or "atlas" are
+    // not mistaken for Lean or TLA verification tools.
+    function wfIsFormalVerificationName(name) {
+      const value = text(name).trim().toLowerCase();
+      if (!value) return false;
+      const parts = value.split(/[^a-z0-9]+/).filter(Boolean);
+      for (let i = 0; i < parts.length; i += 1) {
+        const part = parts[i];
+        if (part.indexOf('formal') === 0 || part.indexOf('statechart') === 0) return true;
+        if (part === 'state' && parts[i + 1] === 'chart') return true;
+        if (part === 'tla' || part === 'tlaplus' || part === 'tlc' || part === 'lean' || part === 'lean4') return true;
+      }
+      return false;
+    }
+
+    // Pure profile over the already normalized acceptance ledger. It only
+    // restates what visible receipts prove and names what they do not prove.
+    function wfBuildVerificationProfile(input) {
+      const t = input.t;
+      const cases = asArray(input.cases);
+      const criteria = asArray(input.criteria);
+      const counts = input.counts || {};
+      const state = text(input.state);
+      const pool = asArray(input.pool);
+      const skillEvidence = input.skillEvidence || null;
+      const caseById = {};
+      for (let i = 0; i < cases.length; i += 1) caseById[cases[i].id] = cases[i];
+      const hasAction = function (c, keys) {
+        const list = asArray(c && c.actionKeys);
+        for (let i = 0; i < keys.length; i += 1) if (list.indexOf(keys[i]) !== -1) return true;
+        return false;
+      };
+      const byStatus = function (list, status) {
+        return list.filter(function (c) { return c.status === status; });
+      };
+      const appCases = cases.filter(function (c) { return hasAction(c, ['E2E']); });
+      const behaviorCases = cases.filter(function (c) { return hasAction(c, ['Tests', 'TestScript', 'E2E']); });
+      const checkCases = cases.filter(function (c) { return c.sourceKind === 'check'; });
+      const passedApp = byStatus(appCases, 'passed');
+      const passedBehavior = byStatus(behaviorCases, 'passed');
+      const failedCases = byStatus(cases, 'failed');
+
+      // 1. Evidence strength on the blast-radius ladder. Only passed receipts
+      // move the level; static checks never reach level 4.
+      let strength = null;
+      if (passedApp.length) {
+        strength = {
+          level: 5, key: 'app', tone: 'green', label: t('wfAccStrengthAppLabel'),
+          detail: t('wfAccStrengthAppDetail'), nextHint: t('wfAccStrengthAppNext'),
+          caseIds: passedApp.slice(0, 6).map(function (c) { return c.id; }),
+        };
+      } else if (passedBehavior.length) {
+        strength = {
+          level: 4, key: 'test', tone: 'green', label: t('wfAccStrengthTestLabel'),
+          detail: t('wfAccStrengthTestDetail'), nextHint: t('wfAccStrengthTestNext'),
+          caseIds: passedBehavior.slice(0, 6).map(function (c) { return c.id; }),
+        };
+      } else if (behaviorCases.some(function (c) { return c.status === 'running'; })) {
+        strength = {
+          level: 0, key: 'running', tone: 'amber', label: t('wfAccStrengthRunningLabel'),
+          detail: t('wfAccStrengthRunningDetail'), nextHint: t('wfAccStrengthRunningNext'), caseIds: [],
+        };
+      } else if (behaviorCases.some(function (c) { return c.status === 'failed'; })) {
+        strength = {
+          level: 0, key: 'failed', tone: 'red', label: t('wfAccStrengthFailedLabel'),
+          detail: t('wfAccStrengthFailedDetail'), nextHint: t('wfAccStrengthFailedNext'), caseIds: [],
+        };
+      } else if (checkCases.length) {
+        strength = {
+          level: 0, key: 'static', tone: 'amber', label: t('wfAccStrengthStaticLabel'),
+          detail: t('wfAccStrengthStaticDetail'), nextHint: t('wfAccStrengthStaticNext'), caseIds: [],
+        };
+      } else {
+        strength = {
+          level: 0, key: 'none', tone: 'neutral', label: t('wfAccStrengthNoneLabel'),
+          detail: t('wfAccStrengthNoneDetail'), nextHint: t('wfAccStrengthNoneNext'), caseIds: [],
+        };
+      }
+      if (state === 'failed' && (strength.level === 4 || strength.level === 5)) strength.nextHint = t('wfAccStrengthFailedCaveat');
+
+      // 2. Layer: behavior tests, from the tests criterion.
+      const testsCrit = criteria.filter(function (c) { return c.source === 'tests'; })[0] || null;
+      const testCases = testsCrit ? asArray(testsCrit.caseIds).map(function (id) { return caseById[id]; }).filter(Boolean) : [];
+      let testPassed = 0; let testFailed = 0; let testRunning = 0;
+      for (let i = 0; i < testCases.length; i += 1) {
+        if (testCases[i].status === 'passed') testPassed += 1;
+        else if (testCases[i].status === 'failed') testFailed += 1;
+        else if (testCases[i].status === 'running') testRunning += 1;
+      }
+      let behaviorLayer;
+      if (testsCrit) {
+        let status = 'observed'; let tone = 'green';
+        if (testFailed > 0) { status = 'failure'; tone = 'red'; }
+        else if (testRunning > 0) { status = 'running'; tone = 'amber'; }
+        const detailKey = testFailed > 0 ? 'wfAccLayerBehaviorDetailFail'
+          : (testRunning > 0 ? 'wfAccLayerBehaviorDetailRunning' : 'wfAccLayerBehaviorDetail');
+        behaviorLayer = {
+          key: 'behavior', title: t('wfAccLayerBehaviorTitle'), status: status, tone: tone,
+          summary: fmt(t('wfAccLayerBehaviorSummary'), { passed: testPassed, failed: testFailed, running: testRunning, total: testCases.length }),
+          detail: t(detailKey), caseIds: asArray(testsCrit.caseIds).slice(), skills: [], fields: [],
+        };
+      } else {
+        behaviorLayer = {
+          key: 'behavior', title: t('wfAccLayerBehaviorTitle'), status: 'not_observed', tone: 'neutral',
+          summary: t('wfAccLayerBehaviorNoneSummary'), detail: t('wfAccLayerBehaviorNoneDetail'),
+          caseIds: [], skills: [], fields: [],
+        };
+      }
+
+      // 3. Layer: real app and user paths, from E2E receipts and observed skills.
+      const observedNames = wfAcceptanceObservedNames(skillEvidence, pool);
+      const verificationSkills = observedNames.filter(wfIsVerificationSkillName);
+      const appFailedCount = byStatus(appCases, 'failed').length;
+      const appRunning = byStatus(appCases, 'running').length;
+      let appLayer;
+      if (appFailedCount > 0) {
+        appLayer = {
+          key: 'app', title: t('wfAccLayerAppTitle'), status: 'failure', tone: 'red',
+          summary: fmt(t('wfAccLayerAppSummaryFailed'), { failed: appFailedCount, total: appCases.length }),
+          detail: t('wfAccLayerAppDetailFailed'), caseIds: appCases.map(function (c) { return c.id; }),
+          skills: verificationSkills, fields: [],
+        };
+      } else if (appRunning > 0) {
+        appLayer = {
+          key: 'app', title: t('wfAccLayerAppTitle'), status: 'running', tone: 'amber',
+          summary: t('wfAccLayerAppSummaryRunning'), detail: t('wfAccLayerAppDetailRunning'),
+          caseIds: appCases.map(function (c) { return c.id; }), skills: verificationSkills, fields: [],
+        };
+      } else if (appCases.length && passedApp.length === appCases.length) {
+        appLayer = {
+          key: 'app', title: t('wfAccLayerAppTitle'), status: 'observed', tone: 'green',
+          summary: fmt(t('wfAccLayerAppSummaryPassed'), { n: passedApp.length }),
+          detail: t('wfAccLayerAppDetailPassed'), caseIds: appCases.map(function (c) { return c.id; }),
+          skills: verificationSkills, fields: [],
+        };
+      } else {
+        let detailKey = 'wfAccLayerAppDetailNoneNone';
+        if (strength.key === 'test') detailKey = 'wfAccLayerAppDetailNoneTest';
+        else if (strength.key === 'static') detailKey = 'wfAccLayerAppDetailNoneStatic';
+        else if (strength.key === 'failed') detailKey = 'wfAccLayerAppDetailNoneFailed';
+        else if (strength.key === 'running') detailKey = 'wfAccLayerAppDetailNoneRunning';
+        appLayer = {
+          key: 'app', title: t('wfAccLayerAppTitle'), status: 'not_observed', tone: 'neutral',
+          summary: t('wfAccLayerAppSummaryNone'), detail: t(detailKey), caseIds: [],
+          skills: verificationSkills, fields: [],
+        };
+      }
+
+      // 4. Layer: numeric explanation, from the Measure report fields.
+      const measureCase = cases.filter(function (c) { return c.sourceKind === 'measure'; })[0] || null;
+      const fieldLabelKeys = {
+        metric: 'wfMeasureMetric', result: 'wfMeasureResult', unit: 'wfMeasureUnit', runs: 'wfMeasureRuns',
+        range: 'wfMeasureRange', limiter: 'wfMeasureLimiter', errors: 'wfMeasureErrors', work: 'wfMeasureWork',
+      };
+      const requiredFieldKeys = ['metric', 'result', 'runs', 'range', 'limiter', 'errors', 'work'];
+      const fieldValue = function (fields, key) {
+        if (!fields || typeof fields !== 'object') return '';
+        const value = fields[key];
+        if (value === undefined || value === null) return '';
+        return text(value).trim();
+      };
+      let numbersLayer;
+      let missingNumbersLabels = [];
+      if (!measureCase) {
+        numbersLayer = {
+          key: 'numbers', title: t('wfAccLayerNumbersTitle'), status: 'not_applicable', tone: 'neutral',
+          summary: t('wfAccLayerNumbersSummaryNone'), detail: t('wfAccLayerNumbersDetailNone'),
+          caseIds: [], skills: [], fields: [],
+        };
+      } else {
+        const reportFields = measureCase.measureFields && typeof measureCase.measureFields === 'object' ? measureCase.measureFields : null;
+        const displayOrder = ['metric', 'result', 'unit', 'runs', 'range', 'limiter', 'errors', 'work'];
+        const fields = [];
+        for (let i = 0; i < displayOrder.length; i += 1) {
+          const key = displayOrder[i];
+          const value = fieldValue(reportFields, key);
+          if (key === 'unit' && !value) continue;
+          fields.push({
+            key: key, label: t(fieldLabelKeys[key]), value: value || '—',
+            missing: key === 'unit' ? false : !value,
+          });
+        }
+        missingNumbersLabels = [];
+        for (let i = 0; i < requiredFieldKeys.length; i += 1) {
+          if (!fieldValue(reportFields, requiredFieldKeys[i])) missingNumbersLabels.push(t(fieldLabelKeys[requiredFieldKeys[i]]));
+        }
+        const verdict = text(measureCase.measureVerdict) || '';
+        let status = 'gap'; let tone = 'amber'; let summary = ''; let detail = '';
+        if (!verdict || measureCase.status === 'missing' || measureCase.status === 'running') {
+          summary = t('wfAccLayerNumbersSummaryNoVerdict');
+          detail = t('wfAccLayerNumbersDetailNoVerdict');
+        } else if (missingNumbersLabels.length > 0 || verdict === 'inconclusive') {
+          if (missingNumbersLabels.length > 0) {
+            const missing = missingNumbersLabels.join(t('wfAccListSep'));
+            summary = fmt(t('wfAccLayerNumbersSummaryMissing'), { verdict: wfVerdictLabel(verdict, t), missing: missing });
+            detail = fmt(t('wfAccLayerNumbersDetailMissing'), { missing: missing });
+          } else {
+            summary = wfVerdictLabel(verdict, t);
+            detail = t('wfAccLayerNumbersDetailInconclusive');
+          }
+        } else {
+          status = 'observed';
+          tone = verdict === 'faster' ? 'green' : (verdict === 'slower' ? 'red' : 'amber');
+          summary = fmt(t('wfAccLayerNumbersSummaryComplete'), { verdict: wfVerdictLabel(verdict, t), runs: fieldValue(reportFields, 'runs') });
+          detail = t('wfAccLayerNumbersDetailComplete');
+        }
+        numbersLayer = {
+          key: 'numbers', title: t('wfAccLayerNumbersTitle'), status: status, tone: tone,
+          summary: summary, detail: detail, caseIds: measureCase.id ? [measureCase.id] : [],
+          skills: [], fields: fields,
+        };
+      }
+
+      // 5. Layer: independent review, from the Interrogate report.
+      const interCase = cases.filter(function (c) { return c.sourceKind === 'interrogate'; })[0] || null;
+      const reviewFindings = num(interCase && interCase.findingsCount);
+      let reviewLayer;
+      if (!interCase) {
+        reviewLayer = {
+          key: 'review', title: t('wfAccLayerReviewTitle'), status: 'not_observed', tone: 'neutral',
+          summary: t('wfAccLayerReviewSummaryNone'), detail: t('wfAccLayerReviewDetailNone'),
+          caseIds: [], skills: [], fields: [],
+        };
+      } else if (interCase.status === 'passed') {
+        reviewLayer = {
+          key: 'review', title: t('wfAccLayerReviewTitle'), status: 'observed', tone: 'green',
+          summary: t('wfAccLayerReviewSummaryPassed'), detail: t('wfAccLayerReviewDetailPassed'),
+          caseIds: [interCase.id], skills: [], fields: [],
+        };
+      } else if (interCase.status === 'failed') {
+        reviewLayer = {
+          key: 'review', title: t('wfAccLayerReviewTitle'), status: 'failure', tone: 'red',
+          summary: fmt(t('wfAccLayerReviewSummaryFailed'), { n: reviewFindings }),
+          detail: t('wfAccLayerReviewDetailFailed'), caseIds: [interCase.id], skills: [], fields: [],
+        };
+      } else if (interCase.status === 'running') {
+        reviewLayer = {
+          key: 'review', title: t('wfAccLayerReviewTitle'), status: 'running', tone: 'amber',
+          summary: t('wfAccLayerReviewSummaryRunning'), detail: t('wfAccLayerReviewDetailRunning'),
+          caseIds: [interCase.id], skills: [], fields: [],
+        };
+      } else {
+        reviewLayer = {
+          key: 'review', title: t('wfAccLayerReviewTitle'), status: 'gap', tone: 'amber',
+          summary: t('wfAccLayerReviewSummaryGap'), detail: t('wfAccLayerReviewDetailGap'),
+          caseIds: [interCase.id], skills: [], fields: [],
+        };
+      }
+
+      // 6. Pre-completion checklist. Items the observer cannot prove stay
+      // manual or not observed instead of turning green.
+      const checklistLabelKeys = {
+        observed: 'wfAccCheckLabelObserved', failure: 'wfAccCheckLabelFailure', gap: 'wfAccCheckLabelGap',
+        not_observed: 'wfAccCheckLabelNotObserved', manual: 'wfAccCheckLabelManual',
+        not_applicable: 'wfAccCheckLabelNotApplicable', attention: 'wfAccCheckLabelAttention',
+      };
+      const checkItem = function (key, titleKey, status, tone, detail, labelKey) {
+        return {
+          key: key, title: t(titleKey), status: status, tone: tone,
+          label: t(labelKey || checklistLabelKeys[status]), detail: detail,
+        };
+      };
+
+      const goalItem = checkItem('goal', 'wfAccCheckGoalTitle', 'manual', 'neutral', t('wfAccCheckGoalDetail'));
+
+      let lastFailedAt = -Infinity;
+      for (let i = 0; i < failedCases.length; i += 1) lastFailedAt = Math.max(lastFailedAt, num(failedCases[i].at));
+      let laterPass = false;
+      if (failedCases.length) {
+        for (let i = 0; i < cases.length; i += 1) {
+          const c = cases[i];
+          if (c.status !== 'passed') continue;
+          if (c.sourceKind !== 'test' && c.sourceKind !== 'check') continue;
+          if (num(c.at) > lastFailedAt) { laterPass = true; break; }
+        }
+      }
+      let redGreenItem;
+      if (!failedCases.length) {
+        redGreenItem = checkItem('redGreen', 'wfAccCheckRedGreenTitle', 'not_observed', 'amber', t('wfAccCheckRedGreenNoneDetail'));
+      } else if (laterPass) {
+        redGreenItem = checkItem('redGreen', 'wfAccCheckRedGreenTitle', 'observed', 'amber', t('wfAccCheckRedGreenSeenDetail'), 'wfAccCheckLabelRedGreenSeen');
+      } else {
+        redGreenItem = checkItem('redGreen', 'wfAccCheckRedGreenTitle', 'failure', 'red', t('wfAccCheckRedGreenStillFailingDetail'), 'wfAccCheckLabelStillFailing');
+      }
+
+      let behaviorItem;
+      if (testsCrit) {
+        if (testPassed > 0) {
+          behaviorItem = checkItem('behaviorCheck', 'wfAccCheckBehaviorTitle', 'observed', testFailed > 0 ? 'amber' : 'green',
+            fmt(t('wfAccCheckBehaviorObservedDetail'), { passed: testPassed, failed: testFailed, running: testRunning, total: testCases.length }));
+        } else if (testRunning > 0) {
+          behaviorItem = checkItem('behaviorCheck', 'wfAccCheckBehaviorTitle', 'gap', 'amber', t('wfAccCheckBehaviorRunningDetail'));
+        } else {
+          behaviorItem = checkItem('behaviorCheck', 'wfAccCheckBehaviorTitle', 'failure', 'red', t('wfAccCheckBehaviorFailedDetail'));
+        }
+      } else {
+        behaviorItem = checkItem('behaviorCheck', 'wfAccCheckBehaviorTitle', 'gap', 'amber', t('wfAccCheckBehaviorNoneDetail'));
+      }
+
+      let realAppItem;
+      if (appLayer.status === 'observed') {
+        realAppItem = checkItem('realApp', 'wfAccCheckRealAppTitle', 'observed', 'green', fmt(t('wfAccCheckRealAppObservedDetail'), { n: passedApp.length }));
+      } else if (appLayer.status === 'failure') {
+        realAppItem = checkItem('realApp', 'wfAccCheckRealAppTitle', 'failure', 'red', t('wfAccCheckRealAppFailedDetail'));
+      } else if (appLayer.status === 'running') {
+        realAppItem = checkItem('realApp', 'wfAccCheckRealAppTitle', 'gap', 'amber', t('wfAccCheckRealAppRunningDetail'));
+      } else {
+        let detailKey = 'wfAccCheckRealAppGapNoneDetail';
+        if (strength.key === 'test') detailKey = 'wfAccCheckRealAppGapTestDetail';
+        else if (strength.key === 'static') detailKey = 'wfAccCheckRealAppGapStaticDetail';
+        else if (strength.key === 'failed') detailKey = 'wfAccCheckRealAppGapFailedDetail';
+        else if (strength.key === 'running') detailKey = 'wfAccCheckRealAppGapRunningDetail';
+        realAppItem = checkItem('realApp', 'wfAccCheckRealAppTitle', 'gap', 'amber', t(detailKey));
+      }
+
+      let numbersItem;
+      if (numbersLayer.status === 'not_applicable') {
+        numbersItem = checkItem('numbers', 'wfAccCheckNumbersTitle', 'not_applicable', 'neutral', t('wfAccCheckNumbersNotApplicableDetail'));
+      } else if (numbersLayer.status === 'observed') {
+        numbersItem = checkItem('numbers', 'wfAccCheckNumbersTitle', 'observed', 'green',
+          fmt(t('wfAccCheckNumbersObservedDetail'), { verdict: wfVerdictLabel(text(measureCase && measureCase.measureVerdict), t) }));
+      } else {
+        const detail = missingNumbersLabels.length > 0
+          ? fmt(t('wfAccCheckNumbersGapMissingDetail'), { missing: missingNumbersLabels.join(t('wfAccListSep')) })
+          : t('wfAccCheckNumbersGapVerdictDetail');
+        numbersItem = checkItem('numbers', 'wfAccCheckNumbersTitle', 'gap', 'amber', detail);
+      }
+
+      let reviewItem;
+      if (reviewLayer.status === 'observed') {
+        reviewItem = checkItem('review', 'wfAccCheckReviewTitle', 'observed', 'green', t('wfAccCheckReviewObservedDetail'));
+      } else if (reviewLayer.status === 'failure') {
+        reviewItem = checkItem('review', 'wfAccCheckReviewTitle', 'failure', 'red', fmt(t('wfAccCheckReviewFailedDetail'), { n: reviewFindings }));
+      } else if (reviewLayer.status === 'running' || reviewLayer.status === 'gap') {
+        reviewItem = checkItem('review', 'wfAccCheckReviewTitle', 'gap', 'amber', t('wfAccCheckReviewGapDetail'));
+      } else {
+        reviewItem = checkItem('review', 'wfAccCheckReviewTitle', 'not_observed', 'neutral', t('wfAccCheckReviewNoneDetail'));
+      }
+
+      const pendingCriteria = num(counts.pending);
+      let gapsItem;
+      if (failedCases.length > 0) {
+        gapsItem = checkItem('gaps', 'wfAccCheckGapsTitle', 'attention', 'red',
+          fmt(t('wfAccCheckGapsFailedDetail'), { failed: failedCases.length, pending: pendingCriteria }));
+      } else if (pendingCriteria > 0) {
+        gapsItem = checkItem('gaps', 'wfAccCheckGapsTitle', 'attention', 'amber', fmt(t('wfAccCheckGapsPendingDetail'), { pending: pendingCriteria }));
+      } else {
+        gapsItem = checkItem('gaps', 'wfAccCheckGapsTitle', 'observed', 'green', t('wfAccCheckGapsNoneDetail'));
+      }
+
+      const formalNames = observedNames.filter(wfIsFormalVerificationName);
+      let formalItem;
+      if (formalNames.length > 0) {
+        formalItem = checkItem('formal', 'wfAccCheckFormalTitle', 'observed', 'green',
+          fmt(t('wfAccCheckFormalObservedDetail'), { names: formalNames.join(t('wfAccListSep')) }));
+      } else {
+        formalItem = checkItem('formal', 'wfAccCheckFormalTitle', 'not_observed', 'neutral', t('wfAccCheckFormalNoneDetail'), 'wfAccCheckLabelFormalNotNeeded');
+      }
+
+      return {
+        strength: strength,
+        layers: [behaviorLayer, appLayer, numbersLayer, reviewLayer],
+        checklist: [goalItem, redGreenItem, behaviorItem, realAppItem, numbersItem, reviewItem, gapsItem, formalItem],
       };
     }
 
@@ -6277,7 +7023,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         for (let ei = 0; ei < childEvents.length; ei += 1) pool.push({ ev: childEvents[ei], owner: owner, root: false, childId: child.id });
       }
       pool.sort(function (a, b) { return num(a.ev.at) - num(b.ev.at); });
-      const acceptanceLedger = wfBuildAcceptanceLedger({ pool: pool, portfolio: params.portfolio, t: t });
+      const acceptanceLedger = wfBuildAcceptanceLedger({ pool: pool, portfolio: params.portfolio, skillEvidence: params.skillEvidence, t: t });
       const infos = [];
       for (let i = 0; i < pool.length; i += 1) {
         const info = wfTemplateEventInfo(pool[i]);
@@ -6592,6 +7338,132 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }));
     }
 
+    function WorkflowVerificationProfile(props) {
+      const t = props.t;
+      const profile = props.profile;
+      const onJumpCase = props.onJumpCase;
+      if (!profile || !profile.strength) return null;
+      const strength = profile.strength;
+      const layers = asArray(profile.layers);
+      const checklist = asArray(profile.checklist);
+      const layerStatusLabel = function (status) {
+        if (status === 'observed') return t('wfAccCheckLabelObserved');
+        if (status === 'failure') return t('wfAccCheckLabelFailure');
+        if (status === 'running') return t('wfAccLayerStatusRunning');
+        if (status === 'gap') return t('wfAccCheckLabelGap');
+        if (status === 'not_observed') return t('wfAccCheckLabelNotObserved');
+        if (status === 'not_applicable') return t('wfAccCheckLabelNotApplicable');
+        return text(status);
+      };
+      const caseChips = function (ids, max) {
+        const list = asArray(ids);
+        if (!list.length) return null;
+        const shown = list.slice(0, max || 8);
+        const chips = shown.map(function (cid) {
+          return h('button', {
+            key: 'pc-' + cid, type: 'button', className: 'pso-acc-chip is-case', 'data-acc-profile-case': cid,
+            title: fmt(t('wfAccJumpTitle'), { id: cid }),
+            onClick: function () { if (onJumpCase) onJumpCase(cid); },
+          }, h('span', { className: 'pso-acc-chiplabel' }, t('wfAccRefCases')), h('code', null, cid));
+        });
+        if (list.length > shown.length) {
+          const more = list.length - shown.length;
+          chips.push(h('span', { key: 'pc-more', className: 'pso-acc-profilemore', title: fmt(t('wfAccProfileMoreCases'), { n: more }) }, '+' + more));
+        }
+        return h('div', { className: 'pso-acc-prefs' }, chips);
+      };
+      const stepShortKeys = ['wfAccStrengthStep1', 'wfAccStrengthStep2', 'wfAccStrengthStep3', 'wfAccStrengthStep4', 'wfAccStrengthStep5'];
+      const stepFullKeys = ['wfAccStrengthStepFull1', 'wfAccStrengthStepFull2', 'wfAccStrengthStepFull3', 'wfAccStrengthStepFull4', 'wfAccStrengthStepFull5'];
+      const ladder = [];
+      for (let step = 1; step <= 5; step += 1) {
+        const reached = strength.level >= step;
+        const current = strength.level === step;
+        ladder.push(h('li', {
+          key: 'ladder-' + step,
+          className: 'pso-acc-ladderstep' + (reached ? ' is-reached' : '') + (current ? ' is-current' : ''),
+          'data-ladder-step': String(step),
+          title: t(stepFullKeys[step - 1]),
+          'aria-current': current ? 'step' : undefined,
+        },
+        h('span', { className: 'pso-acc-laddernum', 'aria-hidden': 'true' }, String(step)),
+        h('span', { className: 'pso-acc-ladderlabel' }, t(stepShortKeys[step - 1])),
+        current ? h('span', { className: 'pso-acc-laddernow' }, t('wfAccStrengthNow')) : null));
+      }
+      const strengthIcon = strength.level > 0 ? 'check' : (strength.key === 'failed' ? 'x' : 'warn');
+      const strengthNode = h('article', { className: 'pso-acc-strength is-' + strength.tone, 'data-strength': strength.key },
+        h('div', { className: 'pso-acc-strengthhead' },
+          h('div', { className: 'pso-acc-strengthcopy' },
+            h('div', { className: 'pso-acc-eyebrow' }, t('wfAccProfileEyebrow')),
+            h('strong', { className: 'pso-acc-strengthlabel' }, strength.label),
+            h('p', { className: 'pso-acc-strengthdetail' }, strength.detail)),
+          h('span', { className: 'pso-acc-strengthmark', 'aria-hidden': 'true' }, h(WorkflowAccIcon, { kind: strengthIcon, size: 13 }))),
+        h('ol', { className: 'pso-acc-ladder', 'aria-label': t('wfAccProfileEyebrow') }, ladder),
+        h('div', { className: 'pso-acc-strengthhint' },
+          h('span', { className: 'pso-acc-strengthhinticon', 'aria-hidden': 'true' }, h(WorkflowAccIcon, { kind: 'info', size: 11 })),
+          h('p', null, strength.nextHint)),
+        caseChips(strength.caseIds, 6));
+      const layerNodes = layers.map(function (layer) {
+        const extra = [];
+        if (layer.key === 'app') {
+          const skills = asArray(layer.skills);
+          extra.push(h('div', { key: 'skills', className: 'pso-acc-layerskills', 'data-profile-skill-count': String(skills.length) },
+            skills.length
+              ? [h('span', { key: 'label', className: 'pso-acc-layerskillslabel' }, t('wfAccLayerAppSkillsLabel'))]
+                .concat(skills.map(function (name) {
+                  return h('code', { key: 'skill-' + name, className: 'pso-acc-skillchip', 'data-profile-skill': name }, name);
+                }))
+                .concat([h('p', { key: 'note', className: 'pso-acc-layerskillsnote' }, t('wfAccLayerAppSkillsNote'))])
+              : h('p', { className: 'pso-acc-layerskillsnone' }, t('wfAccLayerAppSkillsNone'))));
+        }
+        if (layer.key === 'numbers' && asArray(layer.fields).length) {
+          extra.push(h('div', { key: 'fields', className: 'pso-acc-numfields' }, asArray(layer.fields).map(function (field) {
+            return h('div', {
+              key: 'num-' + field.key, className: 'pso-acc-numfield' + (field.missing ? ' is-missing' : ''), 'data-num-key': field.key,
+              'data-num-missing': field.missing ? '1' : '0', title: field.missing ? t('wfAccNumMissing') : undefined,
+            },
+            h('span', { className: 'pso-acc-numlabel' }, field.label),
+            h('strong', { className: 'pso-acc-numvalue' }, field.value));
+          })));
+        }
+        const cases = caseChips(layer.caseIds, 8);
+        if (cases) extra.push(h('div', { key: 'cases', className: 'pso-acc-layercases' }, cases));
+        return h('article', {
+          key: layer.key, className: 'pso-acc-layer is-' + layer.tone, 'data-layer': layer.key, 'data-layer-status': layer.status,
+        },
+        h('div', { className: 'pso-acc-layerhead' },
+          h('span', { className: 'pso-acc-layerdot', 'aria-hidden': 'true' }),
+          h('h4', { className: 'pso-acc-layertitle' }, layer.title),
+          h('span', { className: 'pso-acc-layerpill' }, layerStatusLabel(layer.status))),
+        h('p', { className: 'pso-acc-layersummary' }, layer.summary),
+        h('p', { className: 'pso-acc-layerdetail' }, layer.detail),
+        extra);
+      });
+      const checkNodes = checklist.map(function (item) {
+        return h('div', {
+          key: item.key, className: 'pso-acc-checkitem is-' + item.tone, 'data-check': item.key,
+          'data-check-status': item.status, 'data-check-tone': item.tone,
+        },
+        h('div', { className: 'pso-acc-checkhead' },
+          h('span', { className: 'pso-acc-checkdot', 'aria-hidden': 'true' }),
+          h('strong', { className: 'pso-acc-checktitle' }, item.title),
+          h('span', { className: 'pso-acc-checklabel' }, item.label)),
+        h('p', { className: 'pso-acc-checkdetail' }, item.detail));
+      });
+      return h('section', {
+        className: 'pso-acc-profile', 'data-verification-profile': '1', 'aria-label': t('wfAccProfileTitle'),
+        'data-strength-level': String(strength.level), 'data-strength-key': strength.key,
+      },
+      h('div', { className: 'pso-acc-profilehead' }, h('h3', null, t('wfAccProfileTitle'))),
+      strengthNode,
+      h('div', { className: 'pso-acc-profilegroup' },
+        h('div', { className: 'pso-acc-profilename' }, t('wfAccProfileLayersTitle')),
+        h('div', { className: 'pso-acc-layers' }, layerNodes)),
+      h('div', { className: 'pso-acc-checklistwrap' },
+        h('div', { className: 'pso-acc-sechead' }, h('h3', null, t('wfAccChecklistTitle'))),
+        h('p', { className: 'pso-acc-checklistnote' }, t('wfAccChecklistNote')),
+        h('div', { className: 'pso-acc-checklist' }, checkNodes)));
+    }
+
     function WorkflowAcceptanceReceipt(props) {
       const t = props.t;
       const acceptance = props.acceptance;
@@ -6617,6 +7489,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const criteria = asArray(acceptance.criteria);
       const cases = asArray(acceptance.cases);
       const evidence = asArray(acceptance.evidence);
+      const profile = acceptance.profile || null;
       const criterionById = {};
       for (let i = 0; i < criteria.length; i += 1) criterionById[criteria[i].id] = criteria[i];
       const evidenceById = {};
@@ -6760,6 +7633,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       scope,
       criteria.length
         ? h(React.Fragment, null,
+          profile ? h(WorkflowVerificationProfile, { t: t, profile: profile, onJumpCase: openCase }) : null,
           h('section', { className: 'pso-acc-section' },
             h('div', { className: 'pso-acc-sechead' },
               h('h3', null, t('wfAccCriteriaTitle')),
