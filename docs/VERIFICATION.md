@@ -475,3 +475,15 @@ Verification used the real four-request mall session (`session-f75bae42-03b1-49b
 - The chips select `#01 feature`, `#02 refactoring`, `#03 feature`, and `#04 visual-parity` in order. Each selection updated the template canvas, heading, `Playbook · <id>` badge, preset summary, and drawer source while marking only the clicked chip selected. Switching back to `#02` restored `refactoring`.
 - The switching suite passes **18/18** with zero browser runtime errors.
 - Existing checks still pass: shell-read feature and fallback routing **17/17**, real mall feature regression **24/24**, 24-template audit **127 nodes and 127 drawers** with zero issues, catalog-failure fallback **3/3**, and Host tests **50/50** under PATH Node `v22.22.3` and DSH Node `v24.22.3`.
+
+## Delivery summary file previews
+
+Delivery-summary Markdown previously rendered local Markdown images, file links and inline-code paths as inert text. The client now turns those file references into preview buttons and opens a modal backed by `GET /api/pstack-observer/file`. The Host route validates the path, file type, size and symlink status, and requires the exact path to appear in the selected session's visible root or child evidence.
+
+Verification used the real prototype delivery in `session-f75bae42-03b1-49b7-be5d-0e5b35f84291`:
+
+- All **12** local file links in that delivery became preview buttons. Clicking `b-error-desktop.png` loaded the real **1440 × 1000** screenshot into the modal, rendered at **934 × 649** inside a **960 × 760** dialog within the viewport, with the drawer still open. Clicking `README.md` showed its **1,457** visible characters as text. Markdown image syntax decoded the real **390 × 844** `a-mobile.png`, inline-code JSON opened as text, and a missing file showed a readable error.
+- Closing with the button or `Esc` dismissed only the preview and kept the drawer open. Repeating the image preview under the daylight skin kept the modal readable and loaded.
+- Browser preview checks pass **26/26** with zero runtime errors. Host tests pass **52/52** under PATH Node `v22.22.3` and DSH Node `v24.22.3`, covering content types, byte equality, cache/nosniff headers, path traversal, unsupported types, unreferenced files, symlinks, missing files, oversized text and missing query parameters.
+- Calling the real Host handler with the real session and screenshot file returned HTTP 200, `image/png`, **234,975** bytes matching disk SHA-256, `no-store` and `nosniff`; `README.md` returned `text/plain; charset=utf-8` with **2,707** bytes matching disk.
+- Existing regressions remain green: request switching **18/18**, routing **17/17**, real feature **24/24**, all-template audit **127 nodes and 127 drawers** with zero issues, and catalog-failure fallback **3/3**.

@@ -6,3 +6,4 @@ import './test/observer.test.mjs';
 import './test/index.test.mjs';
 import './test/package.test.mjs';
 import './test/flow-templates.test.mjs';
+import './test/file-preview.test.mjs';

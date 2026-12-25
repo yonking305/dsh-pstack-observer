@@ -8,6 +8,12 @@ import { PstackObserver } from './lib/observer.js';
 import { createPstackObserveTool } from './lib/tool.js';
 import { createGuideBrowser } from './lib/guide-browser.js';
 import { FLOW_TEMPLATES } from './lib/flow-templates.js';
+import {
+  filePreviewType,
+  normalizePreviewPath,
+  readPreviewFile,
+  referencesFileInInsights,
+} from './lib/file-preview.js';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -53,12 +59,21 @@ export {
   openInDefaultBrowser,
 } from './lib/guide-browser.js';
 export { FLOW_TEMPLATES, findFlowTemplate } from './lib/flow-templates.js';
+export {
+  MAX_PREVIEW_BYTES,
+  MAX_TEXT_PREVIEW_BYTES,
+  filePreviewType,
+  normalizePreviewPath,
+  readPreviewFile,
+  referencesFileInInsights,
+} from './lib/file-preview.js';
 
 export const OVERVIEW_ROUTE = '/api/pstack-observer/overview';
 export const SESSION_ROUTE = '/api/pstack-observer/session';
 export const GUIDE_ROUTE = '/api/pstack-observer/guide';
 export const OPEN_GUIDE_ROUTE = '/api/pstack-observer/guide/open';
 export const FLOW_TEMPLATES_ROUTE = '/api/pstack-observer/flow-templates';
+export const FILE_ROUTE = '/api/pstack-observer/file';
 
 const GUIDE_FILE = fileURLToPath(new URL('./guide/pstack-使用指南.html', import.meta.url));
 
@@ -113,6 +128,55 @@ export function createHandlers(observer, options = {}) {
           return errorResponse(404, 'pstack-observer/not-found', `Session not found in indexed pstack runs: ${shown}`);
         }
         return jsonResponse(200, { ok: true, value });
+      } catch (error) {
+        return errorResponse(500, 'pstack-observer/failed', errorMessage(error));
+      }
+    },
+    async file(request) {
+      try {
+        const url = new URL(request.url, 'http://localhost');
+        const id = (url.searchParams.get('id') || '').trim();
+        const rawPath = (url.searchParams.get('path') || '').trim();
+        if (!id) return errorResponse(400, 'pstack-observer/missing-id', 'The id query parameter is required.');
+        if (!rawPath) return errorResponse(400, 'pstack-observer/missing-path', 'The path query parameter is required.');
+        const filePath = normalizePreviewPath(rawPath);
+        if (!filePath) return errorResponse(400, 'pstack-observer/invalid-file-path', 'The path must be an absolute file path without traversal segments.');
+        if (!filePreviewType(filePath)) return errorResponse(415, 'pstack-observer/unsupported-file-type', 'This file type cannot be previewed.');
+        const target = await observer.session(id);
+        if (!target) return errorResponse(404, 'pstack-observer/not-found', `Session not found in indexed pstack runs: ${id.slice(0, 200)}`);
+        const root = target.rootSessionId && target.rootSessionId !== target.id
+          ? (await observer.session(target.rootSessionId)) || target
+          : target;
+        const insights = [root];
+        for (const sub of root.subagents || []) {
+          if (!sub || !sub.id) continue;
+          const child = await observer.session(sub.id);
+          if (child && insights.indexOf(child) === -1) insights.push(child);
+        }
+        if (insights.indexOf(target) === -1) insights.push(target);
+        if (!referencesFileInInsights(insights, rawPath, filePath)) {
+          return errorResponse(403, 'pstack-observer/file-not-referenced', 'The requested file is not referenced by this session.');
+        }
+        let loaded;
+        try {
+          loaded = await readPreviewFile(filePath);
+        } catch (error) {
+          if (error.code === 'ENOENT') return errorResponse(404, 'pstack-observer/file-not-found', 'The referenced file does not exist.');
+          if (error.code === 'UNSUPPORTED_FILE_TYPE') return errorResponse(415, 'pstack-observer/unsupported-file-type', errorMessage(error));
+          if (error.code === 'FILE_TOO_LARGE') return errorResponse(413, 'pstack-observer/file-too-large', errorMessage(error));
+          if (error.code === 'SYMLINK' || error.code === 'NOT_FILE' || error.code === 'EACCES' || error.code === 'EPERM') {
+            return errorResponse(403, 'pstack-observer/file-not-readable', errorMessage(error));
+          }
+          throw error;
+        }
+        const headers = {
+          'content-type': loaded.type.contentType,
+          'content-length': String(loaded.bytes.length),
+          'cache-control': 'no-store',
+          'x-content-type-options': 'nosniff',
+        };
+        if (loaded.type.contentType === 'image/svg+xml') headers['content-security-policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
+        return new Response(loaded.bytes, { status: 200, headers });
       } catch (error) {
         return errorResponse(500, 'pstack-observer/failed', errorMessage(error));
       }
@@ -175,6 +239,12 @@ export function apply(ctx) {
     requestBody: 'buffered',
     fetch: handlers.session,
   }), 'pstack-observer: session route');
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: FILE_ROUTE,
+    methods: ['GET'],
+    requestBody: 'buffered',
+    fetch: handlers.file,
+  }), 'pstack-observer: file preview route');
   ctx.effect(() => ctx.connection.fetch.register({
     path: GUIDE_ROUTE,
     methods: ['GET'],
