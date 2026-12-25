@@ -108,9 +108,7 @@ window.__ModuleLoader__.load({
         listEmptyBody: 'Try another project or search term.',
         emptyTitle: 'No pstack runs found yet',
         emptyBody: 'The observer lists only pstack sessions: runs that activate pstack mode, call a pstack_* tool, or load a pstack skill. Run pstack in any project and it will show up here.',
-        emptyIndex: 'Scanned {files} session files · decoded {indexed} · {errors} files failed to read',
         indexFoot: 'Index: {files} files · decoded {indexed} · {errors} errors',
-        selectRunHint: 'Select a run on the left to inspect it.',
         detailLabel: 'Run details',
         runDetailLabel: 'Selected run overview',
         agentMain: 'Main session',
@@ -143,9 +141,6 @@ window.__ModuleLoader__.load({
         statDuration: 'Duration',
         agentTabsLabel: 'Agent sessions in this run',
         tabCalls: '{n} calls',
-        scopeLabel: 'Scope',
-        scopeRun: 'Whole run (with subagents)',
-        scopeSelf: 'Main session only',
         skillsTitle: 'Skills',
         skillsScopeRun: 'Whole run · includes subagents',
         skillsScopeSelf: 'This agent',
@@ -205,8 +200,6 @@ window.__ModuleLoader__.load({
         emptyValue: '(empty)',
         emptyMessage: '(no text)',
         detailLoading: 'Loading session details…',
-        detailErrorTitle: 'Could not load session details',
-        detailStaleTitle: 'Detail refresh failed — showing the previous data',
         wbHeaderLabel: 'Workbench status and refresh',
         wbStatusLive: 'Live index',
         wbStatusScanning: 'Scanning sessions',
@@ -289,8 +282,6 @@ window.__ModuleLoader__.load({
         wbSupportTop: 'Most observed in this run',
         wbSupportAria: '{name}: {n} observations',
         wbTimes: '×{n}',
-        wbSessionHeading: 'Sessions & timeline',
-        wbSessionHeadingEn: 'Runs · rail · detail · timeline',
         wbReviewLabel: 'Review and verification stats',
         wbDelegateLabel: 'Skill tree, plan and subagents',
         wbChooseLabel: 'Playbooks hit by the current request',
@@ -315,28 +306,6 @@ window.__ModuleLoader__.load({
         wfPreviewErrorTitle: 'Preview unavailable',
         wfPreviewUnavailable: 'File preview is unavailable for this session.',
         wfPreviewDecodeError: 'The image could not be decoded.',
-        wfRequirementInputsMerged: '{n} inputs merged',
-        wfRequirementInputsSingle: '1 input',
-        wfWhyRequirementMerged: 'This requirement merges {n} related inputs from {turns} into one workflow: earlier questions remain clarifications, and the final action request drives execution.',
-        wfWhyRequirementSingle: 'Only one user input was observed for this requirement.',
-        wfRequirementTitle: 'Requirement synthesis',
-        wfRequirementSub: 'Related inputs for the same need are shown in order, in the user’s own words. Nothing is paraphrased or guessed.',
-        wfRequirementCountMerged: '{n} inputs merged',
-        wfRequirementCountSingle: '1 input',
-        wfRequirementClarifyTag: 'Clarification',
-        wfRequirementClarifyCount: '{n} related input(s) before the action',
-        wfRequirementQuestionBadge: 'question / clarification',
-        wfRequirementPrimaryTag: 'Final action request',
-        wfRequirementSignalChip: 'observed: {signal}',
-        wfRequirementDirectiveChip: 'explicit action wording',
-        wfRequirementBasisTitle: 'Why these inputs belong together',
-        wfRequirementBasisMerged: 'The {n} earlier question(s) did not independently trigger delivery, so they stay as context for this single requirement. The last input is the action request, backed by an explicit directive or observable work signals. Only visible inputs are grouped; hidden intent is not inferred.',
-        wfRequirementBasisSingle: 'Only one related input was observed, so no other turns were merged into this requirement.',
-        wfSignalArtifact: 'file changes',
-        wfSignalDelivery: 'git delivery',
-        wfSignalDispatch: 'delegated work',
-        wfSignalVerify: 'verification actions',
-        wfSignalConfig: 'configuration changes',
         wfRequestClarifyTag: '+{n} Qs',
         wfRequestContextTitle: '{n} clarifying question(s) in {turns} precede this work',
         wfRequestContextShort: '{n} clarifying question(s)',
@@ -349,13 +318,12 @@ window.__ModuleLoader__.load({
         wfDiscussionHeadingSub: 'Questions do not generate a workflow. Consecutive questions are kept as one discussion group.',
         wfDiscussionKicker: 'DISCUSSION GROUP · {n} question(s) combined',
         wfDiscussionTitle: 'This thread asks, it does not assign work',
-        wfDiscussionBody: 'No file changes, delegation, verification, or delivery work actions were observed. The {n} consecutive question(s) here stay one pre-requirement discussion group, with no invented verification or finish nodes.',
+        wfDiscussionBody: 'No file changes, delegation, verification, or delivery work actions were observed. The {n} consecutive question(s) here stay one pre-requirement discussion group instead of a work request.',
         wfQaQuestion: 'USER',
         wfQaAnswer: 'View the answer excerpt from that turn',
         wfDiscussionFoot: 'Inquiry turns are not separate work needs. A workflow starts when an action request or actual work signal is observed.',
         wfPresetInfoButton: 'View DSH session preset reference',
         wfPresetInfoLink: 'preset notes ›',
-        wfRequestNow: 'Latest request',
         wfRequestRunning: 'running',
         wfRequestEnded: 'ended',
         wfSkinButton: 'Switch workbench skin',
@@ -379,17 +347,9 @@ window.__ModuleLoader__.load({
         wfGuideClose: 'Close user guide',
         wfTitle: 'Workflow overview',
         wfSubtitle: 'See the full path first, then open node details',
-        wfFromTo: 'From request to finish',
-        wfFromToSub: 'Follow the arrows from left to right. Middle lanes are real delegated branches; their verification evidence flows into the join.',
-        wfOverviewBadge: 'Overview',
         wfWorking: 'Running',
         wfEndedTop: 'Wrapped up',
-        wfKickerStart: 'Start',
         wfSelected: 'Selected',
-        wfNowAt: 'Current position',
-        wfStartTitle: 'User requirement',
-        wfEnterMode: 'enters poteto-mode',
-        wfEnterWork: 'current request enters workflow',
         wfMainOwner: 'main session',
         wfPresetRefTitle: 'DSH session preset reference',
         wfPresetRefSub: 'agentPreset selects persona, tools, and permissions. It is not a pstack model-routing role.',
@@ -423,97 +383,16 @@ window.__ModuleLoader__.load({
         wfModeActiveText: 'poteto-mode active',
         wfModeInactiveText: 'no mode injection observed',
         wfRouteDone: '✓ identified',
-        wfPlanTitle: 'Execution plan',
-        wfDesignTitle: 'Architecture design',
         wfPlanDone: '✓ observed',
-        wfPlanRunning: '◌ updating',
-        wfWorkRunning: '◌ running',
-        wfWorkEnded: '✓ wrapped up',
-        wfToolsCount: '{n} tool calls',
-        wfGateTitle: 'Verification and evidence',
-        wfGateRunning: '◌ verifying',
-        wfGateDone: '✓ {n} observed',
-        wfGateFailed: '✗ failed action',
-        wfGateNone: '○ no evidence yet',
-        wfGateNoneHint: 'No Test, Interrogate, or Measure activity observed yet.',
         wfOutcomeOk: 'command succeeded',
         wfOutcomeRunning: 'running',
         wfOutcomeError: 'failed',
         wfToolOk: 'ok',
-        wfKeyToolsTitle: 'Key evidence and outputs',
-        wfKeyToolsSub: 'Only actions that shaped the result. Full calls stay available on demand.',
-        wfSkillEvidenceTitle: 'Skill evidence',
-        wfSkillEvidenceSub: 'Only actual invocations stand out. Skill docs that were merely read stay at the end.',
-        wfActionArtifactsTitle: 'Files changed and produced',
-        wfActionArtifactsWhy: 'Writes implementation, docs, or generated artifacts to files so the work produces a concrete deliverable.',
-        wfActionArtifactsResult: 'Updated {n} file(s): {files}',
-        wfActionArtifactsMore: '+{n} more',
-        wfActionArtifactsOps: 'Completed {n} script or file operation(s)',
-        wfActionDeliveryTitle: 'Commit, push, and release',
-        wfActionDeliveryWhy: 'Turns verified changes into a deliverable version in git or a release channel.',
-        wfActionDeliveryCommit: 'commit {hash} · {message}',
-        wfActionDeliveryPush: 'pushed to remote',
-        wfActionDeliveryResult: 'Completed git or release actions',
-        wfActionDispatchTitle: 'Delegation and collaboration',
-        wfActionDispatchWhy: 'Hands independent subtasks to subagents so they can proceed in parallel.',
-        wfActionDispatchResult: 'Delegated: {names}',
-        wfActionConfigTitle: 'Plan, goal, and configuration updates',
-        wfActionConfigWhy: 'Updates the execution plan, goal state, or plugin configuration.',
-        wfActionTodoResult: 'Plan updated · {done}/{total} todos completed',
-        wfActionPluginResult: 'Plugin change applied ({action})',
-        wfActionGoalResult: 'Goal state updated ({status})',
-        wfActionGoalUpdated: 'Goal state updated',
-        wfActionVerifyTitle: 'Verification and checks',
-        wfActionVerifyWhy: 'Runs tests, checks, or builds to confirm the change works.',
-        wfActionVerifyResult: '{ok} succeeded · {running} running · {failed} failed',
-        wfActionResearchTitle: 'Research and reading',
-        wfActionResearchWhy: 'Reads code, rules, or runs analysis commands to provide the basis for decisions and edits.',
-        wfActionResearchResult: 'Consulted {files} file source(s) · {n} total calls',
-        wfActionResearchNoFiles: 'Ran {n} read, search, or analysis call(s)',
-        wfActionWhyLabel: 'Why',
-        wfActionResultLabel: 'Output',
-        wfActionErrorsTitle: 'Tool failures recorded',
-        wfActionErrorsWhy: 'These calls returned errors and may affect the result or need later review.',
-        wfActionErrorsExample: 'Example: {message}',
-        wfRawDetail: 'View related calls and recorded I/O',
-        wfRawShown: 'Showing {shown} of {total}',
-        wfOtherCalls: 'Other supporting calls',
-        wfOtherCallsSub: 'Reads, searches, and analysis · collapsed by default',
-        wfKeySkillsInvoked: 'Actually invoked',
-        wfKeySkillsSlash: 'Slash invocation',
         wfKeySkillsLoaded: 'Skill content loaded',
-        wfKeySkillsUse: 'Loaded explicitly to guide and constrain this request.',
-        wfKeySkillsRelated: 'Other key actions in this node: {actions}',
         wfKeySkillsWhyTool: 'Explicitly loaded through the skill tool for this work.',
         wfKeySkillsWhySlash: 'Explicitly invoked by the user with a slash command.',
-        wfSkillFailedBadge: 'read failed',
-        wfKeySkillsReadBadge: 'read only',
-        wfSkillFailedReadsTitle: 'Skill-doc reads failed · {n} attempt(s)',
-        wfSkillFailedReadsNote: 'The path did not exist or the read failed. These attempts are not counted as read skills and are not actual invocations. The original failed paths remain under the recorded failures below.',
         wfSkillReadFailureReason: 'path missing or unreadable',
-        wfKeySkillsReadSummary: 'Also read {n} skill docs',
-        wfKeySkillsReadNote: 'File reads only. This does not count as invoking a skill.',
-        wfKeySkillsReadNone: 'No explicit skill or slash invocation observed. Only file reads are listed below; they do not count as actually invoked.',
-        wfKeySkillsNone: 'No invoked or read skill was observed for this node.',
-        wfStatSkillsInvoked: 'Skills invoked',
-        wfStatSkillsReadNote: '{n} docs read only',
 
-        wfJoinTitle: 'Evidence join',
-        wfJoinRunning: '◌ verification running',
-        wfJoinFailed: '✗ failed action found',
-        wfJoinEvidence: '✓ evidence collected',
-        wfJoinNone: '○ no verification evidence yet',
-        wfJoinOkRow: '{n} commands succeeded',
-        wfJoinRunRow: '{n} verifications running',
-        wfJoinErrRow: '{n} verification actions failed',
-        wfJoinNoneRow: 'no verification action observed',
-        wfEndTitle: 'Workflow finish',
-        wfEndReached: '✓ wrapped up',
-        wfEndWaiting: '◌ still running',
-        wfEndEndedMeta: 'ended · {duration}',
-        wfEndRunningMeta: 'waiting for this request to finish',
-        wfEndErrors: '{n} tool errors',
-        wfDispatchNote: 'Fork · main session delegated {n} parallel subagents',
         wfDirectNote: 'Main session executes and verifies directly',
         wfLegendDone: 'completed or wrapped up',
         wfLegendActive: 'running or verifying',
@@ -522,7 +401,6 @@ window.__ModuleLoader__.load({
         wfLegendSolid: 'path progressed',
         wfLegendDashed: 'still running or waiting',
         wfTipBold: 'Click a node',
-        wfTipRest: 'to inspect real tools, skills, and evidence',
         wfDetailLabel: 'Workflow node details',
         wfClose: 'Close node details',
         wfCrumbOverview: 'Workflow overview',
@@ -530,21 +408,8 @@ window.__ModuleLoader__.load({
         wfUpstreamLabel: 'Upstream',
         wfDownstreamLabel: 'Downstream',
         wfStartedLabel: 'Started',
-        wfUpdatedLabel: 'Latest output',
         wfDurationLabel: 'Duration',
-        wfOwnerLabel: 'Owner',
         wfPresetLabel: 'DSH preset',
-        wfStatTools: 'Tool calls',
-        wfStatSkills: 'Skills observed',
-        wfStatEvidence: 'Verification evidence',
-        wfStatBranches: 'Parallel branches',
-        wfStatErrors: 'Tool errors',
-        wfEvidenceTitle: 'Verification actions and evidence',
-        wfEvidenceSub: 'Real commands, status, duration, and output summary observed in this node',
-        wfGateRecorded: '✓ verification recorded',
-        wfGatePending: '◌ evidence still pending',
-        wfGateFailedMixed: '✗ failure or reproduced defect',
-        wfMethodTestRow: 'Test · {n} actions',
         wfMethodStatusPending: 'verdict pending',
         wfInterrogateShortPending: 'report pending',
         wfMeasureShortPending: 'verdict pending',
@@ -585,7 +450,6 @@ window.__ModuleLoader__.load({
         wfInterrogateUnparsed: 'A report excerpt was found, but its findings could not be parsed into complete sections.',
         wfInterrogateDroppedNone: 'No dropped items were listed.',
         wfMeasureVerdict: 'Verdict',
-        wfMeasureFields: 'Reported measurement details',
         wfMeasureMetric: 'Metric',
         wfMeasureResult: 'Result',
         wfMeasureRuns: 'Runs',
@@ -596,11 +460,6 @@ window.__ModuleLoader__.load({
         wfMeasureUnit: 'Unit',
         wfMeasureFieldsMissing: 'The report did not include labeled measurement details. Expand the report excerpt to inspect what was actually recorded.',
         wfReportExcerpt: 'View report excerpt',
-        wfStatFindings: 'reproduced findings',
-        wfStatDropped: 'dropped items',
-        wfStatInvocations: 'observed calls',
-        wfWhyPortfolioGate: 'Group {owner} verification by method. Test covers behavior checks, Interrogate keeps reproduced findings, and Measure records a measurement verdict; each method keeps its own evidence unit.',
-        wfWhyPortfolioJoin: 'Join the verification evidence from {branches} branch(es) by method. Test counts behavior checks and assertions, Interrogate keeps only findings proven by a run, and Measure records a verdict. The three are never combined into one pass rate.',
         wfEvidenceWhyLabel: 'Why run it',
         wfEvidenceReadLabel: 'How to read the result',
         wfEvidenceArtifactLabel: 'Output and side effects',
@@ -633,49 +492,12 @@ window.__ModuleLoader__.load({
         wfArtifactBuild: 'Build directories or type-check reports may be generated. Inspect the raw output and workspace changes for exact files.',
         wfArtifactCheck: 'This usually leaves project files unchanged. The artifact is the script exit result and its logged output.',
         wfEvidenceNote: 'These are observed verification actions, not an automatic business acceptance verdict.',
-        wfOutcomeLabel: 'Outcome',
         wfVerifier: 'Observed in',
-        wfNoEvidenceDetail: 'No verification command was observed in this node yet. This stays unverified rather than being treated as passed.',
-        wfToolsTitle: 'Concrete tool calls',
-        wfToolsSub: 'Tools actually executed in this node. Expand a row for recorded input and output excerpts',
         wfInputLabel: 'Recorded input',
         wfOutputLabel: 'Recorded output excerpt',
         wfNoOutput: 'No output preview recorded yet.',
-        wfNoTools: 'No tool calls were recorded for this node.',
-        wfSkillsTitle: 'Skills and mode',
-        wfSkillsSub: 'Mode detection and skill observations attached to this node',
-        wfNoSkills: 'No skill observation is attached directly to this node.',
-        wfSkillMode: 'mode active',
-        wfSkillViaMode: 'mode injection',
-        wfSkillViaInvocation: 'slash invocation',
-        wfSkillViaTool: 'skill tool',
-        wfSkillViaRead: 'file read only',
-        wfWhyTitle: 'Why this step exists',
-        wfWhySub: 'Derived from task labels, visible outputs, and observed evidence. Hidden reasoning is not read.',
-        wfObservedTag: 'observed evidence',
-        wfInferredTag: 'inferred from evidence',
         wfReadOnly: 'Read-only projection of this conversation log',
-        wfNoCandidates: 'No verification actions observed',
-        wfPriorEvidence: 'Evidence',
-        wfSources: 'Sources',
-        wfAt: 'at {time}',
-        wfWhyStart: 'This is the first visible user message of the current request.',
-        wfWhyRouteActive: 'poteto-mode injection was observed in this conversation. The main session uses DSH session preset {preset}, which selects its persona, tools, and permissions. pstack model-routing roles are configured separately.',
-        wfWhyRouteInactive: 'No poteto-mode injection was observed. The current DSH session preset is {preset}; this workflow is described from its observed tools and skills.',
-        wfWhyRouteHits: 'Playbooks opened during this request: {names}.',
-        wfWhyPlanArchitect: 'The architect skill was invoked in this request to shape the data and boundaries before implementation.',
-        wfWhyPlanTodo: 'The main session wrote an execution plan with {n} todos.',
-        wfWhyWorkChild: 'The main session delegated this task with label: {label}',
-        wfWhyWorkRoot: 'No subagent was spawned for this request, so the work and verification are attributed directly to the main session.',
-        wfWhyGate: 'This node summarizes verification-like commands actually recorded for {owner}. It shows evidence, not an automatic pass verdict.',
-        wfWhyGateNone: 'No Test, Interrogate, or Measure activity has been recorded for {owner} yet; all three methods remain unverified.',
-        wfWhyJoin: 'The join groups verification actions from {branches} branch(es): {ok} succeeded, {running} still running, {failed} failed.',
-        wfWhyEndRunning: 'The root conversation is still running, so the finish node has not been reached.',
-        wfWhyEndEnded: 'The root conversation ended. This means the session wrapped up; it does not by itself prove every acceptance criterion passed.',
-        wfWhyTurnEnded: 'This user request has finished. The turn wrapped up, but that alone does not prove every acceptance criterion passed.',
-        wfEmptyNoNarrative: 'No additional narrative was recorded for this node.',
         wfTplViewTemplate: 'Template flow',
-        wfTplViewObserved: 'Observed run',
         wfTplTemplateOwner: 'Template',
         wfTplObservedStatus: 'Observed',
         wfTplRunningStatus: 'Running',
@@ -723,6 +545,9 @@ window.__ModuleLoader__.load({
         wfTplRailVerdictReady: 'Before/after activity observed',
         wfTplRailVerdictWait: 'Awaiting before/after evidence',
         wfTplTip: 'Template phases describe what the workflow expects; without a matching playbook, figure-it-out is the fallback. Node status uses observed tool and skill evidence. Unmatched does not mean unexecuted.',
+        wfTplUnavailableTitle: 'Flow template unavailable',
+        wfTplUnavailableBody: 'The template catalog could not be loaded. Check that the catalog route is available, then retry.',
+        wfTplUnavailableBadge: 'No template',
       },
       zh: {
         title: 'pstack 观察器',
@@ -777,9 +602,7 @@ window.__ModuleLoader__.load({
         listEmptyBody: '换一个项目或搜索词试试。',
         emptyTitle: '还没有发现 pstack 运行',
         emptyBody: '观察台只列出 pstack 会话：激活 pstack 模式、调用 pstack_* 工具或加载 pstack 技能的运行。在任意项目运行一次 pstack，它就会出现在这里。',
-        emptyIndex: '已扫描 {files} 个会话文件 · 已解码 {indexed} 个 · {errors} 个文件读取失败',
         indexFoot: '索引：{files} 个文件 · 已解码 {indexed} 个 · {errors} 个错误',
-        selectRunHint: '从左侧选择一次运行查看详情。',
         detailLabel: '运行详情',
         runDetailLabel: '当前选中的运行',
         agentMain: '主会话',
@@ -812,9 +635,6 @@ window.__ModuleLoader__.load({
         statDuration: '耗时',
         agentTabsLabel: '本次运行的代理会话',
         tabCalls: '{n} 次调用',
-        scopeLabel: '统计范围',
-        scopeRun: '整次运行（含子代理）',
-        scopeSelf: '主会话自身',
         skillsTitle: '技能',
         skillsScopeRun: '整次运行 · 含子代理',
         skillsScopeSelf: '当前代理',
@@ -874,8 +694,6 @@ window.__ModuleLoader__.load({
         emptyValue: '（空）',
         emptyMessage: '（无文本）',
         detailLoading: '正在加载会话详情…',
-        detailErrorTitle: '无法加载会话详情',
-        detailStaleTitle: '详情刷新失败，显示的是上一次的数据',
         wbHeaderLabel: '工作台实时状态与刷新',
         wbStatusLive: '实时索引',
         wbStatusScanning: '正在扫描会话',
@@ -958,8 +776,6 @@ window.__ModuleLoader__.load({
         wbSupportTop: '本次运行使用最多',
         wbSupportAria: '{name}：观察 {n} 次',
         wbTimes: '×{n}',
-        wbSessionHeading: '会话与运行轨迹',
-        wbSessionHeadingEn: 'Sessions & timeline',
         wbReviewLabel: '审查与验证统计',
         wbDelegateLabel: '技能树、计划与子代理',
         wbChooseLabel: '当前请求命中的 playbook',
@@ -984,28 +800,6 @@ window.__ModuleLoader__.load({
         wfPreviewErrorTitle: '无法预览',
         wfPreviewUnavailable: '当前会话无法打开文件预览。',
         wfPreviewDecodeError: '图片无法解码。',
-        wfRequirementInputsMerged: '归并 {n} 条输入',
-        wfRequirementInputsSingle: '1 条输入',
-        wfWhyRequirementMerged: '该需求将 {turns} 共 {n} 条相关输入归并为一个工作流：前面的提问作为澄清，最后的动作要求驱动执行。',
-        wfWhyRequirementSingle: '当前需求只观察到一条用户输入。',
-        wfRequirementTitle: '需求整理',
-        wfRequirementSub: '把同一个需求的相关输入按时间列在一起。下面都是用户原话，不改写，也不猜测隐藏意图。',
-        wfRequirementCountMerged: '{n} 条输入归并为一个需求',
-        wfRequirementCountSingle: '1 条输入',
-        wfRequirementClarifyTag: '前置澄清',
-        wfRequirementClarifyCount: '动作前的 {n} 条相关输入',
-        wfRequirementQuestionBadge: '提问 / 澄清',
-        wfRequirementPrimaryTag: '最终动作要求',
-        wfRequirementSignalChip: '观察到{signal}',
-        wfRequirementDirectiveChip: '明确动作指令',
-        wfRequirementBasisTitle: '归并依据',
-        wfRequirementBasisMerged: '动作前的 {n} 条提问没有独立触发交付，因此作为同一个需求的前置澄清保留；最后一条是动作要求，依据是明确指令或可观察的工作信号。这里只整理可见输入，不推断隐藏意图。',
-        wfRequirementBasisSingle: '当前只观察到一条相关输入，没有并入其他回合。',
-        wfSignalArtifact: '文件改动',
-        wfSignalDelivery: '提交或交付',
-        wfSignalDispatch: '任务派发',
-        wfSignalVerify: '验证动作',
-        wfSignalConfig: '配置变更',
         wfRequestClarifyTag: '+{n} 问',
         wfRequestContextTitle: '{turns} 的 {n} 条前置提问属于同一需求',
         wfRequestContextShort: '{n} 条前置提问',
@@ -1018,13 +812,12 @@ window.__ModuleLoader__.load({
         wfDiscussionHeadingSub: '提问不生成工作流；连续的询问合并为一个讨论组。',
         wfDiscussionKicker: '讨论组 · 合并 {n} 条提问',
         wfDiscussionTitle: '这段是在询问，不是在派活',
-        wfDiscussionBody: '没有观察到文件改动、任务派发、验证或交付等需要执行的工作动作。这里把 {n} 条连续提问归为一个需求前的咨询组，不画出虚拟的验收或收尾节点。',
+        wfDiscussionBody: '没有观察到文件改动、任务派发、验证或交付等需要执行的工作动作。这里把 {n} 条连续提问归为一个需求前的咨询组，不构成工作需求。',
         wfQaQuestion: '问',
         wfQaAnswer: '查看当时的回答摘要',
         wfDiscussionFoot: '咨询回合不计算为独立工作需求；真正出现动作指令或可观察的工作信号时，才生成工作流。',
         wfPresetInfoButton: '查看 DSH 会话预设说明',
         wfPresetInfoLink: '预设说明 ›',
-        wfRequestNow: '最新请求',
         wfRequestRunning: '进行中',
         wfRequestEnded: '已结束',
         wfSkinButton: '切换工作台皮肤',
@@ -1048,17 +841,9 @@ window.__ModuleLoader__.load({
         wfGuideClose: '关闭使用指南',
         wfTitle: '工作流纵览',
         wfSubtitle: '先看全路径，再按需展开节点细节',
-        wfFromTo: '从请求到收尾',
-        wfFromToSub: '沿箭头从左向右读总路径。中间泳道是实际派发的并行分支，验证证据汇入验收汇合。',
-        wfOverviewBadge: '纵览',
         wfWorking: '运行中',
         wfEndedTop: '已收尾',
-        wfKickerStart: '起点',
         wfSelected: '已选中',
-        wfNowAt: '当前停留',
-        wfStartTitle: '用户需求',
-        wfEnterMode: '进入 poteto-mode',
-        wfEnterWork: '当前请求进入工作流',
         wfMainOwner: '主会话',
         wfPresetRefTitle: 'DSH 会话预设说明',
         wfPresetRefSub: 'agentPreset 决定会话的人格、工具与权限，不是 pstack 的模型路由角色。',
@@ -1092,97 +877,16 @@ window.__ModuleLoader__.load({
         wfModeActiveText: 'poteto-mode 已激活',
         wfModeInactiveText: '未观察到模式注入',
         wfRouteDone: '✓ 已识别',
-        wfPlanTitle: '制定执行计划',
-        wfDesignTitle: '架构设计',
         wfPlanDone: '✓ 已观察',
-        wfPlanRunning: '◌ 更新中',
-        wfWorkRunning: '◌ 运行中',
-        wfWorkEnded: '✓ 已收尾',
-        wfToolsCount: '{n} 次工具调用',
-        wfGateTitle: '验收与核实',
-        wfGateRunning: '◌ 验证中',
-        wfGateDone: '✓ 已观察 {n} 条',
-        wfGateFailed: '✗ 有失败动作',
-        wfGateNone: '○ 尚无验证证据',
-        wfGateNoneHint: '尚未观察到 Test、Interrogate 或 Measure 动作。',
         wfOutcomeOk: '命令成功',
         wfOutcomeRunning: '运行中',
         wfOutcomeError: '失败',
         wfToolOk: '成功',
-        wfKeyToolsTitle: '关键证据与产出',
-        wfKeyToolsSub: '只突出影响结果的动作，完整调用默认收起、按需查看',
-        wfSkillEvidenceTitle: '技能证据',
-        wfSkillEvidenceSub: '只突出实际调用，仅查阅说明的技能收在末尾',
-        wfActionArtifactsTitle: '文件改动与产出',
-        wfActionArtifactsWhy: '把实现、文档或生成的产物写入文件，形成可检查的交付物。',
-        wfActionArtifactsResult: '更新 {n} 个文件：{files}',
-        wfActionArtifactsMore: '另 {n} 个',
-        wfActionArtifactsOps: '完成 {n} 次脚本或文件操作',
-        wfActionDeliveryTitle: '提交、推送与发布',
-        wfActionDeliveryWhy: '把完成的改动提交、推送或发布为可交付版本。',
-        wfActionDeliveryCommit: '提交 {hash} · {message}',
-        wfActionDeliveryPush: '已推送到远程',
-        wfActionDeliveryResult: '已完成提交或发布动作',
-        wfActionDispatchTitle: '派发与协作',
-        wfActionDispatchWhy: '把独立子任务交给子代理并行处理。',
-        wfActionDispatchResult: '已派发：{names}',
-        wfActionConfigTitle: '计划、目标与配置更新',
-        wfActionConfigWhy: '更新执行计划、目标状态或插件配置。',
-        wfActionTodoResult: '计划已更新 · {done}/{total} 项已完成',
-        wfActionPluginResult: '插件变更已生效（{action}）',
-        wfActionGoalResult: '目标状态已更新（{status}）',
-        wfActionGoalUpdated: '目标状态已更新',
-        wfActionVerifyTitle: '验证与检查结果',
-        wfActionVerifyWhy: '运行测试、检查或构建，确认改动是否有效。',
-        wfActionVerifyResult: '{ok} 次成功 · {running} 次运行中 · {failed} 次失败',
-        wfActionResearchTitle: '调研与读取',
-        wfActionResearchWhy: '读取代码、规则或执行分析命令，为后续判断和修改提供依据。',
-        wfActionResearchResult: '查阅 {files} 个文件来源 · 共 {n} 次调用',
-        wfActionResearchNoFiles: '执行 {n} 次读取、搜索或分析调用',
-        wfActionWhyLabel: '原因',
-        wfActionResultLabel: '产出',
-        wfActionErrorsTitle: '记录到的失败动作',
-        wfActionErrorsWhy: '这些调用返回错误，可能影响结果或需要后续复核。',
-        wfActionErrorsExample: '例如：{message}',
-        wfRawDetail: '查看相关调用与记录的输入输出',
-        wfRawShown: '已列 {shown} / {total} 条',
-        wfOtherCalls: '其他辅助调用',
-        wfOtherCallsSub: '读取、搜索与分析记录 · 默认收起',
-        wfKeySkillsInvoked: '实际调用',
-        wfKeySkillsSlash: '斜杠调用',
         wfKeySkillsLoaded: '技能内容已加载',
-        wfKeySkillsUse: '显式加载技能，用来约束和指导本轮操作。',
-        wfKeySkillsRelated: '同节点关键动作：{actions}',
         wfKeySkillsWhyTool: '本轮通过 skill 工具显式加载该技能。',
         wfKeySkillsWhySlash: '用户在请求中通过斜杠命令显式调用该技能。',
-        wfSkillFailedBadge: '读取失败',
-        wfKeySkillsReadBadge: '仅查阅',
-        wfSkillFailedReadsTitle: '技能文档读取失败 · {n} 次',
-        wfSkillFailedReadsNote: '这些路径不存在或读取失败，因此既不计入已查阅技能，也不算实际调用。原始失败路径保留在下方的「记录到的失败动作」。',
         wfSkillReadFailureReason: '路径不存在或不可读',
-        wfKeySkillsReadSummary: '另查阅 {n} 份技能说明',
-        wfKeySkillsReadNote: '仅文件读取，不代表实际调用',
-        wfKeySkillsReadNone: '没有观察到通过 skill 工具或斜杠实际调用技能；下面只列出文件查阅，不计为实际调用。',
-        wfKeySkillsNone: '该节点没有观察到实际调用或查阅技能。',
-        wfStatSkillsInvoked: '实际调用技能',
-        wfStatSkillsReadNote: '{n} 份仅查阅',
 
-        wfJoinTitle: '证据汇合',
-        wfJoinRunning: '◌ 验证进行中',
-        wfJoinFailed: '✗ 有失败动作',
-        wfJoinEvidence: '✓ 已汇集证据',
-        wfJoinNone: '○ 尚无核实证据',
-        wfJoinOkRow: '{n} 条命令成功',
-        wfJoinRunRow: '{n} 条验证运行中',
-        wfJoinErrRow: '{n} 条验证动作失败',
-        wfJoinNoneRow: '尚无验证动作',
-        wfEndTitle: '工作流收尾',
-        wfEndReached: '✓ 已收尾',
-        wfEndWaiting: '◌ 仍在运行',
-        wfEndEndedMeta: '已结束 · {duration}',
-        wfEndRunningMeta: '等待当前请求收尾',
-        wfEndErrors: '{n} 次工具错误',
-        wfDispatchNote: '分叉点 · 主会话派发 {n} 个并行子代理',
         wfDirectNote: '主会话直接执行与验收',
         wfLegendDone: '已完成或收尾',
         wfLegendActive: '运行中或验证中',
@@ -1191,7 +895,6 @@ window.__ModuleLoader__.load({
         wfLegendSolid: '已推进路径',
         wfLegendDashed: '仍在运行或等待',
         wfTipBold: '点击节点',
-        wfTipRest: '查看真实工具、技能与证据',
         wfDetailLabel: '工作流节点详情',
         wfClose: '关闭节点详情',
         wfCrumbOverview: '工作流纵览',
@@ -1199,21 +902,8 @@ window.__ModuleLoader__.load({
         wfUpstreamLabel: '上游',
         wfDownstreamLabel: '下游',
         wfStartedLabel: '开始',
-        wfUpdatedLabel: '最近输出',
         wfDurationLabel: '耗时',
-        wfOwnerLabel: '负责代理',
         wfPresetLabel: 'DSH 会话预设',
-        wfStatTools: '工具调用',
-        wfStatSkills: '观察到的技能',
-        wfStatEvidence: '核实证据',
-        wfStatBranches: '并行分支',
-        wfStatErrors: '工具错误',
-        wfEvidenceTitle: '验证动作与证据',
-        wfEvidenceSub: '实际执行的命令、状态、耗时与输出摘要',
-        wfGateRecorded: '✓ 已记录核实',
-        wfGatePending: '◌ 核实待补证据',
-        wfGateFailedMixed: '✗ 有失败或已复现缺陷',
-        wfMethodTestRow: 'Test · {n} 次动作',
         wfMethodStatusPending: '待明确 verdict',
         wfInterrogateShortPending: '待报告',
         wfMeasureShortPending: '待结论',
@@ -1254,7 +944,6 @@ window.__ModuleLoader__.load({
         wfInterrogateUnparsed: '找到了报告摘要，但无法把发现解析成完整章节。',
         wfInterrogateDroppedNone: '报告没有列出被丢弃的意见。',
         wfMeasureVerdict: 'Verdict · 测量结论',
-        wfMeasureFields: '报告中的测量要点',
         wfMeasureMetric: '指标',
         wfMeasureResult: '结果或前后对比',
         wfMeasureRuns: '运行次数',
@@ -1265,11 +954,6 @@ window.__ModuleLoader__.load({
         wfMeasureUnit: '单位',
         wfMeasureFieldsMissing: '报告没有提供带标签的测量细节，可展开原始报告摘要核对实际记录。',
         wfReportExcerpt: '查看报告摘要',
-        wfStatFindings: '已复现缺陷',
-        wfStatDropped: '丢弃意见',
-        wfStatInvocations: '观察到调用',
-        wfWhyPortfolioGate: '{owner} 的核实证据按方法归组：Test 看行为检查，Interrogate 只保留可复现的 finding，Measure 记录测量 verdict；每种方法保留自己的证据单位。',
-        wfWhyPortfolioJoin: '汇合 {branches} 个分支的核实证据并按方法分组：Test 统计行为检查与断言结果，Interrogate 只保留运行证实的 finding，Measure 记录测量 verdict；三者不合成一个通过率。',
         wfEvidenceWhyLabel: '为什么执行',
         wfEvidenceReadLabel: '结果怎么读',
         wfEvidenceArtifactLabel: '产出与影响',
@@ -1302,49 +986,12 @@ window.__ModuleLoader__.load({
         wfArtifactBuild: '可能生成构建目录或类型检查报告；具体文件以原始输出与工作区变更为准。',
         wfArtifactCheck: '通常不修改项目文件；产出是检查脚本的退出结果与日志输出。',
         wfEvidenceNote: '这些是观察到的验证动作，不等同于自动判定的业务验收结论。',
-        wfOutcomeLabel: '结果',
         wfVerifier: '观察位置',
-        wfNoEvidenceDetail: '该节点目前还没有观察到验证命令。它会保持未验证，不会被当作通过。',
-        wfToolsTitle: '具体工具调用',
-        wfToolsSub: '节点内实际执行的工具。展开可查看记录的输入与输出摘要',
         wfInputLabel: '记录的输入',
         wfOutputLabel: '记录的输出摘要',
         wfNoOutput: '尚未记录到输出预览。',
-        wfNoTools: '该节点没有记录到工具调用。',
-        wfSkillsTitle: '技能与模式',
-        wfSkillsSub: '与该节点关联的模式检测和技能观察',
-        wfNoSkills: '该节点没有直接关联的技能观察。',
-        wfSkillMode: '模式已激活',
-        wfSkillViaMode: '模式注入',
-        wfSkillViaInvocation: '斜杠调用',
-        wfSkillViaTool: 'skill 工具',
-        wfSkillViaRead: '仅文件读取',
-        wfWhyTitle: '为什么走这一步',
-        wfWhySub: '依据来自任务标签、可见输出和观察证据，不读取隐藏推理',
-        wfObservedTag: '观察证据',
-        wfInferredTag: '据证据推断',
         wfReadOnly: '当前会话日志的只读投影',
-        wfNoCandidates: '未观察到验证动作',
-        wfPriorEvidence: '依据',
-        wfSources: '来源',
-        wfAt: '时间 {time}',
-        wfWhyStart: '这是当前请求的第一条可见用户消息。',
-        wfWhyRouteActive: '该会话检测到 poteto-mode 模式注入。主会话使用 DSH 的会话预设 {preset}，它决定会话挂载的人格、工具与权限；pstack 的模型路由角色由 models.json 单独配置。',
-        wfWhyRouteInactive: '未检测到 poteto-mode 模式注入。当前 DSH 会话预设为 {preset}，此流程依据实际观察到的工具与技能描述。',
-        wfWhyRouteHits: '当前请求打开过的流程手册：{names}。',
-        wfWhyPlanArchitect: '当前请求调用了 architect 技能，在实现前先梳理数据形状与边界。',
-        wfWhyPlanTodo: '主会话写入了包含 {n} 个条目的执行计划。',
-        wfWhyWorkChild: '主会话派发该子代理时的任务标签是：{label}',
-        wfWhyWorkRoot: '当前请求没有派生子代理，执行与验证直接归属主会话。',
-        wfWhyGate: '该节点汇总 {owner} 实际记录的验证类命令，只展示证据，不自动判定通过。',
-        wfWhyGateNone: '{owner} 尚未观察到 Test、Interrogate 或 Measure 动作，三种方法都保持未核实状态。',
-        wfWhyJoin: '汇合节点汇总 {branches} 条分支的验证动作：{ok} 条成功，{running} 条运行中，{failed} 条失败。',
-        wfWhyEndRunning: '根会话仍在运行，因此还没有到达收尾节点。',
-        wfWhyEndEnded: '根会话已经结束，代表会话收尾；这本身不证明每一条验收判据都已通过。',
-        wfWhyTurnEnded: '当前用户请求的回合已经结束，代表这一请求收尾；这本身不证明每一条验收判据都已通过。',
-        wfEmptyNoNarrative: '该节点没有更多记录到的说明。',
         wfTplViewTemplate: '流程模板',
-        wfTplViewObserved: '实际观测',
         wfTplTemplateOwner: '流程模板',
         wfTplObservedStatus: '已观察',
         wfTplRunningStatus: '进行中',
@@ -1392,6 +1039,9 @@ window.__ModuleLoader__.load({
         wfTplRailVerdictReady: '已记录前后相关动作',
         wfTplRailVerdictWait: '等待前后证据',
         wfTplTip: '模板阶段说明流程要求；未命中 Playbook 时使用 figure-it-out 兜底。节点状态依据本回合可见工具与技能证据，未匹配不等于未执行。',
+        wfTplUnavailableTitle: '流程模板暂不可用',
+        wfTplUnavailableBody: '流程模板目录读取失败。请确认模板目录可用后重试。',
+        wfTplUnavailableBadge: '模板不可用',
       },
     };
 
@@ -2292,12 +1942,12 @@ window.__ModuleLoader__.load({
 .pso-wf-wires { position: absolute; inset: 0; width: 1320px; overflow: visible; pointer-events: none; z-index: 1; }
 .pso-wf-stage-label { position: absolute; top: 0; display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 650; color: var(--wb-ink-2); white-space: nowrap; }
 .pso-wf-stage-label b { padding: 2px 5px; border: 1px solid rgba(var(--wb-cyan-rgb), .24); border-radius: 4px; background: rgba(var(--wb-accent-deep-rgb), .16); color: var(--wb-cyan); font: 600 9px/1.25 var(--wb-mono); letter-spacing: .04em; }
-.pso-wf-vline { position: absolute; top: 29px; bottom: 44px; width: 1px; background: repeating-linear-gradient(180deg, rgba(var(--wb-highlight-rgb), .18) 0 3px, transparent 3px 9px); }
-.pso-wf-forknote { position: absolute; z-index: 3; padding: 2px 8px; border: 1px solid rgba(var(--wb-cyan-rgb), .24); border-radius: 999px; background: rgba(var(--wb-surface-rgb), .88); color: var(--wb-cyan-soft); font-size: 9px; line-height: 1.55; white-space: nowrap; box-shadow: 0 5px 16px rgba(var(--wb-shadow-rgb), .25); }
-.pso-wf-forknote b { color: var(--wb-cyan); font-weight: 650; }
-.pso-wf-forkdot { position: absolute; z-index: 3; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 1px solid rgba(var(--wb-cyan-rgb), .55); background: var(--wb-surface-2); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(var(--wb-cyan-rgb), .06); }
-.pso-wf-forkdot i, .pso-wf-forkdot i::before, .pso-wf-forkdot i::after { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--wb-cyan); }
-.pso-wf-forkdot i { position: relative; } .pso-wf-forkdot i::before, .pso-wf-forkdot i::after { content: ""; position: absolute; top: 0; } .pso-wf-forkdot i::before { left: -6px; } .pso-wf-forkdot i::after { left: 6px; opacity: .55; }
+
+
+
+
+
+
 .pso-wf-node { position: absolute; z-index: 2; display: block; overflow: visible; min-width: 0; margin: 0; padding: 9px 11px 9px; text-align: left; border-radius: 11px; border: 1px solid var(--wb-edge-strong); background: linear-gradient(160deg, rgba(var(--wb-surface-rgb), .98), rgba(var(--wb-deep-rgb), .98)); color: var(--wb-ink); font-family: var(--wb-sans); box-shadow: 0 10px 24px rgba(var(--wb-shadow-rgb), .3), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .08); cursor: pointer; transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease; }
 .pso-wf-node::before { content: ""; position: absolute; left: 11px; right: 11px; top: 0; height: 1px; background: rgba(var(--wb-highlight-rgb), .16); }
 .pso-wf-node:hover { z-index: 6; transform: translateY(-2px); border-color: rgba(var(--wb-cyan-rgb), .78); box-shadow: 0 0 0 2px rgba(var(--wb-cyan-rgb), .11), 0 14px 28px rgba(var(--wb-shadow-rgb), .42), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .12); }
@@ -2311,7 +1961,7 @@ window.__ModuleLoader__.load({
 .pso-wf-node.is-error { border-color: rgba(var(--wb-red-rgb), .58); background: linear-gradient(160deg, rgba(75,32,44,.78), rgba(26,24,41,.96)); }
 .pso-wf-node.is-error::before { background: linear-gradient(90deg, transparent, rgba(var(--wb-red-rgb), .72), transparent); }
 .pso-wf-node.is-neutral { border-color: rgba(var(--wb-cyan-rgb), .46); background: linear-gradient(160deg, rgba(var(--wb-surface-rgb), .94), rgba(var(--wb-deep-rgb), .97)); }
-.pso-wf-node.is-start { border-color: rgba(var(--wb-cyan-rgb), .64); background: linear-gradient(160deg, rgba(var(--wb-accent-deep-rgb), .97), rgba(var(--wb-deep-rgb), .98)); }
+
 .pso-wf-node.is-review { border-color: rgba(var(--wb-violet-rgb), .46); background: linear-gradient(160deg, rgba(var(--wb-surface-rgb), .94), rgba(var(--wb-surface-rgb), .97)); }
 .pso-wf-node.is-review::before { background: linear-gradient(90deg, transparent, rgba(var(--wb-violet-rgb), .7), transparent); }
 .pso-wf-node.is-selected { z-index: 8; border-color: var(--wb-cyan); box-shadow: 0 0 0 2px var(--wb-cyan), 0 0 0 6px rgba(var(--wb-cyan-rgb), .14), 0 0 30px rgba(var(--wb-cyan-rgb), .2), 0 12px 28px rgba(var(--wb-shadow-rgb), .38); }
@@ -2327,21 +1977,20 @@ window.__ModuleLoader__.load({
 .pso-wf-node-chips { margin-top: 6px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; max-height: 42px; overflow: hidden; }
 .pso-wf-chip-x { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 1px 5px; border: 1px solid rgba(var(--wb-edge-rgb), .3); border-radius: 4px; background: rgba(var(--wb-surface-rgb), .38); color: var(--wb-ink-2); font: 600 8.8px/1.45 var(--wb-mono); white-space: nowrap; }
 .pso-wf-chip-x.is-green { color: var(--wb-green); border-color: rgba(var(--wb-green-rgb), .28); background: rgba(33,112,90,.16); } .pso-wf-chip-x.is-amber { color: var(--wb-amber); border-color: rgba(var(--wb-amber-rgb), .32); background: rgba(113,76,22,.22); } .pso-wf-chip-x.is-cyan { color: var(--wb-cyan); border-color: rgba(var(--wb-cyan-rgb), .28); background: rgba(var(--wb-accent-deep-rgb), .18); } .pso-wf-chip-x.is-violet { color: var(--wb-violet, #aaa5ff); border-color: rgba(var(--wb-violet-rgb), .3); background: rgba(83,72,155,.18); }
-.pso-wf-feature { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
-.pso-wf-feature b { padding: 1px 6px; border: 1px solid rgba(var(--wb-amber-rgb), .38); border-radius: 4px; background: linear-gradient(180deg, rgba(108,75,23,.55), rgba(65,44,15,.4)); color: #ffe7b7; font: 700 9.5px/1.45 var(--wb-mono); }
-.pso-wf-node.center { text-align: center; } .pso-wf-node.center .pso-wf-kicker { justify-content: center; } .pso-wf-node.center .pso-wf-kicker .state { margin-left: 0; } .pso-wf-node.center .pso-wf-node-meta { white-space: normal; }
-.pso-wf-starticon { width: 23px; height: 23px; margin: 0 auto 3px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(var(--wb-cyan-rgb), .5); background: rgba(var(--wb-accent-deep-rgb), .2); color: var(--wb-cyan); }
-.pso-wf-starticon svg { width: 12px; height: 12px; }
-.pso-wf-endicon { width: 28px; height: 28px; margin: 0 auto 3px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.5px dashed rgba(var(--wb-edge-rgb), .56); color: var(--wb-ink-3); font: 600 14px/1 var(--wb-mono); background: rgba(var(--wb-surface-rgb), .34); }
-.pso-wf-checks { margin-top: 5px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
-.pso-wf-checkrow { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 2px 5px; border-radius: 3px; background: rgba(var(--wb-deep-rgb), .45); font-size: 9px; line-height: 1.4; color: var(--wb-ink-2); }
-.pso-wf-checkrow .mark { flex: none; font: 700 8.5px/1.4 var(--wb-mono); }
-.pso-wf-checkrow .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pso-wf-checkrow .res { margin-left: auto; flex: none; font: 600 8.3px/1.4 var(--wb-mono); white-space: nowrap; color: var(--wb-green); }
-.pso-wf-checkrow.is-ok .mark, .pso-wf-checkrow.is-ok .res { color: var(--wb-green); } .pso-wf-checkrow.is-active .mark, .pso-wf-checkrow.is-active .res { color: var(--wb-amber); } .pso-wf-checkrow.is-waiting .mark, .pso-wf-checkrow.is-waiting .res { color: var(--wb-ink-3); } .pso-wf-checkrow.is-error .mark, .pso-wf-checkrow.is-error .res { color: var(--wb-red); }
-.pso-wf-emptymsg { margin-top: 5px; padding: 5px 6px; border: 1px dashed rgba(var(--wb-edge-rgb), .28); border-radius: 4px; font-size: 8.8px; line-height: 1.45; color: var(--wb-ink-3); white-space: normal; }
-.pso-wf-nowflag { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1px solid rgba(var(--wb-amber-rgb), .35); border-radius: 999px; background: rgba(71,48,17,.94); color: #ffe1a6; font-size: 8.8px; font-weight: 600; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-.pso-wf-nowflag .pso-wf-pulse { width: 4px; height: 4px; box-shadow: 0 0 5px rgba(var(--wb-amber-rgb), .8); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .pso-wf-loading { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-top: 11px; padding: 30px; border: 1px dashed rgba(var(--wb-edge-rgb), .3); border-radius: 12px; color: var(--wb-ink-3); font-size: 12px; text-align: center; }
 .pso-wf-loading strong { color: var(--wb-ink-2); font-size: 14px; }
 .pso-wf-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .26); }
@@ -2375,11 +2024,9 @@ window.__ModuleLoader__.load({
 .pso-wf-infopill b { color: var(--wb-ink-2); font: 500 9.2px var(--wb-mono); }
 .pso-wf-path { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; padding: 6px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .48); font-size: 9.2px; line-height: 1.5; color: var(--wb-ink-3); }
 .pso-wf-path b { color: var(--wb-ink-2); font-weight: 550; } .pso-wf-path .arrow { color: var(--wb-cyan); opacity: .8; }
-.pso-wf-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 8px; }
-.pso-wf-stat { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 7px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .23); border-radius: 7px; background: rgba(var(--wb-deep-rgb), .52); }
-.pso-wf-stat-num { flex: none; font: 700 18px/1 var(--wb-mono); color: var(--wb-green); }
-.pso-wf-stat.is-active .pso-wf-stat-num { color: var(--wb-amber); } .pso-wf-stat.is-cyan .pso-wf-stat-num { color: var(--wb-cyan); } .pso-wf-stat.is-error .pso-wf-stat-num { color: var(--wb-red); }
-.pso-wf-stat-copy { min-width: 0; } .pso-wf-stat-copy strong { display: block; font-size: 9.2px; font-weight: 600; color: var(--wb-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pso-wf-stat-copy small { display: block; margin-top: 2px; font-size: 8.2px; color: var(--wb-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+
 .pso-wf-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 3px; margin-top: 2px; scrollbar-width: thin; scrollbar-color: var(--wb-edge-strong) transparent; }
 .pso-wf-section { margin-top: 11px; }
 .pso-wf-sechead { display: flex; align-items: flex-start; justify-content: space-between; gap: 9px; margin-bottom: 6px; }
@@ -2387,9 +2034,9 @@ window.__ModuleLoader__.load({
 .pso-wf-sechead p { margin-top: 2px; font-size: 9px; line-height: 1.45; color: var(--wb-ink-3); }
 .pso-wf-seccount { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--wb-cyan-rgb), .24); border-radius: 999px; color: var(--wb-cyan); font: 500 8.8px/1.55 var(--wb-mono); background: rgba(var(--wb-accent-deep-rgb), .15); white-space: nowrap; }
 .pso-wf-seccount.is-active { color: var(--wb-amber); border-color: rgba(var(--wb-amber-rgb), .3); background: rgba(112,75,21,.18); }
-.pso-wf-checkrow.is-method-test .label { color: rgb(var(--wb-cyan-rgb)); font-weight: 650; }
-.pso-wf-checkrow.is-method-interrogate .label { color: rgb(var(--wb-violet-rgb)); font-weight: 650; }
-.pso-wf-checkrow.is-method-measure .label { color: rgb(var(--wb-amber-rgb)); font-weight: 650; }
+
+
+
 .pso-wf-portfolio .pso-wf-methods { margin-top: 6px; }
 .pso-wf-methodoverview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 6px 0 8px; }
 .pso-wf-methodtile { --method-rgb: var(--wb-cyan-rgb); min-width: 0; padding: 5px 6px; border: 1px solid rgba(var(--method-rgb), .25); border-top: 2px solid rgb(var(--method-rgb)); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .34); }
@@ -2537,25 +2184,25 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wf-delivery-source { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .24); font-size: 8.4px; line-height: 1.5; color: var(--wb-ink-3); }
 .pso-wf-delivery-source code { font: 8.3px/1.5 var(--wb-mono); color: var(--wb-ink-2); overflow-wrap: anywhere; }
 
-.pso-wf-requirement .pso-wf-req-flow { margin-top: 6px; }
-.pso-wf-req-flow { display: flex; flex-direction: column; gap: 6px; }
-.pso-wf-req-context { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; border: 1px solid rgba(var(--wb-violet-rgb), .23); border-radius: 8px; background: rgba(var(--wb-violet-rgb), .04); }
-.pso-wf-req-grouphead { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 2px; font: 8.6px/1.5 var(--wb-mono); color: var(--wb-ink-3); }
-.pso-wf-req-grouphead b { color: var(--wb-ink-2); font-weight: 600; }
-.pso-wf-req-grouphead small { color: var(--wb-ink-3); font-size: 8.3px; }
-.pso-wf-req-tag { flex: none; padding: 1px 6px; border-radius: 999px; font: 700 8.3px/1.5 var(--wb-sans); letter-spacing: .01em; }
-.pso-wf-req-tag.is-clarify { border: 1px solid rgba(var(--wb-violet-rgb), .34); background: rgba(var(--wb-violet-rgb), .1); color: rgb(var(--wb-violet-rgb)); }
-.pso-wf-req-tag.is-primary { border: 1px solid rgba(var(--wb-cyan-rgb), .34); background: rgba(var(--wb-cyan-rgb), .09); color: var(--wb-cyan); }
-.pso-wf-req-item { padding: 5px 7px; border-left: 2px solid rgba(var(--wb-violet-rgb), .48); border-radius: 0 5px 5px 0; background: rgba(var(--wb-deep-rgb), .32); }
-.pso-wf-req-itemhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.pso-wf-req-itemhead span { font-size: 8.2px; color: var(--wb-ink-3); }
-.pso-wf-req-item p { margin: 3px 0 0; font-size: 10px; line-height: 1.64; color: var(--wb-ink-2); overflow-wrap: anywhere; }
-.pso-wf-req-primary { padding: 8px 9px; border: 1px solid rgba(var(--wb-cyan-rgb), .3); border-left: 3px solid var(--wb-cyan); border-radius: 6px 8px 8px 6px; background: linear-gradient(100deg, rgba(var(--wb-accent-deep-rgb), .35), rgba(var(--wb-surface-rgb), .46)); }
-.pso-wf-req-primary p { margin: 4px 0 0; font-size: 11.2px; line-height: 1.66; font-weight: 560; color: var(--wb-ink); overflow-wrap: anywhere; }
-.pso-wf-req-basis-signal { padding: 1px 5px; border: 1px solid rgba(var(--wb-green-rgb), .23); border-radius: 4px; background: rgba(var(--wb-green-rgb), .06); color: var(--wb-green); font: 600 8px/1.45 var(--wb-mono); }
-.pso-wf-req-basis { margin-top: 7px; padding: 7px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .24); border-radius: 6px; background: rgba(var(--wb-deep-rgb), .24); }
-.pso-wf-req-basis strong { display: block; margin-bottom: 2px; font-size: 8.8px; color: var(--wb-ink-2); }
-.pso-wf-req-basis p { margin: 0; font-size: 9px; line-height: 1.6; color: var(--wb-ink-2); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .pso-wf-evidences { display: flex; flex-direction: column; gap: 6px; }
 .pso-wf-ev { border: 1px solid rgba(var(--wb-green-rgb), .24); border-radius: 7px; padding: 7px 8px; background: linear-gradient(90deg, rgba(var(--wb-done-bg-rgb), .58), rgba(var(--wb-deep-rgb), .5)); }
 .pso-wf-ev.is-active { border-color: rgba(var(--wb-amber-rgb), .44); background: linear-gradient(180deg, rgba(55,42,20,.53), rgba(var(--wb-deep-rgb), .58)); } .pso-wf-ev.is-error { border-color: rgba(var(--wb-red-rgb), .42); background: linear-gradient(180deg, rgba(69,34,44,.5), rgba(var(--wb-deep-rgb), .58)); } .pso-wf-ev.is-waiting { border-style: dashed; border-color: rgba(var(--wb-edge-rgb), .38); background: rgba(var(--wb-surface-rgb), .48); }
@@ -2596,7 +2243,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wf-evraw[open] summary { border-bottom: 1px solid rgba(var(--wb-edge-rgb), .2); }
 .pso-wf-evraw .pso-wf-term { margin-top: 0; border: 0; border-radius: 0; background: transparent; }
 .pso-wf-term { margin-top: 5px; border: 1px solid rgba(var(--wb-edge-rgb), .25); border-radius: 5px; overflow: hidden; background: var(--wb-surface-deep); }
-.pso-wf-termhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 7px; border-bottom: 1px solid rgba(var(--wb-edge-rgb), .18); background: rgba(var(--wb-surface-rgb), .58); color: var(--wb-ink-3); font: 8.6px/1.5 var(--wb-mono); }
+
 .pso-wf-term pre { margin: 0; padding: 5px 7px 6px; max-height: 92px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 8.8px/1.55 var(--wb-mono); color: var(--wb-ink-2); }
 .pso-wf-evnote { margin-top: 5px; font-size: 8.8px; line-height: 1.45; color: var(--wb-ink-3); }
 .pso-wf-tool { border: 1px solid rgba(var(--wb-edge-rgb), .21); border-radius: 5px; background: rgba(var(--wb-deep-rgb), .48); }
@@ -2611,85 +2258,84 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wf-toolbody label { display: block; margin: 5px 0 2px; font-size: 8.4px; font-weight: 600; letter-spacing: .04em; color: var(--wb-ink-3); }
 .pso-wf-toolbody pre { margin: 0; padding: 5px 6px; max-height: 105px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid rgba(var(--wb-edge-rgb), .2); border-radius: 4px; background: rgba(var(--wb-deep-rgb), .7); color: var(--wb-ink-2); font: 8.6px/1.55 var(--wb-mono); }
 .pso-wf-noitem { padding: 7px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .3); border-radius: 6px; font-size: 9px; line-height: 1.5; color: var(--wb-ink-3); }
-.pso-wf-skillwrap { display: flex; flex-wrap: wrap; gap: 4px; }
-.pso-wf-skill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid rgba(var(--wb-edge-rgb), .28); border-radius: 4px; background: rgba(var(--wb-surface-rgb), .46); color: var(--wb-ink-2); font: 500 8.8px/1.5 var(--wb-mono); }
-.pso-wf-skill b { color: var(--wb-cyan); font-weight: 650; } .pso-wf-skill.is-file { border-color: rgba(var(--wb-amber-rgb), .24); } .pso-wf-skill.is-file b { color: var(--wb-amber); }
-.pso-wf-why { display: grid; grid-template-columns: 21px minmax(0,1fr); gap: 7px; padding: 7px 8px; border: 1px solid rgba(var(--wb-cyan-rgb), .22); border-radius: 7px; background: linear-gradient(90deg, rgba(var(--wb-surface-rgb), .5), rgba(var(--wb-deep-rgb), .45)); }
-.pso-wf-why + .pso-wf-why { margin-top: 5px; }
-.pso-wf-whyq { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(var(--wb-cyan-rgb), .38); color: var(--wb-cyan); font: 700 9.5px/1 var(--wb-mono); background: rgba(var(--wb-accent-deep-rgb), .19); }
-.pso-wf-why strong { display: block; font-size: 9.8px; line-height: 1.45; color: var(--wb-ink-bright); font-weight: 650; }
-.pso-wf-why p { margin-top: 2px; font-size: 9.2px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
-.pso-wf-whysrc { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin-top: 4px; font-size: 8.4px; color: var(--wb-ink-3); }
-.pso-wf-whysrc .tagx { padding: 1px 5px; border: 1px solid rgba(var(--wb-green-rgb), .25); border-radius: 3px; background: rgba(33,112,90,.15); color: var(--wb-green); font: 500 8.2px/1.45 var(--wb-mono); white-space: nowrap; } .pso-wf-whysrc .tagx.is-amber { color: #ffdfa6; border-color: rgba(var(--wb-amber-rgb), .28); background: rgba(112,75,21,.19); } .pso-wf-whysrc code { font-family: var(--wb-mono); color: var(--wb-cyan-soft); }
-.pso-wf-actions { display: flex; flex-direction: column; gap: 6px; }
-.pso-wf-action { position: relative; padding: 8px 9px 7px 10px; border: 1px solid rgba(var(--wb-edge-rgb), .26); border-left: 2px solid var(--wb-cyan); border-radius: 7px; background: linear-gradient(105deg, rgba(var(--wb-surface-rgb), .62), rgba(var(--wb-deep-rgb), .5)); }
-.pso-wf-action.is-verify { border-color: rgba(var(--wb-green-rgb), .27); border-left-color: var(--wb-green); background: linear-gradient(105deg, rgba(var(--wb-done-bg-rgb), .58), rgba(var(--wb-deep-rgb), .5)); }
-.pso-wf-action.is-delivery { border-color: rgba(var(--wb-violet-rgb), .3); border-left-color: #aaa5ff; background: linear-gradient(105deg, rgba(var(--wb-surface-rgb), .55), rgba(var(--wb-deep-rgb), .5)); }
-.pso-wf-action.is-dispatch, .pso-wf-action.is-config { border-color: rgba(var(--wb-amber-rgb), .28); border-left-color: var(--wb-amber); background: linear-gradient(105deg, rgba(65,46,21,.48), rgba(var(--wb-deep-rgb), .5)); }
-.pso-wf-action.is-research { border-left-color: var(--wb-cyan); }
-.pso-wf-action.is-error { border-color: rgba(var(--wb-red-rgb), .34); border-left-color: var(--wb-red); background: linear-gradient(105deg, rgba(76,32,43,.45), rgba(var(--wb-deep-rgb), .5)); }
-.pso-wf-actionhead { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.pso-wf-actionmark { flex: none; width: 19px; height: 19px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--wb-cyan-rgb), .34); border-radius: 5px; color: var(--wb-cyan); background: rgba(var(--wb-accent-deep-rgb), .2); font: 700 10px/1 var(--wb-mono); }
-.pso-wf-action.is-verify .pso-wf-actionmark { color: var(--wb-green); border-color: rgba(var(--wb-green-rgb), .32); background: rgba(30,108,84,.18); }
-.pso-wf-action.is-delivery .pso-wf-actionmark { color: #b9b5ff; border-color: rgba(var(--wb-violet-rgb), .34); background: rgba(80,72,155,.2); }
-.pso-wf-action.is-dispatch .pso-wf-actionmark, .pso-wf-action.is-config .pso-wf-actionmark { color: var(--wb-amber); border-color: rgba(var(--wb-amber-rgb), .32); background: rgba(112,75,21,.2); }
-.pso-wf-action.is-error .pso-wf-actionmark { color: var(--wb-red); border-color: rgba(var(--wb-red-rgb), .36); background: rgba(110,40,52,.22); }
-.pso-wf-actionhead h4 { margin: 0; min-width: 0; font-size: 10.8px; line-height: 1.4; font-weight: 700; color: var(--wb-ink-bright); letter-spacing: .015em; }
-.pso-wf-actionbadge { margin-left: auto; flex: none; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 5px; border: 1px solid rgba(var(--wb-edge-rgb), .25); border-radius: 4px; color: var(--wb-ink-3); background: rgba(var(--wb-deep-rgb), .45); font: 500 8px/1.5 var(--wb-mono); }
-.pso-wf-actionline, .pso-wf-actionresult, .pso-wf-skillline, .pso-wf-skillresult { display: grid; grid-template-columns: 27px minmax(0,1fr); align-items: start; gap: 4px; margin-top: 4px; }
-.pso-wf-action .lbl, .pso-wf-skillcards .lbl { padding-top: 1px; font-size: 8.4px; font-weight: 650; line-height: 1.55; letter-spacing: .03em; color: var(--wb-ink-3); white-space: nowrap; }
-.pso-wf-actionline p { margin: 0; font-size: 9.3px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
-.pso-wf-actionresult { margin-top: 5px; padding-top: 5px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .22); }
-.pso-wf-actionresult .lbl { color: var(--wb-green); }
-.pso-wf-actionresult p { margin: 0; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(var(--wb-green-rgb), .18); background: rgba(var(--wb-done-bg-rgb), .55); color: #d7f8e9; font-size: 9.4px; line-height: 1.55; font-weight: 500; overflow-wrap: anywhere; }
-.pso-wf-action.is-error .pso-wf-actionresult .lbl { color: var(--wb-red); } .pso-wf-action.is-error .pso-wf-actionresult p { color: #ffd9d9; border-color: rgba(var(--wb-red-rgb), .25); background: rgba(68,27,38,.45); }
-.pso-wf-action.is-delivery .pso-wf-actionresult .lbl { color: #b9b5ff; } .pso-wf-action.is-delivery .pso-wf-actionresult p { color: #e4e2ff; border-color: rgba(var(--wb-violet-rgb), .23); background: rgba(var(--wb-surface-rgb), .42); }
-.pso-wf-action.is-dispatch .pso-wf-actionresult .lbl, .pso-wf-action.is-config .pso-wf-actionresult .lbl { color: var(--wb-amber); } .pso-wf-action.is-dispatch .pso-wf-actionresult p, .pso-wf-action.is-config .pso-wf-actionresult p { color: #ffeaca; border-color: rgba(var(--wb-amber-rgb), .21); background: rgba(62,44,18,.37); }
-.pso-wf-action.is-research .pso-wf-actionresult .lbl { color: var(--wb-cyan-soft); } .pso-wf-action.is-research .pso-wf-actionresult p { color: var(--wb-cyan-soft); border-color: rgba(var(--wb-edge-rgb), .22); background: rgba(var(--wb-surface-rgb), .42); }
-.pso-wf-actionraw { margin-top: 6px; padding-top: 2px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .22); }
-.pso-wf-actionraw summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 1px 1px; cursor: pointer; color: var(--wb-ink-3); font-size: 8.6px; line-height: 1.5; }
-.pso-wf-actionraw summary::-webkit-details-marker { display: none; }
-.pso-wf-actionraw summary span::before { content: "▸ "; color: var(--wb-cyan); } .pso-wf-actionraw[open] summary span::before { content: "▾ "; }
-.pso-wf-actionraw summary:hover { color: var(--wb-cyan); } .pso-wf-actionraw summary small { font: 8px/1.5 var(--wb-mono); color: var(--wb-ink-3); white-space: nowrap; }
-.pso-wf-rawlist { margin-top: 4px; }
-.pso-wf-aux { margin-top: 7px; padding: 0 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .32); border-radius: 7px; background: rgba(var(--wb-deep-rgb), .42); }
-.pso-wf-aux summary, .pso-wf-skilldocs summary { list-style: none; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; padding: 7px 0; cursor: pointer; }
-.pso-wf-aux summary::-webkit-details-marker, .pso-wf-skilldocs summary::-webkit-details-marker { display: none; }
-.pso-wf-auxplus { flex: none; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--wb-edge-rgb), .35); border-radius: 4px; color: var(--wb-cyan); font: 600 10px/1 var(--wb-mono); background: rgba(var(--wb-accent-deep-rgb), .4); }
-.pso-wf-aux[open] .pso-wf-auxplus, .pso-wf-skilldocs[open] .pso-wf-auxplus { transform: rotate(45deg); }
-.pso-wf-aux summary strong, .pso-wf-skilldocs summary strong { font-size: 9.6px; line-height: 1.45; font-weight: 650; color: var(--wb-ink-2); }
-.pso-wf-aux summary:hover strong, .pso-wf-skilldocs summary:hover strong { color: var(--wb-cyan); }
-.pso-wf-auxcount { padding: 0 5px; border-radius: 999px; background: rgba(var(--wb-surface-rgb), .3); color: var(--wb-ink-2); font: 600 8px/1.55 var(--wb-mono); }
-.pso-wf-aux summary small, .pso-wf-skilldocs summary small { margin-left: auto; font-size: 8.3px; line-height: 1.45; color: var(--wb-ink-3); }
-.pso-wf-auxbody { padding: 4px 0 6px; border-top: 1px solid rgba(var(--wb-edge-rgb), .18); }
-.pso-wf-skillcards { display: flex; flex-direction: column; gap: 5px; }
-.pso-wf-skillcard { padding: 7px 9px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .3); border-left: 2px solid var(--wb-cyan); border-radius: 7px; background: linear-gradient(105deg, rgba(var(--wb-surface-rgb), .58), rgba(var(--wb-deep-rgb), .48)); }
-.pso-wf-skillcardhead { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.pso-wf-skillname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--wb-cyan-soft); font: 650 11px/1.45 var(--wb-mono); }
-.pso-wf-skillvia { flex: none; padding: 1px 5px; border: 1px solid rgba(var(--wb-violet-rgb), .32); border-radius: 4px; color: #c4c0ff; background: rgba(75,68,145,.25); font: 600 8px/1.45 var(--wb-mono); }
-.pso-wf-skillcount { margin-left: auto; flex: none; padding: 1px 5px; border-radius: 4px; color: var(--wb-green); background: rgba(33,112,90,.2); font: 600 8.4px/1.45 var(--wb-mono); }
-.pso-wf-skillline p { margin: 0; font-size: 9.3px; line-height: 1.55; color: var(--wb-ink-2); }
-.pso-wf-skillresult { margin-top: 5px; padding-top: 5px; border-top: 1px dashed rgba(var(--wb-edge-rgb), .22); }
-.pso-wf-skillresult .lbl { color: var(--wb-green); }
-.pso-wf-skillresult p { margin: 0; padding: 2px 6px; border: 1px solid rgba(var(--wb-green-rgb), .18); border-radius: 4px; background: rgba(var(--wb-done-bg-rgb), .5); color: #d7f8e9; font-size: 9.3px; line-height: 1.55; }
-.pso-wf-skilldocs { margin-top: 7px; padding: 0 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .3); border-radius: 7px; background: rgba(var(--wb-deep-rgb), .4); }
-.pso-wf-skilldocs summary small { margin-left: 0; flex-basis: 100%; padding-left: 21px; }
-.pso-wf-skilldocs[open] summary { border-bottom: 1px solid rgba(var(--wb-edge-rgb), .2); }
-.pso-wf-skilldocs .pso-wf-skillwrap { padding: 7px 0 8px; }
-.pso-wf-skillevidence .pso-wf-noitem { margin-bottom: 0; }
-.pso-wf-skill i { font-style: normal; padding: 0 3px; border: 1px solid rgba(var(--wb-amber-rgb), .24); border-radius: 3px; background: rgba(var(--wb-amber-rgb), .07); color: var(--wb-amber); font: 600 7.6px/1.45 var(--wb-mono); }
-.pso-wf-skill.is-principle { border-color: rgba(var(--wb-violet-rgb), .34); background: rgba(var(--wb-violet-rgb), .07); }
-.pso-wf-skill.is-principle b { color: rgb(var(--wb-violet-rgb)); }
-.pso-wf-skill.is-principle i { border-color: rgba(var(--wb-violet-rgb), .28); background: rgba(var(--wb-violet-rgb), .08); color: rgb(var(--wb-violet-rgb)); }
-.pso-wf-skill.is-failed { border-color: rgba(var(--wb-red-rgb), .36); background: rgba(var(--wb-red-rgb), .07); }
-.pso-wf-skill.is-failed b { color: var(--wb-red); }
-.pso-wf-skill.is-failed i { border-color: rgba(var(--wb-red-rgb), .3); background: rgba(var(--wb-red-rgb), .08); color: var(--wb-red); }
-.pso-wf-skillfailures { margin-top: 7px; padding: 7px 8px; border: 1px dashed rgba(var(--wb-red-rgb), .34); border-radius: 7px; background: rgba(var(--wb-red-rgb), .045); }
-.pso-wf-skillfailureshead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 7px; }
-.pso-wf-skillfailureshead strong { font-size: 9.2px; line-height: 1.45; font-weight: 680; color: var(--wb-red); }
-.pso-wf-skillfailureshead small { margin-left: auto; font: 8.2px/1.45 var(--wb-mono); color: var(--wb-ink-3); }
-.pso-wf-skillfailuresnote { margin: 3px 0 6px; font-size: 8.8px; line-height: 1.55; color: var(--wb-ink-2); }
-.pso-wf-skillfailures .pso-wf-skillwrap { padding: 0; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .pso-wf > .pso-wf-hero { position: relative; padding-right: 98px; }
 .pso-wf-guidebtn, .pso-wf-skinbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(var(--wb-cyan-rgb), .4); border-radius: 8px; background: linear-gradient(180deg, rgba(var(--wb-accent-deep-rgb), .85), rgba(var(--wb-surface-rgb), .9)); color: var(--wb-cyan-soft); cursor: pointer; box-shadow: inset 0 1px 0 rgba(var(--wb-highlight-rgb), .12), 0 5px 14px rgba(var(--wb-shadow-rgb), .25); transition: transform .14s ease, border-color .14s ease, color .14s ease, box-shadow .14s ease; }
 .pso-wf-guidebtn svg, .pso-wf-skinbtn svg { width: 19px; height: 19px; display: block; }
@@ -2792,10 +2438,10 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
   .pso-wb-status-dot, .pso-wb-vdot { animation: none !important; }
   .pso-wb-refresh { transition: none; }
 }
-.pso-wf-viewtoggle { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid rgba(var(--wb-edge-rgb), .32); border-radius: 7px; background: rgba(var(--wb-deep-rgb), .58); }
-.pso-wf-viewbtn { height: 22px; padding: 0 8px; border: 0; border-radius: 5px; background: transparent; color: var(--wb-ink-3); font: 600 9.5px/1 var(--wb-sans); cursor: pointer; white-space: nowrap; }
-.pso-wf-viewbtn:hover { color: var(--wb-ink); }
-.pso-wf-viewbtn.is-selected { background: rgba(var(--wb-accent-deep-rgb), .66); color: var(--wb-cyan); box-shadow: inset 0 0 0 1px rgba(var(--wb-cyan-rgb), .24); }
+
+
+
+
 .pso-tpl-canvas .pso-wf-node { padding: 11px 12px 10px; }
 .pso-tpl-canvas .pso-wf-node.is-active { border-color: rgba(var(--wb-amber-rgb), .74); }
 .pso-tpl-loop-label { position: absolute; z-index: 4; transform: translateX(-50%); padding: 3px 10px; border: 1px solid rgba(var(--wb-amber-rgb), .38); border-radius: 999px; background: rgba(36, 29, 19, .97); color: #ffe0a6; font-size: 9px; line-height: 1.45; white-space: nowrap; box-shadow: 0 4px 15px rgba(var(--wb-shadow-rgb), .4); }
@@ -2946,7 +2592,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 /* Workflow overview, node states and the request rail. */
 .pso-wb[data-skin="daylight"] .pso-wf-requests { border-color: rgba(var(--wb-edge-rgb), .4); }
 .pso-wb[data-skin="daylight"] .pso-wf-hero-icon { filter: drop-shadow(0 1px 2px rgba(var(--wb-shadow-rgb), .16)); }
-.pso-wb[data-skin="daylight"] .pso-wf-vline { background: repeating-linear-gradient(180deg, rgba(var(--wb-edge-rgb), .5) 0 3px, transparent 3px 9px); }
+
 .pso-wb[data-skin="daylight"] .pso-wf-reqchip.is-selected { background: linear-gradient(180deg, #fbeed2, #f4e1b8); color: #4a3208; }
 .pso-wb[data-skin="daylight"] .pso-wf-reqchip.is-selected .pso-wf-reqid { color: var(--wb-amber); }
 .pso-wb[data-skin="daylight"] .pso-wf-overall { background: rgba(var(--wb-amber-rgb), .1); color: #6f4a0c; }
@@ -2955,8 +2601,8 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wb[data-skin="daylight"] .pso-wf-chip-x.is-green { background: rgba(var(--wb-green-rgb), .12); }
 .pso-wb[data-skin="daylight"] .pso-wf-chip-x.is-amber { background: rgba(var(--wb-amber-rgb), .12); }
 .pso-wb[data-skin="daylight"] .pso-wf-chip-x.is-violet { color: var(--wb-violet); background: rgba(var(--wb-violet-rgb), .12); }
-.pso-wb[data-skin="daylight"] .pso-wf-feature b { background: linear-gradient(180deg, #fdf1d2, #f7e5bd); color: #5a3c08; }
-.pso-wb[data-skin="daylight"] .pso-wf-nowflag { background: #fff4d6; color: #5a3c08; box-shadow: 0 4px 14px rgba(var(--wb-shadow-rgb), .18); }
+
+
 .pso-wb[data-skin="daylight"] .pso-wf-close:hover { color: var(--wb-ink-bright); }
 .pso-wb[data-skin="daylight"] .pso-wf-drawer-icon { background: rgba(var(--wb-amber-rgb), .12); }
 .pso-wb[data-skin="daylight"] .pso-wf-drawer-icon.is-done { background: rgba(var(--wb-green-rgb), .12); }
@@ -2969,26 +2615,23 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wb[data-skin="daylight"] .pso-wf-ev.is-error { background: linear-gradient(180deg, rgba(251, 230, 226, .9), rgba(var(--wb-surface-rgb), .8)); }
 .pso-wb[data-skin="daylight"] .pso-wf-ev.is-active .pso-wf-ev-kind { color: #6f4a0c; background: rgba(var(--wb-amber-rgb), .12); }
 .pso-wb[data-skin="daylight"] .pso-wf-ev.is-error .pso-wf-ev-kind { color: var(--wb-red); background: rgba(var(--wb-red-rgb), .1); }
-.pso-wb[data-skin="daylight"] .pso-wf-whysrc .tagx { background: rgba(var(--wb-green-rgb), .1); }
-.pso-wb[data-skin="daylight"] .pso-wf-whysrc .tagx.is-amber { color: #6f4a0c; background: rgba(var(--wb-amber-rgb), .12); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-delivery { border-left-color: var(--wb-violet); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-dispatch,
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-config { background: linear-gradient(105deg, rgba(253, 240, 208, .8), rgba(var(--wb-surface-rgb), .5)); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-error { background: linear-gradient(105deg, rgba(251, 228, 224, .8), rgba(var(--wb-surface-rgb), .5)); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-verify .pso-wf-actionmark { background: rgba(var(--wb-green-rgb), .12); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-delivery .pso-wf-actionmark { color: var(--wb-violet); background: rgba(var(--wb-violet-rgb), .1); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-dispatch .pso-wf-actionmark,
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-config .pso-wf-actionmark { background: rgba(var(--wb-amber-rgb), .12); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-error .pso-wf-actionmark { background: rgba(var(--wb-red-rgb), .1); }
-.pso-wb[data-skin="daylight"] .pso-wf-actionresult p { color: #17402e; }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-error .pso-wf-actionresult p { color: var(--wb-red); background: rgba(var(--wb-red-rgb), .08); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-delivery .pso-wf-actionresult .lbl { color: var(--wb-violet); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-delivery .pso-wf-actionresult p { color: var(--wb-ink); background: rgba(var(--wb-violet-rgb), .06); }
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-dispatch .pso-wf-actionresult p,
-.pso-wb[data-skin="daylight"] .pso-wf-action.is-config .pso-wf-actionresult p { color: #5a3c08; background: rgba(var(--wb-amber-rgb), .08); }
-.pso-wb[data-skin="daylight"] .pso-wf-skillvia { color: var(--wb-violet); background: rgba(var(--wb-violet-rgb), .1); }
-.pso-wb[data-skin="daylight"] .pso-wf-skillcount { background: rgba(var(--wb-green-rgb), .12); }
-.pso-wb[data-skin="daylight"] .pso-wf-skillresult p { color: #17402e; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Guide buttons, skin menu and template overlays. */
 .pso-wb[data-skin="daylight"] .pso-wf-guidebtn:hover,
@@ -5291,98 +4934,10 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return findings > 0 ? fmt(t('wfMethodFindings'), { n: findings }) : t('wfMethodNoFindings');
     }
 
-    function wfPortfolioRows(portfolio, t) {
-      const rows = [];
-      if (portfolio.test.observed) {
-        const c = portfolio.test.counts;
-        const mark = c.failed > 0 ? '✗' : (c.running > 0 ? '◌' : '✓');
-        const parts = [];
-        if (c.ok) parts.push(c.ok + ' ✓');
-        if (c.running) parts.push(c.running + ' ◌');
-        if (c.failed) parts.push(c.failed + ' ✗');
-        rows.push({ method: 'test', tone: portfolio.test.tone, mark: mark, label: fmt(t('wfMethodTestRow'), { n: portfolio.test.candidates.length }), result: parts.join(' · ') });
-      }
-      if (portfolio.interrogate.observed) {
-        const m = portfolio.interrogate;
-        const reports = m.reports && m.reports.length ? m.reports : (m.report ? [m.report] : []);
-        let findings = 0; let structured = false;
-        for (let i = 0; i < reports.length; i += 1) if (reports[i].structured && Array.isArray(reports[i].findings)) { structured = true; findings += reports[i].findings.length; }
-        rows.push({ method: 'interrogate', tone: m.tone, mark: findings > 0 ? '!' : (structured ? '✓' : '◌'), label: 'Interrogate', result: wfInterrogateShort(m, t) });
-      }
-      if (portfolio.measure.observed) {
-        const m = portfolio.measure;
-        rows.push({ method: 'measure', tone: m.tone, mark: m.tone === 'done' ? '✓' : '◌', label: 'Measure', result: wfMeasureShort(m, t) });
-      }
-      if (!rows.length) rows.push({ method: 'none', tone: 'waiting', mark: '○', label: t('wfJoinNoneRow'), result: '' });
-      return rows;
-    }
-
-    function wfPortfolioOverview(portfolio, t) {
-      const parts = [];
-      if (portfolio.test.observed) {
-        const c = portfolio.test.counts;
-        parts.push('Test ' + [c.ok ? c.ok + ' ✓' : '', c.running ? c.running + ' ◌' : '', c.failed ? c.failed + ' ✗' : ''].filter(Boolean).join(' '));
-      }
-      if (portfolio.interrogate.observed) parts.push('Interrogate ' + wfInterrogateShort(portfolio.interrogate, t));
-      if (portfolio.measure.observed) parts.push('Measure ' + wfMeasureShort(portfolio.measure, t));
-      return parts.length ? parts.join(' · ') : t('wfJoinNone');
-    }
-
-    function wfPortfolioState(t, portfolio) {
-      if (portfolio.tone === 'active') {
-        if (portfolio.test.observed && portfolio.test.counts.running > 0) return t('wfGateRunning');
-        return t('wfGatePending');
-      }
-      if (portfolio.tone === 'error') {
-        if (portfolio.test.counts.failed > 0 && portfolio.interrogate.tone !== 'error') return t('wfGateFailed');
-        return t('wfGateFailedMixed');
-      }
-      if (portfolio.tone === 'done') return t('wfGateRecorded');
-      return t('wfGateNone');
-    }
-
-    function wfPortfolioSources(portfolio) {
-      const out = [];
-      const test = portfolio.test;
-      if (test && test.observed) for (let i = 0; i < test.candidates.length; i += 1) out.push(text(test.candidates[i].event.name) + ' @ ' + formatClock(test.candidates[i].at));
-      const add = function (method, name) {
-        if (!method || !method.observed) return;
-        if (method.slash) out.push('/' + (method.slashName || name) + ' @ request');
-        for (let i = 0; i < method.invocations.length; i += 1) out.push('skill:' + method.invocations[i].name + ' @ ' + formatClock(method.invocations[i].at));
-      };
-      add(portfolio.interrogate, 'interrogate');
-      add(portfolio.measure, 'benchmark-checklist');
-      return out.length ? out.join(', ') : 'timeline';
-    }
-
     function wfBaseName(value) {
       const normalized = text(value).replace(/\\/g, '/').replace(/^['"]|['"]$/g, '');
       const parts = normalized.split('/').filter(Boolean);
       return parts.length ? parts[parts.length - 1] : normalized;
-    }
-
-    function wfExtractFiles(event) {
-      const args = parseToolInput(event && event.input);
-      const names = [];
-      const add = function (value) {
-        const base = wfBaseName(value);
-        if (base && base.length < 120 && names.indexOf(base) === -1) names.push(base);
-      };
-      const direct = args.file_path || args.path || args.filename || args.file;
-      if (typeof direct === 'string') add(direct);
-      const patch = text(args.input);
-      if (patch) {
-        const re = /^\*\*\* (?:Update|Add|Delete) File:\s*(.+)$/gm;
-        let match;
-        while ((match = re.exec(patch)) !== null) add(match[1].trim());
-      }
-      const output = text(event && event.output);
-      if (output) {
-        const reOut = /^[MAD]\s+(.+)$/gm;
-        let match;
-        while ((match = reOut.exec(output)) !== null) add(match[1].trim());
-      }
-      return names;
     }
 
     function wfOutputGist(event, max) {
@@ -5412,148 +4967,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         if (/\b(?:write_text|writeFileSync|writeFile\s*\(|sed\s+-i|tee\s+|cp\s+|mv\s+|rm\s+)/.test(command)) return 'artifact';
       }
       return 'research';
-    }
-
-    function wfToolMix(events) {
-      const counts = {};
-      for (let i = 0; i < events.length; i += 1) {
-        const name = text(events[i].name) || 'tool';
-        counts[name] = (counts[name] || 0) + 1;
-      }
-      return Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3).map(function (name) { return name + ' ×' + counts[name]; }).join(' · ');
-    }
-
-    function wfDeliveryOutcome(events, t) {
-      const pieces = []; let pushed = false;
-      for (let i = 0; i < events.length; i += 1) {
-        const ev = events[i];
-        const args = parseToolInput(ev.input);
-        const out = text(ev.output);
-        const command = text(args.command || '');
-        const commit = /\[[^\]\n]+\s+([0-9a-f]{7,})\]\s*([^\n]+)/i.exec(out);
-        if (commit && pieces.indexOf(fmt(t('wfActionDeliveryCommit'), { hash: commit[1], message: commit[2].trim().slice(0, 70) })) === -1) pieces.push(fmt(t('wfActionDeliveryCommit'), { hash: commit[1], message: commit[2].trim().slice(0, 70) }));
-        if (/->\s*[\w/-]+|To\s+https?:\/\/|Everything up-to-date|remote sha/i.test(out) || /\bgit\s+push\b/.test(command)) pushed = true;
-      }
-      if (pushed) pieces.push(t('wfActionDeliveryPush'));
-      return pieces.length ? pieces.join(' · ') : t('wfActionDeliveryResult');
-    }
-
-    function wfConfigOutcome(event, t) {
-      const name = text(event.name).toLowerCase();
-      const args = parseToolInput(event.input);
-      if (name === 'todo_write') {
-        const todos = asArray(args.todos);
-        let done = 0;
-        for (let i = 0; i < todos.length; i += 1) if (todos[i] && todos[i].status === 'completed') done += 1;
-        return fmt(t('wfActionTodoResult'), { done: done, total: todos.length });
-      }
-      if (name === 'plugin_manager') {
-        let parsed = null;
-        try { parsed = JSON.parse(text(event.output)); } catch (err) { parsed = null; }
-        const action = text(args.action || (parsed && parsed.action) || '').trim();
-        if (action) return fmt(t('wfActionPluginResult'), { action: action });
-        const gist = wfOutputGist(event, 90);
-        return gist || t('wfToolOk');
-      }
-      if (name === 'update_goal') {
-        let parsed = null;
-        try { parsed = JSON.parse(text(event.output)); } catch (err) { parsed = null; }
-        const goal = parsed && (parsed.goal || parsed);
-        const status = goal && goal.status ? text(goal.status) : '';
-        return status ? fmt(t('wfActionGoalResult'), { status: status }) : t('wfActionGoalUpdated');
-      }
-      return t('wfToolOk');
-    }
-
-    function wfBuildKeyActions(events, t) {
-      const groups = { artifact: [], delivery: [], dispatch: [], config: [], verify: [], research: [] };
-      for (let i = 0; i < events.length; i += 1) groups[wfClassifyEvent(events[i])].push(events[i]);
-      const actions = [];
-      const highKinds = ['artifact', 'delivery', 'dispatch', 'config', 'verify'];
-      let hasHigh = false;
-      for (let i = 0; i < highKinds.length; i += 1) if (groups[highKinds[i]].length) hasHigh = true;
-
-      if (groups.artifact.length) {
-        const fileCounts = {};
-        let okCount = 0; let failedCount = 0;
-        for (let i = 0; i < groups.artifact.length; i += 1) {
-          const ev = groups.artifact[i];
-          if (ev.status === 'error') { failedCount += 1; continue; }
-          okCount += 1;
-          const found = wfExtractFiles(ev);
-          for (let j = 0; j < found.length; j += 1) fileCounts[found[j]] = (fileCounts[found[j]] || 0) + 1;
-        }
-        const files = Object.keys(fileCounts).sort(function (a, b) { return fileCounts[b] - fileCounts[a] || a.localeCompare(b); });
-        let result;
-        if (files.length) {
-          const shown = files.slice(0, 4);
-          const extra = files.length - shown.length;
-          result = fmt(t('wfActionArtifactsResult'), { n: files.length, files: shown.join('、') + (extra > 0 ? ' · ' + fmt(t('wfActionArtifactsMore'), { n: extra }) : '') });
-        } else if (okCount > 0) result = fmt(t('wfActionArtifactsOps'), { n: okCount });
-        else result = t('wfOutcomeError');
-        actions.push({ key: 'artifact', tone: failedCount > 0 && okCount === 0 ? 'error' : 'artifact', title: t('wfActionArtifactsTitle'), why: t('wfActionArtifactsWhy'), result: result, badge: wfToolMix(groups.artifact), events: groups.artifact });
-      }
-      if (groups.delivery.length) {
-        const whyList = [];
-        for (let i = 0; i < groups.delivery.length; i += 1) {
-          const args = parseToolInput(groups.delivery[i].input);
-          const desc = text(args.description || '');
-          if (desc && whyList.indexOf(desc) === -1) whyList.push(desc);
-        }
-        actions.push({ key: 'delivery', tone: 'delivery', title: t('wfActionDeliveryTitle'), why: whyList.length ? whyList.slice(0, 2).join('；') : t('wfActionDeliveryWhy'), result: wfDeliveryOutcome(groups.delivery, t), badge: wfToolMix(groups.delivery), events: groups.delivery });
-      }
-      if (groups.dispatch.length) {
-        const names = [];
-        for (let i = 0; i < groups.dispatch.length; i += 1) {
-          const args = parseToolInput(groups.dispatch[i].input);
-          const started = /started subagent\s+([A-Za-z0-9._-]+)/i.exec(text(groups.dispatch[i].output));
-          const n = text(args.name || args.label || args.description || (started && started[1]) || '').trim();
-          if (n && names.indexOf(n) === -1) names.push(n);
-        }
-        actions.push({ key: 'dispatch', tone: 'dispatch', title: t('wfActionDispatchTitle'), why: t('wfActionDispatchWhy'), result: names.length ? fmt(t('wfActionDispatchResult'), { names: names.slice(0, 4).join('、') }) : wfOutputGist(groups.dispatch[groups.dispatch.length - 1], 100) || t('wfToolOk'), badge: wfToolMix(groups.dispatch), events: groups.dispatch });
-      }
-      if (groups.config.length) {
-        const results = []; let latestTodo = null;
-        for (let i = 0; i < groups.config.length; i += 1) {
-          const ev = groups.config[i];
-          if (text(ev.name).toLowerCase() === 'todo_write') { latestTodo = ev; continue; }
-          const item = wfConfigOutcome(ev, t);
-          if (item && results.indexOf(item) === -1) results.push(item);
-        }
-        if (latestTodo) {
-          const todoResult = wfConfigOutcome(latestTodo, t);
-          if (todoResult && results.indexOf(todoResult) === -1) results.push(todoResult);
-        }
-        actions.push({ key: 'config', tone: 'config', title: t('wfActionConfigTitle'), why: t('wfActionConfigWhy'), result: results.slice(0, 3).join('；'), badge: wfToolMix(groups.config), events: groups.config });
-      }
-      if (groups.verify.length) {
-        const counts = wfToneCounts(wfBuildEvidence(groups.verify, t));
-        actions.push({ key: 'verify', tone: 'verify', title: t('wfActionVerifyTitle'), why: t('wfActionVerifyWhy'), result: fmt(t('wfActionVerifyResult'), { ok: counts.ok, running: counts.running, failed: counts.failed }), badge: wfToolMix(groups.verify), events: groups.verify });
-      }
-
-      let researchRendered = false;
-      if (!hasHigh && groups.research.length) {
-        researchRendered = true;
-        const files = [];
-        for (let i = 0; i < groups.research.length; i += 1) {
-          const ev = groups.research[i];
-          if (ev.name !== 'read') continue;
-          const found = wfExtractFiles(ev);
-          for (let j = 0; j < found.length; j += 1) if (files.indexOf(found[j]) === -1) files.push(found[j]);
-        }
-        let result;
-        if (files.length) result = fmt(t('wfActionResearchResult'), { files: files.slice(0, 5).join('、') + (files.length > 5 ? ' · +' + (files.length - 5) : ''), n: groups.research.length });
-        else result = fmt(t('wfActionResearchNoFiles'), { n: groups.research.length });
-        actions.push({ key: 'research', tone: 'research', title: t('wfActionResearchTitle'), why: t('wfActionResearchWhy'), result: result, badge: wfToolMix(groups.research), events: groups.research });
-      }
-
-      const errorEvents = [];
-      for (let i = 0; i < events.length; i += 1) if (events[i].status === 'error') errorEvents.push(events[i]);
-      if (errorEvents.length) {
-        const sample = wfOutputGist(errorEvents[errorEvents.length - 1], 115) || t('wfOutcomeError');
-        actions.push({ key: 'errors', tone: 'error', title: fmt(t('wfActionErrorsTitle'), { n: errorEvents.length }), why: t('wfActionErrorsWhy'), result: fmt(t('wfActionErrorsExample'), { message: sample }), badge: wfToolMix(errorEvents), events: errorEvents });
-      }
-      return { actions: actions, otherEvents: researchRendered ? [] : groups.research };
     }
 
     function wfSkillDocPath(value) {
@@ -5692,9 +5105,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         });
       }
       const units = []; let pending = [];
-      const buildMember = function (item, role) {
-        return { turn: item.turn, at: item.at, text: item.text, role: role, signal: item.signal || '' };
-      };
       const pushAction = function (action) {
         const members = pending.concat([action]);
         const turns = members.map(function (item) { return item.turn; });
@@ -5702,7 +5112,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           id: 'request-' + action.turn, turn: action.turn, at: pending.length ? pending[0].at : action.at,
           endedAt: action.endedAt, text: action.text, title: action.text, kind: 'action', signal: action.signal,
           turns: turns, inquiryTurns: pending.map(function (item) { return item.turn; }), contextCount: pending.length,
-          inputs: members.map(function (item) { return buildMember(item, item.kind === 'action' ? 'primary' : 'clarify'); }),
           running: action.running, user: action.user, turnItem: action.turnItem,
         });
         pending = [];
@@ -5720,7 +5129,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           turns: pending.map(function (item) { return item.turn; }), inquiryTurns: pending.map(function (item) { return item.turn; }), contextCount: pending.length,
           running: pending.some(function (item) { return item.running; }), user: anchor.user, turnItem: anchor.turnItem,
           questions: pending.map(function (item) { return { turn: item.turn, at: item.at, text: item.text }; }),
-          inputs: pending.map(function (item) { return buildMember(item, 'inquiry'); }),
         });
       }
       return units;
@@ -5770,13 +5178,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       if (counts.running > 0) return 'active';
       if (counts.failed > 0) return 'error';
       return 'done';
-    }
-
-    function wfGateState(t, tone, total) {
-      if (tone === 'active') return t('wfGateRunning');
-      if (tone === 'error') return t('wfGateFailed');
-      if (tone === 'done') return fmt(t('wfGateDone'), { n: formatNumber(total) });
-      return t('wfGateNone');
     }
 
     const FLOW_TEMPLATES_URL = '/api/pstack-observer/flow-templates';
@@ -6207,6 +5608,8 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       if (kind === 'migrate') return h('svg', common, h('path', { d: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4' }));
       if (kind === 'measure') return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }), h('path', { d: 'M12 7v5l3 2M8 3h8' }));
       if (kind === 'compare') return h('svg', common, h('path', { d: 'M5 19V9M10 19V5M15 19v-7M20 19V8' }));
+      if (kind === 'plan') return h('svg', common, h('path', { d: 'M4 18V6M4 18h16' }), h('path', { d: 'M8 14l3-4 3 2 5-6' }));
+      if (kind === 'route') return h('svg', common, h('path', { d: 'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z' }), h('path', { d: 'M5 17a3 3 0 013-3h11' }));
       return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }), h('circle', { cx: 12, cy: 12, r: 3 }));
     }
 
@@ -6344,7 +5747,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const requestEndAt = latest.turnItem && latest.turnItem.endedAt ? num(latest.turnItem.endedAt) : num(rootDetail.lastEventAt, requestAt);
       const requestText = activeUnit ? activeUnit.text : (latest.user ? (text(latest.user.text) || t('emptyMessage')) : t('wfDirectNote'));
       const rootMessages = requestEvents.filter(function (ev) { return ev && ev.kind === 'assistant'; });
-      const rootPortfolio = wfBuildPortfolio({ events: rootTools, candidates: wfBuildEvidence(rootTools, t), messages: rootMessages, requestText: requestText, requestAt: requestAt }, t);
       const running = latest.turnItem ? latest.turnItem.status === 'running' : (latest.turn === latestAll.turn && rootDetail.status === 'running');
       const elapsedMs = Math.max(0, (running ? generatedAt : requestEndAt) - requestAt);
       const assistantEvents = requestEvents.filter(function (ev) { return ev && ev.kind === 'assistant'; });
@@ -6360,48 +5762,15 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const hitResult = currentRequestPlaybookHits(timeline, turn);
       const hitNames = hitResult.hits.map(function (hit) { return hit.id; });
       const ownerMain = t('wfMainOwner');
-
-      const requirementInputs = activeUnit && activeUnit.inputs && activeUnit.inputs.length
-        ? activeUnit.inputs.map(function (item) { return { turn: item.turn, at: item.at, text: item.text, role: item.role, signal: text(item.signal) }; })
-        : [{ turn: turn, at: requestAt, text: requestText, role: 'primary', signal: activeUnit ? text(activeUnit.signal) : '' }];
-      const primaryInput = requirementInputs.filter(function (item) { return item.role === 'primary'; }).slice(-1)[0] || requirementInputs[requirementInputs.length - 1];
-      const clarificationInputs = requirementInputs.filter(function (item) { return item.role === 'clarify'; });
-      const requirement = {
-        inputs: requirementInputs, primary: primaryInput, clarifications: clarificationInputs,
-        merged: requirementInputs.length > 1, count: requirementInputs.length,
-        turns: requirementInputs.map(function (item) { return item.turn; }),
-        signal: primaryInput ? primaryInput.signal : '',
-      };
-      const startNode = {
-        id: 'start', kind: 'start', tone: 'done', accent: '',
-        title: t('wfStartTitle'), kickerLabel: '', kickerState: '● ' + t('wfKickerStart'), stateTone: 'done', custom: 'start',
-        meta: (requirement.merged ? fmt(t('wfRequirementInputsMerged'), { n: requirementInputs.length }) : t('wfRequirementInputsSingle')) + ' · ' + formatClock(requestAt), startedAt: requestAt, endedAt: requestAt, durationMs: 0,
-        owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], stats: [], chips: [], requirement: requirement,
-        rationale: [{ title: t('wfStartTitle'), text: requirement.merged ? fmt(t('wfWhyRequirementMerged'), { n: requirementInputs.length, turns: requirementInputs.map(function (item) { return '#' + item.turn; }).join('、') }) : t('wfWhyRequirementSingle'), tag: t('wfObservedTag'), sources: requirementInputs.map(function (item) { return 'user/message · #' + item.turn + ' @ ' + formatClock(item.at); }).join(', ') }],
-        upstream: [], downstream: [],
-      };
-
-      const routeNode = {
-        id: 'route', kind: 'route', tone: modeActive ? 'done' : 'neutral', accent: '',
+      const project = summary.project ? (text(summary.project.name) || text(summary.project.path) || '') : '';
+      const title = text(summary.title) || text(rootDetail.title) || rootDetail.id;
+      const presetInfo = {
+        id: 'preset-info', kind: 'route', icon: 'route', tone: modeActive ? 'done' : 'neutral',
         title: modeActive ? t('wfRouteTitle') : t('wfRouteGeneric'),
         kickerLabel: ownerMain, kickerState: modeActive ? t('wfRouteDone') : t('wfPlanDone'), stateTone: modeActive ? 'done' : 'neutral',
         meta: (modeActive ? t('wfModeActiveText') : t('wfModeInactiveText')) + ' · ' + preset,
-        featureNames: hitNames,
-        startedAt: hitResult.hits.length ? hitResult.hits[0].at : requestAt, endedAt: hitResult.hits.length ? hitResult.hits[hitResult.hits.length - 1].at : requestAt,
-        durationMs: 0, owner: ownerMain, preset: preset, events: [], candidates: [],
-        skills: asArray(rootDetail.skills).filter(function (skill) { return skill && (skill.name === 'poteto-mode' || hitNames.indexOf(skill.name) !== -1); }),
-        stats: [], chips: [],
-        rationale: [{
-          title: t('wfRouteTitle'),
-          text: (modeActive ? fmt(t('wfWhyRouteActive'), { preset: preset }) : fmt(t('wfWhyRouteInactive'), { preset: preset })) + (hitNames.length ? ' ' + fmt(t('wfWhyRouteHits'), { names: hitNames.join(', ') }) : ''),
-          tag: modeActive ? t('wfObservedTag') : t('wfInferredTag'),
-          sources: (modeActive ? 'system/message · poteto-mode' : 'session projection') + (hitResult.hits.length ? ' · ' + hitResult.hits.map(function (hit) { return hit.id + ' @ ' + formatClock(hit.at); }).join(', ') : ''),
-        }],
-        upstream: [t('wfStartTitle')], downstream: [],
+        owner: ownerMain, preset: preset, virtual: true, upstream: [], downstream: [],
       };
-
-
-      const presetInfoNode = Object.assign({}, routeNode, { id: 'preset-info', rect: null, virtual: true });
 
       if (activeUnit && activeUnit.kind === 'discussion') {
         const items = asArray(activeUnit.turns).map(function (turnNo) {
@@ -6417,12 +5786,10 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           return { turn: turnNo, at: at, question: question || t('emptyMessage'), answer: answer };
         });
         return {
-          id: rootDetail.id, title: text(summary.title) || text(rootDetail.title) || rootDetail.id,
-          project: summary.project ? (text(summary.project.name) || text(summary.project.path) || '') : '',
+          id: rootDetail.id, title: title, project: project,
           running: activeUnit.running, modeActive: modeActive, preset: preset, turn: turn,
           requestAt: requestAt, requestText: requestText, elapsedMs: elapsedMs,
-          branches: [], nodes: [], nodeById: {}, layout: null, joinCounts: { ok: 0, running: 0, failed: 0 }, evidenceTotal: 0,
-          portfolio: null, playbookHits: hitNames, presetInfo: presetInfoNode,
+          playbookHits: hitNames, presetInfo: presetInfo,
           discussion: { turns: asArray(activeUnit.turns), questions: activeUnit.questions || [], items: items },
           contextTurns: asArray(activeUnit.turns), generatedAt: generatedAt,
         };
@@ -6438,238 +5805,22 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         if (!insight) continue;
         const createdAt = num(insight.createdAt);
         if (latest.user && createdAt && createdAt < requestAt - 1000) continue;
-        if (latest.user && createdAt && latest.turnItem && latest.turnItem.endedAt && createdAt > num(latest.turnItem.endedAt) + 1500) continue;
+        if (latest.user && latest.turnItem && latest.turnItem.endedAt && createdAt > num(latest.turnItem.endedAt) + 1500) continue;
         childInsights.push(insight);
       }
       childInsights.sort(function (a, b) { return num(a.createdAt) - num(b.createdAt); });
-      let turnErrors = 0;
-      for (let i = 0; i < rootTools.length; i += 1) if (rootTools[i].status === 'error') turnErrors += 1;
-      for (let i = 0; i < childInsights.length; i += 1) turnErrors += num(childInsights[i].counts && childInsights[i].counts.toolErrors);
-
-      const branches = [];
-      if (childInsights.length === 0) {
-        const candidates = rootPortfolio.test.candidates;
-        const counts = rootPortfolio.test.counts;
-        const gateTone = rootPortfolio.tone;
-        const childRunning = running;
-        const rootSkillEvidence = wfDeriveRootSkillEvidence(rootTools, t, requestText, rootDetail);
-        const rootKeyEvidence = wfBuildKeyActions(rootTools, t);
-        const rootCounts = {};
-        for (let ti = 0; ti < rootTools.length; ti += 1) { const tn = text(rootTools[ti].name); if (tn) rootCounts[tn] = (rootCounts[tn] || 0) + 1; }
-        const rootChips = Object.keys(rootCounts).sort(function (a, b) { return rootCounts[b] - rootCounts[a]; }).slice(0, 2).map(function (tn) { return { text: tn + ' ×' + formatNumber(rootCounts[tn]), tone: 'cyan' }; });
-        const work = {
-          id: 'branch-root-work', kind: 'work', tone: childRunning ? 'active' : 'done', accent: '',
-          title: t('wfMainOwner'), kickerLabel: ownerMain, kickerState: childRunning ? t('wfWorkRunning') : t('wfWorkEnded'), stateTone: childRunning ? 'active' : 'done',
-          meta: preset + ' · ' + fmt(t('wfToolsCount'), { n: formatNumber(rootTools.length) }),
-          startedAt: requestAt, endedAt: requestEndAt, durationMs: elapsedMs,
-          owner: ownerMain, preset: preset, events: rootTools, candidates: [], skills: [],
-          skillEvidence: rootSkillEvidence, keyActions: rootKeyEvidence.actions, otherEvents: rootKeyEvidence.otherEvents, stats: [
-            { num: rootTools.length, label: t('wfStatTools'), note: preset, tone: 'cyan' },
-            { num: rootSkillEvidence.invoked.length, label: t('wfStatSkillsInvoked'), note: rootSkillEvidence.readOnly.length ? fmt(t('wfStatSkillsReadNote'), { n: formatNumber(rootSkillEvidence.readOnly.length) }) : '', tone: '' },
-            { num: turnErrors, label: t('wfStatErrors'), note: '', tone: turnErrors > 0 ? 'error' : '' },
-          ], chips: rootChips,
-          rationale: [{ title: t('wfMainOwner'), text: t('wfWhyWorkRoot'), tag: t('wfObservedTag'), sources: 'root session · ' + formatClock(requestAt) }],
-          upstream: t('wfRouteTitle'), downstream: [t('wfGateTitle')], isRoot: true,
-        };
-        const gate = {
-          id: 'branch-root-gate', kind: 'gate', tone: gateTone, accent: '', title: t('wfGateTitle'),
-          kickerLabel: ownerMain, kickerState: wfPortfolioState(t, rootPortfolio), stateTone: gateTone,
-          startedAt: candidates.length ? candidates[0].at : requestEndAt, endedAt: candidates.length ? num(candidates[candidates.length - 1].event.at) : requestEndAt,
-          owner: ownerMain, preset: preset, events: candidates.map(function (c) { return c.event; }), candidates: candidates, portfolio: rootPortfolio, portfolioRows: wfPortfolioRows(rootPortfolio, t), skills: [], chips: [],
-          stats: [
-            { num: counts.ok, label: t('wfOutcomeOk'), note: t('wfStatEvidence'), tone: '' },
-            { num: counts.running, label: t('wfOutcomeRunning'), note: t('wfStatEvidence'), tone: 'active' },
-            { num: counts.failed, label: t('wfOutcomeError'), note: t('wfStatEvidence'), tone: 'error' },
-          ],
-          rationale: [{ title: t('wfGateTitle') + ' · ' + ownerMain, text: rootPortfolio.observedCount ? fmt(t('wfWhyPortfolioGate'), { owner: ownerMain }) : fmt(t('wfWhyGateNone'), { owner: ownerMain }), tag: t('wfObservedTag'), sources: wfPortfolioSources(rootPortfolio) }],
-          upstream: [work.title], downstream: [t('wfJoinTitle')], isRoot: true,
-        };
-        branches.push({ key: 'root', owner: ownerMain, work: work, gate: gate });
-      } else {
-        for (let i = 0; i < childInsights.length; i += 1) {
-          const child = childInsights[i];
-          const childEvents = asArray(child.timeline).filter(function (ev) { return ev && ev.kind === 'tool'; });
-          const owner = text(child.name) || text(child.label) || child.id;
-          const label = text(child.label) || text(child.name) || owner;
-          const childRunning = child.status === 'running';
-          const isReview = child.agentPreset === 'cordis' || /review|audit|judge/i.test(owner + ' ' + label);
-          const errors = num(child.counts && child.counts.toolErrors);
-          const startedAt = num(child.createdAt);
-          const endedAt = childRunning ? generatedAt : num(child.lastEventAt, startedAt);
-          const durationMs = Math.max(0, endedAt - startedAt);
-          const topTools = asArray(child.tools).slice(0, 2);
-          const candidates = wfBuildEvidence(childEvents, t);
-          const counts = wfToneCounts(candidates);
-          const childMessages = asArray(child.timeline).filter(function (ev) { return ev && ev.kind === 'assistant'; });
-          const childPortfolio = wfBuildPortfolio({ events: childEvents, candidates: candidates, messages: childMessages, requestText: '', requestAt: startedAt }, t);
-          const gateTone = childPortfolio.tone;
-          const childSkillEvidence = wfDeriveSkillEvidence(childEvents, t);
-          const childKeyEvidence = wfBuildKeyActions(childEvents, t);
-          const work = {
-            id: 'branch-' + i + '-work', kind: 'work', tone: childRunning ? 'active' : 'done', accent: isReview ? 'review' : '',
-            title: label, kickerLabel: owner, kickerState: childRunning ? t('wfWorkRunning') : t('wfWorkEnded'), stateTone: childRunning ? 'active' : 'done',
-            meta: (text(child.agentPreset) || 'agent') + ' · ' + fmt(t('wfToolsCount'), { n: formatNumber(childEvents.length) }),
-            startedAt: startedAt, endedAt: endedAt, durationMs: durationMs,
-            owner: owner, preset: text(child.agentPreset) || 'agent', events: childEvents, candidates: [], skills: [],
-            skillEvidence: childSkillEvidence, keyActions: childKeyEvidence.actions, otherEvents: childKeyEvidence.otherEvents,
-            stats: [
-              { num: childEvents.length, label: t('wfStatTools'), note: topTools.length ? topTools.map(function (tool) { return tool.name; }).join(', ') : '', tone: 'cyan' },
-              { num: childSkillEvidence.invoked.length, label: t('wfStatSkillsInvoked'), note: childSkillEvidence.readOnly.length ? fmt(t('wfStatSkillsReadNote'), { n: formatNumber(childSkillEvidence.readOnly.length) }) : '', tone: '' },
-              { num: errors, label: t('wfStatErrors'), note: '', tone: errors > 0 ? 'error' : '' },
-            ],
-            chips: topTools.map(function (tool) { return { text: tool.name + ' ×' + formatNumber(tool.count), tone: isReview ? 'violet' : 'cyan' }; }),
-            rationale: [{ title: label, text: fmt(t('wfWhyWorkChild'), { label: label }), tag: t('wfObservedTag'), sources: 'pstack_subagent label · ' + formatClock(startedAt) }],
-            upstream: t('wfRouteTitle'), downstream: [t('wfGateTitle')],
-          };
-          const gate = {
-            id: 'branch-' + i + '-gate', kind: 'gate', tone: gateTone, accent: isReview ? 'review' : '', title: t('wfGateTitle'),
-            kickerLabel: owner, kickerState: wfPortfolioState(t, childPortfolio), stateTone: gateTone,
-            startedAt: candidates.length ? candidates[0].at : endedAt, endedAt: candidates.length ? num(candidates[candidates.length - 1].event.at) : endedAt,
-            owner: owner, preset: text(child.agentPreset) || 'agent', events: candidates.map(function (c) { return c.event; }), candidates: candidates, portfolio: childPortfolio, portfolioRows: wfPortfolioRows(childPortfolio, t), skills: [], chips: [],
-            stats: [
-              { num: counts.ok, label: t('wfOutcomeOk'), note: t('wfStatEvidence'), tone: '' },
-              { num: counts.running, label: t('wfOutcomeRunning'), note: t('wfStatEvidence'), tone: 'active' },
-              { num: counts.failed, label: t('wfOutcomeError'), note: t('wfStatEvidence'), tone: 'error' },
-            ],
-            rationale: [{ title: t('wfGateTitle') + ' · ' + owner, text: childPortfolio.observedCount ? fmt(t('wfWhyPortfolioGate'), { owner: owner }) : fmt(t('wfWhyGateNone'), { owner: owner }), tag: t('wfObservedTag'), sources: wfPortfolioSources(childPortfolio) }],
-            upstream: [label], downstream: [t('wfJoinTitle')], childId: child.id,
-          };
-          branches.push({ key: 'child-' + i, owner: owner, preset: work.preset, work: work, gate: gate, child: child });
-        }
-      }
-
-      // Plan / design is shown only when actually observed in this request.
-      const architectTools = rootTools.filter(function (ev) {
-        const name = text(ev.name).toLowerCase();
-        const args = parseToolInput(ev.input);
-        if (name === 'skill' && text(args.name).toLowerCase() === 'architect') return true;
-        if (name === 'read') {
-          const path = text(args.file_path || args.path).replace(/\\/g, '/');
-          return /(?:^|\/)architect\/SKILL\.md$/i.test(path);
-        }
-        return false;
-      });
-      const todoTools = rootTools.filter(function (ev) { return text(ev.name) === 'todo_write'; });
-      const planEvents = architectTools.concat(todoTools);
-      let planNode = null;
-      if (planEvents.length) {
-        planEvents.sort(function (a, b) { return num(a.at) - num(b.at); });
-        const architectObserved = architectTools.length > 0;
-        const active = planEvents.some(function (ev) { return ev.status === 'running'; });
-        const todosCount = asArray(rootDetail.todos).length;
-        const whyParts = [];
-        if (architectObserved) whyParts.push(t('wfWhyPlanArchitect'));
-        if (todoTools.length) whyParts.push(fmt(t('wfWhyPlanTodo'), { n: formatNumber(todosCount) }));
-        planNode = {
-          id: 'plan', kind: 'plan', tone: active ? 'active' : 'done', accent: '', title: architectObserved ? t('wfDesignTitle') : t('wfPlanTitle'),
-          kickerLabel: ownerMain, kickerState: active ? t('wfPlanRunning') : t('wfPlanDone'), stateTone: active ? 'active' : 'done',
-          meta: architectObserved ? 'architect' + (todoTools.length ? ' · todo_write ×' + todoTools.length : '') : 'todo_write ×' + todoTools.length,
-          startedAt: num(planEvents[0].at), endedAt: num(planEvents[planEvents.length - 1].at), durationMs: 0,
-          owner: ownerMain, preset: preset, events: planEvents, candidates: [], skills: asArray(rootDetail.skills).filter(function (skill) { return skill && skill.name === 'architect'; }),
-          stats: [
-            { num: planEvents.length, label: t('wfStatTools'), note: architectObserved ? 'architect' : 'todo_write', tone: 'cyan' },
-            { num: todosCount, label: t('wfPlanTitle'), note: '', tone: '' },
-          ],
-          chips: [architectObserved ? { text: 'architect', tone: 'violet' } : null, todoTools.length ? { text: 'todo_write ×' + todoTools.length, tone: 'cyan' } : null].filter(Boolean),
-          rationale: [{ title: planNodeTitle(architectObserved, t), text: whyParts.join(' '), tag: t('wfObservedTag'), sources: planEvents.map(function (ev) { return text(ev.name) + ' @ ' + formatClock(ev.at); }).join(', ') }],
-          upstream: [routeNode.title], downstream: branches.map(function (b) { return b.work.title; }),
-        };
-      }
-      function planNodeTitle(arch, tt) { return arch ? tt('wfDesignTitle') : tt('wfPlanTitle'); }
-
-      const mergedPortfolio = childInsights.length === 0 ? rootPortfolio : wfMergePortfolios([rootPortfolio].concat(branches.map(function (b) { return b.gate.portfolio; })), t);
-      const allCandidates = mergedPortfolio.test.candidates;
-      const totalCounts = mergedPortfolio.test.counts;
-      const joinTone = mergedPortfolio.tone;
-      const joinState = wfPortfolioState(t, mergedPortfolio);
-      const joinRows = wfPortfolioRows(mergedPortfolio, t);
-      const joinNode = {
-        id: 'join', kind: 'join', tone: joinTone, accent: '', title: t('wfJoinTitle'), kickerLabel: t('wfStatEvidence'), kickerState: joinState, stateTone: joinTone,
-        meta: fmt(t('wfPortfolioObserved'), { n: mergedPortfolio.observedCount }),
-        startedAt: allCandidates.length ? allCandidates[0].at : requestEndAt, endedAt: generatedAt,
-        owner: t('wfOverviewBadge'), preset: preset, events: allCandidates.map(function (c) { return c.event; }), candidates: allCandidates, portfolio: mergedPortfolio, portfolioRows: joinRows, skills: [], chips: [],
-        joinRows: joinRows,
-        stats: [
-          { num: totalCounts.ok, label: t('wfOutcomeOk'), note: t('wfStatEvidence'), tone: '' },
-          { num: totalCounts.running, label: t('wfOutcomeRunning'), note: t('wfStatEvidence'), tone: 'active' },
-          { num: totalCounts.failed, label: t('wfOutcomeError'), note: t('wfStatEvidence'), tone: 'error' },
-        ],
-        rationale: [{ title: t('wfJoinTitle'), text: fmt(t('wfWhyPortfolioJoin'), { branches: formatNumber(branches.length) }), tag: t('wfObservedTag'), sources: wfPortfolioSources(mergedPortfolio) }],
-        upstream: branches.map(function (b) { return b.owner + ' · ' + t('wfGateTitle'); }), downstream: [t('wfEndTitle')],
-      };
-
-      const errors = turnErrors;
-      const endTone = running ? 'waiting' : (errors > 0 ? 'active' : 'done');
-      const endNode = {
-        id: 'end', kind: 'end', tone: endTone, accent: '', title: t('wfEndTitle'), kickerLabel: '', kickerState: running ? t('wfEndWaiting') : t('wfEndReached'), stateTone: endTone, custom: 'end',
-        meta: running ? t('wfEndRunningMeta') : fmt(t('wfEndEndedMeta'), { duration: formatDuration(elapsedMs) }),
-        startedAt: requestAt, endedAt: running ? generatedAt : requestEndAt, durationMs: elapsedMs,
-        owner: ownerMain, preset: preset, events: [], candidates: [], skills: [], delivery: delivery, chips: errors > 0 ? [{ text: fmt(t('wfEndErrors'), { n: formatNumber(errors) }), tone: 'amber' }] : [],
-        stats: [
-          { num: branches.length, label: t('wfStatBranches'), note: '', tone: 'cyan' },
-          { num: errors, label: t('wfStatErrors'), note: '', tone: errors > 0 ? 'error' : '' },
-        ],
-        rationale: [{ title: t('wfEndTitle'), text: running ? t('wfWhyEndRunning') : t('wfWhyTurnEnded'), tag: running ? t('wfInferredTag') : t('wfObservedTag'), sources: 'turn status · ' + (running ? 'running' : 'ended') }],
-        upstream: [t('wfJoinTitle')], downstream: [],
-      };
-
-      startNode.downstream = planNode ? [planNode.title] : branches.map(function (b) { return b.work.title; });
-
-      const nodes = [startNode];
-      if (planNode) nodes.push(planNode);
-      for (let i = 0; i < branches.length; i += 1) { nodes.push(branches[i].work); nodes.push(branches[i].gate); }
-      nodes.push(joinNode); nodes.push(endNode);
-      const nodeById = {};
-      for (let i = 0; i < nodes.length; i += 1) nodeById[nodes[i].id] = nodes[i];
-      nodeById[presetInfoNode.id] = presetInfoNode;
-
-      // Fixed internal canvas coordinate system, scrollable horizontally on narrow hosts.
-      const rowH = 128, rowGap = 16, top = 100, bottom = 46;
-      const branchCount = branches.length;
-      const branchBlock = branchCount * rowH + Math.max(0, branchCount - 1) * rowGap;
-      const mainY = top + Math.round(branchBlock / 2);
-      const mapH = top + branchBlock + bottom;
-      const busX = 360;
-      const branchCenters = [];
-      for (let i = 0; i < branchCount; i += 1) branchCenters.push(top + i * (rowH + rowGap) + rowH / 2);
-      const stages = [];
-      let stageNo = 1;
-      const pushStage = function (left, label) { stages.push({ left: left, number: String(stageNo++).padStart(2, '0'), label: label }); };
-      pushStage(10, t('wfKickerStart'));
-      if (planNode) pushStage(154, t('wfDesignTitle'));
-      pushStage(408, t('wfStatBranches'));
-      pushStage(626, t('wfGateTitle'));
-      pushStage(846, t('wfJoinTitle'));
-      pushStage(1022, t('wfEndTitle'));
-      const layout = {
-        width: 1160, height: mapH, busX: busX, mainY: mainY, top: top, bottom: bottom,
-        start: { x: 10, y: mainY - 56, w: 108, h: 112 },
-        route: null,
-        plan: planNode ? { x: 154, y: mainY - 55, w: 164, h: 110 } : null,
-        branches: branches.map(function (b, i) { return {
-          work: { x: 404, y: branchCenters[i] - 50, w: 192, h: 100 },
-          gate: { x: 626, y: branchCenters[i] - 64, w: 208, h: 128 },
-          centerY: branchCenters[i],
-        }; }),
-        join: { x: 846, y: mainY - 75, w: 164, h: 150 },
-        end: { x: 1022, y: mainY - 66, w: 104, h: 132 },
-        forkNote: { x: 404, y: top - 30 },
-        forkDot: { x: busX, y: mainY },
-        stages: stages,
-        dividers: [144, 344, 608, 836, 1016],
-      };
-
-      startNode.rect = layout.start;
-      if (planNode) planNode.rect = layout.plan;
-      for (let i = 0; i < branches.length; i += 1) {
-        branches[i].work.rect = layout.branches[i].work;
-        branches[i].gate.rect = layout.branches[i].gate;
-      }
-      joinNode.rect = layout.join;
-      endNode.rect = layout.end;
 
       let templateModel = null;
       if (asArray(props.flowTemplates).length) {
+        const rootPortfolio = wfBuildPortfolio({ events: rootTools, candidates: wfBuildEvidence(rootTools, t), messages: rootMessages, requestText: requestText, requestAt: requestAt }, t);
+        const childPortfolios = [];
+        for (let i = 0; i < childInsights.length; i += 1) {
+          const child = childInsights[i];
+          const childEvents = asArray(child.timeline).filter(function (ev) { return ev && ev.kind === 'tool'; });
+          const childMessages = asArray(child.timeline).filter(function (ev) { return ev && ev.kind === 'assistant'; });
+          childPortfolios.push(wfBuildPortfolio({ events: childEvents, candidates: wfBuildEvidence(childEvents, t), messages: childMessages, requestText: '', requestAt: num(child.createdAt) }, t));
+        }
+        const mergedPortfolio = childInsights.length === 0 ? rootPortfolio : wfMergePortfolios([rootPortfolio].concat(childPortfolios), t);
         const union = wfBuildTemplateUnionEvidence(rootMessages, rootTools, childInsights, t, requestText, rootDetail);
         templateModel = wfBuildTemplateProjection({
           t: t, catalog: props.flowTemplates, hitResult: hitResult, rootSkillEvidence: union.skillEvidence,
@@ -6681,129 +5832,30 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       }
 
       return {
-        id: rootDetail.id, title: text(summary.title) || text(rootDetail.title) || rootDetail.id,
-        project: summary.project ? (text(summary.project.name) || text(summary.project.path) || '') : '',
+        id: rootDetail.id, title: title, project: project,
         running: running, modeActive: modeActive, preset: preset, turn: turn,
         requestAt: requestAt, requestText: requestText, elapsedMs: elapsedMs,
-        branches: branches, nodes: nodes, nodeById: nodeById, layout: layout,
-        joinCounts: totalCounts, evidenceTotal: allCandidates.length, portfolio: mergedPortfolio,
-        playbookHits: hitNames, presetInfo: presetInfoNode, requirement: requirement,
-        contextTurns: activeUnit ? asArray(activeUnit.inquiryTurns) : [], unitKind: 'action',
+        playbookHits: hitNames, presetInfo: presetInfo,
+        contextTurns: activeUnit ? asArray(activeUnit.inquiryTurns) : [],
         generatedAt: generatedAt, template: templateModel,
       };
-    }
-
-    function WorkflowGlyph(props) {
-      const kind = props.kind;
-      if (['bug', 'search', 'fix', 'commit', 'deliver', 'structure', 'split', 'pin', 'subtract', 'migrate', 'measure', 'compare'].indexOf(kind) !== -1) {
-        return h(WorkflowTemplateGlyph, { kind: kind });
-      }
-      const common = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, focusable: 'false' };
-      if (kind === 'start') return h('svg', common, h('path', { d: 'M12 3v16M7 9l5-5 5 5' }), h('path', { d: 'M5 20h14' }));
-      if (kind === 'route') return h('svg', common, h('path', { d: 'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z' }), h('path', { d: 'M5 17a3 3 0 013-3h11' }));
-      if (kind === 'plan') return h('svg', common, h('path', { d: 'M4 18V6M4 18h16' }), h('path', { d: 'M8 14l3-4 3 2 5-6' }));
-      if (kind === 'work') return h('svg', common, h('path', { d: 'M14.7 6.3a4 4 0 01-5 5L5 16l3 3 4.7-4.7a4 4 0 015-5L15 12l-3-3z' }));
-      if (kind === 'gate') return h('svg', common, h('path', { d: 'M12 3l7 4v5c0 4.5-2.7 7.6-7 9-4.3-1.4-7-4.5-7-9V7z' }), h('path', { d: 'M8.5 12l2.3 2.3 4.8-5' }));
-      if (kind === 'join') return h('svg', common, h('path', { d: 'M6 4v6a6 6 0 006 6 6 6 0 016-6V4' }), h('path', { d: 'M12 16v5' }), h('path', { d: 'M8 21h8' }));
-      return h('svg', common, h('circle', { cx: 12, cy: 12, r: 8 }), h('circle', { cx: 12, cy: 12, r: 3 }));
-    }
-
-    function WorkflowWires(props) {
-      const model = props.model;
-      const L = model.layout;
-      const paths = [];
-      const colors = { cyan: 'var(--wb-wire-cyan)', green: 'var(--wb-wire-green)', amber: 'var(--wb-wire-amber)', dim: 'var(--wb-wire-dim)', violet: 'var(--wb-wire-violet)', red: 'var(--wb-wire-red)' };
-      const add = function (key, d, color, marker, dash) {
-        paths.push(h('path', { key: key, d: d, fill: 'none', stroke: colors[color], strokeWidth: marker ? 2.1 : 2, strokeDasharray: dash ? '5 5' : undefined, markerEnd: marker ? 'url(#wf-arrow-' + color + ')' : undefined }));
-      };
-      const start = L.start; const plan = L.plan; const join = L.join; const end = L.end;
-      if (plan) {
-        add('start-plan', 'M' + (start.x + start.w) + ' ' + L.mainY + ' H' + (plan.x - 7), 'cyan', 'cyan', false);
-        add('plan-bus', 'M' + (plan.x + plan.w) + ' ' + L.mainY + ' H' + L.busX, 'cyan', null, false);
-      } else {
-        add('start-bus', 'M' + (start.x + start.w) + ' ' + L.mainY + ' H' + L.busX, 'cyan', null, false);
-      }
-      if (L.branches.length > 1) add('bus', 'M' + L.busX + ' ' + L.branches[0].centerY + ' V' + L.branches[L.branches.length - 1].centerY, 'cyan', null, false);
-      for (let i = 0; i < model.branches.length; i += 1) {
-        const b = model.branches[i]; const r = L.branches[i];
-        const workColor = b.work.accent === 'review' ? 'violet' : 'cyan';
-        add('fork-' + i, 'M' + L.busX + ' ' + r.centerY + ' H' + (r.work.x - 7), workColor, workColor, false);
-        const gateColor = b.gate.tone === 'done' ? 'green' : (b.gate.tone === 'active' ? 'amber' : (b.gate.tone === 'error' ? 'red' : 'dim'));
-        add('work-gate-' + i, 'M' + (r.work.x + r.work.w) + ' ' + r.centerY + ' H' + (r.gate.x - 7), gateColor, gateColor, b.gate.tone === 'waiting');
-        const gx = r.gate.x + r.gate.w; const jy = L.mainY;
-        const curve = r.centerY === jy ? 'M' + gx + ' ' + jy + ' H' + (join.x - 7) : 'M' + gx + ' ' + r.centerY + ' C' + (gx + 14) + ' ' + r.centerY + ' ' + (join.x - 16) + ' ' + jy + ' ' + (join.x - 7) + ' ' + jy;
-        add('gate-join-' + i, curve, gateColor, gateColor, b.gate.tone === 'waiting');
-      }
-      const endColor = model.nodeById.end.tone === 'done' ? 'green' : (model.nodeById.end.tone === 'active' ? 'amber' : 'dim');
-      add('join-end', 'M' + (join.x + join.w) + ' ' + L.mainY + ' H' + (end.x - 6), endColor, endColor, model.nodeById.end.tone !== 'done');
-      return h('svg', { className: 'pso-wf-wires', viewBox: '0 0 ' + L.width + ' ' + L.height, style: { height: L.height + 'px', width: L.width + 'px' }, 'aria-hidden': 'true', focusable: 'false' },
-        h('defs', null, Object.keys(colors).map(function (name) {
-          return h('marker', { key: name, id: 'wf-arrow-' + name, viewBox: '0 0 10 10', refX: 8.6, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' },
-            h('path', { d: 'M1 1L9 5L1 9', fill: 'none', stroke: colors[name], strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }));
-        })), paths);
     }
 
     function WorkflowNode(props) {
       const t = props.t; const node = props.node; const r = node.rect;
       const tone = node.tone || 'neutral';
-      const cls = 'pso-wf-node is-' + tone + (node.accent ? ' is-' + node.accent : '') + (node.custom === 'start' ? ' is-start' : '') + (props.selected ? ' is-selected' : '') + (node.custom ? ' center' : '');
+      const cls = 'pso-wf-node is-' + tone + (props.selected ? ' is-selected' : '');
       const style = { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' };
-      const body = [];
-      if (props.now) body.push(h('span', { key: 'now', className: 'pso-wf-nowflag', style: { top: '-18px', right: '0' } }, h('span', { className: 'pso-wf-pulse', 'aria-hidden': 'true' }), t('wfNowAt') + ' · ' + node.kickerState));
-      if (node.custom === 'start') {
-        body.push(h('span', { key: 'si', className: 'pso-wf-starticon', 'aria-hidden': 'true' }, h(WorkflowGlyph, { kind: 'start' })));
-        body.push(h('div', { key: 'k', className: 'pso-wf-kicker' }, h('span', { className: 'state is-done' }, node.kickerState)));
-        body.push(h('div', { key: 't', className: 'pso-wf-node-title' }, node.title));
-        body.push(h('div', { key: 'm', className: 'pso-wf-node-meta' }, formatClock(node.startedAt), h('br'), node.meta.replace(' · ' + formatClock(node.startedAt), '')));
-        return h('button', { key: node.id, type: 'button', style: style, className: cls, 'data-node-id': node.id, 'data-selected-label': t('wfSelected'), 'aria-haspopup': 'dialog', 'aria-expanded': !!props.selected, onClick: function () { props.onSelect(node.id); } }, body);
-      }
-      body.push(h('div', { key: 'k', className: 'pso-wf-kicker' },
-        node.kickerLabel ? h('span', { className: 'owner' }, node.kickerLabel) : null,
-        node.kickerLabel ? h('span', { className: 'sep', 'aria-hidden': 'true' }) : null,
-        h('span', { className: 'state is-' + (node.stateTone || tone) }, node.kickerState)));
-      if (node.custom === 'end') {
-        body.push(h('span', { key: 'ei', className: 'pso-wf-endicon', 'aria-hidden': 'true' }, '◎'));
-        body.push(h('div', { key: 't', className: 'pso-wf-node-title' }, node.title));
-        body.push(h('div', { key: 'm', className: 'pso-wf-node-meta' }, node.meta));
-        if (node.chips && node.chips.length) body.push(h('div', { key: 'c', className: 'pso-wf-node-chips', style: { justifyContent: 'center' } }, node.chips.map(function (chip, i) { return h('span', { key: i, className: 'pso-wf-chip-x is-' + chip.tone }, chip.text); })));
-        return h('button', { key: node.id, type: 'button', style: style, className: cls, 'data-node-id': node.id, 'data-selected-label': t('wfSelected'), 'aria-haspopup': 'dialog', 'aria-expanded': !!props.selected, onClick: function () { props.onSelect(node.id); } }, body);
-      }
-      body.push(h('div', { key: 't', className: 'pso-wf-node-title' }, node.title));
-      if (node.featureNames && node.featureNames.length) {
-        body.push(h('div', { key: 'f', className: 'pso-wf-feature' }, node.featureNames.map(function (name) { return h('b', { key: name }, name); })));
-      }
+      const body = [
+        h('div', { key: 'k', className: 'pso-wf-kicker' },
+          node.kickerLabel ? h('span', { className: 'owner' }, node.kickerLabel) : null,
+          node.kickerLabel ? h('span', { className: 'sep', 'aria-hidden': 'true' }) : null,
+          h('span', { className: 'state is-' + (node.stateTone || tone) }, node.kickerState)),
+        h('div', { key: 't', className: 'pso-wf-node-title' }, node.title),
+      ];
       if (node.meta) body.push(h('div', { key: 'm', className: 'pso-wf-node-meta' }, node.meta));
       if (node.chips && node.chips.length) body.push(h('div', { key: 'c', className: 'pso-wf-node-chips' }, node.chips.map(function (chip, i) { return h('span', { key: i, className: 'pso-wf-chip-x is-' + chip.tone }, chip.text); })));
-      if (node.kind === 'gate') {
-        const rows = asArray(node.portfolioRows);
-        if (rows.length) {
-          body.push(h('div', { key: 'checks', className: 'pso-wf-checks is-methods' }, rows.slice(0, 3).map(function (row, i) {
-            return h('div', { key: row.method + '-' + i, className: 'pso-wf-checkrow is-' + row.tone + ' is-method-' + row.method, 'data-method': row.method },
-              h('span', { className: 'mark' }, row.mark),
-              h('span', { className: 'label' }, row.label),
-              h('span', { className: 'res' }, row.result));
-          })));
-        } else {
-          body.push(h('div', { key: 'empty', className: 'pso-wf-emptymsg' }, t('wfGateNoneHint')));
-        }
-      }
-      if (node.kind === 'join') {
-        body.push(h('div', { key: 'checks', className: 'pso-wf-checks is-methods' }, node.joinRows.map(function (row, i) {
-          return h('div', { key: row.method + '-' + i, className: 'pso-wf-checkrow is-' + row.tone + ' is-method-' + row.method, 'data-method': row.method },
-            h('span', { className: 'mark' }, row.mark), h('span', { className: 'label' }, row.label), h('span', { className: 'res' }, row.result));
-        })));
-      }
       return h('button', { key: node.id, type: 'button', style: style, className: cls, 'data-node-id': node.id, 'data-selected-label': t('wfSelected'), 'aria-haspopup': 'dialog', 'aria-expanded': !!props.selected, title: node.title, onClick: function () { props.onSelect(node.id); } }, body);
-    }
-
-    function wfViaText(t, via) {
-      return asArray(via).map(function (v) {
-        if (v === 'mode') return t('wfSkillViaMode');
-        if (v === 'invocation') return t('wfSkillViaInvocation');
-        if (v === 'skill-tool') return t('wfSkillViaTool');
-        if (v === 'file-read') return t('wfSkillViaRead');
-        return text(v);
-      }).filter(Boolean).join(' / ');
     }
 
     function WorkflowToolRow(props) {
@@ -6823,76 +5875,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         h('div', { className: 'pso-wf-toolbody' },
           h('label', null, t('wfInputLabel')), h('pre', null, input),
           h('label', null, t('wfOutputLabel')), h('pre', null, output || t('wfNoOutput'))));
-    }
-
-    function WorkflowRawCalls(props) {
-      const t = props.t; const events = asArray(props.events); const limit = props.limit || 30;
-      const shown = events.length > limit ? events.slice(-limit) : events;
-      return h('details', { className: 'pso-wf-actionraw' },
-        h('summary', null,
-          h('span', null, t('wfRawDetail')),
-          h('small', null, shown.length < events.length ? fmt(t('wfRawShown'), { shown: shown.length, total: events.length }) : formatNumber(events.length))),
-        h('div', { className: 'pso-wf-rawlist' }, shown.map(function (ev, i) { return h(WorkflowToolRow, { key: ev.callId || i, t: t, event: ev, index: i }); })));
-    }
-
-    function WorkflowKeyActions(props) {
-      const t = props.t; const node = props.node; const events = asArray(node.events); const actions = asArray(node.keyActions);
-      const other = asArray(node.otherEvents);
-      const marks = { artifact: '◆', delivery: '↑', dispatch: '⑂', config: '⚙', verify: '✓', research: '◎', error: '!' };
-      return h('section', { className: 'pso-wf-section' },
-        h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfKeyToolsTitle')), h('p', null, t('wfKeyToolsSub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(events.length) + ' ' + t('wfStatTools'))),
-        actions.length ? h('div', { className: 'pso-wf-actions' }, actions.map(function (action) {
-          return h('article', { key: action.key, className: 'pso-wf-action is-' + action.tone, 'data-action': action.key },
-            h('div', { className: 'pso-wf-actionhead' },
-              h('span', { className: 'pso-wf-actionmark', 'aria-hidden': 'true' }, marks[action.key] || '•'),
-              h('h4', null, action.title),
-              h('span', { className: 'pso-wf-actionbadge' }, action.badge)),
-            h('div', { className: 'pso-wf-actionline' }, h('span', { className: 'lbl' }, t('wfActionWhyLabel')), h('p', null, action.why)),
-            h('div', { className: 'pso-wf-actionresult' }, h('span', { className: 'lbl' }, t('wfActionResultLabel')), h('p', null, action.result)),
-            action.events && action.events.length ? h(WorkflowRawCalls, { t: t, events: action.events, limit: 24 }) : null);
-        })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoTools')),
-        other.length ? h('details', { className: 'pso-wf-aux' },
-          h('summary', null,
-            h('span', { className: 'pso-wf-auxplus', 'aria-hidden': 'true' }, '+'),
-            h('strong', null, t('wfOtherCalls')),
-            h('span', { className: 'pso-wf-auxcount' }, formatNumber(other.length)),
-            h('small', null, t('wfOtherCallsSub'))),
-          h('div', { className: 'pso-wf-auxbody' }, other.slice(-30).map(function (ev, i) { return h(WorkflowToolRow, { key: ev.callId || i, t: t, event: ev, index: i }); }))) : null);
-    }
-
-    function WorkflowSkillEvidence(props) {
-      const t = props.t; const node = props.node;
-      const evidence = node.skillEvidence || { invoked: [], readOnly: [], readCount: 0, failedReads: [], failedReadCount: 0 };
-      const invoked = asArray(evidence.invoked); const readOnly = asArray(evidence.readOnly); const failedReads = asArray(evidence.failedReads);
-      return h('section', { className: 'pso-wf-section pso-wf-skillevidence', 'data-skill-evidence': '1' },
-        h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfSkillEvidenceTitle')), h('p', null, t('wfSkillEvidenceSub'))),
-          h('span', { className: 'pso-wf-seccount' + (invoked.length ? ' is-active' : '') }, invoked.length ? formatNumber(invoked.length) + ' ' + t('wfKeySkillsInvoked') : fmt(t('wfKeySkillsReadSummary'), { n: formatNumber(readOnly.length) }))),
-        invoked.length ? h('div', { className: 'pso-wf-skillcards' }, invoked.map(function (skill) {
-          const related = asArray(node.keyActions).filter(function (action) { return /^(artifact|delivery|verify|dispatch)$/.test(action.key); }).map(function (action) { return action.title; });
-          const skillOutcome = skill.result + ' · ' + (related.length ? fmt(t('wfKeySkillsRelated'), { actions: related.join('、') }) : t('wfKeySkillsUse'));
-          return h('article', { key: skill.name, className: 'pso-wf-skillcard', 'data-skill': skill.name },
-            h('div', { className: 'pso-wf-skillcardhead' },
-              h('span', { className: 'pso-wf-skillname' }, skill.name),
-              h('span', { className: 'pso-wf-skillvia' }, skill.via === 'slash' ? t('wfKeySkillsSlash') : 'skill'),
-              h('span', { className: 'pso-wf-skillcount' }, '×' + formatNumber(skill.count))),
-            h('div', { className: 'pso-wf-skillline' }, h('span', { className: 'lbl' }, t('wfActionWhyLabel')), h('p', null, skill.why)),
-            h('div', { className: 'pso-wf-skillresult' }, h('span', { className: 'lbl' }, t('wfActionResultLabel')), h('p', null, skillOutcome)));
-        })) : h('div', { className: 'pso-wf-noitem' }, readOnly.length ? t('wfKeySkillsReadNone') : t('wfKeySkillsNone')),
-        readOnly.length ? h('details', { className: 'pso-wf-skilldocs', open: true, 'data-skill-docs': '1' },
-          h('summary', null,
-            h('span', { className: 'pso-wf-auxplus', 'aria-hidden': 'true' }, '+'),
-            h('strong', null, fmt(t('wfKeySkillsReadSummary'), { n: formatNumber(readOnly.length) })),
-            h('small', null, t('wfKeySkillsReadNote'))),
-          h('div', { className: 'pso-wf-skillwrap' }, readOnly.map(function (skill) {
-            return h('span', { key: skill.name, className: 'pso-wf-skill is-file' + (/^principle-/.test(skill.name) ? ' is-principle' : ''), 'data-skill-read': skill.name, title: t('wfKeySkillsReadNote') },
-              h('b', null, skill.name), h('i', null, t('wfKeySkillsReadBadge')), ' ×' + formatNumber(skill.count));
-          }))) : null,
-        failedReads.length ? h('div', { className: 'pso-wf-skillfailures', 'data-skill-failures': '1' },
-          h('div', { className: 'pso-wf-skillfailureshead' }, h('strong', null, fmt(t('wfSkillFailedReadsTitle'), { n: formatNumber(evidence.failedReadCount || failedReads.length) })), h('small', null, t('wfSkillReadFailureReason'))),
-          h('p', { className: 'pso-wf-skillfailuresnote' }, t('wfSkillFailedReadsNote')),
-          h('div', { className: 'pso-wf-skillwrap' }, failedReads.map(function (skill) {
-            return h('span', { key: skill.name, className: 'pso-wf-skill is-failed', 'data-skill-failed': skill.name, title: asArray(skill.paths).join('\n') || t('wfSkillReadFailureReason') }, h('b', null, skill.name), h('i', null, t('wfSkillFailedBadge')), ' ×' + formatNumber(skill.count));
-          }))) : null);
     }
 
     function WorkflowPresetReference(props) {
@@ -7311,126 +6293,38 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return h(React.Fragment, null, section, modal);
     }
 
-    function WorkflowRequirement(props) {
-      const t = props.t; const req = props.requirement;
-      const signalLabel = function (signal) {
-        if (signal === 'artifact') return t('wfSignalArtifact');
-        if (signal === 'delivery') return t('wfSignalDelivery');
-        if (signal === 'dispatch') return t('wfSignalDispatch');
-        if (signal === 'verify') return t('wfSignalVerify');
-        if (signal === 'config') return t('wfSignalConfig');
-        return '';
-      };
-      const primarySignal = signalLabel(req.signal);
-      const stamp = function (item) { return '#' + String(item.turn).padStart(2, '0') + ' · ' + formatClock(item.at); };
-      return h('section', { className: 'pso-wf-section pso-wf-requirement', 'data-requirement': req.merged ? 'merged' : 'single' },
-        h('div', { className: 'pso-wf-sechead' },
-          h('div', null, h('h3', null, t('wfRequirementTitle')), h('p', null, t('wfRequirementSub'))),
-          h('span', { className: 'pso-wf-seccount' + (req.merged ? ' is-context' : '') }, req.merged ? fmt(t('wfRequirementCountMerged'), { n: req.count }) : t('wfRequirementCountSingle'))),
-        h('div', { className: 'pso-wf-req-flow' },
-          req.clarifications.length ? h('div', { className: 'pso-wf-req-context', 'data-requirement-role': 'clarification' },
-            h('div', { className: 'pso-wf-req-grouphead' }, h('span', { className: 'pso-wf-req-tag is-clarify' }, t('wfRequirementClarifyTag')), h('small', null, fmt(t('wfRequirementClarifyCount'), { n: req.clarifications.length }))),
-            req.clarifications.map(function (item) {
-              return h('article', { key: item.turn, className: 'pso-wf-req-item is-clarify', 'data-requirement-input': item.turn, 'data-role': 'clarify' },
-                h('div', { className: 'pso-wf-req-itemhead' }, h('b', null, stamp(item)), h('span', null, t('wfRequirementQuestionBadge'))),
-                h('p', null, item.text));
-            })) : null,
-          h('div', { className: 'pso-wf-req-primary', 'data-requirement-role': 'primary', 'data-requirement-input': req.primary.turn },
-            h('div', { className: 'pso-wf-req-grouphead' },
-              h('span', { className: 'pso-wf-req-tag is-primary' }, t('wfRequirementPrimaryTag')),
-              h('b', null, stamp(req.primary)),
-              h('span', { className: 'pso-wf-req-basis-signal' }, primarySignal ? fmt(t('wfRequirementSignalChip'), { signal: primarySignal }) : t('wfRequirementDirectiveChip'))),
-            h('p', null, req.primary.text))),
-        h('div', { className: 'pso-wf-req-basis' },
-          h('strong', null, t('wfRequirementBasisTitle')),
-          h('p', null, req.merged ? fmt(t('wfRequirementBasisMerged'), { n: req.clarifications.length }) : t('wfRequirementBasisSingle'))));
-    }
-
     function WorkflowDrawer(props) {
       const t = props.t; const node = props.node; const model = props.model;
       const closeRef = useRef(null);
       useEffect(function () { if (closeRef.current) closeRef.current.focus(); }, [node.id]);
       const tone = node.tone || 'neutral';
-      const stats = asArray(node.stats);
-      const candidates = asArray(node.candidates);
-      const events = asArray(node.events);
-      const skills = asArray(node.skills);
-      const showEvidence = !node.template && (node.kind === 'gate' || node.kind === 'join');
-      const keyToolNode = node.kind === 'work' && Array.isArray(node.keyActions);
-      const keySkillNode = node.kind === 'work' && !!node.skillEvidence;
-      const showTools = !node.template && !showEvidence && (node.kind === 'work' || node.kind === 'plan' || events.length > 0);
-      const showSkills = !node.template && (keySkillNode || node.kind === 'plan' || node.kind === 'route');
       const upstream = typeof node.upstream === 'string' ? [node.upstream] : asArray(node.upstream);
       const downstream = typeof node.downstream === 'string' ? [node.downstream] : asArray(node.downstream);
       const subtitleParts = [node.owner, node.preset].filter(Boolean);
-      const toneText = wfGateState ? node.kickerState : node.kickerState;
+      const isPreset = node.id === 'preset-info';
       return h('aside', { className: 'pso-wf-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('wfDetailLabel') + ': ' + node.title },
         h('div', { className: 'pso-wf-drawer-top' },
           h('div', { className: 'pso-wf-crumb' }, h('b', null, t('wfCrumbOverview')), h('span', { className: 'sep' }, '›'), h('span', null, node.title), h('span', { className: 'sep' }, '›'), h('span', null, t('wfCrumbNode'))),
           h('button', { ref: closeRef, type: 'button', className: 'pso-wf-close', 'aria-label': t('wfClose'), title: t('wfClose'), onClick: props.onClose }, '×')),
         h('div', { className: 'pso-wf-drawer-head' },
-          h('span', { className: 'pso-wf-drawer-icon is-' + tone, 'aria-hidden': 'true' }, h(WorkflowGlyph, { kind: node.icon || node.kind })),
+          h('span', { className: 'pso-wf-drawer-icon is-' + tone, 'aria-hidden': 'true' }, h(WorkflowTemplateGlyph, { kind: node.icon || node.kind })),
           h('div', { className: 'pso-wf-drawer-copy' },
             h('h2', null, node.title),
-            h('p', { className: 'pso-wf-drawer-sub' }, (node.template ? t('wfTplTemplateOwner') + ' ' : t('wfOwnerLabel') + ' '), h('b', null, subtitleParts.join(' · '))))),
+            h('p', { className: 'pso-wf-drawer-sub' }, isPreset ? t('wfPresetLabel') + ' ' : t('wfTplTemplateOwner') + ' ', h('b', null, subtitleParts.join(' · '))))),
         h('div', { className: 'pso-wf-drawer-status' },
           h('span', { className: 'pso-wf-statuspill is-' + tone }, node.kickerState),
           node.startedAt ? h('span', { className: 'pso-wf-infopill' }, t('wfStartedLabel') + ' ', h('b', null, formatClock(node.startedAt))) : null,
           node.durationMs ? h('span', { className: 'pso-wf-infopill' }, t('wfDurationLabel') + ' ', h('b', null, formatDuration(node.durationMs))) : null,
-          node.preset ? h('span', { className: 'pso-wf-infopill' }, (node.template ? t('wfTplViewTemplate') + ' ' : t('wfPresetLabel') + ' '), h('b', null, node.preset)) : null),
+          node.preset ? h('span', { className: 'pso-wf-infopill' }, (isPreset ? t('wfPresetLabel') + ' ' : t('wfTplViewTemplate') + ' '), h('b', null, node.preset)) : null),
         h('div', { className: 'pso-wf-path' },
           upstream.length ? h('span', null, t('wfUpstreamLabel') + ' ', h('b', null, upstream.join('、'))) : null,
           upstream.length && downstream.length ? h('span', { className: 'arrow' }, '→') : null,
           downstream.length ? h('span', null, t('wfDownstreamLabel') + ' ', h('b', null, downstream.join('、'))) : null,
           !upstream.length && !downstream.length ? h('span', null, node.meta || '') : null),
-        stats.length ? h('div', { className: 'pso-wf-stats' }, stats.slice(0, 3).map(function (stat, i) {
-          return h('div', { key: i, className: 'pso-wf-stat' + (stat.tone ? ' is-' + stat.tone : '') },
-            h('span', { className: 'pso-wf-stat-num' }, formatNumber(stat.num)),
-            h('span', { className: 'pso-wf-stat-copy' }, h('strong', null, stat.label), stat.note ? h('small', null, stat.note) : null));
-        })) : null,
         h('div', { className: 'pso-wf-body' },
-          node.kind === 'end' && node.delivery ? h(WorkflowDeliverySummary, { t: t, delivery: node.delivery, sessionId: model.id }) : null,
-          node.kind === 'start' && node.requirement ? h(WorkflowRequirement, { t: t, requirement: node.requirement }) : null,
-          node.kind === 'route' ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
-          node.template ? h(WorkflowTemplateDetails, { t: t, node: node, sessionId: model.id }) : null,
-          showEvidence ? h(WorkflowPortfolioEvidence, { t: t, portfolio: node.portfolio, owner: node.owner }) : null,
-          keyToolNode ? h(WorkflowKeyActions, { t: t, node: node }) : (
-                      showTools ? h('section', { className: 'pso-wf-section' },
-            h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfToolsTitle')), h('p', null, t('wfToolsSub'))), h('span', { className: 'pso-wf-seccount' }, events.length + ' ' + t('wfStatTools'))),
-            events.length ? h('div', null, events.map(function (ev, i) {
-              const evTone = ev.status === 'running' ? 'active' : (ev.status === 'error' ? 'error' : 'done');
-              const mark = ev.status === 'running' ? '◌' : (ev.status === 'error' ? '✗' : '✓');
-              const label = wfToolLabel(ev);
-              const duration = ev.durationMs !== undefined ? ' · ' + formatDuration(num(ev.durationMs)) : '';
-              const input = text(ev.input) || '—';
-              const output = text(ev.output);
-              return h('details', { key: ev.callId || i, className: 'pso-wf-tool' },
-                h('summary', null,
-                  h('time', null, formatClock(ev.at)),
-                  h('span', { className: 'pso-wf-toolname' }, ev.name || 'tool'),
-                  h('span', { className: 'pso-wf-tooldesc', title: label }, label),
-                  h('span', { className: 'pso-wf-toolstate is-' + evTone }, mark + ' ' + (ev.status === 'running' ? t('wfOutcomeRunning') : (ev.status === 'error' ? t('wfOutcomeError') : t('wfToolOk'))) + duration)),
-                h('div', { className: 'pso-wf-toolbody' },
-                  h('label', null, t('wfInputLabel')), h('pre', null, input),
-                  h('label', null, t('wfOutputLabel')), h('pre', null, output || t('wfNoOutput'))));
-            })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoTools'))) : null),
-          keySkillNode ? h(WorkflowSkillEvidence, { t: t, node: node }) : (
-                      showSkills ? h('section', { className: 'pso-wf-section' },
-            h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfSkillsTitle')), h('p', null, t('wfSkillsSub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(skills.length + (node.kind === 'route' && model.modeActive ? 1 : 0)) + ' ' + t('wfStatSkills'))),
-            (skills.length || (node.kind === 'route' && model.modeActive)) ? h('div', { className: 'pso-wf-skillwrap' },
-              node.kind === 'route' && model.modeActive ? h('span', { key: 'mode', className: 'pso-wf-skill' }, h('b', null, 'poteto-mode'), ' ×1 · ' + t('wfSkillMode')) : null,
-              skills.map(function (skill) {
-                const onlyFile = asArray(skill.via).length === 1 && skill.via[0] === 'file-read';
-                return h('span', { key: skill.name, className: 'pso-wf-skill' + (onlyFile ? ' is-file' : '') }, h('b', null, skill.name), ' ×' + formatNumber(skill.count), skill.via ? ' · ' + wfViaText(t, skill.via) : '');
-              })) : h('div', { className: 'pso-wf-noitem' }, t('wfNoSkills'))) : null),
-          node.template ? null : h('section', { className: 'pso-wf-section' },
-            h('div', { className: 'pso-wf-sechead' }, h('div', null, h('h3', null, t('wfWhyTitle')), h('p', null, t('wfWhySub'))), h('span', { className: 'pso-wf-seccount' }, formatNumber(asArray(node.rationale).length) + ' ' + t('wfPriorEvidence'))),
-            asArray(node.rationale).map(function (why, i) {
-              return h('div', { key: i, className: 'pso-wf-why' },
-                h('span', { className: 'pso-wf-whyq', 'aria-hidden': 'true' }, '?'),
-                h('div', null, h('strong', null, why.title), h('p', null, why.text), why.sources ? h('div', { className: 'pso-wf-whysrc' }, h('span', { className: 'tagx' + (why.tag === t('wfInferredTag') ? ' is-amber' : '') }, why.tag), h('code', null, why.sources)) : null));
-            }))),
-        h('div', { className: 'pso-wf-drawerfoot' }, h('span', null, node.template ? t('wfTplTip') : t('wfReadOnly')), h('span', { className: 'mono' }, node.kind === 'gate' || node.kind === 'join' ? t('wfEvidenceNote') : '')));
+          isPreset ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
+          node.template ? h(WorkflowTemplateDetails, { t: t, node: node, sessionId: model.id }) : null),
+        h('div', { className: 'pso-wf-drawerfoot' }, h('span', null, isPreset ? t('wfReadOnly') : t('wfTplTip'))));
     }
 
     function WorkflowBoard(props) {
@@ -7446,7 +6340,6 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       for (let i = 0; i < requests.length; i += 1) if (requests[i].turn === activeTurn) { activeRequest = requests[i]; break; }
       const model = useMemo(function () { return wfBuildModel(props, t, activeTurn, activeRequest); }, [props.summary, props.rootDetail, props.details, props.generatedAt, props.flowTemplates, t, activeTurn]);
       const [selectedId, setSelectedId] = useState(null);
-      const [viewMode, setViewMode] = useState('template');
       const [guideOpen, setGuideOpen] = useState(false);
       const [guide, setGuide] = useState({ status: 'idle', html: '', error: '' });
       const [skin, setSkin] = useState(wfReadStoredSkin);
@@ -7528,11 +6421,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       useEffect(function () {
         setSelectedTurn(null);
         setSelectedId(null);
-        setViewMode('template');
       }, [props.summary && props.summary.id, props.conversationId]);
-      useEffect(function () {
-        setViewMode('template');
-      }, [activeTurn]);
       useEffect(function () {
         return function () {
           guideTicketRef.current += 1;
@@ -7584,12 +6473,12 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       useEffect(function () {
         if (!selectedId) return;
         if (selectedId === 'preset-info') {
-          if (!model || !model.nodeById[selectedId]) setSelectedId(null);
+          if (!model || model.discussion) setSelectedId(null);
           return;
         }
-        const lookup = model && model.template && viewMode !== 'observed' && !model.discussion ? model.template.nodeById : (model && model.nodeById);
+        const lookup = model && model.template && !model.discussion ? model.template.nodeById : null;
         if (!lookup || !lookup[selectedId]) setSelectedId(null);
-      }, [model, selectedId, viewMode]);
+      }, [model, selectedId]);
       useEffect(function () {
         if (!selectedId && !guideOpen && !skinOpen) return undefined;
         const onKeyDown = function (event) {
@@ -7615,24 +6504,17 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         return h('section', { className: 'pso-wb pso-wb-cut pso-wf', 'data-skin': skin, 'aria-label': t('wbRegionLabel') },
           h('div', { className: 'pso-wf-loading', role: 'status' }, h('strong', null, props.detailError ? t('wbDetailError') : t('wbDetailWaiting')), h('span', null, t('wfSubtitle'))));
       }
-      const templateActive = !!(model.template && viewMode !== 'observed' && !model.discussion);
-      const tplModel = model.template || null;
-      const selected = selectedId ? (selectedId === 'preset-info' ? model.nodeById[selectedId] : (templateActive ? tplModel.nodeById[selectedId] : model.nodeById[selectedId])) : null;
-      const L = templateActive ? tplModel.layout : model.layout;
-      const overall = model.discussion ? t('wfDiscussionNoWork') : wfPortfolioOverview(model.portfolio, t);
-      const anyChild = model.branches.some(function (b) { return !!b.child; });
-      const activeGate = asArray(model.nodes).find(function (n) { return n.kind === 'gate' && n.tone === 'active'; });
+      const tplModel = model.discussion ? null : (model.template || null);
+      const tplLayout = tplModel ? tplModel.layout : null;
+      const selected = selectedId ? (selectedId === 'preset-info' ? model.presetInfo : (tplModel ? tplModel.nodeById[selectedId] : null)) : null;
       const topLiveTone = model.running ? ' is-amber' : '';
       const templateKind = tplModel ? (tplModel.def.kindLabel || 'Playbook') : '';
-      const viewToggle = tplModel ? h('div', { className: 'pso-wf-viewtoggle', role: 'group', 'aria-label': t('wfTplViewTemplate') + ' / ' + t('wfTplViewObserved') },
-        h('button', { type: 'button', className: 'pso-wf-viewbtn' + (templateActive ? ' is-selected' : ''), 'aria-pressed': templateActive, 'data-view-mode': 'template', onClick: function () { setViewMode('template'); setSelectedId(null); } }, t('wfTplViewTemplate')),
-        h('button', { type: 'button', className: 'pso-wf-viewbtn' + (!templateActive ? ' is-selected' : ''), 'aria-pressed': !templateActive, 'data-view-mode': 'observed', onClick: function () { setViewMode('observed'); setSelectedId(null); } }, t('wfTplViewObserved'))) : null;
-      const templateCanvas = templateActive ? h('div', { className: 'pso-wf-canvas pso-tpl-canvas', style: { height: L.height + 'px' }, 'data-template-canvas': tplModel.def.id },
+      const templateCanvas = tplModel ? h('div', { className: 'pso-wf-canvas pso-tpl-canvas', style: { height: tplLayout.height + 'px' }, 'data-template-canvas': tplModel.def.id },
         h(WorkflowTemplateWires, { model: tplModel }),
-        asArray(L.stages).map(function (stage) { return h('div', { key: 'stage-' + stage.number, className: 'pso-wf-stage-label', style: { left: stage.left + 'px' } }, h('b', null, stage.number), stage.label); }),
+        asArray(tplLayout.stages).map(function (stage) { return h('div', { key: 'stage-' + stage.number, className: 'pso-wf-stage-label', style: { left: stage.left + 'px' } }, h('b', null, stage.number), stage.label); }),
         tplModel.nodes.map(function (node) { return h(WorkflowNode, { key: node.id, t: t, node: node, selected: selectedId === node.id, onSelect: function (id) { setSelectedId(id); } }); }),
-        tplModel.def.loop ? h('span', { className: 'pso-tpl-loop-label', style: { left: ((L.centers[tplModel.def.loop.from] + L.centers[tplModel.def.loop.to]) / 2) + 'px', top: (128 + 132 + 13) + 'px' } }, tplModel.def.loop.label) : null,
-        h(WorkflowTemplateRail, { rail: L.rail })) : null;
+        tplModel.def.loop ? h('span', { className: 'pso-tpl-loop-label', style: { left: ((tplLayout.centers[tplModel.def.loop.from] + tplLayout.centers[tplModel.def.loop.to]) / 2) + 'px', top: (128 + 132 + 13) + 'px' } }, tplModel.def.loop.label) : null,
+        h(WorkflowTemplateRail, { rail: tplLayout.rail })) : null;
       return h('section', { className: 'pso-wb pso-wb-cut pso-wf' + (selected ? ' is-detail-open' : ''), 'data-skin': skin, 'aria-label': t('wbRegionLabel') },
         h('header', { className: 'pso-wf-hero pso-wb-cut' },
           h('div', { className: 'pso-wf-hero-brand' },
@@ -7700,8 +6582,12 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           : null,
         h('div', { className: 'pso-wf-flow' },
           h('div', { className: 'pso-wf-head' },
-            h('div', null, h('h2', null, templateActive ? tplModel.def.heading : (model.discussion ? t('wfDiscussionHeading') : t('wfFromTo'))), h('p', null, templateActive ? tplModel.def.subtitle : (model.discussion ? t('wfDiscussionHeadingSub') : t('wfFromToSub')))),
-            h('div', { className: 'pso-wf-tools' }, templateActive ? h('span', { className: 'pso-wf-overall' }, tplModel.def.gateBadge) : h('span', { className: 'pso-wf-overall' + (model.discussion ? ' is-discussion' : '') }, overall), h('span', { className: 'pso-wf-modebadge' }, templateActive ? templateKind + ' · ' + tplModel.def.id : (model.discussion ? t('wfDiscussionTag') : t('wfOverviewBadge'))), viewToggle)),
+            h('div', null, h('h2', null, model.discussion ? t('wfDiscussionHeading') : (tplModel ? tplModel.def.heading : t('wfTplUnavailableTitle'))), h('p', null, model.discussion ? t('wfDiscussionHeadingSub') : (tplModel ? tplModel.def.subtitle : t('wfTplUnavailableBody')))),
+            h('div', { className: 'pso-wf-tools' },
+              model.discussion ? h('span', { className: 'pso-wf-overall is-discussion' }, t('wfDiscussionNoWork'))
+                : tplModel ? h('span', { className: 'pso-wf-overall' }, tplModel.def.gateBadge)
+                  : h('span', { className: 'pso-wf-overall is-discussion' }, t('wfTplUnavailableBadge')),
+              h('span', { className: 'pso-wf-modebadge' }, model.discussion ? t('wfDiscussionTag') : (tplModel ? templateKind + ' · ' + tplModel.def.id : t('wfTplUnavailableBadge'))))),
           h('div', { className: 'pso-wf-scroll' },
             model.discussion ? h('div', { className: 'pso-wf-discussion', 'data-discussion': '1' },
               h('div', { className: 'pso-wf-discussion-head' },
@@ -7715,24 +6601,16 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
                   h('div', { className: 'pso-wf-qa-head' }, h('span', { className: 'who' }, t('wfQaQuestion')), h('b', null, '#' + String(item.turn).padStart(2, '0')), h('time', null, formatClock(item.at))),
                   h('p', { className: 'pso-wf-qa-question' }, item.question),
                   item.answer ? h('details', { className: 'pso-wf-qa-answer' }, h('summary', null, t('wfQaAnswer')), h('p', null, item.answer)) : null);
-              }))) : templateActive ? templateCanvas : h('div', { className: 'pso-wf-canvas', style: { height: L.height + 'px' } },
-              h(WorkflowWires, { model: model }),
-              asArray(L.stages).map(function (stage) { return h('div', { key: 'stage-' + stage.number, className: 'pso-wf-stage-label', style: { left: stage.left + 'px' } }, h('b', null, stage.number), stage.label); }),
-              asArray(L.dividers).map(function (x, i) { return h('span', { key: 'divider-' + i, className: 'pso-wf-vline', style: { left: x + 'px' } }); }),
-              h('span', { className: 'pso-wf-forknote', style: { left: L.forkNote.x + 'px', top: L.forkNote.y + 'px' } }, h('b', null, anyChild ? fmt(t('wfDispatchNote'), { n: formatNumber(model.branches.length) }).split(' · ')[0] : t('wfDirectNote').split(' · ')[0]), ' · ' + (anyChild ? fmt(t('wfDispatchNote'), { n: formatNumber(model.branches.length) }).split(' · ').slice(1).join(' · ') : t('wfDirectNote').split(' · ').slice(1).join(' · '))),
-              h('span', { className: 'pso-wf-forkdot', style: { left: L.forkDot.x + 'px', top: L.forkDot.y + 'px' }, 'aria-hidden': 'true' }, h('i')),
-              model.nodes.map(function (node) {
-                return h(WorkflowNode, { key: node.id, t: t, node: node, selected: selectedId === node.id, now: !!activeGate && activeGate.id === node.id && selectedId !== node.id, onSelect: function (id) { setSelectedId(id); } });
-              }))),
+              }))) : tplModel ? templateCanvas : h('div', { className: 'pso-wf-loading', role: 'status' }, h('strong', null, t('wfTplUnavailableTitle')), h('span', null, t('wfTplUnavailableBody')))),
           model.discussion ? h('footer', { className: 'pso-wf-foot' }, h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfDiscussionTag')), t('wfDiscussionFoot'))) : h('footer', { className: 'pso-wf-foot' },
-            h('div', { className: 'pso-wf-legend' },
+            tplModel ? h('div', { className: 'pso-wf-legend' },
               h('span', null, h('i', { className: 'pso-wf-lgdot is-done' }), t('wfLegendDone')),
               h('span', null, h('i', { className: 'pso-wf-lgdot is-active' }), t('wfLegendActive')),
               h('span', null, h('i', { className: 'pso-wf-lgdot is-waiting' }), t('wfLegendWaiting')),
               h('span', null, h('i', { className: 'pso-wf-lgdot is-error' }), t('wfLegendFailed')),
               h('span', null, h('i', { className: 'pso-wf-lgline' }), t('wfLegendSolid')),
-              h('span', null, h('i', { className: 'pso-wf-lgline is-dash' }), t('wfLegendDashed'))),
-            h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfTipBold')), templateActive ? t('wfTplTip') : t('wfTipRest')))),
+              h('span', null, h('i', { className: 'pso-wf-lgline is-dash' }), t('wfLegendDashed'))) : null,
+            tplModel ? h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfTipBold')), t('wfTplTip')) : null)),
         selected ? h('button', { key: 'scrim', type: 'button', className: 'pso-wf-scrim', 'aria-label': t('wfClose'), tabIndex: -1, onClick: function () { setSelectedId(null); } }) : null,
         selected ? h(WorkflowDrawer, { t: t, node: selected, model: model, onClose: function () { setSelectedId(null); } }) : null,
         skinOpen ? h('div', { id: 'wf-skin-menu', ref: skinMenuRef, className: 'pso-wf-skinmenu', role: 'group', 'aria-label': t('wfSkinMenuLabel') },
