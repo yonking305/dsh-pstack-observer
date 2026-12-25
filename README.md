@@ -4141,9 +4141,11 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" --test test.mjs
 
 ## 打包与本地分发
 
-VS Code 的「运行和调试」提供两个启动项，配置在 `.vscode/launch.json`，均在仓库根目录执行：
+VS Code 的「运行和调试」提供三个启动项，配置在 `.vscode/launch.json`，均在仓库根目录执行：
 
 1. **打包：生成 TGZ** → `npm run package:tgz`，运行真正的 `npm pack`，按 `package.json` 的 `files` 白名单生成 `dist/dsh-pstack-observer-<version>-<random>.tgz`。
+2. **打包：生成 TXT** → `npm run package:txt`，把完整源码打成 ZIP 并加上 `txt\n` 四字节传输头，生成 `dist/dsh-pstack-observer-<version>-<random>.txt`。
+3. **发布：推送到 npm 市场** → `npm run publish:npm`，执行 `npm publish --access public`，把 `package.json` 中声明的包名和版本按 `files` 白名单推送到 npm registry。执行前需要先完成 `npm login`；同一版本不能重复发布，发新版前先更新 `version`。
 
 两种打包命令都会在文件名末尾追加 6 位随机数字，例如 `dsh-pstack-observer-0.2.0-482917.tgz`。每次重复打包生成独立文件，不覆盖已有产物。如果随机名恰好与已有文件重名，写入会换一个随机数重试。
 
@@ -4152,6 +4154,7 @@ VS Code 的「运行和调试」提供两个启动项，配置在 `.vscode/launc
 ```sh
 npm run package:tgz
 npm run package:txt
+npm run publish:npm
 # 产物
 dist/dsh-pstack-observer-0.2.0-482917.tgz
 dist/dsh-pstack-observer-0.2.0-482917.txt

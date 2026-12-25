@@ -14,6 +14,13 @@
       "request": "launch",
       "command": "npm run package:txt",
       "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "发布：推送到 npm 市场",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run publish:npm",
+      "cwd": "${workspaceFolder}"
     }
   ]
 }

@@ -1,7 +1,6 @@
 {
   "name": "dsh-pstack-observer",
-  "version": "0.2.0",
-  "private": true,
+  "version": "0.0.1",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,7 +16,8 @@
     "guide:check": "python3 guide/check-markdown.py && python3 guide/check-html.py",
     "guide:check:browser": "node guide/check-browser.mjs",
     "package:tgz": "node scripts/package-tgz.mjs",
-    "package:txt": "node scripts/package-txt.mjs"
+    "package:txt": "node scripts/package-txt.mjs",
+    "publish:npm": "npm publish --access public"
   },
   "exports": {
     ".": "./index.js",
