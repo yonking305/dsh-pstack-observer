@@ -624,6 +624,20 @@ window.__ModuleLoader__.load({
         wfAccRowMethod: 'Command',
         wfAccRowCriteria: 'Conditions proven',
         wfAccRowCallId: 'Call ID',
+        wfAccRowOriginal: 'Original tool description',
+        wfAccActionTests: 'Run automated tests',
+        wfAccActionE2E: 'Run browser end-to-end tests',
+        wfAccActionTypecheck: 'Run typecheck',
+        wfAccActionBuild: 'Build production bundle',
+        wfAccActionLint: 'Run static checks',
+        wfAccActionCheck: 'Run verification check',
+        wfAccActionCheckScript: 'Run check script · {name}',
+        wfAccActionTestScript: 'Run test script · {name}',
+        wfAccActionTool: 'Run verification tool · {name}',
+        wfAccMethodShell: 'Terminal command',
+        wfAccMethodInterrogate: 'Review skill',
+        wfAccMethodMeasure: 'Measurement skill',
+        wfAccMethodTool: 'Verification tool',
         wfAccRawTitle: 'Raw output',
         wfAccRawEmpty: 'No output was recorded for this call.',
         wfAccExitCode: 'exit code {code}',
@@ -1164,8 +1178,8 @@ window.__ModuleLoader__.load({
         wfAccJumpTitle: '打开案例 {id}',
         wfAccCritTestsTitle: '行为测试',
         wfAccCritChecksTitle: '验证与检查命令',
-        wfAccGroupInterrogate: 'Interrogate 对抗审查',
-        wfAccGroupMeasure: 'Measure 测量结论',
+        wfAccGroupInterrogate: '独立对抗审查',
+        wfAccGroupMeasure: '性能测量结论',
         wfAccProofTests: '{cases} 个测试案例；通过 {passed} 个、失败 {failed} 个、仍在运行 {running} 个。可解析的测试输出合计：通过 {pass}、失败 {fail}、共 {total} 项。',
         wfAccProofTestsNoCounts: '{cases} 个测试案例；通过 {passed} 个、失败 {failed} 个、仍在运行 {running} 个。可见输出里没有可解析的通过数。',
         wfAccProofChecks: '{cases} 个检查案例；成功 {passed} 个、失败 {failed} 个、仍在运行 {running} 个。类型：{kinds}。',
@@ -1206,6 +1220,20 @@ window.__ModuleLoader__.load({
         wfAccRowMethod: '执行方法',
         wfAccRowCriteria: '证明条件',
         wfAccRowCallId: '调用 ID',
+        wfAccRowOriginal: '原始工具说明',
+        wfAccActionTests: '运行自动化测试',
+        wfAccActionE2E: '运行浏览器端到端测试',
+        wfAccActionTypecheck: '运行类型检查',
+        wfAccActionBuild: '构建生产包',
+        wfAccActionLint: '运行静态检查',
+        wfAccActionCheck: '运行验证检查',
+        wfAccActionCheckScript: '运行检查脚本 · {name}',
+        wfAccActionTestScript: '运行测试脚本 · {name}',
+        wfAccActionTool: '调用验证工具 · {name}',
+        wfAccMethodShell: '终端命令',
+        wfAccMethodInterrogate: '审查技能',
+        wfAccMethodMeasure: '测量技能',
+        wfAccMethodTool: '验证工具',
         wfAccRawTitle: '原始输出',
         wfAccRawEmpty: '这次调用没有记录到输出。',
         wfAccExitCode: '退出码 {code}',
@@ -2760,6 +2788,9 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-acc-metric.is-bad strong { color: var(--wb-red); }
 .pso-acc-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 7px; min-width: 0; }
 .pso-acc-rowlabel { padding-top: 3px; color: var(--wb-ink-3); font-size: 8.4px; line-height: 1.5; }
+.pso-acc-original { color: var(--wb-ink-3); font-size: 8.4px; line-height: 1.55; }
+.pso-acc-original .pso-acc-rowlabel { padding-top: 0; }
+.pso-acc-originaltext { display: block; min-width: 0; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 .pso-acc-command { display: block; min-width: 0; max-width: 100%; max-height: 110px; overflow-x: auto; overflow-y: auto; margin: 0; padding: 5px 7px; border: 1px solid rgba(var(--wb-edge-rgb), .22); border-radius: 5px; background: rgba(var(--wb-deep-rgb), .42); color: var(--wb-ink); font: 8.8px/1.55 var(--wb-mono); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; scrollbar-width: thin; }
 .pso-acc-critchips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
 .pso-acc-critchip { padding: 1px 6px; border: 1px solid rgba(var(--wb-cyan-rgb), .32); border-radius: 4px; background: rgba(var(--wb-accent-deep-rgb), .22); color: var(--wb-cyan-soft); font: 650 8.4px/1.5 var(--wb-mono); white-space: nowrap; }
@@ -5254,15 +5285,21 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return false;
     }
 
-    function wfAcceptanceScriptKind(script) {
-      const match = /^(test|check|lint|build|typecheck|verify|e2e)(?:$|[:_-])/i.exec(text(script));
-      if (!match) return '';
+    function wfAcceptanceAction(kind, key, name) {
+      return { kind: kind, key: key, name: name || '' };
+    }
+
+    function wfAcceptanceScriptAction(script) {
+      const value = text(script);
+      const match = /^(test|check|lint|build|typecheck|verify|e2e)(?:$|[:_-])/i.exec(value);
+      if (!match) return null;
       const head = match[1].toLowerCase();
-      if (head === 'test' || head === 'e2e') return 'test';
-      if (head === 'build') return 'build';
-      if (head === 'lint') return 'lint';
-      if (head === 'typecheck') return 'syntax';
-      return 'check';
+      if (head === 'e2e') return wfAcceptanceAction('test', 'E2E');
+      if (head === 'test') return wfAcceptanceAction('test', /(?:^|[:_-])e2e(?:$|[:_-])/i.test(value) ? 'E2E' : 'Tests');
+      if (head === 'build') return wfAcceptanceAction('build', 'Build');
+      if (head === 'lint') return wfAcceptanceAction('lint', 'Lint');
+      if (head === 'typecheck') return wfAcceptanceAction('syntax', 'Typecheck');
+      return wfAcceptanceAction('check', 'Check');
     }
 
     function wfAcceptanceScriptPathKind(token, extensions) {
@@ -5273,82 +5310,127 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return /^(?:test|e2e)/i.test(match[1]) ? 'test' : 'check';
     }
 
-    function wfAcceptanceSegmentKind(segment) {
+    function wfAcceptanceScriptPathAction(token, kind) {
+      return kind === 'test'
+        ? wfAcceptanceAction('test', 'TestScript', wfBaseName(token))
+        : wfAcceptanceAction('check', 'CheckScript', wfBaseName(token));
+    }
+
+    function wfAcceptanceSegmentAction(segment) {
       const tokens = wfShellTokens(text(segment).trim());
-      if (!tokens.length) return '';
+      if (!tokens.length) return null;
       const resolved = wfAcceptanceStripTokens(tokens);
-      if (!resolved.cmd) return '';
+      if (!resolved.cmd) return null;
       const cmd = resolved.cmd.replace(/\\/g, '/').split('/').pop().replace(/\.(?:cmd|exe|bat)$/i, '').toLowerCase();
       const rest = resolved.rest;
       const first = rest.length ? rest[0] : '';
       const infoOnly = wfAcceptanceInfoOnly(cmd, rest);
       if (cmd === 'npm' || cmd === 'pnpm' || cmd === 'yarn' || cmd === 'bun') {
-        if (first === 'exec' || first === 'dlx') return '';
+        if (first === 'exec' || first === 'dlx') return null;
         if (first === 'run' || first === 'run-script') {
           let i = 1;
           while (i < rest.length && rest[i].charAt(0) === '-') i += 1;
-          return wfAcceptanceScriptKind(rest[i] || '');
+          return wfAcceptanceScriptAction(rest[i] || '');
         }
-        return wfAcceptanceScriptKind(first);
+        return wfAcceptanceScriptAction(first);
       }
-      if (cmd === 'playwright') return first === 'test' ? 'test' : '';
-      if (cmd === 'cypress') return first === 'run' ? 'test' : '';
-      if (cmd === 'vitest' || cmd === 'jest' || cmd === 'mocha' || cmd === 'pytest' || cmd === 'phpunit') return infoOnly ? '' : 'test';
-      if (cmd === 'tsc') return infoOnly ? '' : 'syntax';
-      if (cmd === 'eslint' || cmd === 'ruff' || cmd === 'mypy' || cmd === 'shellcheck' || cmd === 'pylint' || cmd === 'stylelint') return infoOnly ? '' : 'lint';
+      if (cmd === 'playwright') return first === 'test' ? wfAcceptanceAction('test', 'E2E') : null;
+      if (cmd === 'cypress') return first === 'run' ? wfAcceptanceAction('test', 'E2E') : null;
+      if (cmd === 'vitest' || cmd === 'jest' || cmd === 'mocha' || cmd === 'pytest' || cmd === 'phpunit') return infoOnly ? null : wfAcceptanceAction('test', 'Tests');
+      if (cmd === 'tsc') return infoOnly ? null : wfAcceptanceAction('syntax', 'Typecheck');
+      if (cmd === 'eslint' || cmd === 'ruff' || cmd === 'mypy' || cmd === 'shellcheck' || cmd === 'pylint' || cmd === 'stylelint') return infoOnly ? null : wfAcceptanceAction('lint', 'Lint');
       if (cmd === 'node' || cmd === 'nodejs') {
-        if (infoOnly) return '';
-        if (rest.indexOf('-e') !== -1 || rest.indexOf('--eval') !== -1 || rest.indexOf('-p') !== -1 || rest.indexOf('--print') !== -1) return '';
+        if (infoOnly) return null;
+        if (rest.indexOf('-e') !== -1 || rest.indexOf('--eval') !== -1 || rest.indexOf('-p') !== -1 || rest.indexOf('--print') !== -1) return null;
         for (let i = 0; i < rest.length; i += 1) {
           const token = rest[i];
-          if (token === '--test' || token === '--experimental-test' || token.indexOf('--experimental-test-') === 0) return 'test';
+          if (token === '--test' || token === '--experimental-test' || token.indexOf('--experimental-test-') === 0) return wfAcceptanceAction('test', 'Tests');
         }
-        if (rest.indexOf('--check') !== -1) return 'syntax';
+        if (rest.indexOf('--check') !== -1) return wfAcceptanceAction('syntax', 'Typecheck');
         for (let i = 0; i < rest.length; i += 1) {
           const kind = wfAcceptanceScriptPathKind(rest[i], ['mjs', 'cjs', 'js', 'ts']);
-          if (kind) return kind;
+          if (kind) return wfAcceptanceScriptPathAction(rest[i], kind);
         }
-        return '';
+        return null;
       }
       if (/^(?:python|python3|python[0-9.]+|py)$/.test(cmd)) {
-        if (infoOnly) return '';
-        if (rest.indexOf('-c') !== -1) return '';
+        if (infoOnly) return null;
+        if (rest.indexOf('-c') !== -1) return null;
         for (let i = 0; i < rest.length - 1; i += 1) {
-          if (rest[i] === '-m' && (rest[i + 1] === 'pytest' || rest[i + 1] === 'unittest')) return 'test';
+          if (rest[i] === '-m' && (rest[i + 1] === 'pytest' || rest[i + 1] === 'unittest')) return wfAcceptanceAction('test', 'Tests');
         }
         for (let i = 0; i < rest.length; i += 1) {
           const kind = wfAcceptanceScriptPathKind(rest[i], ['py']);
-          if (kind) return kind;
+          if (kind) return wfAcceptanceScriptPathAction(rest[i], kind);
         }
-        return '';
+        return null;
       }
       if (cmd === 'bash' || cmd === 'sh' || cmd === 'zsh') {
-        if (infoOnly) return '';
-        if (rest.indexOf('-c') !== -1) return '';
+        if (infoOnly) return null;
+        if (rest.indexOf('-c') !== -1) return null;
         for (let i = 0; i < rest.length; i += 1) {
           const kind = wfAcceptanceScriptPathKind(rest[i], ['sh']);
-          if (kind) return kind;
+          if (kind) return wfAcceptanceScriptPathAction(rest[i], kind);
         }
-        return '';
+        return null;
       }
       if (cmd === 'go') {
-        if (first === 'test') return 'test';
-        if (first === 'build') return 'build';
-        return '';
+        if (first === 'test') return wfAcceptanceAction('test', 'Tests');
+        if (first === 'build') return wfAcceptanceAction('build', 'Build');
+        return null;
       }
       if (cmd === 'cargo') {
-        if (first === 'test') return 'test';
-        if (first === 'check') return 'check';
-        if (first === 'build') return 'build';
-        return '';
+        if (first === 'test') return wfAcceptanceAction('test', 'Tests');
+        if (first === 'check') return wfAcceptanceAction('check', 'Check');
+        if (first === 'build') return wfAcceptanceAction('build', 'Build');
+        return null;
       }
-      if (cmd === 'dotnet') return first === 'test' ? 'test' : '';
+      if (cmd === 'dotnet') return first === 'test' ? wfAcceptanceAction('test', 'Tests') : null;
       if (cmd === 'make') {
-        if (first === 'test') return 'test';
-        if (first === 'check') return 'check';
-        return '';
+        if (first === 'test') return wfAcceptanceAction('test', 'Tests');
+        if (first === 'check') return wfAcceptanceAction('check', 'Check');
+        return null;
       }
+      return null;
+    }
+
+    function wfAcceptanceSegmentKind(segment) {
+      const action = wfAcceptanceSegmentAction(segment);
+      return action ? action.kind : '';
+    }
+
+    function wfAcceptanceActionText(action, t) {
+      if (!action) return '';
+      if (action.key === 'Tests') return t('wfAccActionTests');
+      if (action.key === 'E2E') return t('wfAccActionE2E');
+      if (action.key === 'Typecheck') return t('wfAccActionTypecheck');
+      if (action.key === 'Build') return t('wfAccActionBuild');
+      if (action.key === 'Lint') return t('wfAccActionLint');
+      if (action.key === 'Check') return t('wfAccActionCheck');
+      if (action.key === 'CheckScript') return fmt(t('wfAccActionCheckScript'), { name: action.name });
+      if (action.key === 'TestScript') return fmt(t('wfAccActionTestScript'), { name: action.name });
       return '';
+    }
+
+    function wfAcceptanceActionLabels(ev, kind, t) {
+      const labels = [];
+      if (ev && ev.kind === 'tool' && wfAcceptanceShellEvent(ev)) {
+        const args = parseToolInput(ev.input);
+        const command = text(args.command || args.cmd || '');
+        if (command) {
+          const cut = command.indexOf('<<');
+          const visible = cut === -1 ? command : command.slice(0, cut);
+          const segments = wfShellSegments(visible);
+          for (let i = 0; i < segments.length; i += 1) {
+            const label = wfAcceptanceActionText(wfAcceptanceSegmentAction(segments[i]), t);
+            if (label && labels.indexOf(label) === -1) labels.push(label);
+          }
+        }
+        if (labels.length) return labels;
+        return [wfVerificationKindLabel(kind, t)];
+      }
+      const toolName = text(ev && ev.name) || 'tool';
+      return [fmt(t('wfAccActionTool'), { name: toolName })];
     }
 
     function wfAcceptanceCommandKind(ev) {
@@ -5434,13 +5516,16 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           metrics.push({ label: t('wfAccMetricStatus'), value: statusText(status) });
           if (durationMs > 0) metrics.push({ label: t('wfAccMetricDuration'), value: formatDuration(durationMs) });
         }
-        let title = wfToolLabel(ev).replace(/\s+/g, ' ').trim();
-        if (title.length > 90) title = title.slice(0, 89) + '…';
+        let originalTitle = wfToolLabel(ev).replace(/\s+/g, ' ').trim();
+        if (originalTitle.length > 160) originalTitle = originalTitle.slice(0, 159) + '…';
+        const title = wfAcceptanceActionLabels(ev, kind, t).join(' → ') || wfVerificationKindLabel(kind, t);
         const item = {
           id: '', sourceKind: kind === 'test' ? 'test' : 'check',
           group: wfVerificationKindLabel(kind, t),
-          title: title || text(ev.name) || 'tool',
+          title: title,
+          originalTitle: originalTitle,
           method: text(ev.name) || 'tool',
+          methodLabel: wfAcceptanceShellEvent(ev) ? t('wfAccMethodShell') : t('wfAccMethodTool'),
           owner: text(entry.owner),
           command: wfToolCommand(ev) || wfToolLabel(ev),
           summary: summary, status: status, tone: tone,
@@ -5496,7 +5581,8 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         const title = t('wfAccGroupInterrogate');
         const item = {
           id: '', sourceKind: 'interrogate', group: title, title: title,
-          method: 'Interrogate', owner: poolSkillOwners(['interrogate']),
+          originalTitle: '',
+          method: 'Interrogate', methodLabel: t('wfAccMethodInterrogate'), owner: poolSkillOwners(['interrogate']),
           command: inter.slash ? '/interrogate' : 'skill · interrogate',
           summary: summary, status: status, tone: tone,
           at: at, durationMs: 0, callId: '',
@@ -5551,7 +5637,8 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         const title = t('wfAccGroupMeasure');
         const item = {
           id: '', sourceKind: 'measure', group: title, title: title,
-          method: 'Measure', owner: poolSkillOwners(['benchmark-checklist', 'explain-the-number']),
+          originalTitle: '',
+          method: 'Measure', methodLabel: t('wfAccMethodMeasure'), owner: poolSkillOwners(['benchmark-checklist', 'explain-the-number']),
           command: (measure.slash || measure.slashName) ? '/measure' : 'skill · benchmark-checklist',
           summary: summary, status: status, tone: tone,
           at: at, durationMs: 0, callId: '',
@@ -6615,12 +6702,15 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       });
       const caseCards = cases.map(function (c) {
         const isOpen = !!openCases[c.id];
-        const meta = [c.group, c.method, formatClock(c.at).slice(0, 5)].filter(Boolean).join(' · ');
+        const meta = [c.group, c.methodLabel || c.method, formatClock(c.at).slice(0, 5)].filter(Boolean).join(' · ');
         const detail = isOpen ? h('div', { className: 'pso-acc-casedetail' },
           asArray(c.metrics).length ? h('div', { className: 'pso-acc-metrics' }, c.metrics.map(function (m, mi) {
             return h('div', { key: mi, className: 'pso-acc-metric' + (m.bad ? ' is-bad' : '') },
               h('span', null, m.label), h('strong', null, m.value));
           })) : null,
+          c.originalTitle && c.originalTitle !== c.title ? h('div', { className: 'pso-acc-row pso-acc-original' },
+            h('span', { className: 'pso-acc-rowlabel' }, t('wfAccRowOriginal')),
+            h('span', { className: 'pso-acc-originaltext' }, c.originalTitle)) : null,
           h('div', { className: 'pso-acc-row' },
             h('span', { className: 'pso-acc-rowlabel' }, t('wfAccRowMethod')),
             h('code', { className: 'pso-acc-command' }, c.command || '—')),
@@ -6651,7 +6741,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         h('span', { className: 'pso-acc-casemark is-' + c.tone, 'aria-hidden': 'true' }, h(WorkflowAccIcon, { kind: statusIcon(c.status), size: 12 })),
         h('span', { className: 'pso-acc-caseid' }, c.id),
         h('span', { className: 'pso-acc-casecopy' },
-          h('span', { className: 'pso-acc-casetitle', title: c.title }, c.title),
+          h('span', { className: 'pso-acc-casetitle', title: c.originalTitle || c.title }, c.title),
           h('span', { className: 'pso-acc-casemeta' }, meta)),
         h('span', { className: 'pso-acc-casesummary is-' + c.tone }, c.summary),
         h('span', { className: 'pso-acc-chevron', 'aria-hidden': 'true' }, h(WorkflowAccIcon, { kind: 'chevron', size: 13 }))),
