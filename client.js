@@ -544,6 +544,15 @@ window.__ModuleLoader__.load({
         wfTplRailCount: '{n} related action(s)',
         wfTplRailVerdictReady: 'Before/after activity observed',
         wfTplRailVerdictWait: 'Awaiting before/after evidence',
+        wfTplSubagentRailTitle: 'Parallel subagent steps',
+        wfTplSubagentRoute: 'Fans out {n} branches from “{from}” → merges into “{to}”',
+        wfTplSubagentNote: 'Each row shows one subagent’s actual steps',
+        wfTplSubagentRunning: 'Running',
+        wfTplSubagentEnded: 'Wrapped up',
+        wfTplSubagentStepCount: '{n} action(s)',
+        wfTplSubagentNoSteps: 'No template stage matched',
+        wfTplSubagentCollab: '{n} collaborating',
+        wfTplSubagentOpenNode: 'Open node details',
         wfTplTip: 'Template phases describe what the workflow expects; without a matching playbook, figure-it-out is the fallback. Node status uses observed tool and skill evidence. Unmatched does not mean unexecuted.',
         wfTplUnavailableTitle: 'Flow template unavailable',
         wfTplUnavailableBody: 'The template catalog could not be loaded. Check that the catalog route is available, then retry.',
@@ -1270,6 +1279,15 @@ window.__ModuleLoader__.load({
         wfTplRailCount: '{n} 条相关动作',
         wfTplRailVerdictReady: '已记录前后相关动作',
         wfTplRailVerdictWait: '等待前后证据',
+        wfTplSubagentRailTitle: '并行子代理步骤',
+        wfTplSubagentRoute: '从「{from}」展开 {n} 条分支 → 汇合到「{to}」',
+        wfTplSubagentNote: '每行是一个子代理的实际步骤',
+        wfTplSubagentRunning: '进行中',
+        wfTplSubagentEnded: '已收尾',
+        wfTplSubagentStepCount: '{n} 个动作',
+        wfTplSubagentNoSteps: '未匹配到模板阶段',
+        wfTplSubagentCollab: '{n} 人协作',
+        wfTplSubagentOpenNode: '打开节点详情',
         wfTplTip: '模板阶段说明流程要求；未命中 Playbook 时使用 figure-it-out 兜底。节点状态依据本回合可见工具与技能证据，未匹配不等于未执行。',
         wfTplUnavailableTitle: '流程模板暂不可用',
         wfTplUnavailableBody: '流程模板目录读取失败。请确认模板目录可用后重试。',
@@ -2433,7 +2451,7 @@ window.__ModuleLoader__.load({
 .pso-wf-kicker { display: flex; align-items: center; gap: 5px; min-width: 0; font: 600 9px/1.35 var(--wb-mono); color: var(--wb-ink-3); letter-spacing: .025em; }
 .pso-wf-kicker .owner { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pso-wf-kicker .sep { flex: none; width: 1px; height: 8px; background: rgba(var(--wb-edge-rgb), .35); }
-.pso-wf-kicker .state { margin-left: auto; white-space: nowrap; color: var(--wb-green); }
+.pso-wf-kicker .state { margin-left: auto; flex: none; white-space: nowrap; color: var(--wb-green); }
 .pso-wf-kicker .state.is-active { color: var(--wb-amber); } .pso-wf-kicker .state.is-waiting { color: var(--wb-ink-3); } .pso-wf-kicker .state.is-error { color: var(--wb-red); } .pso-wf-kicker .state.is-neutral { color: var(--wb-cyan); }
 .pso-wf-node-title { margin-top: 4px; font-size: 14px; line-height: 1.28; font-weight: 720; letter-spacing: .01em; color: var(--wb-ink-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pso-wf-node-meta { margin-top: 3px; font-size: 9.8px; line-height: 1.45; color: var(--wb-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2934,6 +2952,38 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-tpl-cardchips { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .pso-tpl-cardchips span { padding: 1px 5px; border: 1px solid rgba(var(--tone-rgb), .22); border-radius: 3px; background: rgba(var(--wb-deep-rgb), .4); color: var(--wb-ink-2); font: 600 8px/1.5 var(--wb-mono); }
 .pso-tpl-cardnote { margin-top: 4px; font-size: 8.6px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-tpl-subtone.is-violet { --sub-rgb: var(--wb-violet-rgb); } .pso-tpl-subtone.is-green { --sub-rgb: var(--wb-green-rgb); } .pso-tpl-subtone.is-amber { --sub-rgb: var(--wb-amber-rgb); } .pso-tpl-subtone.is-cyan { --sub-rgb: var(--wb-cyan-rgb); } .pso-tpl-subtone.is-main, .pso-tpl-subtone.is-neutral { --sub-rgb: var(--wb-edge-rgb); }
+.pso-tpl-subrail { position: absolute; left: 12px; right: 12px; z-index: 3; display: flex; flex-direction: column; padding: 9px 12px 10px; border: 1px solid rgba(var(--wb-edge-rgb), .32); border-radius: 10px; background: linear-gradient(180deg, rgba(var(--wb-surface-rgb), .72), rgba(var(--wb-deep-rgb), .65)); box-shadow: inset 0 1px 0 rgba(var(--wb-highlight-rgb), .055), 0 10px 24px rgba(var(--wb-shadow-rgb), .2); }
+.pso-tpl-subhead { flex: none; display: flex; align-items: center; gap: 8px; height: 20px; margin-bottom: 7px; min-width: 0; }
+.pso-tpl-subtitle { flex: none; display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; line-height: 1.35; font-weight: 720; letter-spacing: .02em; color: var(--wb-ink-bright); white-space: nowrap; }
+.pso-tpl-subtitle::before { content: ""; flex: none; width: 14px; height: 1px; background: currentColor; opacity: .65; }
+.pso-tpl-subroute { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.1px; line-height: 1.45; color: var(--wb-ink-2); }
+.pso-tpl-subnote { flex: none; margin-left: auto; font-size: 8.6px; line-height: 1.45; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-tpl-subrows { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+.pso-tpl-subrow { --sub-rgb: var(--wb-edge-rgb); flex: none; height: 38px; display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: center; gap: 10px; padding: 4px 8px 4px 7px; border: 1px solid rgba(var(--sub-rgb), .24); border-left: 3px solid rgb(var(--sub-rgb)); border-radius: 6px; background: linear-gradient(90deg, rgba(var(--sub-rgb), .08), rgba(var(--wb-surface-rgb), .32) 64%); overflow: hidden; }
+.pso-tpl-subagent { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pso-tpl-subavatar { flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--sub-rgb), .5); border-radius: 50%; background: rgba(var(--sub-rgb), .16); color: rgb(var(--sub-rgb)); font: 700 9.5px/1 var(--wb-sans); }
+.pso-tpl-subwho { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pso-tpl-subwho strong { font: 650 9.6px/1.3 var(--wb-mono); color: var(--wb-ink-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-tpl-subwho small { font-size: 8.3px; line-height: 1.3; color: var(--wb-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-tpl-subpill { flex: none; padding: 1px 6px; border: 1px solid rgba(var(--wb-green-rgb), .3); border-radius: 999px; background: rgba(var(--wb-green-rgb), .08); color: var(--wb-green); font: 650 8.1px/1.45 var(--wb-sans); white-space: nowrap; }
+.pso-tpl-subpill.is-running { border-color: rgba(var(--wb-amber-rgb), .36); background: rgba(var(--wb-amber-rgb), .09); color: var(--wb-amber); }
+.pso-tpl-substeps { display: flex; align-items: center; gap: 5px; min-width: 0; height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--wb-edge-strong) transparent; }
+.pso-tpl-substeps::-webkit-scrollbar { height: 4px; }
+.pso-tpl-substeps::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(var(--wb-edge-rgb), .42); }
+.pso-tpl-stepbtn { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px; border: 1px solid rgba(var(--sub-rgb), .32); border-radius: 5px; background: rgba(var(--wb-surface-rgb), .55); color: var(--wb-ink); font-family: var(--wb-sans); font-size: 8.8px; line-height: 1.35; white-space: nowrap; cursor: pointer; transition: border-color .14s ease, background .14s ease; }
+.pso-tpl-stepbtn:hover { border-color: rgba(var(--sub-rgb), .72); background: rgba(var(--sub-rgb), .12); }
+.pso-tpl-stepbtn:focus-visible { outline: 2px solid rgb(var(--sub-rgb)); outline-offset: 2px; }
+.pso-tpl-stepnum { flex: none; padding: 1px 4px; border: 1px solid rgba(var(--sub-rgb), .32); border-radius: 3px; background: rgba(var(--sub-rgb), .1); color: rgb(var(--sub-rgb)); font: 650 7.8px/1.3 var(--wb-mono); letter-spacing: .03em; }
+.pso-tpl-steptitle { font-weight: 650; color: var(--wb-ink-bright); }
+.pso-tpl-stepcount { font: 550 8.1px/1.3 var(--wb-mono); color: var(--wb-ink-3); }
+.pso-tpl-steparrow { flex: none; color: var(--wb-ink-3); font: 600 10px/1 var(--wb-mono); }
+.pso-tpl-subempty { padding: 2px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .36); border-radius: 5px; color: var(--wb-ink-3); font-size: 8.8px; line-height: 1.45; white-space: nowrap; }
+.pso-wf-ownerstack { display: inline-flex; align-items: center; gap: 4px; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.pso-wf-ownersub { flex: none; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; margin-left: -4px; border: 1px solid rgba(var(--sub-rgb, var(--wb-edge-rgb)), .5); border-radius: 50%; background: rgba(var(--sub-rgb, var(--wb-edge-rgb)), .18); color: rgb(var(--sub-rgb, var(--wb-edge-rgb))); font: 700 7.5px/1 var(--wb-sans); letter-spacing: 0; }
+.pso-wf-ownersub:first-child { margin-left: 0; }
+.pso-wf-ownermore { flex: none; font: 650 8px/1 var(--wb-mono); color: var(--wb-ink-3); }
+.pso-wf-ownercount { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 9px/1.35 var(--wb-mono); color: var(--wb-ink-2); letter-spacing: .01em; }
 .pso-tpl-detail { min-width: 0; }
 .pso-tpl-source { margin-top: 9px; padding: 6px 8px; border: 1px dashed rgba(var(--wb-cyan-rgb), .32); border-radius: 6px; background: rgba(var(--wb-accent-deep-rgb), .18); color: var(--wb-cyan-soft); font-size: 8.9px; line-height: 1.55; }
 .pso-tpl-summary { padding: 8px 9px; border: 1px solid rgba(var(--wb-edge-rgb), .23); border-left: 3px solid var(--wb-cyan); border-radius: 6px 8px 8px 6px; background: rgba(var(--wb-surface-rgb), .42); color: var(--wb-ink); font-size: 10.2px; line-height: 1.66; }
@@ -6988,6 +7038,72 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return Math.max(0, score);
     }
 
+    const WF_SUBAGENT_TONES = ['violet', 'green', 'amber', 'cyan'];
+
+    function wfOwnerInitial(name) {
+      const chars = Array.from(text(name).trim());
+      for (let i = 0; i < chars.length; i += 1) {
+        if (/[\s\u200b-\u200f\u202a-\u202e\u2060\ufeff]/.test(chars[i])) continue;
+        const upper = Array.from(chars[i].toUpperCase());
+        return upper[0] || chars[i];
+      }
+      return '?';
+    }
+
+    function wfBuildTemplateSubagents(def, matches, childInsights) {
+      const ordered = asArray(childInsights).filter(function (child) { return child && child.id; }).slice()
+        .sort(function (a, b) { return num(a.createdAt) - num(b.createdAt); });
+      const participants = def.nodes.map(function () { return 0; });
+      const subagents = [];
+      for (let ci = 0; ci < ordered.length; ci += 1) {
+        const child = ordered[ci];
+        const name = text(child.name) || text(child.label) || child.id;
+        const label = text(child.label) || text(child.name) || child.id;
+        const status = text(child.status) || 'ended';
+        const timeline = asArray(child.timeline);
+        let actionCount = 0;
+        for (let ei = 0; ei < timeline.length; ei += 1) if (timeline[ei] && timeline[ei].kind === 'tool') actionCount += 1;
+        if (!actionCount && child.counts) actionCount = num(child.counts.toolCalls);
+        const steps = [];
+        for (let ni = 0; ni < def.nodes.length; ni += 1) {
+          const list = matches[ni] || [];
+          let count = 0;
+          for (let li = 0; li < list.length; li += 1) if (list[li].entry && list[li].entry.childId === child.id) count += 1;
+          if (!count) continue;
+          participants[ni] += 1;
+          steps.push({ nodeId: 'tpl-' + def.id + '-' + (ni + 1), number: String(ni + 1).padStart(2, '0'), title: text(def.nodes[ni].title), count: count });
+        }
+        subagents.push({ id: child.id, name: name, label: label, status: status, running: status === 'running', tone: WF_SUBAGENT_TONES[ci % WF_SUBAGENT_TONES.length], initial: wfOwnerInitial(name), actionCount: actionCount, steps: steps });
+      }
+      const count = def.nodes.length;
+      let fanoutIndex = -1;
+      let anchored = false;
+      if (count > 0) {
+        if (participants.some(function (n) { return n > 0; })) {
+          anchored = true;
+          for (let ni = 0; ni < count; ni += 1) {
+            if (text(def.nodes[ni].icon) === 'split' && participants[ni] > 0) { fanoutIndex = ni; break; }
+          }
+          if (fanoutIndex === -1) {
+            let best = 0;
+            for (let ni = 0; ni < count; ni += 1) if (participants[ni] > best) { best = participants[ni]; fanoutIndex = ni; }
+          }
+        } else {
+          for (let ni = 0; ni < count; ni += 1) if (text(def.nodes[ni].icon) === 'split') { fanoutIndex = ni; break; }
+        }
+        if (fanoutIndex === -1) fanoutIndex = 0;
+      }
+      const mergeIndex = count > 0 ? Math.min(fanoutIndex + 1, count - 1) : 0;
+      const branchMode = subagents.length >= 2;
+      const layoutSubagents = branchMode ? {
+        top: 302, height: 43 * subagents.length + 43, fanoutIndex: fanoutIndex, mergeIndex: mergeIndex,
+        fanoutTitle: anchored ? text(def.nodes[fanoutIndex].title) : '',
+        mergeTitle: anchored ? text(def.nodes[mergeIndex].title) : '',
+        anchored: anchored,
+      } : null;
+      return { subagents: subagents, branchMode: branchMode, layoutSubagents: layoutSubagents };
+    }
+
     function wfBuildTemplateProjection(params) {
       const t = params.t;
       const catalog = asArray(params.catalog);
@@ -7068,6 +7184,8 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         assigned.add(info);
       }
       const outsideEvents = infos.filter(function (info) { return !assigned.has(info) && !info.metaRead; }).map(function (info) { return info.ev; });
+      const subagentModel = wfBuildTemplateSubagents(def, matches, params.childInsights);
+      const subagents = subagentModel.subagents;
 
       const skillEvidence = params.skillEvidence;
       const assistantText = params.assistantText.toLowerCase();
@@ -7136,6 +7254,14 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         const events = displayList.map(function (info) { return info.ev; }).filter(Boolean);
         const owners = [];
         for (let li = 0; li < list.length; li += 1) if (list[li].entry.owner && owners.indexOf(list[li].entry.owner) === -1) owners.push(list[li].entry.owner);
+        const ownerItems = owners.map(function (ownerName, oi) {
+          if (ownerName === params.ownerMain) return { id: 'main', name: params.ownerMain, initial: wfOwnerInitial(params.ownerMain), tone: 'main', isMain: true };
+          for (let si = 0; si < subagents.length; si += 1) {
+            if (subagents[si].name === ownerName) return { id: subagents[si].id, name: ownerName, initial: subagents[si].initial, tone: subagents[si].tone, isMain: false };
+          }
+          return { id: 'other-' + oi, name: ownerName, initial: wfOwnerInitial(ownerName), tone: 'neutral', isMain: false };
+        });
+        ownerItems.sort(function (a, b) { return (a.isMain ? 0 : 1) - (b.isMain ? 0 : 1); });
         const runningMatch = list.some(function (info) { return info.ev.status === 'running'; });
         const errorMatch = list.some(function (info) { return info.ev.status === 'error'; });
         const okMatch = list.some(function (info) { return info.ev.status === 'ok'; });
@@ -7174,7 +7300,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           owner: owners.length ? owners.slice(0, 2).join(' + ') : t('wfTplTemplateOwner'), preset: def.id, events: [], candidates: [], skills: [], stats: [], rationale: [],
           upstream: i === 0 ? [] : [def.nodes[i - 1].title], downstream: i === count - 1 ? [] : [def.nodes[i + 1].title],
           template: {
-            def: def, source: source, raw: raw, guide: raw.proto || {}, observedEvents: events, observedInfos: displayList, observedTotal: list.length, owners: owners, status: tone,
+            def: def, source: source, raw: raw, guide: raw.proto || {}, observedEvents: events, observedInfos: displayList, observedTotal: list.length, owners: owners, ownerItems: ownerItems, status: tone,
             skillStates: skillStates, principles: principles, outsideEvents: i === count - 1 ? outsideEvents : [], outsideSkills: i === count - 1 ? dedupedOutside : [],
             acceptance: raw.icon === 'verify' ? acceptanceLedger : null,
             portfolio: (iconIn(raw.icon, ['measure', 'compare']) && params.portfolio && params.portfolio.observedCount) ? params.portfolio : null,
@@ -7186,13 +7312,20 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const nodeById = {};
       for (let i = 0; i < nodes.length; i += 1) nodeById[nodes[i].id] = nodes[i];
       const rail = wfBuildTemplateRail(def, nodes, t);
+      const branch = subagentModel.layoutSubagents;
+      const layout = {
+        width: 1320, height: 474, nodeY: 128, nodeH: 132, railY: 316, centers: columns.xs.map(function (x) { return x + columns.width / 2; }),
+        stages: def.stages.map(function (label, i) { return { number: String(i + 1).padStart(2, '0'), label: label, left: columns.xs[i] }; }),
+        loop: def.loop || null, railLinks: def.railLinks || [], rail: rail,
+      };
+      if (branch) {
+        layout.subagents = branch;
+        layout.railY = 316 + branch.height + 12;
+        layout.height = 474 + branch.height + 12;
+      }
       return {
         def: def, source: source, nodes: nodes, nodeById: nodeById,
-        layout: {
-          width: 1320, height: 474, nodeY: 128, nodeH: 132, railY: 316, centers: columns.xs.map(function (x) { return x + columns.width / 2; }),
-          stages: def.stages.map(function (label, i) { return { number: String(i + 1).padStart(2, '0'), label: label, left: columns.xs[i] }; }),
-          loop: def.loop || null, railLinks: def.railLinks || [], rail: rail,
-        },
+        layout: layout, subagents: subagents, branchMode: subagentModel.branchMode,
         outsideEvents: outsideEvents, outsideSkills: dedupedOutside,
         totalNodes: nodes.length, observedNodes: nodes.filter(function (n) { return n.template.observedEvents.length > 0; }).length,
       };
@@ -7295,7 +7428,12 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       }
       for (let i = 0; i < (L.railLinks || []).length; i += 1) {
         const link = L.railLinks[i]; const bottom = L.nodeY + L.nodeH;
-        add('rail-link-' + i, 'M' + link.x + ' ' + bottom + ' V' + L.railY, 'violet', true, 1.4, false);
+        add('rail-link-' + i, 'M' + link.x + ' ' + bottom + ' V' + (L.subagents ? L.subagents.top : L.railY), 'violet', true, 1.4, false);
+      }
+      if (L.subagents && L.subagents.anchored) {
+        const B = L.subagents; const bottom = L.nodeY + L.nodeH;
+        add('branch-fork', 'M' + L.centers[B.fanoutIndex] + ' ' + bottom + ' V' + (B.top - 3), 'violet', false, 1.8);
+        add('branch-merge', 'M' + L.centers[B.mergeIndex] + ' ' + B.top + ' V' + (bottom + 3), 'violet', false, 1.8);
       }
       return h('svg', { className: 'pso-wf-wires', viewBox: '0 0 ' + L.width + ' ' + L.height, style: { height: L.height + 'px', width: L.width + 'px' }, 'aria-hidden': 'true', focusable: 'false' },
         h('defs', null, Object.keys(colors).map(function (name) {
@@ -7306,16 +7444,17 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 
     function WorkflowTemplateRail(props) {
       const rail = props.rail;
+      const top = props.top === undefined ? 316 : num(props.top);
       if (!rail) return null;
       if (rail.kind === 'compare') {
-        return h('div', { className: 'pso-tpl-rail pso-tpl-tone is-' + (rail.tone || 'amber'), 'data-template-rail': 'compare', style: { top: 316 + 'px' } },
+        return h('div', { className: 'pso-tpl-rail pso-tpl-tone is-' + (rail.tone || 'amber'), 'data-template-rail': 'compare', style: { top: top + 'px' } },
           h('div', { className: 'pso-tpl-railhead' }, h('span', { className: 'pso-tpl-railtitle' }, rail.title), h('span', { className: 'pso-tpl-railtag pso-tpl-tone is-' + (rail.tagTone || 'green') }, rail.tag)),
           h('div', { className: 'pso-tpl-cmp' },
             h('div', { className: 'pso-tpl-evcard pso-tpl-tone is-' + rail.before.tone }, h('span', { className: 'pso-tpl-evlabel' }, rail.before.label), h('strong', { className: 'pso-tpl-evvalue' }, rail.before.value), h('span', { className: 'pso-tpl-evmeta' }, rail.before.meta)),
             h('div', { className: 'pso-tpl-bridge' }, h('span', { className: 'pso-tpl-bridgearrow', 'aria-hidden': 'true' }, '────▶'), h('strong', null, rail.bridge.label), h('small', null, rail.bridge.meta), rail.bridge.verdict ? h('span', { className: 'pso-tpl-verdict pso-tpl-tone is-' + (rail.bridge.verdictTone || 'green') }, rail.bridge.verdict) : null),
             h('div', { className: 'pso-tpl-evcard pso-tpl-tone is-' + rail.after.tone }, h('span', { className: 'pso-tpl-evlabel' }, rail.after.label), h('strong', { className: 'pso-tpl-evvalue' }, rail.after.value), h('span', { className: 'pso-tpl-evmeta' }, rail.after.meta))));
       }
-      return h('div', { className: 'pso-tpl-rail', 'data-template-rail': 'cards', style: { top: 316 + 'px' } },
+      return h('div', { className: 'pso-tpl-rail', 'data-template-rail': 'cards', style: { top: top + 'px' } },
         h('div', { className: 'pso-tpl-railhead' }, h('span', { className: 'pso-tpl-railtitle' }, rail.title), h('span', { className: 'pso-tpl-railtag pso-tpl-tone is-' + (rail.tagTone || 'violet') }, rail.tag)),
         h('div', { className: 'pso-tpl-cards' }, asArray(rail.items).map(function (item, i) {
           return h('div', { key: i, className: 'pso-tpl-branchcard pso-tpl-tone is-' + (item.tone || 'violet') },
@@ -7323,6 +7462,44 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
             h('p', { className: 'pso-tpl-cardbody' }, item.body),
             asArray(item.chips).length ? h('div', { className: 'pso-tpl-cardchips' }, item.chips.map(function (chip) { return h('span', { key: chip }, chip); })) : null,
             item.note ? h('p', { className: 'pso-tpl-cardnote' }, item.note) : null);
+        })));
+    }
+
+    function WorkflowTemplateSubagentRail(props) {
+      const t = props.t;
+      const subagents = asArray(props.subagents);
+      const branch = props.branch;
+      if (!branch || !subagents.length) return null;
+      const route = branch.anchored
+        ? h('span', { className: 'pso-tpl-subroute' }, fmt(t('wfTplSubagentRoute'), { from: branch.fanoutTitle, n: subagents.length, to: branch.mergeTitle }))
+        : null;
+      return h('section', { className: 'pso-tpl-subrail', 'data-template-rail': 'subagents', 'aria-label': t('wfTplSubagentRailTitle'), style: { top: branch.top + 'px', height: branch.height + 'px' } },
+        h('div', { className: 'pso-tpl-subhead' },
+          h('span', { className: 'pso-tpl-subtitle' }, t('wfTplSubagentRailTitle')),
+          route,
+          h('span', { className: 'pso-tpl-subnote' }, t('wfTplSubagentNote'))),
+        h('div', { className: 'pso-tpl-subrows' }, subagents.map(function (sub) {
+          const steps = [];
+          asArray(sub.steps).forEach(function (step, si) {
+            if (si) steps.push(h('span', { key: 'arrow-' + si, className: 'pso-tpl-steparrow', 'aria-hidden': 'true' }, '→'));
+            const stepTitle = t('wfTplSubagentOpenNode') + ' · ' + step.number + ' ' + step.title;
+            steps.push(h('button', {
+              key: step.nodeId, type: 'button', className: 'pso-tpl-stepbtn', 'data-step-node': step.nodeId, title: stepTitle, 'aria-label': stepTitle,
+              onClick: function () { if (props.onSelect) props.onSelect(step.nodeId); },
+            },
+            h('span', { className: 'pso-tpl-stepnum' }, step.number),
+            h('span', { className: 'pso-tpl-steptitle' }, step.title),
+            h('span', { className: 'pso-tpl-stepcount' }, fmt(t('wfTplSubagentStepCount'), { n: step.count }))));
+          });
+          return h('div', { key: sub.id, className: 'pso-tpl-subrow pso-tpl-subtone is-' + sub.tone, 'data-subagent-id': sub.id, 'data-subagent-status': sub.status },
+            h('div', { className: 'pso-tpl-subagent' },
+              h('span', { className: 'pso-tpl-subavatar', 'aria-hidden': 'true' }, sub.initial),
+              h('span', { className: 'pso-tpl-subwho' },
+                h('strong', { title: sub.name }, sub.name),
+                sub.label && sub.label !== sub.name ? h('small', { title: sub.label }, sub.label) : null),
+              h('span', { className: 'pso-tpl-subpill' + (sub.running ? ' is-running' : '') }, sub.running ? t('wfTplSubagentRunning') : t('wfTplSubagentEnded'))),
+            h('div', { className: 'pso-tpl-substeps' },
+              steps.length ? steps : h('span', { className: 'pso-tpl-subempty' }, t('wfTplSubagentNoSteps'))));
         })));
     }
 
@@ -7833,10 +8010,23 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const tone = node.tone || 'neutral';
       const cls = 'pso-wf-node is-' + tone + (props.selected ? ' is-selected' : '');
       const style = { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' };
+      const ownerItems = props.branchMode && node.template ? asArray(node.template.ownerItems) : [];
+      const stackMode = ownerItems.length > 1;
+      const shownOwners = stackMode ? ownerItems.slice(0, 5) : [];
+      const hiddenOwners = stackMode ? ownerItems.length - shownOwners.length : 0;
+      const ownerLabel = stackMode
+        ? h('span', { className: 'pso-wf-ownerstack', title: ownerItems.map(function (item) { return item.name; }).join(' + '), 'data-owner-count': String(ownerItems.length) },
+            shownOwners.map(function (item) {
+              return h('span', { key: item.id, className: 'pso-wf-ownersub pso-tpl-subtone is-' + item.tone, 'data-owner-tone': item.tone }, item.initial);
+            }),
+            hiddenOwners > 0 ? h('span', { key: 'more', className: 'pso-wf-ownermore' }, '+' + hiddenOwners) : null,
+            h('span', { key: 'count', className: 'pso-wf-ownercount' }, fmt(t('wfTplSubagentCollab'), { n: ownerItems.length })))
+        : (node.kickerLabel ? h('span', { className: 'owner' }, node.kickerLabel) : null);
+      const hasOwner = stackMode || !!node.kickerLabel;
       const body = [
         h('div', { key: 'k', className: 'pso-wf-kicker' },
-          node.kickerLabel ? h('span', { className: 'owner' }, node.kickerLabel) : null,
-          node.kickerLabel ? h('span', { className: 'sep', 'aria-hidden': 'true' }) : null,
+          ownerLabel,
+          hasOwner ? h('span', { key: 'sep', className: 'sep', 'aria-hidden': 'true' }) : null,
           h('span', { className: 'state is-' + (node.stateTone || tone) }, node.kickerState)),
         h('div', { key: 't', className: 'pso-wf-node-title' }, node.title),
       ];
@@ -8507,9 +8697,10 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const templateCanvas = tplModel ? h('div', { className: 'pso-wf-canvas pso-tpl-canvas', style: { height: tplLayout.height + 'px' }, 'data-template-canvas': tplModel.def.id },
         h(WorkflowTemplateWires, { model: tplModel }),
         asArray(tplLayout.stages).map(function (stage) { return h('div', { key: 'stage-' + stage.number, className: 'pso-wf-stage-label', style: { left: stage.left + 'px' } }, h('b', null, stage.number), stage.label); }),
-        tplModel.nodes.map(function (node) { return h(WorkflowNode, { key: node.id, t: t, node: node, selected: selectedId === node.id, onSelect: function (id) { setSelectedId(id); } }); }),
+        tplModel.nodes.map(function (node) { return h(WorkflowNode, { key: node.id, t: t, node: node, branchMode: !!tplModel.branchMode, selected: selectedId === node.id, onSelect: function (id) { setSelectedId(id); } }); }),
         tplModel.def.loop ? h('span', { className: 'pso-tpl-loop-label', style: { left: ((tplLayout.centers[tplModel.def.loop.from] + tplLayout.centers[tplModel.def.loop.to]) / 2) + 'px', top: (128 + 132 + 13) + 'px' } }, tplModel.def.loop.label) : null,
-        h(WorkflowTemplateRail, { rail: tplLayout.rail })) : null;
+        tplLayout.subagents ? h(WorkflowTemplateSubagentRail, { t: t, subagents: tplModel.subagents, branch: tplLayout.subagents, onSelect: function (id) { setSelectedId(id); } }) : null,
+        h(WorkflowTemplateRail, { rail: tplLayout.rail, top: tplLayout.railY })) : null;
       return h('section', { className: 'pso-wb pso-wb-cut pso-wf' + (selected ? ' is-detail-open' : ''), 'data-skin': skin, 'aria-label': t('wbRegionLabel') },
         h('header', { className: 'pso-wf-hero pso-wb-cut' },
           h('div', { className: 'pso-wf-hero-brand' },
