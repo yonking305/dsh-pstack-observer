@@ -815,6 +815,7 @@ window.__ModuleLoader__.load({
         wfRepPlainNotVerified: 'What it did NOT verify',
         wfRepPlainBottomLine: 'Bottom line',
         wfRepSubitemsTitle: 'What each of the {n} tests checks',
+        wfRepNoCategories: 'No key test items were produced for any category. Check the gaps on the right.',
         wfRepRunningNote: 'Verification is still running; this report may be out of date.',
         wfRepStatReceipts: 'execution receipts',
         wfRepStatPassed: 'passed',
@@ -1624,6 +1625,7 @@ window.__ModuleLoader__.load({
         wfRepPlainNotVerified: '这次没有验证什么',
         wfRepPlainBottomLine: '一句话结论',
         wfRepSubitemsTitle: '这 {n} 项分别在测什么',
+        wfRepNoCategories: '这份报告没有生成任何分类的关键测试项，请查看右侧的覆盖缺口。',
         wfRepRunningNote: '验收仍在运行，报告可能过时。',
         wfRepStatReceipts: '个执行回执',
         wfRepStatPassed: '通过',
@@ -3584,6 +3586,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-rep-plaincol.is-verified li::before { content: "✓"; color: var(--wb-green); }
 .pso-rep-plaincol.is-missing li::before { content: "○"; color: var(--wb-amber); }
 .pso-rep-plaincol.is-empty { opacity: .68; }
+.pso-rep-nocats { margin: 4px 2px 0 !important; }
 .pso-rep-subitems { margin-top: 6px; padding: 6px 8px 7px; border: 1px dashed rgba(var(--wb-edge-rgb), .34); border-radius: 7px; background: rgba(var(--wb-surface-rgb), .28); }
 .pso-rep-subitemshead { margin-bottom: 4px; font-size: 8.8px; line-height: 1.4; font-weight: 700; color: var(--wb-ink-3); letter-spacing: .01em; }
 .pso-rep-subitemslist { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
@@ -9542,11 +9545,16 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           h('p', { className: 'pso-rep-casenote' }, t('wfRepCasesNote')),
           caseList));
 
+      const visibleCats = report ? WF_REPORT_CATEGORY_META.map(function (meta) {
+        const cat = report.categories[meta.id] || { id: meta.id, summary: '', items: [], gaps: [] };
+        return { meta: meta, cat: cat };
+      }).filter(function (entry) { return entry.cat.items.length > 0; }) : EMPTY;
       const categoryNode = report ? h('section', { className: 'pso-rep-coverage', 'data-rep-coverage': '1' },
         h('div', { className: 'pso-rep-sechead' },
           h('div', null, h('h3', null, t('wfRepCoverTitle')), h('p', null, t('wfRepCoverSub')))),
-        h('div', { className: 'pso-rep-cats' }, WF_REPORT_CATEGORY_META.map(function (meta) {
-          const cat = report.categories[meta.id] || { id: meta.id, summary: '', items: [], gaps: [] };
+        visibleCats.length ? h('div', { className: 'pso-rep-cats' }, visibleCats.map(function (entry) {
+          const meta = entry.meta;
+          const cat = entry.cat;
           let passedItems = 0;
           let failedItems = 0;
           let unknownItems = 0;
@@ -9607,7 +9615,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
               cat.gaps.length ? h('ul', { className: 'pso-rep-catgaps' }, cat.gaps.map(function (gap, gi) {
                 return h('li', { key: gi, className: 'pso-rep-catgap' }, h('b', null, t('wfRepCatGapTag')), h('span', null, gap));
               })) : null));
-        }))) : null;
+        })) : h('p', { className: 'pso-rep-noev pso-rep-nocats', 'data-rep-no-categories': '1' }, t('wfRepNoCategories'))) : null;
 
       const sourceBlock = h('section', { className: 'pso-rep-sideblock is-source', 'data-rep-source': '1' },
         h('span', { className: 'pso-rep-sourceicon', 'aria-hidden': 'true' }, '▤'),
