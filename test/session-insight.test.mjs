@@ -369,6 +369,23 @@ test('clips dialog and tool text at fixed character boundaries', () => {
   assert.equal(json.includes('x'.repeat(1601)), false);
 });
 
+test('test-runner output keeps every listed test name within the extended output budget', () => {
+  const header = makeHeader({ id: 'root-tests', createdAt: 1000, cwd: '/work/project' });
+  const lines = Array.from({ length: 67 }, (_, i) => `ok ${i + 1} - test ${i + 1} checks detailed report behavior case ${'x'.repeat(20)}`).join('\n') + '\n1..67\n# tests 67\n# pass 67\n# fail 0';
+  const events = [
+    T('turn/start', 1100, { turn: 1 }),
+    toolCall(1100, 'c1', 'bash', { description: 'Run full tests', command: 'node --test test.mjs' }, { turn: 1, step: 1 }),
+    toolResult(1200, 'c1', lines),
+    T('turn/end', 1300, { turn: 1, reason: { kind: 'completed' } }),
+  ];
+  const insight = analyzeSession(header, events, { generatedAt: 2000 });
+  const item = insight.timeline.find((entry) => entry.callId === 'c1');
+  assert.ok(item.output.length > 1600);
+  assert.ok(item.output.length <= INSIGHT_LIMITS.testOutput);
+  assert.ok(item.output.includes('ok 67 - test 67 checks'));
+  assert.equal(item.output.includes('"subitems"'), false);
+});
+
 test('tool summaries follow the documented per-tool rules', () => {
   assert.equal(summarizeToolCall('pstack_subagent', JSON.stringify({ description: 'D', name: 'n', prompt: 'p' })), 'D');
   assert.equal(summarizeToolCall('pstack_subagent', JSON.stringify({ name: 'only-name', prompt: 'p' })), 'only-name');

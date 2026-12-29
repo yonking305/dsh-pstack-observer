@@ -814,6 +814,7 @@ window.__ModuleLoader__.load({
         wfRepPlainVerified: 'What this actually verified',
         wfRepPlainNotVerified: 'What it did NOT verify',
         wfRepPlainBottomLine: 'Bottom line',
+        wfRepSubitemsTitle: 'What each of the {n} tests checks',
         wfRepRunningNote: 'Verification is still running; this report may be out of date.',
         wfRepStatReceipts: 'execution receipts',
         wfRepStatPassed: 'passed',
@@ -1622,6 +1623,7 @@ window.__ModuleLoader__.load({
         wfRepPlainVerified: '这次真正验证了什么',
         wfRepPlainNotVerified: '这次没有验证什么',
         wfRepPlainBottomLine: '一句话结论',
+        wfRepSubitemsTitle: '这 {n} 项分别在测什么',
         wfRepRunningNote: '验收仍在运行，报告可能过时。',
         wfRepStatReceipts: '个执行回执',
         wfRepStatPassed: '通过',
@@ -3582,6 +3584,17 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-rep-plaincol.is-verified li::before { content: "✓"; color: var(--wb-green); }
 .pso-rep-plaincol.is-missing li::before { content: "○"; color: var(--wb-amber); }
 .pso-rep-plaincol.is-empty { opacity: .68; }
+.pso-rep-subitems { margin-top: 6px; padding: 6px 8px 7px; border: 1px dashed rgba(var(--wb-edge-rgb), .34); border-radius: 7px; background: rgba(var(--wb-surface-rgb), .28); }
+.pso-rep-subitemshead { margin-bottom: 4px; font-size: 8.8px; line-height: 1.4; font-weight: 700; color: var(--wb-ink-3); letter-spacing: .01em; }
+.pso-rep-subitemslist { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.pso-rep-subitem { display: flex; align-items: flex-start; gap: 5px; font-size: 9.2px; line-height: 1.6; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-subitemmark { flex: none; width: 12px; margin-top: 1px; text-align: center; font: 700 8.5px/1.5 var(--wb-mono); }
+.pso-rep-subitem.is-passed .pso-rep-subitemmark { color: var(--wb-green); }
+.pso-rep-subitem.is-failed .pso-rep-subitemmark { color: var(--wb-red); }
+.pso-rep-subitem.is-unknown .pso-rep-subitemmark { color: var(--wb-amber); }
+.pso-rep-subitemcopy { min-width: 0; }
+.pso-rep-subitemcopy strong { font-weight: 650; color: var(--wb-ink); }
+.pso-rep-subitemcopy span { margin-left: 5px; color: var(--wb-ink-3); }
 
 .pso-rep-banner { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding: 8px 10px; border: 1px solid rgba(var(--wb-amber-rgb), .42); border-radius: 9px; background: rgba(var(--wb-amber-rgb), .08); color: var(--wb-ink); font-size: 10.5px; line-height: 1.5; }
 .pso-rep-banner.is-error { align-items: flex-start; border-color: rgba(var(--wb-red-rgb), .42); background: rgba(var(--wb-red-rgb), .09); }
@@ -9205,7 +9218,20 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           const what = text(it.what !== undefined ? it.what : (it.detail !== undefined ? it.detail : it.description));
           const impact = text(it.impact);
           if (!caseId && !name && !what) continue;
-          bucket.items.push({ caseId: caseId, name: name, status: wfReportItemStatus(it.status), what: what, impact: impact });
+          const subitems = [];
+          const rawSubs = asArray(it.subitems !== undefined ? it.subitems : it.subItems);
+          for (let si = 0; si < rawSubs.length; si += 1) {
+            const sub = rawSubs[si];
+            if (!sub || typeof sub !== 'object') continue;
+            const subName = text(sub.name !== undefined ? sub.name : sub.title).trim();
+            const subWhat = text(sub.what !== undefined ? sub.what : sub.detail).trim();
+            if (!subName && !subWhat) continue;
+            subitems.push({ name: subName, status: wfReportItemStatus(sub.status), what: subWhat });
+            if (subitems.length >= 80) break;
+          }
+          const normalizedItem = { caseId: caseId, name: name, status: wfReportItemStatus(it.status), what: what, impact: impact };
+          if (subitems.length) normalizedItem.subitems = subitems;
+          bucket.items.push(normalizedItem);
         }
         const rawGaps = asArray(entry.gaps);
         for (let j = 0; j < rawGaps.length; j += 1) {
@@ -9534,11 +9560,13 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
               h('span', { className: 'pso-rep-catglyph', 'aria-hidden': 'true' }, meta.glyph),
               h('div', { className: 'pso-rep-catintro' },
                 h('div', { className: 'pso-rep-cattitleline' }, h('strong', null, t(meta.titleKey)), h('small', null, t(meta.subKey))),
-                h('div', { className: 'pso-rep-catcounts' },
-                  h('span', { className: 'pso-rep-count is-items', title: t('wfRepCatItemsHint') }, h('b', null, String(cat.items.length)), ' ', t('wfRepCatItems')),
-                  h('span', { className: 'pso-rep-count is-pass' }, h('b', null, String(passedItems)), ' ', t('wfRepStatPassed')),
-                  h('span', { className: 'pso-rep-count is-fail' }, h('b', null, String(failedItems)), ' ', t('wfRepStatFailed')),
-                  h('span', { className: 'pso-rep-count is-unknown' }, h('b', null, String(unknownItems)), ' ', t('wfRepStatUncertain'))))),
+                cat.items.length
+                  ? h('div', { className: 'pso-rep-catcounts' },
+                    h('span', { className: 'pso-rep-count is-items', title: t('wfRepCatItemsHint') }, h('b', null, String(cat.items.length)), ' ', t('wfRepCatItems')),
+                    h('span', { className: 'pso-rep-count is-pass' }, h('b', null, String(passedItems)), ' ', t('wfRepStatPassed')),
+                    h('span', { className: 'pso-rep-count is-fail' }, h('b', null, String(failedItems)), ' ', t('wfRepStatFailed')),
+                    h('span', { className: 'pso-rep-count is-unknown' }, h('b', null, String(unknownItems)), ' ', t('wfRepStatUncertain')))
+                  : null)),
             h('div', { className: 'pso-rep-catbody' },
               cat.summary ? h('p', { className: 'pso-rep-catsummary' }, cat.summary) : null,
               cat.items.length ? h('ul', { className: 'pso-rep-items' }, cat.items.map(function (item, idx) {
@@ -9556,7 +9584,19 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
                       itemStatus === 'passed' ? null : h('span', { className: 'pso-rep-itembadge is-' + itemStatus }, statusLabel),
                       item.caseId ? h('span', { className: 'pso-rep-itemcase' + (exists ? '' : ' is-missing'), title: exists ? fmt(t('wfAccJumpTitle'), { id: item.caseId }) : t('wfRepItemCaseMissing') + ' · ' + item.caseId }, item.caseId) : null),
                     item.what ? h('p', { className: 'pso-rep-itemwhat' }, item.what) : null,
-                    item.impact ? h('p', { className: 'pso-rep-itemimpact' }, h('b', null, t('wfRepImpactLabel')), item.impact) : null),
+                    item.impact ? h('p', { className: 'pso-rep-itemimpact' }, h('b', null, t('wfRepImpactLabel')), item.impact) : null,
+                    asArray(item.subitems).length ? h('div', { className: 'pso-rep-subitems', 'data-rep-subitems': String(item.subitems.length) },
+                      h('div', { className: 'pso-rep-subitemshead' }, fmt(t('wfRepSubitemsTitle'), { n: item.subitems.length })),
+                      h('ul', { className: 'pso-rep-subitemslist' }, item.subitems.map(function (sub, subIdx) {
+                        const subStatus = sub.status === 'passed' || sub.status === 'failed' ? sub.status : 'unknown';
+                        const subMark = subStatus === 'passed' ? '✓' : (subStatus === 'failed' ? '✕' : '?');
+                        return h('li', { key: subIdx, className: 'pso-rep-subitem is-' + subStatus },
+                          h('span', { className: 'pso-rep-subitemmark', 'aria-hidden': 'true' }, subMark),
+                          h('div', { className: 'pso-rep-subitemcopy' },
+                            h('strong', null, sub.name || sub.what),
+                            sub.name && sub.what ? h('span', null, sub.what) : null));
+                      })))
+                    : null),
                 ];
                 const rowLabel = statusLabel + ' · ' + name + (item.what ? ' — ' + item.what : '');
                 return h('li', { key: (item.caseId || 'item') + '-' + idx, className: 'pso-rep-item is-' + itemStatus, 'data-rep-item': item.caseId || '' },

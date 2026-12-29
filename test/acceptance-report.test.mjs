@@ -306,6 +306,26 @@ test('plain-language summary is normalized, bounded, and classification rules re
   assert.match(built.system, /everyday words/i);
 });
 
+test('subitems explain each listed test and are normalized against the schema', () => {
+  const payload = makeAiPayload();
+  payload.categories[0].items[0].subitems = [
+    { name: '超限报告被拒绝', status: 'passed', what: '检查过大的报告请求会返回 413，不会继续调用模型。' },
+    { name: '输入指纹稳定', status: 'PASSED', what: '相同回执重复计算得到同一个指纹。' },
+    { name: '坏数据示例', status: 'weird', what: 123 },
+    { name: '', status: 'failed', what: '' },
+  ];
+  const result = normalizeAcceptanceReportOutput(payload, makeInput());
+  assert.deepEqual(result.categories[0].items[0].subitems, [
+    { name: '超限报告被拒绝', status: 'passed', what: '检查过大的报告请求会返回 413，不会继续调用模型。' },
+    { name: '输入指纹稳定', status: 'passed', what: '相同回执重复计算得到同一个指纹。' },
+    { name: '坏数据示例', status: 'unknown', what: '' },
+  ]);
+  const built = buildAcceptanceReportPrompt(makeInput());
+  assert.match(built.system, /"subitems"/);
+  assert.match(built.system, /never invent test names/i);
+  assert.match(built.system, /every listed one/i);
+});
+
 test('report generation uses the lowest advertised reasoning effort and omits it for non-reasoning models', async () => {
   const payload = JSON.stringify(makeAiPayload());
   const calls = [];
