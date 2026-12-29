@@ -810,6 +810,10 @@ window.__ModuleLoader__.load({
         wfRepBoundaryTag: 'Decision boundary',
         wfRepBoundaryStrong: 'Pass / fail follows the raw receipts.',
         wfRepBoundaryText: 'The model only classifies, explains, and suggests next steps. It never changes the verdict.',
+        wfRepPlainTitle: 'In plain words',
+        wfRepPlainVerified: 'What this actually verified',
+        wfRepPlainNotVerified: 'What it did NOT verify',
+        wfRepPlainBottomLine: 'Bottom line',
         wfRepRunningNote: 'Verification is still running; this report may be out of date.',
         wfRepStatReceipts: 'execution receipts',
         wfRepStatPassed: 'passed',
@@ -1614,6 +1618,10 @@ window.__ModuleLoader__.load({
         wfRepBoundaryTag: '判定边界',
         wfRepBoundaryStrong: '通过 / 失败以原始回执为准。',
         wfRepBoundaryText: '模型只负责归类、解释与建议，不会修改结论。',
+        wfRepPlainTitle: '大白话总结',
+        wfRepPlainVerified: '这次真正验证了什么',
+        wfRepPlainNotVerified: '这次没有验证什么',
+        wfRepPlainBottomLine: '一句话结论',
         wfRepRunningNote: '验收仍在运行，报告可能过时。',
         wfRepStatReceipts: '个执行回执',
         wfRepStatPassed: '通过',
@@ -3557,6 +3565,23 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-rep-truth { padding: 7px 9px; border: 1px dashed rgba(var(--wb-amber-rgb), .42); border-radius: 7px; background: rgba(var(--wb-amber-rgb), .055); color: var(--wb-ink-2); font-size: 9.4px; line-height: 1.6; }
 .pso-rep-truth-tag { display: inline-block; margin-right: 5px; padding: 0 5px; border: 1px solid rgba(var(--wb-amber-rgb), .35); border-radius: 3px; color: var(--wb-amber); font-weight: 650; background: rgba(var(--wb-amber-rgb), .07); }
 .pso-rep-truth b { color: var(--wb-ink); }
+.pso-rep-plain { margin-top: 10px; padding: 11px 14px 12px; border: 1px solid rgba(var(--wb-cyan-rgb), .34); border-left: 4px solid var(--wb-cyan); border-radius: 11px; background: linear-gradient(110deg, rgba(var(--wb-cyan-rgb), .1), rgba(var(--wb-surface-rgb), .46) 58%, rgba(var(--wb-surface-rgb), .28)); box-shadow: 0 5px 15px rgba(var(--wb-shadow-rgb), .08), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .1); }
+.pso-rep-plainhead { display: flex; align-items: center; gap: 7px; font-size: 11px; line-height: 1.35; font-weight: 760; letter-spacing: .02em; color: var(--wb-cyan-soft); }
+.pso-rep-plainhead::before { content: "▤"; font-size: 11px; line-height: 1; }
+.pso-rep-plainbottom { margin: 6px 0 0 !important; font-size: 14px; line-height: 1.55; font-weight: 750; color: var(--wb-ink-bright); overflow-wrap: anywhere; }
+.pso-rep-plaingrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; margin-top: 9px; }
+.pso-rep-plaincol { min-width: 0; padding: 8px 10px 9px; border: 1px solid rgba(var(--wb-edge-rgb), .26); border-radius: 8px; background: rgba(var(--wb-surface-rgb), .34); }
+.pso-rep-plaincol.is-verified { border-color: rgba(var(--wb-green-rgb), .3); background: linear-gradient(120deg, rgba(var(--wb-green-rgb), .075), rgba(var(--wb-surface-rgb), .36)); }
+.pso-rep-plaincol.is-missing { border-color: rgba(var(--wb-amber-rgb), .32); background: linear-gradient(120deg, rgba(var(--wb-amber-rgb), .075), rgba(var(--wb-surface-rgb), .36)); }
+.pso-rep-plaincol h4 { display: flex; align-items: center; gap: 5px; margin: 0 0 5px; font-size: 10px; line-height: 1.35; font-weight: 750; color: var(--wb-ink); }
+.pso-rep-plaincol.is-verified h4 { color: var(--wb-green); }
+.pso-rep-plaincol.is-missing h4 { color: var(--wb-amber); }
+.pso-rep-plaincol ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pso-rep-plaincol li { position: relative; padding-left: 15px; font-size: 10px; line-height: 1.6; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-plaincol li::before { position: absolute; left: 0; top: 0; font: 700 9.5px/1.7 var(--wb-mono); }
+.pso-rep-plaincol.is-verified li::before { content: "✓"; color: var(--wb-green); }
+.pso-rep-plaincol.is-missing li::before { content: "○"; color: var(--wb-amber); }
+.pso-rep-plaincol.is-empty { opacity: .68; }
 
 .pso-rep-banner { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding: 8px 10px; border: 1px solid rgba(var(--wb-amber-rgb), .42); border-radius: 9px; background: rgba(var(--wb-amber-rgb), .08); color: var(--wb-ink); font-size: 10.5px; line-height: 1.5; }
 .pso-rep-banner.is-error { align-items: flex-start; border-color: rgba(var(--wb-red-rgb), .42); background: rgba(var(--wb-red-rgb), .09); }
@@ -3726,6 +3751,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 @media (max-width: 980px) {
   .pso-rep-verdict { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .pso-rep-verdict > .pso-rep-truth { grid-column: 1 / -1; }
+  .pso-rep-plaingrid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .pso-wb.pso-rep-portal { padding: 12px; }
@@ -9228,8 +9254,25 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       let durationMs = null;
       const durationRaw = typeof src.durationMs === 'number' ? src.durationMs : src.duration;
       if (typeof durationRaw === 'number' && isFinite(durationRaw) && durationRaw >= 0) durationMs = durationRaw;
+      const plainSrc = src.plain && typeof src.plain === 'object' ? src.plain : {};
+      const plainList = function (value) {
+        const out = [];
+        const list = asArray(value);
+        for (let i = 0; i < list.length; i += 1) {
+          const line = text(list[i]).trim();
+          if (!line) continue;
+          out.push(line.slice(0, 300));
+          if (out.length >= 6) break;
+        }
+        return out;
+      };
       return {
         headline: text(src.headline),
+        plain: {
+          verified: plainList(plainSrc.verified),
+          notVerified: plainList(plainSrc.notVerified),
+          bottomLine: text(plainSrc.bottomLine).trim().slice(0, 500),
+        },
         categories: categories,
         failures: failures,
         gaps: gaps,
@@ -9626,6 +9669,24 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           h('span', { 'aria-hidden': 'true' }, '·'),
           h('span', null, t('wfRepFootAi'))));
 
+      const plainData = report && report.plain ? report.plain : null;
+      const plainVerified = plainData ? asArray(plainData.verified).map(text).filter(Boolean) : EMPTY;
+      const plainNotVerified = plainData ? asArray(plainData.notVerified).map(text).filter(Boolean) : EMPTY;
+      const plainBottomLine = plainData ? text(plainData.bottomLine) : '';
+      const plainNode = plainData && (plainVerified.length || plainNotVerified.length || plainBottomLine)
+        ? h('section', { className: 'pso-rep-plain', 'data-rep-plain': '1' },
+          h('div', { className: 'pso-rep-plainhead' }, t('wfRepPlainTitle')),
+          plainBottomLine ? h('p', { className: 'pso-rep-plainbottom', 'data-rep-plain-bottom': '1' }, plainBottomLine) : null,
+          (plainVerified.length || plainNotVerified.length)
+            ? h('div', { className: 'pso-rep-plaingrid' },
+              plainVerified.length ? h('div', { className: 'pso-rep-plaincol is-verified', 'data-rep-plain-verified': '1' },
+                h('h4', null, t('wfRepPlainVerified')),
+                h('ul', null, plainVerified.map(function (line, i) { return h('li', { key: i }, line); }))) : null,
+              plainNotVerified.length ? h('div', { className: 'pso-rep-plaincol is-missing', 'data-rep-plain-missing': '1' },
+                h('h4', null, t('wfRepPlainNotVerified')),
+                h('ul', null, plainNotVerified.map(function (line, i) { return h('li', { key: i }, line); }))) : null) : null)
+        : null;
+
       const aiState = loading && !report ? 'loading' : (error ? 'error' : (report ? 'ready' : (noCases ? 'empty' : 'idle')));
       const headerNode = h('header', { className: 'pso-rep-head' },
         h('div', { className: 'pso-rep-titleblock' },
@@ -9659,6 +9720,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
         fmt(t('wfRepRegenBusy'), { cases: input.cases.length })) : null,
       h('div', { className: 'pso-rep-scroll', 'data-rep-scroll': '1' },
         verdictNode,
+        plainNode,
         stateClass === 'running' ? h('div', { className: 'pso-rep-warn', role: 'status', 'data-rep-running': '1' },
           h('b', { 'aria-hidden': 'true' }, '!'), h('span', null, t('wfRepRunningNote'))) : null,
         staleBanner,

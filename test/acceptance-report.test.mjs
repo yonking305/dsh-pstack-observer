@@ -75,6 +75,11 @@ function makeInput(overrides = {}) {
 function makeAiPayload(overrides = {}) {
   return {
     headline: '健康检查失败，其余证据有限',
+    plain: {
+      verified: ['接口健康检查返回了 500；自动测试已执行。'],
+      notVerified: ['还没有验证数据库连接失败后的恢复路径。'],
+      bottomLine: '这次只证明了接口会报错，还不能确认服务可以恢复。',
+    },
     categories: [
       {
         id: 'api',
@@ -167,6 +172,11 @@ test('generateAcceptanceReport normalizes fenced model JSON and drops invalid ci
   assert.deepEqual(report.model, { provider: 'deepseek', model: 'deepseek-chat' });
   assert.equal(report.cached, undefined);
   assert.equal(report.headline, '健康检查失败，其余证据有限');
+  assert.deepEqual(report.plain, {
+    verified: ['接口健康检查返回了 500；自动测试已执行。'],
+    notVerified: ['还没有验证数据库连接失败后的恢复路径。'],
+    bottomLine: '这次只证明了接口会报错，还不能确认服务可以恢复。',
+  });
   assert.equal(llm.calls.length, 1);
 
   assert.deepEqual(report.categories.map((category) => category.id), ['api', 'e2e', 'real-behavior', 'other']);
@@ -269,6 +279,31 @@ test('prompt marks receipts as untrusted evidence and the request carries reason
   const built = buildAcceptanceReportPrompt(makeInput({ locale: 'en' }));
   assert.equal(built.system, system);
   assert.equal(typeof built.user, 'string');
+});
+
+test('plain-language summary is normalized, bounded, and classification rules reject misleading evidence', () => {
+  const result = normalizeAcceptanceReportOutput(makeAiPayload({
+    plain: {
+      verified: ['A'.repeat(400), '真正通过的测试', 7],
+      notVerified: ['没有真实接口测试', 'B'.repeat(400)],
+      bottomLine: 'C'.repeat(600),
+    },
+  }), makeInput());
+  assert.equal(result.plain.verified.length, 2);
+  assert.equal(result.plain.verified[0].length, 300);
+  assert.equal(result.plain.verified[1], '真正通过的测试');
+  assert.equal(result.plain.notVerified[0], '没有真实接口测试');
+  assert.equal(result.plain.notVerified[1].length, 300);
+  assert.equal(result.plain.bottomLine.length, 500);
+
+  const missing = normalizeAcceptanceReportOutput(makeAiPayload({ plain: undefined }), makeInput());
+  assert.deepEqual(missing.plain, { verified: [], notVerified: [], bottomLine: '' });
+
+  const built = buildAcceptanceReportPrompt(makeInput());
+  assert.match(built.system, /plain\.verified/);
+  assert.match(built.system, /Function-level unit tests/i);
+  assert.match(built.system, /git commit/i);
+  assert.match(built.system, /everyday words/i);
 });
 
 test('report generation uses the lowest advertised reasoning effort and omits it for non-reasoning models', async () => {
