@@ -4094,10 +4094,45 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return paths;
     }
 
-    // Only successful, direct evidence from the selected requirement turn counts:
-    // a successful read of playbooks/<id>.md through the read tool or a shell
-    // reader, or use of the figure-it-out fallback. Whole-run playbook counts
-    // include other turns and subagents.
+    // A successful direct playbook read in the selected turn wins. Follow-up
+    // turns in the same conversation often continue the previous playbook
+    // without re-reading it; when the selected turn has no direct evidence,
+    // inherit the most recent earlier successful playbook read from this
+    // timeline. Explicit fallback evidence in the selected turn still wins.
+    function wfPlaybookHitFromEvent(event) {
+      if (!event || event.kind !== 'tool' || event.status !== 'ok') return null;
+      const name = text(event.name).toLowerCase();
+      const args = parseToolInput(event.input);
+      if (name === 'read') {
+        const filePath = text(args.file_path || args.path).replace(/\\/g, '/');
+        const playbook = PLAYBOOK_PATH_RE.exec(filePath);
+        if (playbook) {
+          const id = playbook[1].toLowerCase();
+          return PLAYBOOK_NAMES.indexOf(id) !== -1 ? { id: id, kind: 'playbook', fallback: false, via: 'read' } : null;
+        }
+        if (FALLBACK_PATH_RE.test(filePath)) return { id: FALLBACK_ENTRY, kind: 'fallback', fallback: true, via: 'read' };
+        return null;
+      }
+      if (name === 'bash') {
+        const paths = wfShellReadPaths(text(args.command || args.cmd));
+        for (let pi = 0; pi < paths.length; pi += 1) {
+          const playbook = PLAYBOOK_PATH_RE.exec(paths[pi]);
+          if (playbook) {
+            const id = playbook[1].toLowerCase();
+            if (PLAYBOOK_NAMES.indexOf(id) !== -1) return { id: id, kind: 'playbook', fallback: false, via: 'bash-read' };
+            continue;
+          }
+          if (FALLBACK_PATH_RE.test(paths[pi])) return { id: FALLBACK_ENTRY, kind: 'fallback', fallback: true, via: 'bash-read' };
+        }
+        return null;
+      }
+      if (name === 'skill') {
+        const skillName = text(args.name || event.skill).trim().toLowerCase();
+        if (skillName === FALLBACK_ENTRY) return { id: FALLBACK_ENTRY, kind: 'fallback', fallback: true, via: 'skill' };
+      }
+      return null;
+    }
+
     function currentRequestPlaybookHits(timeline, selectedTurn) {
       const list = asArray(timeline);
       let turn = typeof selectedTurn === 'number' ? selectedTurn : null;
@@ -4132,32 +4167,23 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       }
       for (let i = 0; i < list.length; i += 1) {
         const event = list[i];
-        if (!event || event.kind !== 'tool' || event.turn !== turn || event.status !== 'ok') continue;
-        const name = text(event.name).toLowerCase();
-        const args = parseToolInput(event.input);
-        if (name === 'read') {
-          const filePath = text(args.file_path || args.path).replace(/\\/g, '/');
-          const playbook = PLAYBOOK_PATH_RE.exec(filePath);
-          if (playbook) {
-            const id = playbook[1].toLowerCase();
-            if (PLAYBOOK_NAMES.indexOf(id) !== -1) add(id, 'playbook', event, 'read');
-            continue;
+        if (!event || event.kind !== 'tool' || event.turn !== turn) continue;
+        const hit = wfPlaybookHitFromEvent(event);
+        if (hit) add(hit.id, hit.kind, event, hit.via);
+      }
+      if (!hits.length) {
+        for (let i = list.length - 1; i >= 0; i -= 1) {
+          const event = list[i];
+          if (!event || typeof event.turn !== 'number' || event.turn >= turn) continue;
+          if (event.kind === 'user' && /^\/figure-it-out(?:\s|$)/i.test(text(event.text).trim())) {
+            hits.push({ id: FALLBACK_ENTRY, kind: 'fallback', fallback: true, at: num(event.at), via: 'inherited', inherited: true, fromTurn: event.turn });
+            break;
           }
-          if (FALLBACK_PATH_RE.test(filePath)) add(FALLBACK_ENTRY, 'fallback', event, 'read');
-        } else if (name === 'bash') {
-          const paths = wfShellReadPaths(text(args.command || args.cmd));
-          for (let pi = 0; pi < paths.length; pi += 1) {
-            const playbook = PLAYBOOK_PATH_RE.exec(paths[pi]);
-            if (playbook) {
-              const id = playbook[1].toLowerCase();
-              if (PLAYBOOK_NAMES.indexOf(id) !== -1) add(id, 'playbook', event, 'bash-read');
-              continue;
-            }
-            if (FALLBACK_PATH_RE.test(paths[pi])) add(FALLBACK_ENTRY, 'fallback', event, 'bash-read');
-          }
-        } else if (name === 'skill') {
-          const skillName = text(args.name || event.skill).trim().toLowerCase();
-          if (skillName === FALLBACK_ENTRY) add(FALLBACK_ENTRY, 'fallback', event, 'skill');
+          if (event.kind !== 'tool') continue;
+          const hit = wfPlaybookHitFromEvent(event);
+          if (!hit) continue;
+          hits.push({ id: hit.id, kind: hit.kind, fallback: hit.fallback, at: num(event.at), via: 'inherited', inherited: true, fromTurn: event.turn });
+          break;
         }
       }
       return { turn: turn, hits: hits };
