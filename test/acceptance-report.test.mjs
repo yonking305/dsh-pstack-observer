@@ -228,7 +228,7 @@ test('prompt marks receipts as untrusted evidence and the request carries reason
   assert.equal(call.model, 'model-a');
   assert.equal(call.reasoningEffort, 'high');
   assert.equal(call.temperature, 0.15);
-  assert.equal(call.maxTokens, 4096);
+  assert.equal(call.maxTokens, 8192);
   assert.ok(call.signal instanceof AbortSignal);
   assert.equal(call.messages.length, 1);
   assert.equal(call.messages[0].role, 'user');
@@ -263,12 +263,91 @@ test('prompt marks receipts as untrusted evidence and the request carries reason
   const plain = makeJsonLlm();
   await generateAcceptanceReport(makeInput(), { llm: plain, route: { provider: 'p', model: 'm' } });
   assert.equal('reasoningEffort' in plain.calls[0], false);
-  assert.equal(plain.calls[0].maxTokens, 4096);
+  assert.equal(plain.calls[0].maxTokens, 8192);
 
   // The exported prompt builder returns the same system instruction.
   const built = buildAcceptanceReportPrompt(makeInput({ locale: 'en' }));
   assert.equal(built.system, system);
   assert.equal(typeof built.user, 'string');
+});
+
+test('report generation uses the lowest advertised reasoning effort and omits it for non-reasoning models', async () => {
+  const payload = JSON.stringify(makeAiPayload());
+  const calls = [];
+  const fake = function (info) {
+    return {
+      async resolveModelInfo() { return info; },
+      async *stream(options) {
+        calls.push(options);
+        yield { type: 'text-delta', text: payload };
+        yield { type: 'finish', reason: { kind: 'stop' } };
+      },
+    };
+  };
+  await generateAcceptanceReport(makeInput(), {
+    llm: fake({ reasoning: { efforts: [{ id: 'high' }, { id: 'medium' }, { id: 'low' }] } }),
+    route: { provider: 'p', model: 'm', reasoningEffort: 'high' },
+  });
+  assert.equal(calls[0].reasoningEffort, 'low');
+
+  await generateAcceptanceReport(makeInput(), {
+    llm: fake({ reasoning: { efforts: [{ id: 'high' }] } }),
+    route: { provider: 'p', model: 'm', reasoningEffort: 'high' },
+  });
+  assert.equal(calls[1].reasoningEffort, 'high');
+
+  await generateAcceptanceReport(makeInput(), {
+    llm: fake({}),
+    route: { provider: 'p', model: 'm', reasoningEffort: 'high' },
+  });
+  assert.equal('reasoningEffort' in calls[2], false);
+});
+
+test('truncated output retries once with a compact prompt and fresh timeout', async () => {
+  const payload = JSON.stringify(makeAiPayload());
+  const requests = [];
+  const llm = {
+    async *stream(options) {
+      requests.push(options);
+      if (requests.length === 1) {
+        yield { type: 'text-delta', text: '{"headline":"partial JSON' };
+        yield { type: 'finish', reason: { kind: 'max-tokens' } };
+        return;
+      }
+      yield { type: 'text-delta', text: payload };
+      yield { type: 'finish', reason: { kind: 'stop' } };
+    },
+  };
+  const report = await generateAcceptanceReport(makeInput(), {
+    llm,
+    route: { provider: 'p', model: 'm' },
+  });
+  assert.equal(report.headline, '健康检查失败，其余证据有限');
+  assert.equal(requests.length, 2);
+  assert.equal(requests[0].maxTokens, 8192);
+  assert.equal(requests[1].maxTokens, 8192);
+  assert.match(requests[0].system, /at most 6 key items per category/i);
+  assert.match(requests[1].system, /smallest useful report/i);
+  assert.notEqual(requests[0].system, requests[1].system);
+  assert.notEqual(requests[0].signal, requests[1].signal);
+
+  // A non-JSON first answer is also retried once with the compact prompt.
+  let badCalls = 0;
+  const badThenGood = {
+    async *stream() {
+      badCalls += 1;
+      if (badCalls === 1) {
+        yield { type: 'text-delta', text: 'not JSON at all' };
+        yield { type: 'finish', reason: { kind: 'stop' } };
+        return;
+      }
+      yield { type: 'text-delta', text: payload };
+      yield { type: 'finish', reason: { kind: 'stop' } };
+    },
+  };
+  const salvaged = await generateAcceptanceReport(makeInput(), { llm: badThenGood, route: { provider: 'p', model: 'm' } });
+  assert.equal(salvaged.headline, '健康检查失败，其余证据有限');
+  assert.equal(badCalls, 2);
 });
 
 test('handler caches successful reports for ten minutes and regenerate replaces the entry', async () => {
