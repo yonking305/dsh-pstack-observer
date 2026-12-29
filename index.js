@@ -9,6 +9,15 @@ import { createPstackObserveTool } from './lib/tool.js';
 import { createGuideBrowser } from './lib/guide-browser.js';
 import { FLOW_TEMPLATES } from './lib/flow-templates.js';
 import {
+  ACCEPTANCE_REPORT_LIMITS,
+  ACCEPTANCE_REPORT_PROMPT_VERSION,
+  AcceptanceReportError,
+  fingerprintAcceptanceReportInput,
+  generateAcceptanceReport,
+  normalizeAcceptanceReportInput,
+  normalizeModelRoute,
+} from './lib/acceptance-report.js';
+import {
   filePreviewType,
   normalizePreviewPath,
   readPreviewFile,
@@ -60,6 +69,19 @@ export {
 } from './lib/guide-browser.js';
 export { FLOW_TEMPLATES, findFlowTemplate } from './lib/flow-templates.js';
 export {
+  ACCEPTANCE_REPORT_LIMITS,
+  ACCEPTANCE_REPORT_PROMPT_VERSION,
+  ACCEPTANCE_REPORT_SYSTEM_PROMPT,
+  AcceptanceReportError,
+  buildAcceptanceReportPrompt,
+  extractJsonObject,
+  fingerprintAcceptanceReportInput,
+  generateAcceptanceReport,
+  normalizeAcceptanceReportInput,
+  normalizeAcceptanceReportOutput,
+  normalizeModelRoute,
+} from './lib/acceptance-report.js';
+export {
   MAX_PREVIEW_BYTES,
   MAX_TEXT_PREVIEW_BYTES,
   filePreviewType,
@@ -74,6 +96,7 @@ export const GUIDE_ROUTE = '/api/pstack-observer/guide';
 export const OPEN_GUIDE_ROUTE = '/api/pstack-observer/guide/open';
 export const FLOW_TEMPLATES_ROUTE = '/api/pstack-observer/flow-templates';
 export const FILE_ROUTE = '/api/pstack-observer/file';
+export const ACCEPTANCE_REPORT_ROUTE = '/api/pstack-observer/acceptance-report';
 
 const GUIDE_FILE = fileURLToPath(new URL('./guide/pstack-使用指南.html', import.meta.url));
 
@@ -103,6 +126,24 @@ function errorResponse(status, code, message) {
  */
 export function createHandlers(observer, options = {}) {
   const guideBrowser = options.guideBrowser || createGuideBrowser();
+  const reportCache = new Map();
+  const reportNow = typeof options.reportNow === 'function' ? options.reportNow : Date.now;
+  const reportTimeoutMs = typeof options.reportTimeoutMs === 'number' ? options.reportTimeoutMs : undefined;
+  const resolveLlm = () => {
+    try {
+      return typeof options.getLlm === 'function' ? options.getLlm() : options.llm;
+    } catch {
+      return undefined;
+    }
+  };
+  const resolveRoute = () => {
+    try {
+      const route = typeof options.getModelRoute === 'function' ? options.getModelRoute() : options.modelRoute;
+      return normalizeModelRoute(route);
+    } catch {
+      return undefined;
+    }
+  };
   return {
     async overview(request) {
       try {
@@ -205,6 +246,64 @@ export function createHandlers(observer, options = {}) {
     async flowTemplates() {
       return jsonResponse(200, { ok: true, value: { templates: FLOW_TEMPLATES } });
     },
+    async acceptanceReport(request) {
+      try {
+        let rawText;
+        try {
+          rawText = typeof request?.text === 'function' ? await request.text() : '';
+        } catch {
+          return errorResponse(400, 'pstack-observer/invalid-report-input', 'The request body could not be read as text.');
+        }
+        if (Buffer.byteLength(rawText, 'utf8') > ACCEPTANCE_REPORT_LIMITS.requestBytes) {
+          return errorResponse(413, 'pstack-observer/report-too-large', 'The acceptance report request exceeds the 512 KiB limit.');
+        }
+        let body;
+        try {
+          body = JSON.parse(rawText);
+        } catch {
+          return errorResponse(400, 'pstack-observer/invalid-report-input', 'The request body must be a JSON object with an input field.');
+        }
+        if (!body || typeof body !== 'object' || Array.isArray(body)) {
+          return errorResponse(400, 'pstack-observer/invalid-report-input', 'The request body must be a JSON object with an input field.');
+        }
+        const input = normalizeAcceptanceReportInput(body.input);
+        const llm = resolveLlm();
+        const route = resolveRoute();
+        if (!llm || typeof llm.stream !== 'function') {
+          return errorResponse(503, 'pstack-observer/llm-unavailable', 'The harness LLM service is unavailable, so the acceptance report cannot be generated.');
+        }
+        if (!route) {
+          return errorResponse(503, 'pstack-observer/model-unavailable', 'No default model route is available, so the acceptance report cannot be generated.');
+        }
+        const regenerate = body.regenerate === true;
+        const fingerprint = fingerprintAcceptanceReportInput(input);
+        const cacheKey = `${ACCEPTANCE_REPORT_PROMPT_VERSION}:${route.provider}:${route.model}:${fingerprint}`;
+        if (!regenerate) {
+          const hit = reportCache.get(cacheKey);
+          if (hit && hit.expiresAt > reportNow()) {
+            return jsonResponse(200, { ok: true, value: { report: { ...hit.report, cached: true } } });
+          }
+          if (hit) reportCache.delete(cacheKey);
+        }
+        const generated = await generateAcceptanceReport(input, {
+          llm,
+          route,
+          timeoutMs: reportTimeoutMs,
+          now: reportNow,
+        });
+        const report = { ...generated, cached: false };
+        reportCache.delete(cacheKey);
+        reportCache.set(cacheKey, { expiresAt: reportNow() + ACCEPTANCE_REPORT_LIMITS.cacheTtlMs, report });
+        while (reportCache.size > ACCEPTANCE_REPORT_LIMITS.cacheMaxEntries) {
+          const oldest = reportCache.keys().next().value;
+          reportCache.delete(oldest);
+        }
+        return jsonResponse(200, { ok: true, value: { report } });
+      } catch (error) {
+        if (error instanceof AcceptanceReportError) return errorResponse(error.status, error.code, errorMessage(error));
+        return errorResponse(500, 'pstack-observer/failed', errorMessage(error));
+      }
+    },
     async openGuide(request) {
       try {
         let requestedSkin = 'blueprint';
@@ -226,7 +325,18 @@ export function createHandlers(observer, options = {}) {
 export function apply(ctx) {
   const observer = new PstackObserver();
   const guideBrowser = createGuideBrowser();
-  const handlers = createHandlers(observer, { guideBrowser });
+  const handlers = createHandlers(observer, {
+    guideBrowser,
+    // Services resolve lazily per request: the LLM and default-model surfaces
+    // stay optional, and a deployment without them still registers every route
+    // and answers 503 instead of failing at apply time.
+    getLlm: () => (typeof ctx.get === 'function' ? ctx.get('llm') : undefined),
+    getModelRoute: () => {
+      if (typeof ctx.get !== 'function') return undefined;
+      const service = ctx.get('agentDefaultModel');
+      return service && typeof service.currentSelection === 'function' ? service.currentSelection() : undefined;
+    },
+  });
   ctx.effect(() => ctx.connection.fetch.register({
     path: OVERVIEW_ROUTE,
     methods: ['GET'],
@@ -263,6 +373,12 @@ export function apply(ctx) {
     requestBody: 'buffered',
     fetch: handlers.flowTemplates,
   }), 'pstack-observer: flow template catalog route');
+  ctx.effect(() => ctx.connection.fetch.register({
+    path: ACCEPTANCE_REPORT_ROUTE,
+    methods: ['POST'],
+    requestBody: 'buffered',
+    fetch: handlers.acceptanceReport,
+  }), 'pstack-observer: acceptance report route');
   ctx.effect(() => () => guideBrowser.close(), 'pstack-observer: guide browser cleanup');
   ctx.effect(() => ctx.tools.register(createPstackObserveTool(observer)), 'pstack-observer: tool');
 }

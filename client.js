@@ -14,6 +14,16 @@ window.__ModuleLoader__.load({
     const GUIDE_URL = '/api/pstack-observer/guide';
     const OPEN_GUIDE_BROWSER_URL = '/api/pstack-observer/guide/open';
     const FILE_PREVIEW_URL = '/api/pstack-observer/file';
+    const ACCEPTANCE_REPORT_URL = '/api/pstack-observer/acceptance-report';
+    // The report overlay portals to <body> when ReactDOM is provided, so it
+    // escapes the filtered workbench box and really covers the viewport.
+    let ReactDOM = null;
+    try { ReactDOM = require('react-dom'); } catch (error) { ReactDOM = null; }
+    const WF_REPORT_RAW_CASE_CAP = 12000;
+    const WF_REPORT_RAW_TOTAL = 120000;
+    const WF_REPORT_CACHE_MAX = 12;
+    const WF_REPORT_CATEGORY_IDS = ['api', 'e2e', 'real-behavior', 'other'];
+    const WF_REPORT_FAILURE_LINE = /(?:[✗✘×✖❌]|\b(?:error|errors|failed|failing|failure|fail|assertionerror|assert|exception|panic|fatal|timeout|timed out|not ok|expected|received|actual|traceback|uncaught|unhandled|segmentation fault)\b|npm ERR!|ERR!|exit code [1-9]\d*|^\s+at\s+)/i;
     const SKIN_STORAGE_KEY = 'pstack-observer-skin';
     const WORKFLOW_SKINS = [
       { id: 'blueprint', nameKey: 'wfSkinBlueprint', descKey: 'wfSkinBlueprintDesc', swatch: ['#081c36', '#55d8ff', '#ffb74d'], theme: 'dark' },
@@ -789,6 +799,75 @@ window.__ModuleLoader__.load({
         wfAccCheckFormalTitle: 'Formal verification (if applicable)',
         wfAccCheckFormalObservedDetail: 'Formal verification observed: {names}. Coverage bounds and assumptions come from its report.',
         wfAccCheckFormalNoneDetail: 'No formal verification was observed. It is only needed for high-risk concurrency, retry, state-machine, parser, or unsafe properties, and is not mandatory for ordinary changes.',
+        wfRepOpen: 'Acceptance report',
+        wfRepOpenHint: 'Open acceptance report',
+        wfRepAiBadge: 'AI analysis · grounded in real receipts',
+        wfRepRegenerate: 'Regenerate',
+        wfRepClose: 'Close acceptance report',
+        wfRepReading: 'Reading {cases} receipts and raw output…',
+        wfRepRegenBusy: 'Regenerating: reading {cases} receipts and raw output…',
+        wfRepSkeletonHint: 'The receipt verdict and counts above are final. AI grouping, explanations, and next steps will appear here.',
+        wfRepBoundaryTag: 'Decision boundary',
+        wfRepBoundaryStrong: 'Pass / fail follows the raw receipts.',
+        wfRepBoundaryText: 'The model only classifies, explains, and suggests next steps. It never changes the verdict.',
+        wfRepRunningNote: 'Verification is still running; this report may be out of date.',
+        wfRepStatReceipts: 'execution receipts',
+        wfRepStatPassed: 'passed',
+        wfRepStatFailed: 'failed',
+        wfRepStatRunning: 'running',
+        wfRepStatUncertain: 'uncertain',
+        wfRepStatCriteria: 'conditions proven',
+        wfRepStale: 'Receipts have changed. Regenerate this report.',
+        wfRepErrorTitle: 'AI analysis did not complete',
+        wfRepErrorKept: 'The previous report is kept below. The deterministic receipt verdict above still applies.',
+        wfRepRetry: 'Retry',
+        wfRepErrorGeneric: 'The report model did not return a usable result. The raw receipts below still stand.',
+        wfRepDropped: 'The model cited {n} receipt(s) that do not exist in this snapshot; those citations were ignored.',
+        wfRepTruncated: 'Raw logs for {n} receipt(s) were clipped for this analysis. Full output is still in the acceptance drawer.',
+        wfRepHeadlineFallback: 'The model returned no one-line conclusion. The receipts below are unchanged.',
+        wfRepFallbackHeadline: 'Raw receipts only. The AI explanation did not complete.',
+        wfRepEmptyHeadline: 'No verification receipt yet. This step has not left analyzable evidence.',
+        wfRepCoverTitle: 'What was actually tested',
+        wfRepCoverSub: 'Grouped by what executed, not by tool name. Every item points back to a case id and the raw receipt.',
+        wfRepCatApi: 'API tests',
+        wfRepCatE2e: 'End-to-end tests',
+        wfRepCatReal: 'Real behavior tests',
+        wfRepCatOther: 'Other automation and checks',
+        wfRepCatApiSub: 'API / Contract',
+        wfRepCatE2eSub: 'Playwright / Browser',
+        wfRepCatRealSub: 'Real Artifacts / Behavior',
+        wfRepCatOtherSub: 'Unit / Static / Build / Review',
+        wfRepCatItems: 'key test items',
+        wfRepCatItemsHint: 'Key items selected by the model, not the total number of parsed tests.',
+        wfRepCatEmpty: 'No evidence observed in this category',
+        wfRepCatGapTag: 'Gap',
+        wfRepItemCaseMissing: 'not in this snapshot',
+        wfRepImpactLabel: 'Impact',
+        wfRepFailuresTitle: 'Failures and next steps',
+        wfRepFailuresCount: '{n} model finding(s)',
+        wfRepFailuresEmpty: 'The model named no specific failure. Failed receipts still stand; check the raw cases below.',
+        wfRepFailuresNone: 'No failure findings.',
+        wfRepGapsTitle: 'Not observed / coverage gaps',
+        wfRepGapsCount: '{n} gap(s)',
+        wfRepGapsEmpty: 'The model named no additional coverage gap.',
+        wfRepSourceTitle: 'Every conclusion traces back to a raw receipt',
+        wfRepSourceBody: 'Click any case or case id to locate and expand the original command, exit code, and output in the acceptance drawer. Model grouping can be regenerated; raw output cannot change.',
+        wfRepFootSnapshot: 'Receipt snapshot at {time}',
+        wfRepFootGenerated: 'Generated at {time}',
+        wfRepFootModel: 'Model: {model}',
+        wfRepFootDuration: 'Analysis took {duration}',
+        wfRepFootPrompt: 'Prompt {version}',
+        wfRepFootCached: 'served from cache',
+        wfRepFootDisclaimers: 'Raw receipts take precedence · stale reports prompt regeneration',
+        wfRepFootAi: 'AI text is explanatory only',
+        wfRepCasesTitle: 'Original receipts',
+        wfRepCasesNote: 'Deterministic, straight from the acceptance ledger. Click a row to open its raw output in the drawer.',
+        wfRepEmptyTitle: 'No verification receipt yet',
+        wfRepEmptyBody: 'This node has no execution receipt to analyze, so the model is not called. Expected evidence for this step is listed below.',
+        wfRepExpectedTitle: 'Expected evidence for this step',
+        wfRepExpectedEmpty: 'This template lists no specific evidence items. Check the node requirements in the drawer below.',
+        wfRepSideLoading: 'Reading receipts for failure findings and gaps…',
+        wfRepSideError: 'Failure findings and gaps appear after AI analysis succeeds. The deterministic receipts on the left still work.',
       },
       zh: {
         title: 'pstack 观察器',
@@ -1524,6 +1603,75 @@ window.__ModuleLoader__.load({
         wfAccCheckFormalTitle: '形式化验证（如适用）',
         wfAccCheckFormalObservedDetail: '观察到形式化验证：{names}。覆盖边界与假设以该报告为准。',
         wfAccCheckFormalNoneDetail: '未观察到形式化验证；只有高风险并发、重试、状态机、解析器或不安全属性才需要，普通改动并非必须。',
+        wfRepOpen: '验收报告',
+        wfRepOpenHint: '打开验收报告',
+        wfRepAiBadge: 'AI 分析 · 基于真实回执',
+        wfRepRegenerate: '重新生成',
+        wfRepClose: '关闭验收报告',
+        wfRepReading: '正在阅读 {cases} 个回执与原始输出…',
+        wfRepRegenBusy: '正在重新生成：阅读 {cases} 个回执与原始输出…',
+        wfRepSkeletonHint: '上方回执结论与计数已经确定；模型归类、解释与下一步会显示在这里。',
+        wfRepBoundaryTag: '判定边界',
+        wfRepBoundaryStrong: '通过 / 失败以原始回执为准。',
+        wfRepBoundaryText: '模型只负责归类、解释与建议，不会修改结论。',
+        wfRepRunningNote: '验收仍在运行，报告可能过时。',
+        wfRepStatReceipts: '个执行回执',
+        wfRepStatPassed: '通过',
+        wfRepStatFailed: '失败',
+        wfRepStatRunning: '运行中',
+        wfRepStatUncertain: '待判断',
+        wfRepStatCriteria: '验收条件已证实',
+        wfRepStale: '回执有更新，重新生成',
+        wfRepErrorTitle: 'AI 分析未完成',
+        wfRepErrorKept: '下方保留上一次生成的报告；上方原始回执结论仍然有效。',
+        wfRepRetry: '重试',
+        wfRepErrorGeneric: '报告模型没有返回可用结果；下方原始回执仍然有效。',
+        wfRepDropped: '模型引用了 {n} 个不在当前快照中的回执编号，已忽略这些引用。',
+        wfRepTruncated: '{n} 个回执的原始日志在分析输入中被截断；完整输出仍可在验收抽屉查看。',
+        wfRepHeadlineFallback: '模型没有返回一句话结论；下方回执不变。',
+        wfRepFallbackHeadline: '仅展示原始回执；AI 解释未完成。',
+        wfRepEmptyHeadline: '尚无验证回执：这一步还没有留下可分析的证据。',
+        wfRepCoverTitle: '这次到底测了什么',
+        wfRepCoverSub: '按真实执行内容归类，不是按工具名猜。每个测试项都能追溯到原始案例编号。',
+        wfRepCatApi: '接口测试',
+        wfRepCatE2e: '端到端测试',
+        wfRepCatReal: '真实行为测试',
+        wfRepCatOther: '其他自动化与检查',
+        wfRepCatApiSub: 'API / Contract',
+        wfRepCatE2eSub: 'Playwright / Browser',
+        wfRepCatRealSub: 'Real Artifacts / Behavior',
+        wfRepCatOtherSub: 'Unit / Static / Build / Review',
+        wfRepCatItems: '关键测试项',
+        wfRepCatItemsHint: '模型挑选的关键测试项，不是解析出的测试项总数。',
+        wfRepCatEmpty: '未观察到这一类证据',
+        wfRepCatGapTag: '缺口',
+        wfRepItemCaseMissing: '不在当前回执快照中',
+        wfRepImpactLabel: '影响',
+        wfRepFailuresTitle: '失败与下一步',
+        wfRepFailuresCount: '{n} 条模型归因',
+        wfRepFailuresEmpty: '模型没有点名具体失败项；失败回执仍然成立，请查看下方原始回执。',
+        wfRepFailuresNone: '未观察到失败项。',
+        wfRepGapsTitle: '未观察到 / 覆盖缺口',
+        wfRepGapsCount: '{n} 个缺口',
+        wfRepGapsEmpty: '模型没有补充覆盖缺口。',
+        wfRepSourceTitle: '每个结论都可回查原始回执',
+        wfRepSourceBody: '点击任意案例或案例编号，在验收抽屉定位并展开原始命令、退出码与输出。模型归类可以重新生成，原始输出不会变。',
+        wfRepFootSnapshot: '基于 {time} 的回执快照',
+        wfRepFootGenerated: '生成于 {time}',
+        wfRepFootModel: '模型：{model}',
+        wfRepFootDuration: '分析耗时 {duration}',
+        wfRepFootPrompt: '提示词 {version}',
+        wfRepFootCached: '来自缓存',
+        wfRepFootDisclaimers: '原始回执优先 · 有更新时提示重新生成',
+        wfRepFootAi: 'AI 内容仅为解释',
+        wfRepCasesTitle: '原始回执',
+        wfRepCasesNote: '直接来自验收回执，不经过模型。点击任意一行，在抽屉中展开原始输出。',
+        wfRepEmptyTitle: '尚无验证回执',
+        wfRepEmptyBody: '这个节点还没有可分析的执行回执，因此不会调用模型。下方列出这一步应留下的证据。',
+        wfRepExpectedTitle: '这一步应留下的证据',
+        wfRepExpectedEmpty: '该模板没有列出具体证据项，可在抽屉下方查看节点要求。',
+        wfRepSideLoading: '正在从回执中整理失败归因与缺口…',
+        wfRepSideError: '失败归因与缺口会在 AI 分析成功后显示；左侧确定性回执仍可查看。',
       },
     };
 
@@ -3337,6 +3485,268 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-wb[data-skin="daylight"] .pso-acc-headcount { color: var(--wb-ink-3); border-color: rgba(var(--wb-edge-rgb), .26); background: rgba(var(--wb-deep-rgb), .48); }
 .pso-wb[data-skin="daylight"] .pso-acc-strength, .pso-wb[data-skin="daylight"] .pso-acc-layer, .pso-wb[data-skin="daylight"] .pso-acc-checkitem { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55); }
 .pso-wb[data-skin="daylight"] .pso-acc-numfield { background: rgba(var(--wb-surface-rgb), .58); }
+
+/* ===== Acceptance report: drawer entry + viewport report modal ===== */
+.pso-wf-drawer-actions { flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.pso-wf-reportbtn { height: 25px; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px 0 7px; border: 1px solid rgba(var(--wb-cyan-rgb), .42); border-radius: 7px; background: rgba(var(--wb-accent-deep-rgb), .22); color: var(--wb-cyan-soft); font: 650 9.6px/1 var(--wb-sans); white-space: nowrap; cursor: pointer; }
+.pso-wf-reportbtn svg { flex: none; width: 12px; height: 12px; }
+.pso-wf-reportbtn:hover { border-color: var(--wb-cyan); background: rgba(var(--wb-cyan-rgb), .15); color: var(--wb-ink-bright); }
+.pso-wb[data-skin="daylight"] .pso-wf-reportbtn { background: rgba(var(--wb-cyan-rgb), .07); color: var(--wb-cyan); }
+.pso-wb[data-skin="daylight"] .pso-wf-reportbtn:hover { color: var(--wb-ink-bright); }
+
+.pso-wb.pso-rep-portal { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: row; align-items: center; justify-content: center; min-height: 0; padding: 24px; gap: 0; filter: none; background: transparent; }
+.pso-rep-scrim { position: fixed; inset: 0; z-index: 59; background: radial-gradient(ellipse at 30% 20%, rgba(var(--wb-deep-rgb), .5), rgba(var(--wb-deep-rgb), .84)); backdrop-filter: blur(2px); }
+.pso-wb[data-skin="daylight"] .pso-rep-scrim { background: radial-gradient(ellipse at 28% 22%, rgba(var(--wb-shadow-rgb), .22), rgba(var(--wb-shadow-rgb), .52)); }
+.pso-rep-modal { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1180px, calc(100vw - 48px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(var(--wb-edge-rgb), .62); border-radius: 16px; background: radial-gradient(680px 280px at 8% 0%, rgba(var(--wb-surface-rgb), .55), transparent 72%), linear-gradient(180deg, var(--wb-surface-2) 0%, var(--wb-surface) 62%, var(--wb-surface-deep) 100%); box-shadow: 0 30px 80px rgba(var(--wb-shadow-rgb), .55), 0 4px 14px rgba(var(--wb-shadow-rgb), .28), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .16); color: var(--wb-ink); font-family: var(--wb-sans); text-align: left; outline: none; }
+.pso-rep-modal::before { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(560px 220px at 10% 0%, rgba(var(--wb-highlight-rgb), .22), transparent 70%), repeating-linear-gradient(0deg, transparent 0 31px, rgba(var(--wb-edge-rgb), .03) 31px 32px); }
+.pso-rep-modal *, .pso-rep-modal *::before, .pso-rep-modal *::after { box-sizing: border-box; }
+.pso-rep-modal h2, .pso-rep-modal h3, .pso-rep-modal h4, .pso-rep-modal p { margin: 0; }
+.pso-rep-modal ol, .pso-rep-modal ul { margin: 0; padding: 0; list-style: none; }
+.pso-rep-modal button { font-family: inherit; }
+.pso-rep-modal.is-loading .pso-rep-main, .pso-rep-modal.is-loading .pso-rep-side { opacity: .55; }
+.pso-rep-head { position: relative; z-index: 1; flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px 13px 20px; border-bottom: 1px solid rgba(var(--wb-edge-rgb), .28); background: linear-gradient(180deg, rgba(var(--wb-surface-rgb), .5), rgba(var(--wb-surface-rgb), .12)); }
+.pso-rep-titleblock { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.pso-rep-doc { position: relative; flex: none; width: 34px; height: 39px; padding: 10px 6px 7px; display: flex; flex-direction: column; gap: 4px; border: 1.5px solid var(--wb-cyan); border-radius: 6px 6px 7px 7px; background: rgba(var(--wb-cyan-rgb), .08); box-shadow: inset 0 0 0 2px rgba(var(--wb-highlight-rgb), .25); }
+.pso-rep-doc::before { content: ""; position: absolute; right: -1.5px; top: -1.5px; width: 10px; height: 10px; border-left: 1.5px solid var(--wb-cyan); border-bottom: 1.5px solid var(--wb-cyan); border-radius: 0 5px 0 3px; background: var(--wb-surface-2); }
+.pso-rep-doc i { display: block; height: 1.5px; border-radius: 2px; background: var(--wb-cyan); opacity: .82; }
+.pso-rep-doc i:last-child { width: 62%; }
+.pso-rep-titlecopy { min-width: 0; }
+.pso-rep-titleline { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.pso-rep-titleline h2 { font-size: 18px; line-height: 1.2; letter-spacing: .02em; font-weight: 800; color: var(--wb-ink-bright); }
+.pso-rep-ai-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid rgba(var(--wb-violet-rgb), .32); border-radius: 999px; background: rgba(var(--wb-violet-rgb), .08); color: rgb(var(--wb-violet-rgb)); font-size: 9.5px; line-height: 1.5; font-weight: 650; white-space: nowrap; }
+.pso-rep-ai-badge i { flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 2px rgba(var(--wb-violet-rgb), .14); }
+.pso-rep-titleblock p { margin-top: 4px; font-size: 10px; line-height: 1.45; color: var(--wb-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pso-rep-head-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.pso-rep-ghost { height: 30px; padding: 0 11px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(var(--wb-edge-rgb), .38); border-radius: 8px; background: rgba(var(--wb-surface-rgb), .55); color: var(--wb-ink-2); font-size: 10px; font-weight: 650; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.pso-rep-ghost:hover:not(:disabled) { border-color: var(--wb-cyan); color: var(--wb-cyan-soft); background: rgba(var(--wb-cyan-rgb), .08); }
+.pso-rep-ghost:disabled { opacity: .5; cursor: default; }
+.pso-rep-ghost-icon { display: inline-block; font-size: 13px; line-height: 1; }
+.pso-rep-ghost-icon.is-spin { animation: pso-rep-spin 1s linear infinite; }
+.pso-rep-close { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(var(--wb-edge-rgb), .34); border-radius: 8px; background: rgba(var(--wb-surface-rgb), .5); color: var(--wb-ink-2); font: 300 20px/1 var(--wb-sans); cursor: pointer; }
+.pso-rep-close:hover { border-color: rgba(var(--wb-amber-rgb), .5); color: var(--wb-amber); background: rgba(var(--wb-surface-rgb), .8); }
+.pso-rep-scroll { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px 0; scrollbar-width: thin; scrollbar-color: rgba(var(--wb-edge-rgb), .45) transparent; overscroll-behavior: contain; }
+.pso-rep-scroll::-webkit-scrollbar { width: 7px; }
+.pso-rep-scroll::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(var(--wb-edge-rgb), .4); }
+.pso-rep-generating { position: absolute; left: 50%; top: 76px; z-index: 6; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 1px solid rgba(var(--wb-violet-rgb), .4); border-radius: 999px; background: var(--wb-surface-3); color: rgb(var(--wb-violet-rgb)); font-size: 9.5px; font-weight: 650; box-shadow: 0 8px 20px rgba(var(--wb-shadow-rgb), .32); white-space: nowrap; pointer-events: none; }
+
+.pso-rep-verdict { position: relative; display: grid; grid-template-columns: minmax(168px, 196px) minmax(0, 1fr) minmax(190px, 238px); align-items: center; gap: 14px; padding: 10px 14px 10px 15px; border: 1px solid rgba(var(--wb-edge-rgb), .34); border-left: 4px solid var(--wb-ink-3); border-radius: 11px; background: linear-gradient(90deg, rgba(var(--wb-surface-rgb), .56), rgba(var(--wb-surface-rgb), .32) 62%, rgba(var(--wb-surface-rgb), .18)); box-shadow: 0 5px 15px rgba(var(--wb-shadow-rgb), .1), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .1); }
+.pso-rep-verdict.is-failed { border-color: rgba(var(--wb-red-rgb), .34); border-left-color: var(--wb-red); background: linear-gradient(90deg, rgba(var(--wb-red-rgb), .13), rgba(var(--wb-surface-rgb), .4) 62%, rgba(var(--wb-surface-rgb), .18)); }
+.pso-rep-verdict.is-passed { border-color: rgba(var(--wb-green-rgb), .34); border-left-color: var(--wb-green); background: linear-gradient(90deg, rgba(var(--wb-green-rgb), .12), rgba(var(--wb-surface-rgb), .4) 62%, rgba(var(--wb-surface-rgb), .18)); }
+.pso-rep-verdict.is-running, .pso-rep-verdict.is-insufficient { border-color: rgba(var(--wb-amber-rgb), .34); border-left-color: var(--wb-amber); background: linear-gradient(90deg, rgba(var(--wb-amber-rgb), .12), rgba(var(--wb-surface-rgb), .4) 62%, rgba(var(--wb-surface-rgb), .18)); }
+.pso-rep-verdict-badge { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.pso-rep-verdict-mark { flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: 50%; color: var(--wb-ink-3); background: rgba(var(--wb-surface-rgb), .4); font: 700 14px/1 var(--wb-sans); }
+.pso-rep-verdict.is-failed .pso-rep-verdict-mark { color: var(--wb-red); }
+.pso-rep-verdict.is-passed .pso-rep-verdict-mark { color: var(--wb-green); }
+.pso-rep-verdict.is-running .pso-rep-verdict-mark, .pso-rep-verdict.is-insufficient .pso-rep-verdict-mark { color: var(--wb-amber); }
+.pso-rep-verdict-badge strong { display: block; font-size: 18px; line-height: 1.16; letter-spacing: .02em; font-weight: 800; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-rep-verdict.is-failed .pso-rep-verdict-badge strong { color: var(--wb-red); }
+.pso-rep-verdict.is-passed .pso-rep-verdict-badge strong { color: var(--wb-green); }
+.pso-rep-verdict.is-running .pso-rep-verdict-badge strong, .pso-rep-verdict.is-insufficient .pso-rep-verdict-badge strong { color: var(--wb-amber); }
+.pso-rep-verdict-badge small { display: block; margin-top: 3px; font-size: 9px; line-height: 1.4; color: var(--wb-ink-3); font-family: var(--wb-mono); overflow-wrap: anywhere; }
+.pso-rep-verdict-copy { min-width: 0; }
+.pso-rep-headline { font-size: 14px; line-height: 1.45; font-weight: 720; color: var(--wb-ink-bright); letter-spacing: .005em; overflow-wrap: anywhere; }
+.pso-rep-verdictsub { margin-top: 5px !important; font-size: 10.5px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 7px !important; color: var(--wb-ink-2); font-size: 9.8px; line-height: 1.5; }
+.pso-rep-stat { display: inline-flex; align-items: baseline; gap: 3px; white-space: nowrap; }
+.pso-rep-stat b { font-weight: 750; color: var(--wb-ink-bright); font-family: var(--wb-mono); font-size: 10px; }
+.pso-rep-stat.is-pass b { color: var(--wb-green); }
+.pso-rep-stat.is-fail b { color: var(--wb-red); }
+.pso-rep-stat.is-running b { color: var(--wb-amber); }
+.pso-rep-stat.is-crit b { color: var(--wb-cyan); }
+.pso-rep-dotsep { font-style: normal; color: rgba(var(--wb-edge-rgb), .7); }
+.pso-rep-truth { padding: 7px 9px; border: 1px dashed rgba(var(--wb-amber-rgb), .42); border-radius: 7px; background: rgba(var(--wb-amber-rgb), .055); color: var(--wb-ink-2); font-size: 9.4px; line-height: 1.6; }
+.pso-rep-truth-tag { display: inline-block; margin-right: 5px; padding: 0 5px; border: 1px solid rgba(var(--wb-amber-rgb), .35); border-radius: 3px; color: var(--wb-amber); font-weight: 650; background: rgba(var(--wb-amber-rgb), .07); }
+.pso-rep-truth b { color: var(--wb-ink); }
+
+.pso-rep-banner { display: flex; align-items: center; gap: 8px; margin-top: 9px; padding: 8px 10px; border: 1px solid rgba(var(--wb-amber-rgb), .42); border-radius: 9px; background: rgba(var(--wb-amber-rgb), .08); color: var(--wb-ink); font-size: 10.5px; line-height: 1.5; }
+.pso-rep-banner.is-error { align-items: flex-start; border-color: rgba(var(--wb-red-rgb), .42); background: rgba(var(--wb-red-rgb), .09); }
+.pso-rep-banner-icon { flex: none; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid currentColor; border-radius: 50%; font: 700 9px/1 var(--wb-mono); color: var(--wb-amber); }
+.pso-rep-banner.is-error .pso-rep-banner-icon { color: var(--wb-red); }
+.pso-rep-banner-text, .pso-rep-banner-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pso-rep-banner-copy strong { display: block; font-weight: 700; color: var(--wb-ink-bright); font-size: 11px; }
+.pso-rep-banner-copy p { margin-top: 2px; color: var(--wb-ink-2); }
+.pso-rep-banner-copy small { display: block; margin-top: 2px; color: var(--wb-ink-3); font-size: 9.4px; }
+.pso-rep-banner-btn { flex: none; height: 26px; padding: 0 10px; border: 1px solid currentColor; border-radius: 7px; background: transparent; color: var(--wb-amber); font-size: 9.6px; font-weight: 650; cursor: pointer; }
+.pso-rep-banner.is-error .pso-rep-banner-btn { color: var(--wb-red); }
+.pso-rep-banner-btn:hover:not(:disabled) { background: rgba(var(--wb-amber-rgb), .1); }
+.pso-rep-banner.is-error .pso-rep-banner-btn:hover:not(:disabled) { background: rgba(var(--wb-red-rgb), .1); }
+.pso-rep-banner-btn:disabled { opacity: .5; cursor: default; }
+.pso-rep-warn { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; padding: 6px 9px; border: 1px solid rgba(var(--wb-edge-rgb), .26); border-radius: 8px; background: rgba(var(--wb-surface-rgb), .35); color: var(--wb-ink-2); font-size: 9.6px; line-height: 1.55; }
+.pso-rep-warn b { flex: none; color: var(--wb-amber); font-weight: 700; }
+
+.pso-rep-body { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 16px; align-items: start; padding: 11px 0 8px; }
+.pso-rep-main { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.pso-rep-side { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.pso-rep-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 0 3px; margin-bottom: 8px; }
+.pso-rep-sechead h3 { font-size: 13.5px; line-height: 1.3; font-weight: 780; color: var(--wb-ink-bright); letter-spacing: .01em; }
+.pso-rep-sechead p { margin-top: 3px !important; font-size: 9.6px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-rep-coveredot { flex: none; display: none; }
+
+.pso-rep-cats { display: flex; flex-direction: column; gap: 8px; }
+.pso-rep-cat { --rep-ac-rgb: var(--wb-cyan-rgb); overflow: hidden; border: 1px solid rgba(var(--rep-ac-rgb), .28); border-radius: 10px; background: linear-gradient(180deg, rgba(var(--wb-surface-rgb), .52), rgba(var(--wb-surface-rgb), .26)); box-shadow: 0 4px 12px rgba(var(--wb-shadow-rgb), .07), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .08); }
+.pso-rep-cat.is-api { --rep-ac-rgb: var(--wb-cyan-rgb); }
+.pso-rep-cat.is-e2e { --rep-ac-rgb: var(--wb-violet-rgb); }
+.pso-rep-cat.is-real-behavior { --rep-ac-rgb: var(--wb-green-rgb); }
+.pso-rep-cat.is-other { --rep-ac-rgb: var(--wb-amber-rgb); }
+.pso-rep-cathead { display: flex; align-items: flex-start; gap: 10px; padding: 8px 11px; }
+.pso-rep-catglyph { flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--rep-ac-rgb), .36); border-radius: 8px; background: rgba(var(--rep-ac-rgb), .09); color: rgb(var(--rep-ac-rgb)); font: 750 8.5px/1 var(--wb-mono); letter-spacing: -.02em; }
+.pso-rep-catintro { flex: 1; min-width: 0; }
+.pso-rep-cattitleline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.pso-rep-cattitleline strong { font-size: 12.5px; line-height: 1.3; font-weight: 760; color: var(--wb-ink-bright); }
+.pso-rep-cattitleline small { font-size: 9px; color: var(--wb-ink-3); letter-spacing: .02em; }
+.pso-rep-catcounts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
+.pso-rep-count { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; border: 1px solid rgba(var(--wb-edge-rgb), .26); border-radius: 999px; background: rgba(var(--wb-surface-rgb), .45); color: var(--wb-ink-2); font-size: 8.8px; line-height: 1; font-weight: 600; white-space: nowrap; }
+.pso-rep-count b { font-weight: 750; font-family: var(--wb-mono); }
+.pso-rep-count.is-items { border-color: rgba(var(--rep-ac-rgb), .32); color: rgb(var(--rep-ac-rgb)); background: rgba(var(--rep-ac-rgb), .07); }
+.pso-rep-count.is-pass { border-color: rgba(var(--wb-green-rgb), .28); background: rgba(var(--wb-green-rgb), .07); color: var(--wb-green); }
+.pso-rep-count.is-fail { border-color: rgba(var(--wb-red-rgb), .3); background: rgba(var(--wb-red-rgb), .07); color: var(--wb-red); }
+.pso-rep-count.is-unknown { color: var(--wb-ink-3); }
+.pso-rep-catbody { padding: 0 11px 8px 55px; }
+.pso-rep-catsummary { margin-bottom: 6px !important; padding: 5px 8px; border-left: 2px solid rgba(var(--rep-ac-rgb), .45); border-radius: 0 5px 5px 0; background: rgba(var(--rep-ac-rgb), .05); color: var(--wb-ink-2); font-size: 10px; line-height: 1.55; overflow-wrap: anywhere; }
+.pso-rep-noev { padding: 6px 8px; border: 1px dashed rgba(var(--wb-edge-rgb), .3); border-radius: 6px; color: var(--wb-ink-3); font-size: 9.8px; line-height: 1.5; background: rgba(var(--wb-surface-rgb), .25); }
+.pso-rep-items { display: flex; flex-direction: column; gap: 4px; }
+.pso-rep-item { border: 1px solid rgba(var(--wb-edge-rgb), .18); border-radius: 7px; background: rgba(var(--wb-surface-rgb), .42); overflow: hidden; }
+.pso-rep-item.is-failed { border-color: rgba(var(--wb-red-rgb), .26); }
+.pso-rep-item.is-unknown { border-style: dashed; }
+.pso-rep-itembtn { width: 100%; display: flex; align-items: flex-start; gap: 7px; padding: 6px 8px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.pso-rep-itembtn:hover { background: rgba(var(--rep-ac-rgb), .055); }
+.pso-rep-itembtn.is-static { cursor: default; }
+.pso-rep-itembtn:hover .pso-rep-itemcase:not(.is-missing) { border-color: rgb(var(--rep-ac-rgb)); color: rgb(var(--rep-ac-rgb)); }
+.pso-rep-itemmark { flex: none; width: 16px; height: 16px; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font: 700 8.5px/1 var(--wb-mono); }
+.pso-rep-item.is-passed .pso-rep-itemmark { background: rgba(var(--wb-green-rgb), .12); color: var(--wb-green); border: 1px solid rgba(var(--wb-green-rgb), .3); }
+.pso-rep-item.is-failed .pso-rep-itemmark { background: rgba(var(--wb-red-rgb), .12); color: var(--wb-red); border: 1px solid rgba(var(--wb-red-rgb), .34); }
+.pso-rep-item.is-unknown .pso-rep-itemmark { background: rgba(var(--wb-amber-rgb), .1); color: var(--wb-amber); border: 1px solid rgba(var(--wb-amber-rgb), .34); }
+.pso-rep-itemmain { flex: 1; min-width: 0; }
+.pso-rep-itemtitleline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.pso-rep-itemname { font-size: 10.6px; line-height: 1.45; font-weight: 680; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-rep-itemcase { padding: 0 4px; border: 1px solid rgba(var(--wb-edge-rgb), .3); border-radius: 3px; color: var(--wb-ink-3); font: 650 8.3px/1.55 var(--wb-mono); background: rgba(var(--wb-surface-rgb), .55); white-space: nowrap; }
+.pso-rep-itemcase.is-missing { border-style: dashed; opacity: .75; }
+.pso-rep-itembadge { padding: 0 4px; border-radius: 3px; font: 650 8px/1.55 var(--wb-mono); }
+.pso-rep-itembadge.is-failed { background: rgba(var(--wb-red-rgb), .1); color: var(--wb-red); }
+.pso-rep-itembadge.is-unknown { background: rgba(var(--wb-amber-rgb), .1); color: var(--wb-amber); }
+.pso-rep-itemwhat { margin-top: 2px !important; font-size: 9.6px; line-height: 1.5; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-itemimpact { margin-top: 3px !important; padding: 3px 6px; border-radius: 4px; background: rgba(var(--wb-surface-rgb), .4); font-size: 9.2px; line-height: 1.5; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-itemimpact b { margin-right: 4px; color: var(--wb-ink-3); font-weight: 650; }
+.pso-rep-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.pso-rep-catgaps { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.pso-rep-catgap { display: flex; align-items: flex-start; gap: 5px; font-size: 9.3px; line-height: 1.5; color: var(--wb-ink-3); overflow-wrap: anywhere; }
+.pso-rep-catgap b { flex: none; padding: 0 4px; border: 1px solid rgba(var(--wb-amber-rgb), .3); border-radius: 3px; color: var(--wb-amber); font-size: 8.2px; line-height: 1.5; font-weight: 650; background: rgba(var(--wb-amber-rgb), .06); }
+
+.pso-rep-sideblock { overflow: hidden; border: 1px solid rgba(var(--wb-edge-rgb), .28); border-radius: 10px; background: rgba(var(--wb-surface-rgb), .42); box-shadow: 0 4px 12px rgba(var(--wb-shadow-rgb), .06), inset 0 1px 0 rgba(var(--wb-highlight-rgb), .08); }
+.pso-rep-sidehead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 7px; border-bottom: 1px solid rgba(var(--wb-edge-rgb), .16); background: rgba(var(--wb-deep-rgb), .32); }
+.pso-rep-sidehead h3 { font-size: 10.5px; line-height: 1.3; font-weight: 750; color: var(--wb-ink-bright); letter-spacing: .01em; }
+.pso-rep-sidehead span { font-size: 8.6px; color: var(--wb-ink-3); white-space: nowrap; }
+.pso-rep-sideblock.is-risk { border-color: rgba(var(--wb-red-rgb), .28); }
+.pso-rep-sideblock.is-risk .pso-rep-sidehead { background: rgba(var(--wb-red-rgb), .07); border-bottom-color: rgba(var(--wb-red-rgb), .18); }
+.pso-rep-sideblock.is-risk .pso-rep-sidehead h3 { color: var(--wb-red); }
+.pso-rep-risklist { display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 6px; }
+.pso-rep-riskbtn { position: relative; width: 100%; display: block; padding: 5px 6px 6px 23px; border: 0; border-radius: 6px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.pso-rep-riskbtn:hover { background: rgba(var(--wb-red-rgb), .06); }
+.pso-rep-riskbtn.is-static { cursor: default; }
+.pso-rep-risknum { position: absolute; left: 6px; top: 7px; color: var(--wb-amber); font: 700 8px/1.5 var(--wb-mono); }
+.pso-rep-risktop { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.pso-rep-risktop strong { font-size: 9.9px; line-height: 1.45; font-weight: 700; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-rep-risktop code { padding: 0 4px; border: 1px solid rgba(var(--wb-red-rgb), .28); border-radius: 3px; color: var(--wb-red); font: 650 8.2px/1.5 var(--wb-mono); background: rgba(var(--wb-red-rgb), .06); white-space: nowrap; }
+.pso-rep-risknext { margin-top: 3px !important; font-size: 9.2px; line-height: 1.55; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-gaprows { padding: 3px 0 4px; }
+.pso-rep-gaprow { display: flex; align-items: flex-start; gap: 7px; padding: 6px 9px; border-top: 1px solid rgba(var(--wb-edge-rgb), .12); }
+.pso-rep-gaprow:first-child { border-top: 0; }
+.pso-rep-gapicon { flex: none; width: 17px; height: 17px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--wb-edge-rgb), .34); border-radius: 50%; color: var(--wb-ink-3); font: 700 8px/1 var(--wb-mono); }
+.pso-rep-gapicon.is-warn { border-color: rgba(var(--wb-amber-rgb), .42); background: rgba(var(--wb-amber-rgb), .08); color: var(--wb-amber); }
+.pso-rep-gaprow strong { display: block; font-size: 9.7px; line-height: 1.42; font-weight: 680; color: var(--wb-ink); overflow-wrap: anywhere; }
+.pso-rep-gaprow small { display: block; margin-top: 2px; font-size: 9px; line-height: 1.52; color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-sideblock.is-source { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-color: rgba(var(--wb-cyan-rgb), .26); background: linear-gradient(135deg, rgba(var(--wb-cyan-rgb), .07), rgba(var(--wb-surface-rgb), .4)); }
+.pso-rep-sourceicon { flex: none; color: var(--wb-cyan); font-size: 15px; line-height: 1.2; }
+.pso-rep-sideblock.is-source strong { display: block; font-size: 9.8px; line-height: 1.4; color: var(--wb-cyan); font-weight: 720; }
+.pso-rep-sideblock.is-source p { margin-top: 3px !important; color: var(--wb-ink-2); font-size: 9.2px; line-height: 1.55; overflow-wrap: anywhere; }
+.pso-rep-sideempty { padding: 8px 10px 10px; color: var(--wb-ink-3); font-size: 9.4px; line-height: 1.55; overflow-wrap: anywhere; }
+
+.pso-rep-receipts { padding: 10px 11px 8px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 10px; background: rgba(var(--wb-surface-rgb), .32); }
+.pso-rep-receipts .pso-rep-sechead { margin-bottom: 6px; }
+.pso-rep-caselist { display: flex; flex-direction: column; gap: 3px; }
+.pso-rep-case { border: 1px solid rgba(var(--wb-edge-rgb), .16); border-radius: 7px; background: rgba(var(--wb-surface-rgb), .35); }
+.pso-rep-case:hover { border-color: rgba(var(--wb-cyan-rgb), .4); }
+.pso-rep-casebtn { width: 100%; display: grid; grid-template-columns: 16px auto minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 5px 8px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.pso-rep-casemark { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font: 700 8.5px/1 var(--wb-mono); border: 1px solid rgba(var(--wb-edge-rgb), .3); color: var(--wb-ink-3); }
+.pso-rep-case.is-passed .pso-rep-casemark { color: var(--wb-green); border-color: rgba(var(--wb-green-rgb), .34); background: rgba(var(--wb-green-rgb), .1); }
+.pso-rep-case.is-failed .pso-rep-casemark { color: var(--wb-red); border-color: rgba(var(--wb-red-rgb), .36); background: rgba(var(--wb-red-rgb), .1); }
+.pso-rep-case.is-running .pso-rep-casemark { color: var(--wb-amber); border-color: rgba(var(--wb-amber-rgb), .36); background: rgba(var(--wb-amber-rgb), .1); }
+.pso-rep-caseid { color: var(--wb-ink-3); font: 650 8.4px/1.4 var(--wb-mono); white-space: nowrap; }
+.pso-rep-casetitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.8px; line-height: 1.45; font-weight: 620; color: var(--wb-ink); }
+.pso-rep-casestatus { font: 620 8.4px/1.4 var(--wb-mono); color: var(--wb-ink-3); white-space: nowrap; }
+.pso-rep-case.is-passed .pso-rep-casestatus { color: var(--wb-green); }
+.pso-rep-case.is-failed .pso-rep-casestatus { color: var(--wb-red); }
+.pso-rep-case.is-running .pso-rep-casestatus { color: var(--wb-amber); }
+.pso-rep-casechev { color: var(--wb-ink-3); font-size: 12px; line-height: 1; }
+.pso-rep-rawcases { border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 10px; background: rgba(var(--wb-surface-rgb), .28); }
+.pso-rep-rawcases > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 11px; list-style: none; cursor: pointer; color: var(--wb-ink-2); font-size: 10px; font-weight: 650; }
+.pso-rep-rawcases > summary::-webkit-details-marker { display: none; }
+.pso-rep-rawcases > summary::before { content: "▸"; flex: none; margin-right: 2px; color: var(--wb-cyan); font-size: 10px; }
+.pso-rep-rawcases[open] > summary::before { content: "▾"; }
+.pso-rep-rawcases > summary span { flex: 1; }
+.pso-rep-rawcases > summary code { padding: 0 5px; border: 1px solid rgba(var(--wb-cyan-rgb), .3); border-radius: 999px; color: var(--wb-cyan); font: 650 8.4px/1.5 var(--wb-mono); }
+.pso-rep-rawcasesbody { padding: 0 11px 10px; }
+.pso-rep-rawcasesbody .pso-rep-casenote { margin-bottom: 6px !important; font-size: 9.2px; line-height: 1.5; color: var(--wb-ink-3); }
+
+.pso-rep-skel { padding: 11px 12px; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 10px; background: rgba(var(--wb-surface-rgb), .3); }
+.pso-rep-skelhead { display: flex; align-items: center; gap: 9px; }
+.pso-rep-spinner { flex: none; width: 16px; height: 16px; border: 2px solid rgba(var(--wb-violet-rgb), .25); border-top-color: rgb(var(--wb-violet-rgb)); border-radius: 50%; animation: pso-rep-spin .9s linear infinite; }
+.pso-rep-spinner.is-small { width: 11px; height: 11px; border-width: 1.5px; }
+.pso-rep-skelhead strong { display: block; font-size: 11px; line-height: 1.45; font-weight: 680; color: var(--wb-ink); }
+.pso-rep-skelhead p { margin-top: 2px !important; font-size: 9.4px; line-height: 1.5; color: var(--wb-ink-3); }
+.pso-rep-skelcards { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.pso-rep-skelcard { height: 54px; border-radius: 8px; border: 1px solid rgba(var(--wb-edge-rgb), .16); background: linear-gradient(100deg, rgba(var(--wb-surface-rgb), .4) 20%, rgba(var(--wb-highlight-rgb), .14) 38%, rgba(var(--wb-surface-rgb), .4) 56%); background-size: 200% 100%; animation: pso-rep-shimmer 1.6s linear infinite; }
+.pso-rep-skellines { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+.pso-rep-skelline { height: 9px; border-radius: 4px; background: linear-gradient(100deg, rgba(var(--wb-surface-rgb), .4) 20%, rgba(var(--wb-highlight-rgb), .14) 38%, rgba(var(--wb-surface-rgb), .4) 56%); background-size: 200% 100%; animation: pso-rep-shimmer 1.6s linear infinite; }
+.pso-rep-skelline.is-short { width: 62%; }
+
+.pso-rep-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 12px 0 4px; padding: 26px 22px 24px; border: 1px dashed rgba(var(--wb-amber-rgb), .4); border-radius: 12px; background: rgba(var(--wb-amber-rgb), .04); text-align: center; }
+.pso-rep-emptyicon { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid rgba(var(--wb-amber-rgb), .5); border-radius: 50%; color: var(--wb-amber); background: rgba(var(--wb-surface-rgb), .35); font: 700 16px/1 var(--wb-sans); }
+.pso-rep-emptycopy { max-width: 640px; }
+.pso-rep-emptycopy h3 { font-size: 15px; line-height: 1.35; font-weight: 760; color: var(--wb-ink-bright); }
+.pso-rep-emptycopy p { margin-top: 5px !important; font-size: 10.4px; line-height: 1.6; color: var(--wb-ink-2); }
+.pso-rep-expected { width: 100%; max-width: 640px; margin-top: 4px; padding: 10px 12px; text-align: left; border: 1px solid rgba(var(--wb-edge-rgb), .24); border-radius: 9px; background: rgba(var(--wb-surface-rgb), .35); }
+.pso-rep-expected h4 { font-size: 10px; line-height: 1.4; font-weight: 700; color: var(--wb-cyan); letter-spacing: .02em; }
+.pso-rep-expected ul { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+.pso-rep-expected li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 9.8px; line-height: 1.5; color: var(--wb-ink-2); }
+.pso-rep-expected li span { color: var(--wb-ink-3); }
+.pso-rep-expected li strong { color: var(--wb-ink); font-weight: 650; overflow-wrap: anywhere; }
+.pso-rep-expected li small { display: block; width: 100%; color: var(--wb-ink-3); font-size: 9px; }
+.pso-rep-expectedempty { margin-top: 6px !important; font-size: 9.6px; line-height: 1.55; color: var(--wb-ink-3); }
+
+.pso-rep-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-top: 2px; padding: 8px 4px 10px; border-top: 1px solid rgba(var(--wb-edge-rgb), .16); color: var(--wb-ink-3); font-size: 9px; line-height: 1.5; }
+.pso-rep-foot-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.pso-rep-foot-r { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.pso-rep-footdot { flex: none; display: inline-block; width: 5px; height: 5px; margin-right: 2px; border-radius: 50%; background: var(--wb-green); box-shadow: 0 0 0 2px rgba(var(--wb-green-rgb), .14); }
+.pso-rep-footmodel { color: var(--wb-ink-2); overflow-wrap: anywhere; }
+.pso-rep-cached { padding: 0 5px; border: 1px solid rgba(var(--wb-green-rgb), .3); border-radius: 3px; color: var(--wb-green); background: rgba(var(--wb-green-rgb), .07); font-weight: 650; }
+
+@keyframes pso-rep-spin { to { transform: rotate(360deg); } }
+@keyframes pso-rep-shimmer { 0% { background-position: 140% 0; } 100% { background-position: -60% 0; } }
+@media (max-width: 980px) {
+  .pso-rep-verdict { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pso-rep-verdict > .pso-rep-truth { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .pso-wb.pso-rep-portal { padding: 12px; }
+  .pso-rep-modal { width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .pso-rep-head { flex-wrap: wrap; gap: 8px; padding: 11px 12px; }
+  .pso-rep-titleblock p { white-space: normal; }
+  .pso-rep-scroll { padding: 10px 10px 0; }
+  .pso-rep-body { grid-template-columns: minmax(0, 1fr); }
+  .pso-rep-verdict { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pso-rep-catbody { padding-left: 11px; }
+  .pso-rep-generating { top: 96px; max-width: calc(100% - 28px); white-space: normal; text-align: center; }
+}
+@media (max-width: 560px) {
+  .pso-rep-titleline h2 { font-size: 16px; }
+  .pso-rep-ai-badge { white-space: normal; }
+  .pso-rep-ghost { padding: 0 8px; }
+  .pso-rep-catbody { padding-left: 8px; }
+  .pso-rep-casebtn { grid-template-columns: 16px auto minmax(0, 1fr) auto; }
+  .pso-rep-casechev { display: none; }
+  .pso-rep-foot { flex-direction: column; align-items: flex-start; }
+}
 `;
 
     // ---------------------------------------------------------------------
@@ -7645,10 +8055,13 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const t = props.t;
       const acceptance = props.acceptance;
       const nodeId = props.nodeId;
+      const jumpCaseId = props.jumpCaseId || '';
+      const jumpNonce = props.jumpNonce || 0;
       const [openCases, setOpenCases] = useState({});
       const [highlight, setHighlight] = useState('');
       const caseRefs = useRef({});
       const highlightTimer = useRef(0);
+      const openCaseRef = useRef(null);
       useEffect(function () {
         setOpenCases({});
         setHighlight('');
@@ -7658,6 +8071,12 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       useEffect(function () {
         return function () { if (highlightTimer.current) clearTimeout(highlightTimer.current); };
       }, []);
+      // A report item asks the receipt to reveal its original case. The nonce
+      // changes on every jump, so asking for the same case twice still works.
+      useEffect(function () {
+        if (!jumpNonce || !jumpCaseId) return;
+        if (openCaseRef.current) openCaseRef.current(jumpCaseId);
+      }, [jumpCaseId, jumpNonce]);
       if (!acceptance) return null;
       const state = acceptance.state;
       const tone = acceptance.tone;
@@ -7696,6 +8115,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' });
         }, 40);
       };
+      openCaseRef.current = openCase;
       const toggleCase = function (caseId) {
         setOpenCases(function (prev) {
           const next = Object.assign({}, prev);
@@ -7888,7 +8308,10 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       }
       return h('div', { className: 'pso-tpl-detail', 'data-template-id': tpl.def.id },
         sourceNode,
-        h(WorkflowAcceptanceReceipt, { t: t, acceptance: acceptance, nodeId: node.id }),
+        h(WorkflowAcceptanceReceipt, {
+          t: t, acceptance: acceptance, nodeId: node.id,
+          jumpCaseId: props.jumpCaseId || '', jumpNonce: props.jumpNonce || 0,
+        }),
         deliveryNode,
         h('details', { className: 'pso-acc-legacy' },
           h('summary', null, h('strong', null, t('wfAccLegacySummary')), h('small', null, t('wfAccLegacyHint'))),
@@ -8470,10 +8893,783 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       return h(React.Fragment, null, section, modal);
     }
 
+    // ---------------------------------------------------------------------
+    // Acceptance report. The verdict, counts, criteria and raw cases are
+    // deterministic. Only the narrative (headline, categories, failures,
+    // gaps) comes from the model, and it is always shown next to the raw
+    // receipts. A model failure never hides the original cases.
+    // ---------------------------------------------------------------------
+
+    const wfReportCache = new Map();
+    const WF_REPORT_CATEGORY_META = [
+      { id: 'api', glyph: 'API', cls: 'is-api', titleKey: 'wfRepCatApi', subKey: 'wfRepCatApiSub' },
+      { id: 'e2e', glyph: 'E2E', cls: 'is-e2e', titleKey: 'wfRepCatE2e', subKey: 'wfRepCatE2eSub' },
+      { id: 'real-behavior', glyph: 'REAL', cls: 'is-real-behavior', titleKey: 'wfRepCatReal', subKey: 'wfRepCatRealSub' },
+      { id: 'other', glyph: '+', cls: 'is-other', titleKey: 'wfRepCatOther', subKey: 'wfRepCatOtherSub' },
+    ];
+
+    function wfReportCategoryId(value) {
+      const raw = text(value).trim().toLowerCase().replace(/[\s_]+/g, '-');
+      if (raw === 'api' || raw === 'interface' || raw === 'contract') return 'api';
+      if (raw === 'e2e' || raw === 'end-to-end' || raw === 'endtoend' || raw === 'browser') return 'e2e';
+      if (raw === 'real-behavior' || raw === 'real' || raw === 'realbehavior' || raw === 'behavior' || raw === 'real-behavior-test') return 'real-behavior';
+      if (raw === 'other' || raw === 'others' || raw === 'automation') return 'other';
+      return '';
+    }
+
+    function wfReportItemStatus(value) {
+      const raw = text(value).trim().toLowerCase();
+      if (raw === 'passed' || raw === 'pass' || raw === 'ok' || raw === 'success' || raw === 'succeeded' || raw === 'green' || raw === 'proven') return 'passed';
+      if (raw === 'failed' || raw === 'fail' || raw === 'error' || raw === 'errored' || raw === 'red' || raw === 'broken') return 'failed';
+      return 'unknown';
+    }
+
+    function wfReportGapText(value) {
+      if (typeof value === 'string') return value.trim();
+      if (!value || typeof value !== 'object') return '';
+      const title = text(value.title !== undefined ? value.title : value.name).trim();
+      const detail = text(value.detail !== undefined ? value.detail : (value.why !== undefined ? value.why : value.note)).trim();
+      if (title && detail) return title + ' — ' + detail;
+      return title || detail;
+    }
+
+    // Clip one raw log to at most `cap` characters. Keeps the head, the tail
+    // and the middle lines that look like failures (deduplicated). Pure: the
+    // acceptance ledger is never mutated.
+    function wfReportClipRaw(raw, cap) {
+      const src = typeof raw === 'string' ? raw : '';
+      const limit = Math.max(0, Math.floor(num(cap)));
+      if (src.length <= limit) return { text: src, truncated: false };
+      if (limit <= 0) return { text: '', truncated: true };
+      if (limit < 600) {
+        const marker = '\n… [' + String(src.length - limit) + ' chars omitted] …\n';
+        const keep = limit - marker.length;
+        if (keep < 24) return { text: src.slice(0, limit), truncated: true };
+        const headLen = Math.ceil(keep / 2);
+        return { text: (src.slice(0, headLen) + marker + src.slice(src.length - (keep - headLen))).slice(0, limit), truncated: true };
+      }
+      const reserve = 160;
+      const headBudget = Math.floor(limit * 0.36);
+      const tailBudget = Math.floor(limit * 0.28);
+      let headEnd = src.lastIndexOf('\n', headBudget);
+      if (headEnd < Math.floor(headBudget * 0.55)) headEnd = headBudget;
+      else headEnd += 1;
+      let tailStart = src.length - tailBudget;
+      const nextNl = src.indexOf('\n', tailStart);
+      if (nextNl !== -1 && nextNl < tailStart + Math.max(160, Math.floor(tailBudget * 0.35))) tailStart = nextNl + 1;
+      if (tailStart < headEnd) tailStart = headEnd;
+      const head = src.slice(0, headEnd);
+      const tail = src.slice(tailStart);
+      const middle = src.slice(headEnd, tailStart);
+      const picked = [];
+      let used = 0;
+      const budget = limit - head.length - tail.length - reserve;
+      if (budget > 0 && middle) {
+        const lines = middle.split('\n');
+        const seen = Object.create(null);
+        for (let i = 0; i < lines.length; i += 1) {
+          let line = lines[i].replace(/\s+$/, '');
+          if (line.length > 600) line = line.slice(0, 597) + '…';
+          if (line.length < 2 || !WF_REPORT_FAILURE_LINE.test(line)) continue;
+          const dedupe = line.slice(0, 240);
+          if (seen[dedupe]) continue;
+          seen[dedupe] = 1;
+          if (used + line.length + 1 > budget) break;
+          picked.push(line);
+          used += line.length + 1;
+          if (picked.length >= 80) break;
+        }
+      }
+      const omitted = Math.max(0, src.length - head.length - tail.length - used);
+      const marker = '\n… [' + String(omitted) + ' chars omitted; kept head, ' + String(picked.length) + ' key failure line(s) and tail] …\n';
+      const keyPart = picked.length ? picked.join('\n') + '\n…\n' : '';
+      let out = head + marker + keyPart + tail;
+      if (out.length > limit) out = out.slice(0, limit);
+      return { text: out, truncated: true };
+    }
+
+    function wfReportCacheGet(key) {
+      if (!wfReportCache.has(key)) return null;
+      const value = wfReportCache.get(key);
+      wfReportCache.delete(key);
+      wfReportCache.set(key, value);
+      return value;
+    }
+
+    function wfReportCacheSet(key, report) {
+      if (wfReportCache.has(key)) wfReportCache.delete(key);
+      wfReportCache.set(key, report);
+      while (wfReportCache.size > WF_REPORT_CACHE_MAX) {
+        const oldest = wfReportCache.keys().next();
+        if (oldest.done) break;
+        wfReportCache.delete(oldest.value);
+      }
+    }
+
+    function wfBuildAcceptanceReportInput(params) {
+      const p = params || {};
+      const acceptance = p.acceptance || {};
+      const node = p.node || {};
+      const model = p.model || {};
+      const template = node.template || {};
+      const def = template.def || {};
+      const verdict = acceptance.verdict || {};
+      const counts = acceptance.counts || {};
+      const criteriaSrc = asArray(acceptance.criteria);
+      const casesSrc = asArray(acceptance.cases);
+      const criteria = criteriaSrc.map(function (c) {
+        const item = c || {};
+        return {
+          id: text(item.id),
+          title: text(item.title),
+          proof: text(item.proof),
+          status: text(item.status),
+          tone: text(item.tone),
+          caseIds: asArray(item.caseIds).map(text),
+          evidenceIds: asArray(item.evidenceIds).map(text),
+        };
+      });
+      const raws = casesSrc.map(function (c) {
+        return c && typeof c.raw === 'string' ? c.raw : text(c && c.raw);
+      });
+      const order = casesSrc.map(function (_, i) { return i; });
+      const priority = function (i) {
+        const status = text(casesSrc[i] && casesSrc[i].status);
+        return status === 'failed' ? 0 : (status === 'running' ? 1 : 2);
+      };
+      order.sort(function (a, b) { return priority(a) - priority(b) || a - b; });
+      let remaining = WF_REPORT_RAW_TOTAL;
+      const excerpts = casesSrc.map(function () { return { text: '', truncated: false }; });
+      for (let k = 0; k < order.length; k += 1) {
+        const i = order[k];
+        const raw = raws[i];
+        if (raw === '') { excerpts[i] = { text: '', truncated: false }; continue; }
+        if (remaining <= 0) { excerpts[i] = { text: '', truncated: true }; continue; }
+        const allowance = Math.min(WF_REPORT_RAW_CASE_CAP, remaining);
+        if (allowance < 64) { excerpts[i] = { text: '', truncated: true }; continue; }
+        const clipped = wfReportClipRaw(raw, allowance);
+        excerpts[i] = clipped;
+        remaining -= clipped.text.length;
+        if (remaining < 0) remaining = 0;
+      }
+      const inputStatus = function (value) {
+        const raw = text(value);
+        return raw === 'passed' || raw === 'failed' || raw === 'running' ? raw : 'unknown';
+      };
+      const cases = casesSrc.map(function (c, i) {
+        const item = c || {};
+        const excerpt = excerpts[i] || { text: '', truncated: false };
+        let command = text(item.command);
+        if (command.length > 8000) command = command.slice(0, 8000);
+        const metrics = asArray(item.metrics).map(function (m) {
+          const metric = m || {};
+          return { label: text(metric.label), value: text(metric.value), bad: metric.bad === true };
+        });
+        const exitCode = typeof item.exitCode === 'number' && isFinite(item.exitCode) ? Math.trunc(item.exitCode) : null;
+        return {
+          id: text(item.id),
+          sourceKind: text(item.sourceKind),
+          title: text(item.title),
+          originalTitle: text(item.originalTitle),
+          group: text(item.group),
+          method: text(item.method),
+          methodLabel: text(item.methodLabel),
+          status: inputStatus(item.status),
+          tone: text(item.tone),
+          exitCode: exitCode,
+          durationMs: num(item.durationMs),
+          at: num(item.at),
+          criteria: asArray(item.criteria).map(text),
+          metrics: metrics,
+          command: command,
+          rawExcerpt: excerpt.text,
+          rawTruncated: !!excerpt.truncated,
+          rawBytes: raws[i].length,
+        };
+      });
+      const requestAt = num(model.requestAt);
+      let snapshotAt = 0;
+      for (let i = 0; i < casesSrc.length; i += 1) {
+        const at = num(casesSrc[i] && casesSrc[i].at);
+        if (at > snapshotAt) snapshotAt = at;
+      }
+      if (!snapshotAt) snapshotAt = requestAt;
+      const sessionId = text(model.id) || text(p.sessionId);
+      const turn = typeof model.turn === 'number' && isFinite(model.turn) ? model.turn : null;
+      return {
+        version: 1,
+        sessionId: sessionId,
+        agentId: sessionId,
+        requestTurn: turn,
+        requestAt: requestAt,
+        nodeId: text(node.id),
+        nodeTitle: text(node.title),
+        templateId: text(def.id) || text(node.preset) || text(node.id),
+        locale: p.locale === 'en' ? 'en' : 'zh',
+        snapshotAt: snapshotAt,
+        verdict: {
+          state: text(verdict.state) || text(acceptance.state) || 'unknown',
+          label: text(verdict.label),
+          sub: text(verdict.sub),
+          tone: text(verdict.tone) || text(acceptance.tone),
+        },
+        counts: {
+          conditions: num(counts.conditions), proven: num(counts.proven), failed: num(counts.failed),
+          running: num(counts.running), pending: num(counts.pending), evidence: num(counts.evidence),
+          cases: num(counts.cases), casesPassed: num(counts.casesPassed), casesFailed: num(counts.casesFailed), casesRunning: num(counts.casesRunning),
+        },
+        criteria: criteria,
+        cases: cases,
+      };
+    }
+
+    // Normalize the server report defensively. The host already validates the
+    // narrative; this keeps the UI total on old/partial payloads too.
+    function wfNormalizeAcceptanceReport(raw) {
+      const src = raw && typeof raw === 'object' ? raw : {};
+      let rawCategories = src.categories;
+      if (!Array.isArray(rawCategories) && rawCategories && typeof rawCategories === 'object') {
+        rawCategories = Object.keys(rawCategories).map(function (key) {
+          const entry = rawCategories[key];
+          return Object.assign({ id: key }, entry && typeof entry === 'object' ? entry : {});
+        });
+      }
+      rawCategories = asArray(rawCategories);
+      const byId = {};
+      for (let i = 0; i < rawCategories.length; i += 1) {
+        const entry = rawCategories[i];
+        if (!entry || typeof entry !== 'object') continue;
+        const id = wfReportCategoryId(entry.id);
+        if (!id) continue;
+        if (!byId[id]) byId[id] = { id: id, summary: '', items: [], gaps: [] };
+        const bucket = byId[id];
+        if (!bucket.summary && text(entry.summary)) bucket.summary = text(entry.summary);
+        const rawItems = asArray(entry.items);
+        for (let j = 0; j < rawItems.length; j += 1) {
+          const it = rawItems[j];
+          if (!it || typeof it !== 'object') continue;
+          const caseId = text(it.caseId !== undefined ? it.caseId : (it.case_id !== undefined ? it.case_id : it.case));
+          const name = text(it.name !== undefined ? it.name : it.title);
+          const what = text(it.what !== undefined ? it.what : (it.detail !== undefined ? it.detail : it.description));
+          const impact = text(it.impact);
+          if (!caseId && !name && !what) continue;
+          bucket.items.push({ caseId: caseId, name: name, status: wfReportItemStatus(it.status), what: what, impact: impact });
+        }
+        const rawGaps = asArray(entry.gaps);
+        for (let j = 0; j < rawGaps.length; j += 1) {
+          const gap = wfReportGapText(rawGaps[j]);
+          if (gap) bucket.gaps.push(gap);
+        }
+      }
+      const categories = {};
+      for (let i = 0; i < WF_REPORT_CATEGORY_IDS.length; i += 1) {
+        const id = WF_REPORT_CATEGORY_IDS[i];
+        categories[id] = byId[id] || { id: id, summary: '', items: [], gaps: [] };
+      }
+      const failures = [];
+      const rawFailures = asArray(src.failures);
+      for (let i = 0; i < rawFailures.length; i += 1) {
+        const f = rawFailures[i];
+        if (!f || typeof f !== 'object') continue;
+        const caseId = text(f.caseId !== undefined ? f.caseId : f.case_id);
+        const finding = text(f.finding !== undefined ? f.finding : (f.what !== undefined ? f.what : f.summary));
+        const next = text(f.next !== undefined ? f.next : (f.nextStep !== undefined ? f.nextStep : f.action));
+        if (!caseId && !finding && !next) continue;
+        failures.push({ caseId: caseId, finding: finding, next: next });
+      }
+      const gaps = [];
+      const rawGaps = asArray(src.gaps);
+      for (let i = 0; i < rawGaps.length; i += 1) {
+        const g = rawGaps[i];
+        if (typeof g === 'string') { if (g.trim()) gaps.push({ title: g.trim(), detail: '', severity: 'info' }); continue; }
+        if (!g || typeof g !== 'object') continue;
+        const title = text(g.title !== undefined ? g.title : g.name);
+        const detail = text(g.detail !== undefined ? g.detail : (g.why !== undefined ? g.why : g.note));
+        if (!title && !detail) continue;
+        gaps.push({ title: title, detail: detail, severity: g.severity === 'warn' ? 'warn' : 'info' });
+      }
+      const droppedRaw = src.droppedCitations;
+      let droppedCitations = 0;
+      if (typeof droppedRaw === 'number' && isFinite(droppedRaw)) droppedCitations = Math.max(0, Math.trunc(droppedRaw));
+      else if (Array.isArray(droppedRaw)) droppedCitations = droppedRaw.length;
+      else if (droppedRaw && typeof droppedRaw === 'object' && typeof droppedRaw.count === 'number') droppedCitations = Math.max(0, Math.trunc(droppedRaw.count));
+      let provider = text(src.provider);
+      let modelName = typeof src.model === 'string' ? src.model : '';
+      if (src.model && typeof src.model === 'object') {
+        provider = provider || text(src.model.provider);
+        modelName = modelName || text(src.model.model) || text(src.model.name) || text(src.model.id);
+      }
+      let durationMs = null;
+      const durationRaw = typeof src.durationMs === 'number' ? src.durationMs : src.duration;
+      if (typeof durationRaw === 'number' && isFinite(durationRaw) && durationRaw >= 0) durationMs = durationRaw;
+      return {
+        headline: text(src.headline),
+        categories: categories,
+        failures: failures,
+        gaps: gaps,
+        droppedCitations: droppedCitations,
+        fingerprint: text(src.fingerprint || src.caseFingerprint),
+        provider: provider,
+        model: modelName,
+        durationMs: durationMs,
+        cached: src.cached === true,
+        generatedAt: num(src.generatedAt),
+        promptVersion: text(src.promptVersion),
+      };
+    }
+
+    function wfReportErrorText(error, t) {
+      let message = error && error.message !== undefined ? text(error.message) : '';
+      message = message.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (message.length > 320) message = message.slice(0, 317) + '…';
+      if (!message || message === 'invalid payload') return t('wfRepErrorGeneric');
+      return message;
+    }
+
+    function WorkflowAcceptanceReport(props) {
+      const t = props.t;
+      const acceptance = props.acceptance;
+      const node = props.node;
+      const model = props.model;
+      const locale = props.locale;
+      const closeRef = useRef(null);
+      const abortRef = useRef(null);
+      const requestSeqRef = useRef(0);
+      const onCloseRef = useRef(props.onClose);
+      onCloseRef.current = props.onClose;
+      const input = useMemo(function () {
+        return wfBuildAcceptanceReportInput({ acceptance: acceptance, node: node, model: model, locale: locale });
+      }, [acceptance, node, model, locale]);
+      const inputKey = useMemo(function () { return JSON.stringify(input); }, [input]);
+      const noCases = input.cases.length === 0 || input.verdict.state === 'empty';
+      const [reportState, setReportState] = useState(function () {
+        if (noCases) return null;
+        const hit = wfReportCacheGet(inputKey);
+        return hit ? { report: hit, inputKey: inputKey, cached: true } : null;
+      });
+      const [loading, setLoading] = useState(false);
+      const [error, setError] = useState('');
+      const reportStateRef = useRef(reportState);
+      reportStateRef.current = reportState;
+
+      const runFetch = useCallback(function (key, inputValue, regenerate) {
+        if (abortRef.current) { try { abortRef.current.abort(); } catch (abortError) { /* superseded */ } }
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        abortRef.current = controller;
+        const seq = ++requestSeqRef.current;
+        setLoading(true);
+        setError('');
+        fetch(ACCEPTANCE_REPORT_URL, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({ input: inputValue, regenerate: !!regenerate }),
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined,
+        }).then(function (response) {
+          return response.json().catch(function () { return null; }).then(function (body) {
+            if (!response.ok || !body || body.ok !== true) {
+              const envelope = body && body.error && typeof body.error === 'object' ? body.error : null;
+              const failure = new Error(envelope && envelope.message ? envelope.message : ('HTTP ' + response.status));
+              failure.code = envelope ? text(envelope.code) : '';
+              throw failure;
+            }
+            if (!body.value || typeof body.value !== 'object' || !body.value.report || typeof body.value.report !== 'object') {
+              const failure = new Error('invalid payload');
+              failure.code = 'pso/bad-payload';
+              throw failure;
+            }
+            return body.value;
+          });
+        }).then(function (value) {
+          if (seq !== requestSeqRef.current) return;
+          const report = wfNormalizeAcceptanceReport(value.report);
+          wfReportCacheSet(key, report);
+          abortRef.current = null;
+          setReportState({ report: report, inputKey: key, cached: value.report.cached === true });
+          setLoading(false);
+        }).catch(function (failure) {
+          if (seq !== requestSeqRef.current) return;
+          if (failure && failure.name === 'AbortError') return;
+          abortRef.current = null;
+          setLoading(false);
+          setError(wfReportErrorText(failure, t));
+        });
+      }, [t]);
+
+      // Initial load and input changes. A changed snapshot never overwrites an
+      // existing report on its own: the stale banner asks for regeneration.
+      useEffect(function () {
+        requestSeqRef.current += 1;
+        if (abortRef.current) { try { abortRef.current.abort(); } catch (abortError) { /* superseded */ } abortRef.current = null; }
+        setLoading(false);
+        setError('');
+        if (noCases) { setReportState(null); return; }
+        const key = inputKey;
+        const cachedReport = wfReportCacheGet(key);
+        if (cachedReport) { setReportState({ report: cachedReport, inputKey: key, cached: true }); return; }
+        const current = reportStateRef.current;
+        if (current && current.inputKey === key) return;
+        if (current && current.inputKey !== key) return;
+        runFetch(key, input, false);
+      }, [inputKey, noCases]);
+
+      useEffect(function () {
+        return function () {
+          requestSeqRef.current += 1;
+          if (abortRef.current) { try { abortRef.current.abort(); } catch (abortError) { /* closed */ } abortRef.current = null; }
+        };
+      }, []);
+
+      useEffect(function () {
+        const previous = typeof document !== 'undefined' ? document.activeElement : null;
+        const timer = setTimeout(function () {
+          if (closeRef.current && typeof closeRef.current.focus === 'function') closeRef.current.focus();
+        }, 0);
+        return function () {
+          clearTimeout(timer);
+          const target = props.returnFocusRef && props.returnFocusRef.current ? props.returnFocusRef.current : previous;
+          if (target && typeof target.focus === 'function') {
+            try { target.focus(); } catch (focusError) { /* element is gone */ }
+          }
+        };
+      }, []);
+
+      useEffect(function () {
+        const onKeyDown = function (event) {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+          if (onCloseRef.current) onCloseRef.current();
+        };
+        document.addEventListener('keydown', onKeyDown, true);
+        return function () { document.removeEventListener('keydown', onKeyDown, true); };
+      }, []);
+
+      const report = reportState && reportState.report ? reportState.report : null;
+      const stale = !!(report && reportState.inputKey !== inputKey);
+      const currentCached = !!(reportState && reportState.cached);
+      const rawState = input.verdict.state;
+      const stateClass = ['passed', 'failed', 'running', 'insufficient', 'empty'].indexOf(rawState) !== -1 ? rawState : 'empty';
+      const verdictMark = stateClass === 'passed' ? '✓' : (stateClass === 'failed' ? '✕' : (stateClass === 'running' ? '◌' : (stateClass === 'insufficient' ? '!' : '○')));
+      const counts = input.counts;
+      const casesById = {};
+      for (let i = 0; i < input.cases.length; i += 1) casesById[input.cases[i].id] = input.cases[i];
+      const truncatedCount = input.cases.reduce(function (n, c) { return n + (c.rawTruncated ? 1 : 0); }, 0);
+      const droppedCount = report ? report.droppedCitations : 0;
+      const badge = acceptance && acceptance.verdict && acceptance.verdict.badge ? text(acceptance.verdict.badge) : '';
+      const verdictSmall = badge ? badge + ' · ' + counts.proven + '/' + counts.conditions : counts.proven + '/' + counts.conditions + ' ' + t('wfRepStatCriteria');
+      const headline = report ? (report.headline || t('wfRepHeadlineFallback'))
+        : noCases ? t('wfRepEmptyHeadline')
+          : loading ? fmt(t('wfRepReading'), { cases: input.cases.length })
+            : error ? t('wfRepFallbackHeadline')
+              : t('wfRepHeadlineFallback');
+      const subtitle = [node.title, node.owner, input.templateId].filter(Boolean).join(' · ');
+
+      const jump = function (caseId) {
+        if (!caseId || !casesById[caseId]) return;
+        if (props.onJumpCase) props.onJumpCase(caseId);
+      };
+      const regenerate = function () {
+        if (loading || noCases) return;
+        runFetch(inputKey, input, true);
+      };
+      const retryReport = function () {
+        if (loading || noCases) return;
+        const current = reportStateRef.current;
+        runFetch(inputKey, input, !!(current && current.inputKey === inputKey));
+      };
+
+      const verdictNode = h('section', { className: 'pso-rep-verdict is-' + stateClass, 'data-rep-verdict': stateClass },
+        h('div', { className: 'pso-rep-verdict-badge' },
+          h('span', { className: 'pso-rep-verdict-mark', 'aria-hidden': 'true' }, verdictMark),
+          h('div', { style: { minWidth: 0 } },
+            h('strong', null, input.verdict.label || '—'),
+            h('small', null, verdictSmall))),
+        h('div', { className: 'pso-rep-verdict-copy' },
+          h('h3', { className: 'pso-rep-headline' }, headline),
+          input.verdict.sub ? h('p', { className: 'pso-rep-verdictsub' }, input.verdict.sub) : null,
+          h('p', { className: 'pso-rep-stats', 'data-rep-counts': '1' },
+            h('span', { className: 'pso-rep-stat' }, h('b', { 'data-rep-count': 'cases' }, formatNumber(counts.cases)), ' ', t('wfRepStatReceipts')),
+            h('i', { className: 'pso-rep-dotsep', 'aria-hidden': 'true' }, '·'),
+            h('span', { className: 'pso-rep-stat is-pass' }, h('b', { 'data-rep-count': 'passed' }, formatNumber(counts.casesPassed)), ' ', t('wfRepStatPassed')),
+            h('i', { className: 'pso-rep-dotsep', 'aria-hidden': 'true' }, '·'),
+            h('span', { className: 'pso-rep-stat is-fail' }, h('b', { 'data-rep-count': 'failed' }, formatNumber(counts.casesFailed)), ' ', t('wfRepStatFailed')),
+            h('i', { className: 'pso-rep-dotsep', 'aria-hidden': 'true' }, '·'),
+            h('span', { className: 'pso-rep-stat is-running' }, h('b', { 'data-rep-count': 'running' }, formatNumber(counts.casesRunning)), ' ', t('wfRepStatRunning')),
+            h('i', { className: 'pso-rep-dotsep', 'aria-hidden': 'true' }, '·'),
+            h('span', { className: 'pso-rep-stat is-crit' }, h('b', { 'data-rep-count': 'criteria' }, formatNumber(counts.proven) + '/' + formatNumber(counts.conditions)), ' ', t('wfRepStatCriteria')))),
+        h('div', { className: 'pso-rep-truth' },
+          h('span', { className: 'pso-rep-truth-tag' }, t('wfRepBoundaryTag')),
+          h('b', null, t('wfRepBoundaryStrong')), ' ' + t('wfRepBoundaryText')));
+
+      const staleBanner = stale ? h('div', { className: 'pso-rep-banner', role: 'status', 'data-rep-stale': '1' },
+        h('span', { className: 'pso-rep-banner-icon', 'aria-hidden': 'true' }, '!'),
+        h('span', { className: 'pso-rep-banner-text' }, t('wfRepStale')),
+        h('button', { type: 'button', className: 'pso-rep-banner-btn', disabled: loading, 'data-rep-stale-regen': '1', onClick: regenerate }, t('wfRepRegenerate'))) : null;
+      const errorBanner = error ? h('div', { className: 'pso-rep-banner is-error', role: 'alert', 'data-rep-error': '1' },
+        h('span', { className: 'pso-rep-banner-icon', 'aria-hidden': 'true' }, '!'),
+        h('div', { className: 'pso-rep-banner-copy' },
+          h('strong', null, t('wfRepErrorTitle')),
+          h('p', null, error),
+          report ? h('small', null, t('wfRepErrorKept')) : null),
+        h('button', { type: 'button', className: 'pso-rep-banner-btn', disabled: loading, 'data-rep-retry': '1', onClick: retryReport }, t('wfRepRetry'))) : null;
+
+      const caseList = h('ul', { className: 'pso-rep-caselist' }, input.cases.map(function (c) {
+        const st = c.status === 'passed' || c.status === 'failed' || c.status === 'running' ? c.status : 'unknown';
+        const mark = st === 'passed' ? '✓' : (st === 'failed' ? '✕' : (st === 'running' ? '◌' : '·'));
+        const statusText = st === 'passed' ? t('wfAccStatusPassed')
+          : st === 'failed' ? t('wfAccStatusFailed')
+            : st === 'running' ? t('wfAccStatusRunning') : t('wfRepStatUncertain');
+        const label = c.title || c.originalTitle || c.id;
+        return h('li', { key: c.id, className: 'pso-rep-case is-' + st, 'data-rep-case': c.id, 'data-rep-case-status': st },
+          h('button', {
+            type: 'button', className: 'pso-rep-casebtn', 'data-rep-jump-case': c.id,
+            title: fmt(t('wfAccJumpTitle'), { id: c.id }) + ' · ' + label,
+            'aria-label': fmt(t('wfAccJumpTitle'), { id: c.id }) + ': ' + label,
+            onClick: function () { jump(c.id); },
+          },
+          h('span', { className: 'pso-rep-casemark', 'aria-hidden': 'true' }, mark),
+          h('span', { className: 'pso-rep-caseid' }, c.id),
+          h('span', { className: 'pso-rep-casetitle' }, label),
+          h('span', { className: 'pso-rep-casestatus' }, statusText),
+          h('span', { className: 'pso-rep-casechev', 'aria-hidden': 'true' }, '›')));
+      }));
+
+      const receiptsSection = h('section', { className: 'pso-rep-receipts', 'data-rep-cases': '1', 'aria-label': t('wfRepCasesTitle') },
+        h('div', { className: 'pso-rep-sechead' },
+          h('div', null, h('h3', null, t('wfRepCasesTitle')), h('p', null, t('wfRepCasesNote'))),
+          h('span', { className: 'pso-rep-count is-items' }, h('b', null, String(input.cases.length)))),
+        caseList);
+      const rawCasesDetails = h('details', { className: 'pso-rep-rawcases', 'data-rep-cases': '1' },
+        h('summary', null, h('span', null, t('wfRepCasesTitle')), h('code', null, String(input.cases.length))),
+        h('div', { className: 'pso-rep-rawcasesbody' },
+          h('p', { className: 'pso-rep-casenote' }, t('wfRepCasesNote')),
+          caseList));
+
+      const categoryNode = report ? h('section', { className: 'pso-rep-coverage', 'data-rep-coverage': '1' },
+        h('div', { className: 'pso-rep-sechead' },
+          h('div', null, h('h3', null, t('wfRepCoverTitle')), h('p', null, t('wfRepCoverSub')))),
+        h('div', { className: 'pso-rep-cats' }, WF_REPORT_CATEGORY_META.map(function (meta) {
+          const cat = report.categories[meta.id] || { id: meta.id, summary: '', items: [], gaps: [] };
+          let passedItems = 0;
+          let failedItems = 0;
+          let unknownItems = 0;
+          for (let i = 0; i < cat.items.length; i += 1) {
+            if (cat.items[i].status === 'passed') passedItems += 1;
+            else if (cat.items[i].status === 'failed') failedItems += 1;
+            else unknownItems += 1;
+          }
+          return h('article', { key: meta.id, className: 'pso-rep-cat ' + meta.cls, 'data-rep-category': meta.id, 'data-rep-item-count': String(cat.items.length) },
+            h('div', { className: 'pso-rep-cathead' },
+              h('span', { className: 'pso-rep-catglyph', 'aria-hidden': 'true' }, meta.glyph),
+              h('div', { className: 'pso-rep-catintro' },
+                h('div', { className: 'pso-rep-cattitleline' }, h('strong', null, t(meta.titleKey)), h('small', null, t(meta.subKey))),
+                h('div', { className: 'pso-rep-catcounts' },
+                  h('span', { className: 'pso-rep-count is-items', title: t('wfRepCatItemsHint') }, h('b', null, String(cat.items.length)), ' ', t('wfRepCatItems')),
+                  h('span', { className: 'pso-rep-count is-pass' }, h('b', null, String(passedItems)), ' ', t('wfRepStatPassed')),
+                  h('span', { className: 'pso-rep-count is-fail' }, h('b', null, String(failedItems)), ' ', t('wfRepStatFailed')),
+                  h('span', { className: 'pso-rep-count is-unknown' }, h('b', null, String(unknownItems)), ' ', t('wfRepStatUncertain'))))),
+            h('div', { className: 'pso-rep-catbody' },
+              cat.summary ? h('p', { className: 'pso-rep-catsummary' }, cat.summary) : null,
+              cat.items.length ? h('ul', { className: 'pso-rep-items' }, cat.items.map(function (item, idx) {
+                const itemStatus = item.status === 'passed' || item.status === 'failed' ? item.status : 'unknown';
+                const mark = itemStatus === 'passed' ? '✓' : (itemStatus === 'failed' ? '✕' : '?');
+                const parent = item.caseId ? casesById[item.caseId] : null;
+                const exists = !!parent;
+                const name = item.name || (parent ? parent.title : '') || item.caseId || '—';
+                const statusLabel = itemStatus === 'passed' ? t('wfAccStatusPassed') : (itemStatus === 'failed' ? t('wfAccStatusFailed') : t('wfRepStatUncertain'));
+                const rowContent = [
+                  h('span', { key: 'mark', className: 'pso-rep-itemmark', 'aria-hidden': 'true' }, mark),
+                  h('div', { key: 'main', className: 'pso-rep-itemmain' },
+                    h('div', { className: 'pso-rep-itemtitleline' },
+                      h('span', { className: 'pso-rep-itemname' }, name),
+                      itemStatus === 'passed' ? null : h('span', { className: 'pso-rep-itembadge is-' + itemStatus }, statusLabel),
+                      item.caseId ? h('span', { className: 'pso-rep-itemcase' + (exists ? '' : ' is-missing'), title: exists ? fmt(t('wfAccJumpTitle'), { id: item.caseId }) : t('wfRepItemCaseMissing') + ' · ' + item.caseId }, item.caseId) : null),
+                    item.what ? h('p', { className: 'pso-rep-itemwhat' }, item.what) : null,
+                    item.impact ? h('p', { className: 'pso-rep-itemimpact' }, h('b', null, t('wfRepImpactLabel')), item.impact) : null),
+                ];
+                const rowLabel = statusLabel + ' · ' + name + (item.what ? ' — ' + item.what : '');
+                return h('li', { key: (item.caseId || 'item') + '-' + idx, className: 'pso-rep-item is-' + itemStatus, 'data-rep-item': item.caseId || '' },
+                  exists
+                    ? h('button', { type: 'button', className: 'pso-rep-itembtn', 'data-rep-jump-case': item.caseId, title: fmt(t('wfAccJumpTitle'), { id: item.caseId }), 'aria-label': rowLabel, onClick: function () { jump(item.caseId); } }, rowContent)
+                    : h('div', { className: 'pso-rep-itembtn is-static', title: item.caseId ? t('wfRepItemCaseMissing') : undefined }, rowContent));
+              })) : h('p', { className: 'pso-rep-noev' }, t('wfRepCatEmpty')),
+              cat.gaps.length ? h('ul', { className: 'pso-rep-catgaps' }, cat.gaps.map(function (gap, gi) {
+                return h('li', { key: gi, className: 'pso-rep-catgap' }, h('b', null, t('wfRepCatGapTag')), h('span', null, gap));
+              })) : null));
+        }))) : null;
+
+      const sourceBlock = h('section', { className: 'pso-rep-sideblock is-source', 'data-rep-source': '1' },
+        h('span', { className: 'pso-rep-sourceicon', 'aria-hidden': 'true' }, '▤'),
+        h('div', null, h('strong', null, t('wfRepSourceTitle')), h('p', null, t('wfRepSourceBody'))));
+
+      let sideNode;
+      if (report) {
+        const failures = report.failures;
+        const gaps = report.gaps;
+        sideNode = h('aside', { className: 'pso-rep-side' },
+          h('section', { className: 'pso-rep-sideblock is-risk', 'data-rep-failures': '1' },
+            h('div', { className: 'pso-rep-sidehead' }, h('h3', null, t('wfRepFailuresTitle')), h('span', null, fmt(t('wfRepFailuresCount'), { n: failures.length }))),
+            failures.length ? h('ol', { className: 'pso-rep-risklist' }, failures.map(function (f, fi) {
+              const exists = !!(f.caseId && casesById[f.caseId]);
+              const inner = [
+                h('span', { key: 'num', className: 'pso-rep-risknum', 'aria-hidden': 'true' }, String(fi + 1).padStart(2, '0')),
+                h('span', { key: 'top', className: 'pso-rep-risktop' },
+                  h('strong', null, f.finding || (exists ? casesById[f.caseId].title : '') || f.caseId || '—'),
+                  f.caseId ? h('code', null, f.caseId) : null),
+                f.next ? h('p', { key: 'next', className: 'pso-rep-risknext' }, f.next) : null,
+              ];
+              return h('li', { key: (f.caseId || 'finding') + '-' + fi },
+                exists
+                  ? h('button', { type: 'button', className: 'pso-rep-riskbtn', 'data-rep-jump-case': f.caseId, title: fmt(t('wfAccJumpTitle'), { id: f.caseId }), onClick: function () { jump(f.caseId); } }, inner)
+                  : h('div', { className: 'pso-rep-riskbtn is-static' }, inner));
+            })) : h('p', { className: 'pso-rep-sideempty' }, counts.casesFailed > 0 ? t('wfRepFailuresEmpty') : t('wfRepFailuresNone'))),
+          h('section', { className: 'pso-rep-sideblock is-gaps', 'data-rep-gaps': '1' },
+            h('div', { className: 'pso-rep-sidehead' }, h('h3', null, t('wfRepGapsTitle')), h('span', null, fmt(t('wfRepGapsCount'), { n: gaps.length }))),
+            gaps.length ? h('div', { className: 'pso-rep-gaprows' }, gaps.map(function (g, gi) {
+              const warn = g.severity === 'warn';
+              return h('div', { key: gi, className: 'pso-rep-gaprow' },
+                h('span', { className: 'pso-rep-gapicon' + (warn ? ' is-warn' : ''), 'aria-hidden': 'true' }, warn ? '!' : '○'),
+                h('div', null, g.title ? h('strong', null, g.title) : null, g.detail ? h('small', null, g.detail) : null));
+            })) : h('p', { className: 'pso-rep-sideempty' }, t('wfRepGapsEmpty'))),
+          sourceBlock);
+      } else if (loading) {
+        sideNode = h('aside', { className: 'pso-rep-side' },
+          h('section', { className: 'pso-rep-sideblock', 'data-rep-side-loading': '1', role: 'status' },
+            h('div', { className: 'pso-rep-sidehead' }, h('h3', null, t('wfRepFailuresTitle'))),
+            h('div', { className: 'pso-rep-skellines', 'aria-hidden': 'true' }, h('div', { className: 'pso-rep-skelline' }), h('div', { className: 'pso-rep-skelline is-short' }), h('div', { className: 'pso-rep-skelline' })),
+            h('p', { className: 'pso-rep-sideempty' }, t('wfRepSideLoading'))),
+          sourceBlock);
+      } else {
+        sideNode = h('aside', { className: 'pso-rep-side' },
+          h('section', { className: 'pso-rep-sideblock', 'data-rep-side-error': '1' },
+            h('div', { className: 'pso-rep-sidehead' }, h('h3', null, t('wfRepFailuresTitle'))),
+            h('p', { className: 'pso-rep-sideempty' }, t('wfRepSideError'))),
+          sourceBlock);
+      }
+
+      let mainNode;
+      if (report) {
+        mainNode = h('main', { className: 'pso-rep-main' }, categoryNode, rawCasesDetails);
+      } else if (loading) {
+        mainNode = h('main', { className: 'pso-rep-main' },
+          h('section', { className: 'pso-rep-skel', role: 'status', 'aria-live': 'polite', 'data-rep-skeleton': '1' },
+            h('div', { className: 'pso-rep-skelhead' },
+              h('span', { className: 'pso-rep-spinner', 'aria-hidden': 'true' }),
+              h('div', null, h('strong', null, fmt(t('wfRepReading'), { cases: input.cases.length })), h('p', null, t('wfRepSkeletonHint')))),
+            h('div', { className: 'pso-rep-skelcards', 'aria-hidden': 'true' }, [0, 1, 2, 3].map(function (i) { return h('div', { key: i, className: 'pso-rep-skelcard' }); }))),
+          receiptsSection);
+      } else {
+        mainNode = h('main', { className: 'pso-rep-main' }, receiptsSection);
+      }
+
+      const guideEvidence = asArray(node.template && node.template.guide && node.template.guide.evidence);
+      const expectedNode = h('div', { className: 'pso-rep-expected' },
+        h('h4', null, t('wfRepExpectedTitle')),
+        guideEvidence.length ? h('ul', null, guideEvidence.map(function (item, i) {
+          const ev = item || {};
+          return h('li', { key: i },
+            ev.label ? h('span', null, ev.label) : null,
+            ev.value ? h('strong', null, ev.value) : null,
+            ev.note ? h('small', null, ev.note) : null);
+        })) : h('p', { className: 'pso-rep-expectedempty' }, t('wfRepExpectedEmpty')));
+
+      const mainBody = noCases
+        ? h('div', { className: 'pso-rep-empty', 'data-rep-empty': '1' },
+          h('span', { className: 'pso-rep-emptyicon', 'aria-hidden': 'true' }, '○'),
+          h('div', { className: 'pso-rep-emptycopy' }, h('h3', null, t('wfRepEmptyTitle')), h('p', null, t('wfRepEmptyBody'))),
+          expectedNode)
+        : h('div', { className: 'pso-rep-body' }, mainNode, sideNode);
+
+      const footLeft = [];
+      footLeft.push(h('span', { key: 'snapshot', 'data-rep-snapshot': String(input.snapshotAt) }, fmt(t('wfRepFootSnapshot'), { time: formatClock(input.snapshotAt) })));
+      if (report) {
+        if (report.generatedAt) footLeft.push(h('span', { key: 'generated', 'data-rep-generated': String(report.generatedAt) }, fmt(t('wfRepFootGenerated'), { time: formatClock(report.generatedAt) })));
+        const modelName = [report.provider, report.model].filter(Boolean).join(' / ');
+        if (modelName) footLeft.push(h('span', { key: 'model', className: 'pso-rep-footmodel', 'data-rep-model': modelName }, fmt(t('wfRepFootModel'), { model: modelName })));
+        if (report.durationMs !== null && report.durationMs !== undefined) footLeft.push(h('span', { key: 'duration', 'data-rep-duration': String(report.durationMs) }, fmt(t('wfRepFootDuration'), { duration: formatDuration(report.durationMs) })));
+        if (report.promptVersion) footLeft.push(h('span', { key: 'prompt', 'data-rep-prompt': report.promptVersion }, fmt(t('wfRepFootPrompt'), { version: report.promptVersion })));
+        if (currentCached || report.cached) footLeft.push(h('span', { key: 'cached', className: 'pso-rep-cached', 'data-rep-cached': '1' }, t('wfRepFootCached')));
+      }
+      const footer = h('footer', { className: 'pso-rep-foot', 'data-rep-footer': '1' },
+        h('div', { className: 'pso-rep-foot-l' }, footLeft),
+        h('div', { className: 'pso-rep-foot-r' },
+          h('i', { className: 'pso-rep-footdot', 'aria-hidden': 'true' }),
+          h('span', null, t('wfRepFootDisclaimers')),
+          h('span', { 'aria-hidden': 'true' }, '·'),
+          h('span', null, t('wfRepFootAi'))));
+
+      const aiState = loading && !report ? 'loading' : (error ? 'error' : (report ? 'ready' : (noCases ? 'empty' : 'idle')));
+      const headerNode = h('header', { className: 'pso-rep-head' },
+        h('div', { className: 'pso-rep-titleblock' },
+          h('span', { className: 'pso-rep-doc', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+          h('div', { className: 'pso-rep-titlecopy' },
+            h('div', { className: 'pso-rep-titleline' },
+              h('h2', null, t('wfRepOpen')),
+              h('span', { className: 'pso-rep-ai-badge' }, h('i', { 'aria-hidden': 'true' }), t('wfRepAiBadge'))),
+            h('p', { title: subtitle }, subtitle))),
+        h('div', { className: 'pso-rep-head-actions' },
+          h('button', {
+            type: 'button', className: 'pso-rep-ghost', 'data-rep-regenerate': '1', disabled: loading || noCases,
+            title: noCases ? t('wfRepEmptyTitle') : t('wfRepRegenerate'), onClick: regenerate,
+          },
+          h('span', { className: 'pso-rep-ghost-icon' + (loading ? ' is-spin' : ''), 'aria-hidden': 'true' }, '↻'),
+          h('span', null, t('wfRepRegenerate'))),
+          h('button', {
+            ref: closeRef, type: 'button', className: 'pso-rep-close', 'aria-label': t('wfRepClose'), title: t('wfRepClose'), 'data-rep-close': '1',
+            onClick: function () { if (onCloseRef.current) onCloseRef.current(); },
+          }, '×')));
+
+      const modal = h('div', {
+        className: 'pso-rep-modal' + (loading && report ? ' is-loading' : ''),
+        role: 'dialog', 'aria-modal': 'true', 'aria-label': t('wfRepOpen'),
+        'aria-busy': loading ? 'true' : 'false',
+        'data-acceptance-report': '1', 'data-rep-state': stateClass, 'data-rep-ai': aiState,
+      },
+      headerNode,
+      loading && report ? h('div', { className: 'pso-rep-generating', role: 'status', 'data-rep-regenerating': '1' },
+        h('span', { className: 'pso-rep-spinner is-small', 'aria-hidden': 'true' }),
+        fmt(t('wfRepRegenBusy'), { cases: input.cases.length })) : null,
+      h('div', { className: 'pso-rep-scroll', 'data-rep-scroll': '1' },
+        verdictNode,
+        stateClass === 'running' ? h('div', { className: 'pso-rep-warn', role: 'status', 'data-rep-running': '1' },
+          h('b', { 'aria-hidden': 'true' }, '!'), h('span', null, t('wfRepRunningNote'))) : null,
+        staleBanner,
+        errorBanner,
+        truncatedCount > 0 ? h('div', { className: 'pso-rep-warn', role: 'status', 'data-rep-truncated': '1' },
+          h('b', { 'aria-hidden': 'true' }, '!'), h('span', null, fmt(t('wfRepTruncated'), { n: truncatedCount }))) : null,
+        droppedCount > 0 ? h('div', { className: 'pso-rep-warn', role: 'status', 'data-rep-dropped': '1' },
+          h('b', { 'aria-hidden': 'true' }, '!'), h('span', null, fmt(t('wfRepDropped'), { n: droppedCount }))) : null,
+        mainBody,
+        footer));
+
+      const overlay = h(React.Fragment, null,
+        h('div', {
+          key: 'scrim', className: 'pso-rep-scrim', 'data-acceptance-report-backdrop': '1', 'aria-hidden': 'true',
+          onClick: function () { if (onCloseRef.current) onCloseRef.current(); },
+        }),
+        modal);
+      if (ReactDOM && typeof ReactDOM.createPortal === 'function' && typeof document !== 'undefined' && document.body) {
+        return ReactDOM.createPortal(
+          h('div', { className: 'pso-wb pso-rep-portal', 'data-skin': props.skin || 'blueprint', 'data-acceptance-report-portal': '1' }, overlay),
+          document.body);
+      }
+      return overlay;
+    }
+
     function WorkflowDrawer(props) {
       const t = props.t; const node = props.node; const model = props.model;
       const closeRef = useRef(null);
+      const reportBtnRef = useRef(null);
+      const jumpSeqRef = useRef(0);
+      const [reportOpen, setReportOpen] = useState(false);
+      const [jump, setJump] = useState(null);
       useEffect(function () { if (closeRef.current) closeRef.current.focus(); }, [node.id]);
+      useEffect(function () {
+        setReportOpen(false);
+        setJump(null);
+      }, [node.id]);
       const tone = node.tone || 'neutral';
       const acceptance = node.template && node.template.acceptance ? node.template.acceptance : null;
       const acceptanceTone = acceptance
@@ -8483,10 +9679,27 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const downstream = typeof node.downstream === 'string' ? [node.downstream] : asArray(node.downstream);
       const subtitleParts = [node.owner, node.preset].filter(Boolean);
       const isPreset = node.id === 'preset-info';
-      return h('aside', { className: 'pso-wf-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('wfDetailLabel') + ': ' + node.title },
+      const reportLocale = t('wfRepOpen') === messages.zh.wfRepOpen ? 'zh' : 'en';
+      const jumpToReportCase = function (caseId) {
+        if (!caseId) return;
+        jumpSeqRef.current += 1;
+        setJump({ caseId: caseId, nonce: jumpSeqRef.current });
+        setReportOpen(false);
+      };
+      const drawer = h('aside', { className: 'pso-wf-drawer', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('wfDetailLabel') + ': ' + node.title },
         h('div', { className: 'pso-wf-drawer-top' },
           h('div', { className: 'pso-wf-crumb' }, h('b', null, t('wfCrumbOverview')), h('span', { className: 'sep' }, '›'), h('span', null, node.title), h('span', { className: 'sep' }, '›'), h('span', null, t('wfCrumbNode'))),
-          h('button', { ref: closeRef, type: 'button', className: 'pso-wf-close', 'aria-label': t('wfClose'), title: t('wfClose'), onClick: props.onClose }, '×')),
+          h('div', { className: 'pso-wf-drawer-actions' },
+            acceptance ? h('button', {
+              ref: reportBtnRef, type: 'button', className: 'pso-wf-reportbtn', 'data-acceptance-report-open': '1',
+              'aria-haspopup': 'dialog', title: t('wfRepOpenHint'), onClick: function () { setReportOpen(true); },
+            },
+            h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', focusable: 'false' },
+              h('path', { d: 'M6.5 3.5h7.2l4.3 4.3v12.7h-11.5z' }),
+              h('path', { d: 'M13.5 3.5v4.5h4.5' }),
+              h('path', { d: 'M9.2 12h6M9.2 15.3h4.2' })),
+            h('span', null, t('wfRepOpen'))) : null,
+            h('button', { ref: closeRef, type: 'button', className: 'pso-wf-close', 'aria-label': t('wfClose'), title: t('wfClose'), onClick: props.onClose }, '×'))),
         h('div', { className: 'pso-wf-drawer-head' },
           h('span', { className: 'pso-wf-drawer-icon is-' + (acceptance ? acceptanceTone : tone), 'aria-hidden': 'true' }, h(WorkflowTemplateGlyph, { kind: node.icon || node.kind })),
           h('div', { className: 'pso-wf-drawer-copy' },
@@ -8508,8 +9721,20 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
           !upstream.length && !downstream.length ? h('span', null, node.meta || '') : null),
         h('div', { className: 'pso-wf-body' },
           isPreset ? h(WorkflowPresetReference, { t: t, current: node.preset }) : null,
-          node.template ? h(WorkflowTemplateDetails, { t: t, node: node, sessionId: model.id }) : null),
+          node.template ? h(WorkflowTemplateDetails, {
+            t: t, node: node, sessionId: model.id,
+            jumpCaseId: jump ? jump.caseId : '',
+            jumpNonce: jump ? jump.nonce : 0,
+          }) : null),
         h('div', { className: 'pso-wf-drawerfoot' }, h('span', null, isPreset ? t('wfReadOnly') : t('wfTplTip'))));
+      return h(React.Fragment, null,
+        drawer,
+        reportOpen && acceptance ? h(WorkflowAcceptanceReport, {
+          t: t, acceptance: acceptance, node: node, model: model, locale: reportLocale, skin: props.skin,
+          onClose: function () { setReportOpen(false); },
+          onJumpCase: jumpToReportCase,
+          returnFocusRef: reportBtnRef,
+        }) : null);
     }
 
     function WorkflowBoard(props) {
@@ -8798,7 +10023,7 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
               h('span', null, h('i', { className: 'pso-wf-lgline is-dash' }), t('wfLegendDashed'))) : null,
             tplModel ? h('div', { className: 'pso-wf-tip' }, h('b', null, t('wfTipBold')), t('wfTplTip')) : null)),
         selected ? h('button', { key: 'scrim', type: 'button', className: 'pso-wf-scrim', 'aria-label': t('wfClose'), tabIndex: -1, onClick: function () { setSelectedId(null); } }) : null,
-        selected ? h(WorkflowDrawer, { t: t, node: selected, model: model, onClose: function () { setSelectedId(null); } }) : null,
+        selected ? h(WorkflowDrawer, { t: t, node: selected, model: model, skin: skin, onClose: function () { setSelectedId(null); } }) : null,
         skinOpen ? h('div', { id: 'wf-skin-menu', ref: skinMenuRef, className: 'pso-wf-skinmenu', role: 'group', 'aria-label': t('wfSkinMenuLabel') },
             h('div', { className: 'pso-wf-skinmenuhead' }, h('strong', null, t('wfSkinMenuLabel')), h('small', null, t('wfSkinMenuSub'))),
             h('div', { className: 'pso-wf-skinoptions' }, WORKFLOW_SKINS.map(function (item) {

@@ -17,6 +17,7 @@ import {
   OPEN_GUIDE_ROUTE,
   FLOW_TEMPLATES_ROUTE,
   FILE_ROUTE,
+  ACCEPTANCE_REPORT_ROUTE,
   FLOW_TEMPLATES,
   GUIDE_SKINS,
   GUIDE_SKIN_THEMES,
@@ -51,7 +52,7 @@ async function jsonBody(response) {
   return JSON.parse(await response.text());
 }
 
-test('plugin metadata and apply register six routes and the tool', async () => {
+test('plugin metadata and apply register seven routes and the tool', async () => {
   assert.equal(name, 'pstack-observer');
   assert.deepEqual(inject, ['connection', 'tools']);
   assert.equal(OVERVIEW_ROUTE, '/api/pstack-observer/overview');
@@ -60,6 +61,7 @@ test('plugin metadata and apply register six routes and the tool', async () => {
   assert.equal(OPEN_GUIDE_ROUTE, '/api/pstack-observer/guide/open');
   assert.equal(FLOW_TEMPLATES_ROUTE, '/api/pstack-observer/flow-templates');
   assert.equal(FILE_ROUTE, '/api/pstack-observer/file');
+  assert.equal(ACCEPTANCE_REPORT_ROUTE, '/api/pstack-observer/acceptance-report');
 
   const fixture = await makeTempSessionsRoot();
   await writeSession(fixture.sessionsRoot, 'ws-a', 'root-a', makeHeader({
@@ -96,8 +98,8 @@ test('plugin metadata and apply register six routes and the tool', async () => {
       },
     };
     apply(ctx);
-    assert.equal(effects.length, 8);
-    assert.equal(routes.length, 6);
+    assert.equal(effects.length, 9);
+    assert.equal(routes.length, 7);
     assert.equal(tools.length, 1);
     assert.equal(routes[0].path, OVERVIEW_ROUTE);
     assert.equal(routes[1].path, SESSION_ROUTE);
@@ -105,8 +107,10 @@ test('plugin metadata and apply register six routes and the tool', async () => {
     assert.equal(routes[3].path, GUIDE_ROUTE);
     assert.equal(routes[4].path, OPEN_GUIDE_ROUTE);
     assert.equal(routes[5].path, FLOW_TEMPLATES_ROUTE);
+    assert.equal(routes[6].path, ACCEPTANCE_REPORT_ROUTE);
     for (const route of routes) {
-      assert.deepEqual(route.methods, route === routes[4] ? ['POST'] : ['GET']);
+      const post = route === routes[4] || route === routes[6];
+      assert.deepEqual(route.methods, post ? ['POST'] : ['GET']);
       assert.equal(route.requestBody, 'buffered');
       assert.equal(typeof route.fetch, 'function');
     }
@@ -131,6 +135,31 @@ test('plugin metadata and apply register six routes and the tool', async () => {
     assert.equal(templateBody.value.templates.reduce((total, template) => total + template.nodes.length, 0), 127);
     assert.equal(FLOW_TEMPLATES.filter((template) => template.kindLabel === '兜底技能').length, 1);
     assert.equal(FLOW_TEMPLATES.filter((template) => template.kindLabel === '独立技能').length, 1);
+
+    // Optional LLM services are read lazily: this ctx has no get(), so the
+    // route is still registered and answers a clean 503 instead of throwing.
+    const reportResponse = await routes[6].fetch(new Request('http://localhost/api/pstack-observer/acceptance-report', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        input: {
+          version: 1,
+          sessionId: 'session-root-a',
+          nodeId: 'acceptance',
+          nodeTitle: '验收',
+          templateId: 'feature',
+          locale: 'zh-CN',
+          verdict: { state: 'passed', label: '通过', sub: '' },
+          counts: {},
+          criteria: [],
+          cases: [{ id: 'C-01', title: '用例一', status: 'passed', command: '', rawExcerpt: '' }],
+        },
+      }),
+    }));
+    assert.equal(reportResponse.status, 503);
+    const reportBody = await jsonBody(reportResponse);
+    assert.equal(reportBody.ok, false);
+    assert.equal(reportBody.error.code, 'pstack-observer/llm-unavailable');
   } finally {
     if (previousHome === undefined) delete process.env.DSH_HOME;
     else process.env.DSH_HOME = previousHome;
