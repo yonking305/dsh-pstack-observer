@@ -557,6 +557,7 @@ window.__ModuleLoader__.load({
         wfTplSubagentRailTitle: 'Parallel subagent steps',
         wfTplSubagentRoute: 'Fans out {n} branches from “{from}” → merges into “{to}”',
         wfTplSubagentNote: 'Each row shows one subagent’s actual steps',
+        wfTplSubagentScrollNote: '{n} subagents · scroll inside this panel to see all',
         wfTplSubagentRunning: 'Running',
         wfTplSubagentEnded: 'Wrapped up',
         wfTplSubagentStepCount: '{n} action(s)',
@@ -1367,6 +1368,7 @@ window.__ModuleLoader__.load({
         wfTplSubagentRailTitle: '并行子代理步骤',
         wfTplSubagentRoute: '从「{from}」展开 {n} 条分支 → 汇合到「{to}」',
         wfTplSubagentNote: '每行是一个子代理的实际步骤',
+        wfTplSubagentScrollNote: '共 {n} 个子代理 · 区域内上下滚动查看全部',
         wfTplSubagentRunning: '进行中',
         wfTplSubagentEnded: '已收尾',
         wfTplSubagentStepCount: '{n} 个动作',
@@ -3120,6 +3122,12 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
 .pso-tpl-subroute { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.1px; line-height: 1.45; color: var(--wb-ink-2); }
 .pso-tpl-subnote { flex: none; margin-left: auto; font-size: 8.6px; line-height: 1.45; color: var(--wb-ink-3); white-space: nowrap; }
 .pso-tpl-subrows { display: flex; flex-direction: column; gap: 5px; min-height: 0; }
+.pso-tpl-subrows.is-scrollable { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding-right: 5px; scrollbar-width: thin; scrollbar-color: rgba(var(--wb-edge-rgb), .52) rgba(var(--wb-edge-rgb), .08); scrollbar-gutter: stable; }
+.pso-tpl-subrows.is-scrollable::-webkit-scrollbar { width: 7px; }
+.pso-tpl-subrows.is-scrollable::-webkit-scrollbar-track { border-radius: 99px; background: rgba(var(--wb-edge-rgb), .08); }
+.pso-tpl-subrows.is-scrollable::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(var(--wb-edge-rgb), .5); border: 1px solid rgba(var(--wb-surface-rgb), .35); }
+.pso-tpl-subrows.is-scrollable::-webkit-scrollbar-thumb:hover { background: rgba(var(--wb-edge-rgb), .72); }
+.pso-tpl-subrows.is-scrollable:focus-visible { outline: 2px solid rgba(var(--wb-cyan-rgb), .7); outline-offset: 2px; border-radius: 6px; }
 .pso-tpl-subrow { --sub-rgb: var(--wb-edge-rgb); flex: none; height: 38px; display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: center; gap: 10px; padding: 4px 8px 4px 7px; border: 1px solid rgba(var(--sub-rgb), .24); border-left: 3px solid rgb(var(--sub-rgb)); border-radius: 6px; background: linear-gradient(90deg, rgba(var(--sub-rgb), .08), rgba(var(--wb-surface-rgb), .32) 64%); overflow: hidden; }
 .pso-tpl-subagent { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .pso-tpl-subavatar { flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(var(--sub-rgb), .5); border-radius: 50%; background: rgba(var(--sub-rgb), .16); color: rgb(var(--sub-rgb)); font: 700 9.5px/1 var(--wb-sans); }
@@ -7573,8 +7581,11 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       }
       const mergeIndex = count > 0 ? Math.min(fanoutIndex + 1, count - 1) : 0;
       const branchMode = subagents.length >= 2;
+      const maxVisibleRows = 6;
+      const visibleRows = branchMode ? Math.min(subagents.length, maxVisibleRows) : 0;
       const layoutSubagents = branchMode ? {
-        top: 302, height: 43 * subagents.length + 43, fanoutIndex: fanoutIndex, mergeIndex: mergeIndex,
+        top: 302, height: 43 * visibleRows + 43, visibleRows: visibleRows, scrollable: subagents.length > visibleRows,
+        fanoutIndex: fanoutIndex, mergeIndex: mergeIndex,
         fanoutTitle: anchored ? text(def.nodes[fanoutIndex].title) : '',
         mergeTitle: anchored ? text(def.nodes[mergeIndex].title) : '',
         anchored: anchored,
@@ -7951,12 +7962,19 @@ button.pso-wf-mdcode-inline:hover { color: var(--wb-ink-bright); border-color: r
       const route = branch.anchored
         ? h('span', { className: 'pso-tpl-subroute' }, fmt(t('wfTplSubagentRoute'), { from: branch.fanoutTitle, n: subagents.length, to: branch.mergeTitle }))
         : null;
+      const subnote = branch.scrollable ? fmt(t('wfTplSubagentScrollNote'), { n: subagents.length }) : t('wfTplSubagentNote');
       return h('section', { className: 'pso-tpl-subrail', 'data-template-rail': 'subagents', 'aria-label': t('wfTplSubagentRailTitle'), style: { top: branch.top + 'px', height: branch.height + 'px' } },
         h('div', { className: 'pso-tpl-subhead' },
           h('span', { className: 'pso-tpl-subtitle' }, t('wfTplSubagentRailTitle')),
           route,
-          h('span', { className: 'pso-tpl-subnote' }, t('wfTplSubagentNote'))),
-        h('div', { className: 'pso-tpl-subrows' }, subagents.map(function (sub) {
+          h('span', { className: 'pso-tpl-subnote', 'data-subagent-scroll-note': branch.scrollable ? '1' : undefined }, subnote)),
+        h('div', {
+          className: 'pso-tpl-subrows' + (branch.scrollable ? ' is-scrollable' : ''),
+          'data-subagent-scroll': branch.scrollable ? '1' : undefined,
+          tabIndex: branch.scrollable ? 0 : undefined,
+          'aria-label': branch.scrollable ? fmt(t('wfTplSubagentScrollNote'), { n: subagents.length }) : undefined,
+          role: branch.scrollable ? 'group' : undefined,
+        }, subagents.map(function (sub) {
           const steps = [];
           asArray(sub.steps).forEach(function (step, si) {
             if (si) steps.push(h('span', { key: 'arrow-' + si, className: 'pso-tpl-steparrow', 'aria-hidden': 'true' }, '→'));
